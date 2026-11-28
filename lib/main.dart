@@ -360,38 +360,70 @@ enum DisplayMode { ledger, grid }
 
 class EcccWeatherAlert {
   final String alertNameFr;
+  final String alertNameEn;
   final String alertType;
   final String riskColourFr;
+  final String riskColourEn;
   final String impactFr;
+  final String impactEn;
   final String featureNameFr;
+  final String featureNameEn;
   final String alertTextFr;
+  final String alertTextEn;
   final String eventEndDatetime;
 
   const EcccWeatherAlert({
     required this.alertNameFr,
+    required this.alertNameEn,
     required this.alertType,
     required this.riskColourFr,
+    required this.riskColourEn,
     required this.impactFr,
+    required this.impactEn,
     required this.featureNameFr,
+    required this.featureNameEn,
     required this.alertTextFr,
+    required this.alertTextEn,
     required this.eventEndDatetime,
   });
 
   factory EcccWeatherAlert.fromProperties(Map props) {
+    final alertNameFr = (props['alert_name_fr'] ?? '').toString().trim();
+    final alertNameEn = (props['alert_name_en'] ?? props['alert_name'] ?? alertNameFr).toString().trim();
+    final alertType = (props['alert_type'] ?? '').toString().trim().toLowerCase();
+    final riskColourFr = (props['risk_colour_fr'] ?? '').toString().trim().toLowerCase();
+    final riskColourEn = (props['risk_colour_en'] ?? props['risk_colour'] ?? riskColourFr).toString().trim().toLowerCase();
+    final impactFr = (props['impact_fr'] ?? '').toString().trim();
+    final impactEn = (props['impact_en'] ?? props['impact'] ?? impactFr).toString().trim();
+    final featureNameFr = (props['feature_name_fr'] ?? '').toString().trim();
+    final featureNameEn = (props['feature_name_en'] ?? props['feature_name'] ?? featureNameFr).toString().trim();
+    final alertTextFr = (props['alert_text_fr'] ?? '').toString().trim();
+    final alertTextEn = (props['alert_text_en'] ?? props['alert_text'] ?? alertTextFr).toString().trim();
+    final eventEndDatetime = (props['event_end_datetime'] ?? '').toString().trim();
+
     return EcccWeatherAlert(
-      alertNameFr: (props['alert_name_fr'] ?? '').toString().trim(),
-      alertType: (props['alert_type'] ?? '').toString().trim().toLowerCase(),
-      riskColourFr: (props['risk_colour_fr'] ?? '').toString().trim().toLowerCase(),
-      impactFr: (props['impact_fr'] ?? '').toString().trim(),
-      featureNameFr: (props['feature_name_fr'] ?? '').toString().trim(),
-      alertTextFr: (props['alert_text_fr'] ?? '').toString().trim(),
-      eventEndDatetime: (props['event_end_datetime'] ?? '').toString().trim(),
+      alertNameFr: alertNameFr,
+      alertNameEn: alertNameEn.isNotEmpty ? alertNameEn : alertNameFr,
+      alertType: alertType,
+      riskColourFr: riskColourFr,
+      riskColourEn: riskColourEn.isNotEmpty ? riskColourEn : riskColourFr,
+      impactFr: impactFr,
+      impactEn: impactEn.isNotEmpty ? impactEn : impactFr,
+      featureNameFr: featureNameFr,
+      featureNameEn: featureNameEn.isNotEmpty ? featureNameEn : featureNameFr,
+      alertTextFr: alertTextFr,
+      alertTextEn: alertTextEn.isNotEmpty ? alertTextEn : alertTextFr,
+      eventEndDatetime: eventEndDatetime,
     );
   }
 
+  String alertName(bool isFr) => isFr ? alertNameFr : (alertNameEn.isNotEmpty ? alertNameEn : alertNameFr);
+  String featureName(bool isFr) => isFr ? featureNameFr : (featureNameEn.isNotEmpty ? featureNameEn : featureNameFr);
+  String alertText(bool isFr) => isFr ? alertTextFr : (alertTextEn.isNotEmpty ? alertTextEn : alertTextFr);
+
   bool get isSevereAlert {
     if (alertType == 'warning') return true;
-    if (riskColourFr == 'orange' || riskColourFr == 'rouge') return true;
+    if (riskColourFr == 'orange' || riskColourFr == 'rouge' || riskColourEn == 'orange' || riskColourEn == 'red') return true;
 
     final lowerName = alertNameFr.toLowerCase();
     const severeKeywords = [
@@ -406,6 +438,11 @@ class EcccWeatherAlert {
       'tornade',
       'orage violent',
       'chaleur accablante',
+      'extreme cold',
+      'storm',
+      'blizzard',
+      'freezing rain',
+      'tornado',
     ];
     return severeKeywords.any((kw) => lowerName.contains(kw));
   }
@@ -1089,11 +1126,11 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     if (lat >= 45.3 && lat < 47.8 && lon >= -77.5 && lon <= -74.7) {
       return '07 - OUTAOUAIS';
     }
-    if (lat >= 45.40 && lat <= 45.71 && lon >= -73.99 && lon <= -73.47) {
-      return '06 - MONTRÉAL';
-    }
     if (lat > 45.51 && lat <= 45.71 && lon >= -73.89 && lon <= -73.51) {
       return '13 - LAVAL';
+    }
+    if (lat >= 45.40 && lat <= 45.71 && lon >= -73.99 && lon <= -73.47) {
+      return '06 - MONTRÉAL';
     }
     if (lat >= 45.65 && lat < 47.5 && lon >= -75.8 && lon <= -73.85) {
       return '15 - LAURENTIDES';
@@ -2996,6 +3033,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     _shakeSubscription?.cancel();
     _recordTimer?.cancel();
     _searchDebounce?.cancel();
+    _logoTapTimer?.cancel();
     _audioRecorder.dispose();
     _audioPlayer.dispose();
     _searchController.dispose();
@@ -6646,13 +6684,11 @@ int _compareCustomAlphabetical(String strA, String strB) {
       ),
       onPressed: () => _launchUri(url),
       icon: Icon(Icons.open_in_new_rounded, size: 16, color: _accentText),
-      label: Expanded(
-        child: Text(
-          label,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: TextStyle(fontWeight: FontWeight.w800, fontSize: 12, color: _textPrimary, fontFamily: 'Roboto'),
-        ),
+      label: Text(
+        label,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: TextStyle(fontWeight: FontWeight.w800, fontSize: 12, color: _textPrimary, fontFamily: 'Roboto'),
       ),
     );
   }
@@ -6808,13 +6844,13 @@ class _ExpandableWeatherAlertCardState extends State<_ExpandableWeatherAlertCard
                         ),
                       ),
                     ),
-                    if (alert.featureNameFr.isNotEmpty) ...[
+                    if (alert.featureName(widget.isFr).isNotEmpty) ...[
                       const SizedBox(width: 8),
                       Icon(Icons.place_rounded, size: 14, color: levelColor),
                       const SizedBox(width: 3),
                       Expanded(
                         child: Text(
-                          alert.featureNameFr,
+                          alert.featureName(widget.isFr),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
@@ -6837,7 +6873,7 @@ class _ExpandableWeatherAlertCardState extends State<_ExpandableWeatherAlertCard
                 const SizedBox(height: 6),
                 // LIGNE 2 : Titre complet de l'alerte
                 Text(
-                  alert.alertNameFr.toUpperCase(),
+                  alert.alertName(widget.isFr).toUpperCase(),
                   style: TextStyle(
                     fontSize: 13.5,
                     fontWeight: FontWeight.w900,
@@ -6862,7 +6898,7 @@ class _ExpandableWeatherAlertCardState extends State<_ExpandableWeatherAlertCard
                 ),
               ),
             ],
-            if (alert.alertTextFr.isNotEmpty) ...[
+            if (alert.alertText(widget.isFr).isNotEmpty) ...[
               const SizedBox(height: 8),
               Container(
                 padding: const EdgeInsets.all(10),
@@ -6872,7 +6908,7 @@ class _ExpandableWeatherAlertCardState extends State<_ExpandableWeatherAlertCard
                   border: Border.all(color: widget.cardBorder.withValues(alpha: 0.5), width: 1),
                 ),
                 child: Text(
-                  alert.alertTextFr,
+                  alert.alertText(widget.isFr),
                   style: TextStyle(
                     fontSize: 12,
                     color: widget.textPrimary,
