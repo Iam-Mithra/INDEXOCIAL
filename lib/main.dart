@@ -790,6 +790,7 @@ const List<CategoryItem> kCategories = [
   CategoryItem('LGBTQ', 'LGBTQ+ & IDENTITÉ', 'LGBTQ+ & IDENTITY', Icons.favorite_rounded),
   CategoryItem('SENIORS', 'AÎNÉS & PROCHE AIDANCE', 'SENIORS & CAREGIVERS', Icons.elderly_rounded),
   CategoryItem('LEGAL', 'DROITS & JUSTICE', 'LEGAL & JUSTICE', Icons.gavel_rounded),
+  CategoryItem('OTHER', 'AUTRES & SERVICES DIVERS', 'OTHER & MISCELLANEOUS', Icons.more_horiz_rounded),
 ];
 
 const List<String> kQuebecRegions = [
@@ -3103,7 +3104,11 @@ String _stripDiacritics(String str) {
         }
       }
       if (_activeTab == NavTab.directory) {
-        if (_selectedCategory != 'ALL' && !item.categoryIds.contains(_selectedCategory)) {
+        if (_selectedCategory == 'OTHER') {
+          const knownCatIds = {'CRISIS', 'HEALTH', 'FOOD', 'HOUSING', 'STUDENT', 'VIOLENCE', 'EMPLOYMENT', 'INDIGENOUS', 'YOUTH', 'ADDICTION', 'LGBTQ', 'SENIORS', 'LEGAL'};
+          final matchesOther = item.categoryIds.contains('OTHER') || item.categoryIds.contains('AUTRES') || !item.categoryIds.any((c) => knownCatIds.contains(c));
+          if (!matchesOther) return false;
+        } else if (_selectedCategory != 'ALL' && !item.categoryIds.contains(_selectedCategory)) {
           return false;
         }
         if (_wizardCatIds.isNotEmpty && !_wizardCatIds.any((cId) => item.categoryIds.contains(cId))) {
