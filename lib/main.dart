@@ -3271,67 +3271,78 @@ int _compareCustomAlphabetical(String strA, String strB) {
       (
       icon: Icons.phone_in_talk_rounded,
       color: CivicPalette.vermilion,
-      titleFr: '1. Appels d’urgence en 1 clic',
-      titleEn: '1. One-Tap Emergency Calls',
+      titleFr: '1. Appels d’urgence 24/7 en 1 clic',
+      titleEn: '1. 24/7 One-Tap Emergency Calls',
       descFr:
-      'Accédez instantanément aux lignes essentielles du Québec en haut de l’écran : 911 (Urgence), 811 (Info-Social), 988 (Prévention suicide) et 211 (Aide communautaire).',
+      'Accédez instantanément aux lignes d’urgence du Québec : 911 (Urgence), 811 (Info-Social & Santé), 988 (Prévention suicide) et 211 (Services communautaires).',
       descEn:
-      'Instantly reach essential Quebec helplines at the top of the screen: 911 (Emergency), 811 (Info-Social), 988 (Suicide Crisis), and 211 (Community Aid).',
+      'Instantly reach essential Quebec helplines at the top of the screen: 911 (Emergency), 811 (Info-Social & Health), 988 (Suicide Crisis), and 211 (Community Aid).',
       tab: NavTab.directory,
       ),
       (
-      icon: Icons.explore_rounded,
+      icon: Icons.my_location_rounded,
       color: _accentText,
-      titleFr: '2. Répertoire hors-ligne & QR Contact',
-      titleEn: '2. Offline Directory & Contact QR',
+      titleFr: '2. Filtre GPS « MON SECTEUR »',
+      titleEn: '2. GPS Sector Filter ("MY SECTOR")',
       descFr:
-      'Filtrez les organismes par catégorie ou mot-clé, ouvrez l’itinéraire sur Google Maps, ou générez un code QR vCard pour enregistrer un contact sans connexion.',
+      'Appuyez sur le bouton « MON SECTEUR (GPS) » pour détecter automatiquement votre région administrative du Québec (ex: Montréal, Mauricie, Capitale-Nationale) et filtrer l’aide locale.',
       descEn:
-      'Filter organizations by category or keyword, open directions in Google Maps, or generate a vCard QR code to save contacts offline.',
+      'Tap the "MY SECTOR (GPS)" button to automatically detect your Quebec administrative region (e.g. Montreal, Mauricie, Quebec City) and filter local aid.',
       tab: NavTab.directory,
       ),
       (
-      icon: Icons.assistant_rounded,
+      icon: Icons.folder_special_rounded,
       color: _accentText,
-      titleFr: '3. Assistant d’orientation rapide',
-      titleEn: '3. Rapid Triage Wizard',
+      titleFr: '3. Dossiers Favoris & Exportation PDF',
+      titleEn: '3. Favorite Folders & PDF Export',
       descFr:
-      'Cochez vos besoins (logement, aide alimentaire, santé mentale, violence...) et détectez automatiquement votre région du Québec par GPS.',
+      'Créez des dossiers sur mesure (Logement, Santé, Famille), classez vos contacts d’un tap et exportez vos listes sous forme de document PDF imprimable ou message texte.',
       descEn:
-      'Check your needs (housing, food aid, mental health, safety...) and automatically detect your Quebec region via GPS.',
+      'Create custom folders (Housing, Health, Family), categorize contacts in one tap, and export printable PDF sheets or text messages.',
+      tab: NavTab.saved,
+      ),
+      (
+      icon: Icons.thunderstorm_rounded,
+      color: CivicPalette.vermilion,
+      titleFr: '4. Alertes Météo d’Urgence ECCC',
+      titleEn: '4. ECCC Live Severe Weather Alerts',
+      descFr:
+      'Suivez les alertes météo graves officielles d’Environnement Canada en direct pour votre secteur, avec cartes compactes dépliables et bouton de rafraîchissement.',
+      descEn:
+      'Track official severe weather alert banners from Environment Canada live for your area, with compact expandable cards and refresh button.',
       tab: NavTab.directory,
       ),
       (
       icon: Icons.mic_rounded,
       color: _accentText,
-      titleFr: '4. Carnet de notes & Dictaphone privé',
-      titleEn: '4. Private Notes & Voice Dictaphone',
+      titleFr: '5. Notes & Mémos Vocaux Confidentiels',
+      titleEn: '5. Private Notes & Confidential Voice Memos',
       descFr:
-      'Notez vos rendez-vous et numéros de dossier, enregistrez des mémos vocaux confidentiels directement sur votre appareil et copiez toutes vos notes en un geste.',
+      'Notez vos rendez-vous et numéros de dossier, enregistrez des mémos vocaux stockés en toute sécurité sur votre appareil et copiez toutes vos notes en un clic.',
       descEn:
-      'Jot down appointments and case numbers, record confidential voice memos directly on your device, and copy all your notes in one tap.',
+      'Jot down appointments and case numbers, record confidential voice memos stored locally on your device, and copy all notes in one tap.',
       tab: NavTab.notes,
       ),
       (
       icon: Icons.shield_rounded,
       color: CivicPalette.vermilion,
-      titleFr: '5. Mode « Urgence Discrète » (✕ HIDE)',
-      titleEn: '5. Quick Hide Safety Mode (✕ HIDE)',
+      titleFr: '6. Sortie Rapide « ✕ HIDE » & Secousse',
+      titleEn: '6. Quick Hide Safety Mode ("✕ HIDE")',
       descFr:
-      'Besoin de quitter l’application rapidement ? Appuyez sur le bouton rouge « ✕ HIDE » en haut à droite ou secouez votre téléphone pour basculer immédiatement vers Google.ca.',
+      'Besoin de quitter l’application en toute confidentialité ? Appuyez sur le bouton rouge « ✕ HIDE » ou secouez votre téléphone pour rediriger immédiatement vers Google.ca.',
       descEn:
-      'Need to exit the app quickly? Tap the red "✕ HIDE" button at the top right or shake your phone to immediately switch to Google.ca.',
+      'Need to exit the app discreetly? Tap the red "✕ HIDE" button or shake your phone to immediately redirect to Google.ca.',
       tab: NavTab.more,
       ),
       (
-      icon: Icons.accessibility_new_rounded,
-      color: CivicPalette.signalYellow,
-      titleFr: '6. Accessibilité, Sources officielles & Ressources',
-      titleEn: '6. Accessibility, Official Sources & Resources',
+      icon: Icons.palette_rounded,
+      color: _accentText,
+      titleFr: '7. Thèmes Secrets & Drapeaux (Easter Egg)',
+      titleEn: '7. Secret Theme Engine (Easter Egg)',
       descFr:
-      'Dans l’onglet « Plus », ajustez la taille du texte, consultez les sources officielles, gérez la confirmation avant appel ou ajoutez vos propres ressources.',
+      'Tapez 10 fois sur le logo Indexocial en haut à gauche pour déverrouiller 6 palettes de couleurs exclusives, dont le thème officiel Québec Fleurdelisé !',
       descEn:
-      'In the "More" tab, adjust text size, view official sources, manage call confirmation, or add your own local resources.',
+      'Tap 10 times on the top-left Indexocial logo to unlock 6 exclusive color palettes, including the official Quebec Flag theme!',
       tab: NavTab.more,
       ),
     ];
