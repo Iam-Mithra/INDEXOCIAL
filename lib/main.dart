@@ -798,6 +798,8 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
       'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/main/assets/resources.json';
   static const String _addedResourcesJsonUrl =
       'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/main/assets/added_resources.json';
+  static const String _remoteRegionalBaseUrl =
+      'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/main/assets/resources_par_region';
   static const String _privacyPolicyRawUrl =
       'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/main/Privacy_policy.md';
   static const String _privacyPolicyWebUrl =
@@ -2337,7 +2339,12 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     final List<SocialResource> allLoaded = [];
     for (final fileName in kRegionJsonFiles) {
       try {
-        final jsonStr = await rootBundle.loadString('assets/regions/$fileName');
+        var jsonStr = '';
+        try {
+          jsonStr = await rootBundle.loadString('assets/resources_par_region/$fileName');
+        } catch (_) {
+          jsonStr = await rootBundle.loadString('assets/regions/$fileName');
+        }
         if (jsonStr.isNotEmpty) {
           final parsed = await computeParseSocialResources(jsonStr);
           allLoaded.addAll(parsed);
@@ -3097,10 +3104,6 @@ int _compareCustomAlphabetical(String strA, String strB) {
     }).toList();
 
     list.sort((a, b) {
-      final aFav = _savedIds.contains(a.id) ? 0 : 1;
-      final bFav = _savedIds.contains(b.id) ? 0 : 1;
-      if (aFav != bFav) return aFav.compareTo(bFav);
-
       return _compareCustomAlphabetical(a.name(_isFr), b.name(_isFr));
     });
 
@@ -3278,7 +3281,7 @@ int _compareCustomAlphabetical(String strA, String strB) {
       ),
       (
       icon: Icons.explore_rounded,
-      color: CivicPalette.signalYellow,
+      color: _accentText,
       titleFr: '2. Répertoire hors-ligne & QR Contact',
       titleEn: '2. Offline Directory & Contact QR',
       descFr:
@@ -3289,7 +3292,7 @@ int _compareCustomAlphabetical(String strA, String strB) {
       ),
       (
       icon: Icons.assistant_rounded,
-      color: CivicPalette.signalYellow,
+      color: _accentText,
       titleFr: '3. Assistant d’orientation rapide',
       titleEn: '3. Rapid Triage Wizard',
       descFr:
@@ -3300,7 +3303,7 @@ int _compareCustomAlphabetical(String strA, String strB) {
       ),
       (
       icon: Icons.mic_rounded,
-      color: CivicPalette.signalYellow,
+      color: _accentText,
       titleFr: '4. Carnet de notes & Dictaphone privé',
       titleEn: '4. Private Notes & Voice Dictaphone',
       descFr:
@@ -3366,7 +3369,7 @@ int _compareCustomAlphabetical(String strA, String strB) {
                     children: [
                       Row(
                         children: [
-                          const GlobeWireframeIcon(size: 22, color: CivicPalette.signalYellow),
+                          GlobeWireframeIcon(size: 22, color: _accentText),
                           const SizedBox(width: 8),
                           Text(
                             _isFr ? 'DÉCOUVRIR INDEXOCIAL' : 'INDEXOCIAL TOUR',
@@ -3400,7 +3403,7 @@ int _compareCustomAlphabetical(String strA, String strB) {
                           height: 4,
                           margin: EdgeInsets.only(right: i < steps.length - 1 ? 6 : 0),
                           decoration: BoxDecoration(
-                            color: active ? CivicPalette.signalYellow : _cardBorder,
+                            color: active ? _accentText : _cardBorder,
                             borderRadius: BorderRadius.circular(4),
                           ),
                         ),
@@ -3504,7 +3507,7 @@ int _compareCustomAlphabetical(String strA, String strB) {
                         flex: 2,
                         child: ElevatedButton.icon(
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: CivicPalette.signalYellow,
+                            backgroundColor: _accentText,
                             foregroundColor: CivicPalette.darkBg,
                             minimumSize: const Size(0, 44),
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
