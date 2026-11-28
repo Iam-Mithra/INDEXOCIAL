@@ -62,7 +62,5 @@ flutter:
   # Active les icônes standard Material Design
   uses-material-design: true
   assets:
-    - assets/resources.json
     - assets/added_resources.json
     - assets/resources_par_region/
-    - assets/regions/

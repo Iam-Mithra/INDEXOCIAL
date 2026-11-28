@@ -2339,12 +2339,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     final List<SocialResource> allLoaded = [];
     for (final fileName in kRegionJsonFiles) {
       try {
-        var jsonStr = '';
-        try {
-          jsonStr = await rootBundle.loadString('assets/resources_par_region/$fileName');
-        } catch (_) {
-          jsonStr = await rootBundle.loadString('assets/regions/$fileName');
-        }
+        final jsonStr = await rootBundle.loadString('assets/resources_par_region/$fileName');
         if (jsonStr.isNotEmpty) {
           final parsed = await computeParseSocialResources(jsonStr);
           allLoaded.addAll(parsed);
@@ -2391,19 +2386,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
 
     List<SocialResource> loadedResources = await _loadAllRegionAssets();
     if (loadedResources.isNotEmpty) {
-      debugPrint('Loaded ${loadedResources.length} resources from split regional assets');
-    }
-
-    if (loadedResources.isEmpty) {
-      try {
-        final assetJson = await rootBundle.loadString('assets/resources.json');
-        if (assetJson.isNotEmpty) {
-          loadedResources = await computeParseSocialResources(assetJson);
-          debugPrint('Loaded ${loadedResources.length} resources from assets/resources.json');
-        }
-      } catch (e) {
-        debugPrint('Asset load error (assets/resources.json): $e');
-      }
+      debugPrint('Loaded ${loadedResources.length} resources from assets/resources_par_region');
     }
 
     if (cachedJsonStr != null && cachedJsonStr.trim().isNotEmpty) {
