@@ -3334,17 +3334,6 @@ int _compareCustomAlphabetical(String strA, String strB) {
       'Need to exit the app discreetly? Tap the red "✕ HIDE" button or shake your phone to immediately redirect to Google.ca.',
       tab: NavTab.more,
       ),
-      (
-      icon: Icons.palette_rounded,
-      color: _accentText,
-      titleFr: '7. Thèmes Secrets & Drapeaux (Easter Egg)',
-      titleEn: '7. Secret Theme Engine (Easter Egg)',
-      descFr:
-      'Tapez 10 fois sur le logo Indexocial en haut à gauche pour déverrouiller 6 palettes de couleurs exclusives, dont le thème officiel Québec Fleurdelisé !',
-      descEn:
-      'Tap 10 times on the top-left Indexocial logo to unlock 6 exclusive color palettes, including the official Quebec Flag theme!',
-      tab: NavTab.more,
-      ),
     ];
 
     showModalBottomSheet(
