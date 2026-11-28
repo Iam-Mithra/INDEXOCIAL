@@ -5665,6 +5665,13 @@ int _compareCustomAlphabetical(String strA, String strB) {
     );
   }
 
+  String _formatRegionDisplay(String reg) {
+    if (!_isFr && reg.contains('PROVINCIAL (TOUT LE QUÉBEC)')) {
+      return 'PROVINCIAL (ALL QUEBEC)';
+    }
+    return reg;
+  }
+
   Widget _buildWizardRegionMenu() {
     return Container(
       constraints: const BoxConstraints(maxHeight: 140),
@@ -5690,7 +5697,7 @@ int _compareCustomAlphabetical(String strA, String strB) {
               checkColor: CivicPalette.darkBg,
               secondary: Icon(Icons.location_on_rounded, size: 16, color: checked ? _accentText : _textMuted),
               title: Text(
-                reg,
+                _formatRegionDisplay(reg),
                 style: TextStyle(
                   fontSize: 11.5,
                   fontWeight: checked ? FontWeight.w800 : FontWeight.w600,
@@ -6750,6 +6757,20 @@ class _ExpandableWeatherAlertCardState extends State<_ExpandableWeatherAlertCard
     final alert = widget.alert;
     final levelColor = widget.levelColor;
 
+    final String riskBadgeText;
+    if (widget.isFr) {
+      riskBadgeText = alert.riskColourFr.isNotEmpty
+          ? 'RISQUE ${alert.riskColourFr.toUpperCase()}'
+          : alert.alertType.toUpperCase();
+    } else {
+      final colorEn = alert.riskColourFr == 'rouge'
+          ? 'RED'
+          : (alert.riskColourFr == 'orange'
+              ? 'ORANGE'
+              : (alert.riskColourFr == 'jaune' ? 'YELLOW' : alert.riskColourFr.toUpperCase()));
+      riskBadgeText = alert.riskColourFr.isNotEmpty ? 'RISK $colorEn' : alert.alertType.toUpperCase();
+    }
+
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(12),
@@ -6790,9 +6811,7 @@ class _ExpandableWeatherAlertCardState extends State<_ExpandableWeatherAlertCard
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Text(
-                        alert.riskColourFr.isNotEmpty
-                            ? 'RISQUE ${alert.riskColourFr.toUpperCase()}'
-                            : alert.alertType.toUpperCase(),
+                        riskBadgeText,
                         style: TextStyle(
                           fontSize: 9.5,
                           fontWeight: FontWeight.w900,
