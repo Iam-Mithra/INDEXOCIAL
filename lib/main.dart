@@ -473,6 +473,33 @@ Future<List<SocialResource>> computeParseSocialResources(String jsonStr) {
   return Isolate.run(() => parseSocialResourcesJson(jsonStr));
 }
 
+String _computeSortKey(String name) {
+  var s = name.trim().toLowerCase();
+  if (s.isEmpty) return '2_';
+  s = s.replaceAll(RegExp(r'[àáâãäå]'), 'a');
+  s = s.replaceAll(RegExp(r'[æ]'), 'ae');
+  s = s.replaceAll(RegExp(r'[ç]'), 'c');
+  s = s.replaceAll(RegExp(r'[èéêë]'), 'e');
+  s = s.replaceAll(RegExp(r'[ìíîï]'), 'i');
+  s = s.replaceAll(RegExp(r'[ñ]'), 'n');
+  s = s.replaceAll(RegExp(r'[òóôõö]'), 'o');
+  s = s.replaceAll(RegExp(r'[œ]'), 'oe');
+  s = s.replaceAll(RegExp(r'[ùúûü]'), 'u');
+  s = s.replaceAll(RegExp(r'[ýÿ]'), 'y');
+
+  final clean = s.replaceAll(RegExp(r'[^a-z0-9]'), '');
+  final firstChar = s.trim()[0];
+  final codeUnit = firstChar.codeUnitAt(0);
+
+  if ((codeUnit >= 97 && codeUnit <= 122) || (codeUnit >= 65 && codeUnit <= 90)) {
+    return '0_$clean';
+  }
+  if (codeUnit >= 48 && codeUnit <= 57) {
+    return '1_$clean';
+  }
+  return '2_$clean';
+}
+
 class SocialResource {
   final String id;
   final String nameFr;
@@ -487,6 +514,8 @@ class SocialResource {
   final List<String> tags;
   final bool isCustom;
   final String searchIndex;
+  final String sortKeyFr;
+  final String sortKeyEn;
 
   SocialResource({
     required this.id,
@@ -502,7 +531,11 @@ class SocialResource {
     required this.tags,
     this.isCustom = false,
     String? searchIndex,
-  }) : searchIndex = searchIndex ??
+    String? sortKeyFr,
+    String? sortKeyEn,
+  })  : sortKeyFr = sortKeyFr ?? _computeSortKey(nameFr),
+        sortKeyEn = sortKeyEn ?? _computeSortKey(nameEn.isNotEmpty ? nameEn : nameFr),
+        searchIndex = searchIndex ??
             [
               nameFr,
               nameEn,
@@ -515,8 +548,17 @@ class SocialResource {
             ].join(' ').toLowerCase();
 
   String get categoryId => categoryIds.isNotEmpty ? categoryIds.first : 'ALL';
-  String name(bool fr) => fr ? nameFr : nameEn;
-  String desc(bool fr) => fr ? descFr : descEn;
+  String name(bool fr) {
+    if (fr) return nameFr.isNotEmpty ? nameFr : nameEn;
+    return nameEn.trim().isNotEmpty ? nameEn : nameFr;
+  }
+
+  String desc(bool fr) {
+    if (fr) return descFr.isNotEmpty ? descFr : descEn;
+    return descEn.trim().isNotEmpty ? descEn : descFr;
+  }
+
+  String sortKey(bool fr) => fr ? sortKeyFr : sortKeyEn;
 
   String toVCard(bool fr) {
     final cleanName = name(fr).replaceAll(RegExp(r'[\r\n]+'), ' ').trim();
@@ -2536,28 +2578,21 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   static const String _fontRoboto = 'Roboto';
   static const String _fontCondensed = 'sans-serif-condensed';
 
-  Future<File> _getTempCacheFile(String filename) async {
-    final tempDir = await getTemporaryDirectory();
-    return File('${tempDir.path}/$filename');
-  }
-
-  Future<void> _writeTempCacheFile(String filename, String content) async {
+  Future<void> _writeTempCacheFile(String key, String content) async {
     try {
-      final file = await _getTempCacheFile(filename);
-      await file.writeAsString(content, flush: true);
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(key, content);
     } catch (e) {
-      debugPrint('WRITE TEMP CACHE FILE ERROR ($filename): $e');
+      debugPrint('WRITE CACHE PREF ERROR ($key): $e');
     }
   }
 
-  Future<String?> _readTempCacheFile(String filename) async {
+  Future<String?> _readTempCacheFile(String key) async {
     try {
-      final file = await _getTempCacheFile(filename);
-      if (await file.exists()) {
-        return await file.readAsString();
-      }
+      final prefs = await SharedPreferences.getInstance();
+      return prefs.getString(key);
     } catch (e) {
-      debugPrint('READ TEMP CACHE FILE ERROR ($filename): $e');
+      debugPrint('READ CACHE PREF ERROR ($key): $e');
     }
     return null;
   }
@@ -3062,55 +3097,6 @@ String _stripDiacritics(String str) {
   return result;
 }
 
-int _getCharCategoryPriority(String rawStr) {
-  final trimmed = rawStr.trim();
-  if (trimmed.isEmpty) return 2;
-  final stripped = _stripDiacritics(trimmed);
-  if (stripped.isEmpty) return 2;
-  final codeUnit = stripped.codeUnitAt(0);
-  if (codeUnit >= 97 && codeUnit <= 122) {
-    return 0; // Letters FIRST
-  }
-  if (codeUnit >= 48 && codeUnit <= 57) {
-    return 1; // Numbers SECOND
-  }
-  return 2; // Symbols THIRD
-}
-
-int _compareCustomAlphabetical(String strA, String strB) {
-  final rawA = strA.trim();
-  final rawB = strB.trim();
-
-  if (rawA.isEmpty && rawB.isEmpty) return 0;
-  if (rawA.isEmpty) return 1;
-  if (rawB.isEmpty) return -1;
-
-  final prioA = _getCharCategoryPriority(rawA);
-  final prioB = _getCharCategoryPriority(rawB);
-
-  if (prioA != prioB) {
-    return prioA.compareTo(prioB);
-  }
-
-  // Primary Comparison: Normalized Alphanumeric string without punctuation/symbols
-  final cleanA = _stripDiacritics(rawA).replaceAll(RegExp(r'[^a-z0-9]'), '');
-  final cleanB = _stripDiacritics(rawB).replaceAll(RegExp(r'[^a-z0-9]'), '');
-
-  final cleanComp = cleanA.compareTo(cleanB);
-  if (cleanComp != 0) {
-    return cleanComp;
-  }
-
-  // Secondary Tie-breaker: Normalized string with spaces
-  final normComp = _stripDiacritics(rawA).compareTo(_stripDiacritics(rawB));
-  if (normComp != 0) {
-    return normComp;
-  }
-
-  // Final Tie-breaker: Original raw string
-  return rawA.toLowerCase().compareTo(rawB.toLowerCase());
-}
-
   List<SocialResource> get _filteredResources {
     final q = _searchQuery.toLowerCase().trim();
     final list = _resources.where((item) {
@@ -3150,7 +3136,7 @@ int _compareCustomAlphabetical(String strA, String strB) {
     }).toList();
 
     list.sort((a, b) {
-      return _compareCustomAlphabetical(a.name(_isFr), b.name(_isFr));
+      return a.sortKey(_isFr).compareTo(b.sortKey(_isFr));
     });
 
     return list;
