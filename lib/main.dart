@@ -3047,11 +3047,28 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     super.dispose();
   }
 
-int _getCharCategoryPriority(int codeUnit, String char) {
-  if ((codeUnit >= 65 && codeUnit <= 90) ||
-      (codeUnit >= 97 && codeUnit <= 122) ||
-      (codeUnit >= 192 && codeUnit <= 255) ||
-      char == 'œ' || char == 'Œ' || char == 'æ' || char == 'Æ') {
+String _stripDiacritics(String str) {
+  var result = str.toLowerCase();
+  result = result.replaceAll(RegExp(r'[àáâãäå]'), 'a');
+  result = result.replaceAll(RegExp(r'[æ]'), 'ae');
+  result = result.replaceAll(RegExp(r'[ç]'), 'c');
+  result = result.replaceAll(RegExp(r'[èéêë]'), 'e');
+  result = result.replaceAll(RegExp(r'[ìíîï]'), 'i');
+  result = result.replaceAll(RegExp(r'[ñ]'), 'n');
+  result = result.replaceAll(RegExp(r'[òóôõö]'), 'o');
+  result = result.replaceAll(RegExp(r'[œ]'), 'oe');
+  result = result.replaceAll(RegExp(r'[ùúûü]'), 'u');
+  result = result.replaceAll(RegExp(r'[ýÿ]'), 'y');
+  return result;
+}
+
+int _getCharCategoryPriority(String rawStr) {
+  final trimmed = rawStr.trim();
+  if (trimmed.isEmpty) return 2;
+  final stripped = _stripDiacritics(trimmed);
+  if (stripped.isEmpty) return 2;
+  final codeUnit = stripped.codeUnitAt(0);
+  if (codeUnit >= 97 && codeUnit <= 122) {
     return 0; // Letters FIRST
   }
   if (codeUnit >= 48 && codeUnit <= 57) {
@@ -3061,29 +3078,37 @@ int _getCharCategoryPriority(int codeUnit, String char) {
 }
 
 int _compareCustomAlphabetical(String strA, String strB) {
-  final normA = strA.trim().toLowerCase();
-  final normB = strB.trim().toLowerCase();
+  final rawA = strA.trim();
+  final rawB = strB.trim();
 
-  if (normA.isEmpty && normB.isEmpty) return 0;
-  if (normA.isEmpty) return 1;
-  if (normB.isEmpty) return -1;
+  if (rawA.isEmpty && rawB.isEmpty) return 0;
+  if (rawA.isEmpty) return 1;
+  if (rawB.isEmpty) return -1;
 
-  final minLen = min(normA.length, normB.length);
-  for (int i = 0; i < minLen; i++) {
-    final charA = normA[i];
-    final charB = normB[i];
-    if (charA != charB) {
-      final prioA = _getCharCategoryPriority(normA.codeUnitAt(i), charA);
-      final prioB = _getCharCategoryPriority(normB.codeUnitAt(i), charB);
+  final prioA = _getCharCategoryPriority(rawA);
+  final prioB = _getCharCategoryPriority(rawB);
 
-      if (prioA != prioB) {
-        return prioA.compareTo(prioB);
-      }
-      return charA.compareTo(charB);
-    }
+  if (prioA != prioB) {
+    return prioA.compareTo(prioB);
   }
 
-  return normA.length.compareTo(normB.length);
+  // Primary Comparison: Normalized Alphanumeric string without punctuation/symbols
+  final cleanA = _stripDiacritics(rawA).replaceAll(RegExp(r'[^a-z0-9]'), '');
+  final cleanB = _stripDiacritics(rawB).replaceAll(RegExp(r'[^a-z0-9]'), '');
+
+  final cleanComp = cleanA.compareTo(cleanB);
+  if (cleanComp != 0) {
+    return cleanComp;
+  }
+
+  // Secondary Tie-breaker: Normalized string with spaces
+  final normComp = _stripDiacritics(rawA).compareTo(_stripDiacritics(rawB));
+  if (normComp != 0) {
+    return normComp;
+  }
+
+  // Final Tie-breaker: Original raw string
+  return rawA.toLowerCase().compareTo(rawB.toLowerCase());
 }
 
   List<SocialResource> get _filteredResources {
@@ -4869,7 +4894,7 @@ int _compareCustomAlphabetical(String strA, String strB) {
               style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: _textPrimary, height: 1.15, fontFamily: 'sans-serif-condensed'),
               children: [
                 TextSpan(text: _isFr ? 'L’AIDE SOCIALE À VOTRE ' : 'SOCIAL SUPPORT AT YOUR '),
-                TextSpan(text: 'PORTÉE.', style: TextStyle(color: _accentText)),
+                TextSpan(text: _isFr ? 'PORTÉE.' : 'FINGERTIPS.', style: TextStyle(color: _accentText)),
               ],
             ),
           ),
