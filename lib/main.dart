@@ -548,15 +548,8 @@ class SocialResource {
             ].join(' ').toLowerCase();
 
   String get categoryId => categoryIds.isNotEmpty ? categoryIds.first : 'ALL';
-  String name(bool fr) {
-    if (fr) return nameFr.isNotEmpty ? nameFr : nameEn;
-    return nameEn.trim().isNotEmpty ? nameEn : nameFr;
-  }
-
-  String desc(bool fr) {
-    if (fr) return descFr.isNotEmpty ? descFr : descEn;
-    return descEn.trim().isNotEmpty ? descEn : descFr;
-  }
+  String name(bool fr) => fr ? nameFr : nameEn;
+  String desc(bool fr) => fr ? descFr : descEn;
 
   String sortKey(bool fr) => fr ? sortKeyFr : sortKeyEn;
 
