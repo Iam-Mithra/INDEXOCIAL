@@ -6499,7 +6499,88 @@ String _stripDiacritics(String str) {
     );
   }
 
-  Future<void> _openOfflineGuidePdf(OfflineGuideItem guide) async {
+  void _showInAppPdfViewer(OfflineGuideItem guide, Uint8List bytes) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      backgroundColor: _bg,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (ctx) {
+        return Container(
+          height: MediaQuery.of(ctx).size.height * 0.92,
+          clipBehavior: Clip.antiAlias,
+          decoration: BoxDecoration(
+            color: _bg,
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+          ),
+          child: Scaffold(
+            backgroundColor: _bg,
+            appBar: AppBar(
+              backgroundColor: _cardBg,
+              elevation: 0,
+              scrolledUnderElevation: 0,
+              centerTitle: false,
+              leading: IconButton(
+                icon: Icon(Icons.close_rounded, color: _textPrimary),
+                onPressed: () => Navigator.of(ctx).pop(),
+              ),
+              title: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    guide.category(_isFr).toUpperCase(),
+                    style: TextStyle(
+                      fontSize: 10,
+                      fontWeight: FontWeight.w900,
+                      color: _accentText,
+                      fontFamily: _fontCondensed,
+                    ),
+                  ),
+                  Text(
+                    guide.title(_isFr),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 13.5,
+                      fontWeight: FontWeight.w900,
+                      color: _textPrimary,
+                      fontFamily: _fontRoboto,
+                    ),
+                  ),
+                ],
+              ),
+              actions: [
+                IconButton(
+                  icon: Icon(Icons.share_rounded, color: _accentText),
+                  tooltip: _isFr ? 'Partager / Exporter' : 'Share / Export',
+                  onPressed: () => Printing.sharePdf(bytes: bytes, filename: guide.fileName),
+                ),
+                const SizedBox(width: 6),
+              ],
+            ),
+            body: PdfPreview(
+              build: (format) => bytes,
+              allowPrinting: true,
+              allowSharing: true,
+              canChangePageFormat: false,
+              canChangeOrientation: false,
+              canDebug: false,
+              pdfFileName: guide.fileName,
+              loadingWidget: Center(
+                child: CircularProgressIndicator(color: _accentText),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> _openOfflineGuidePdf(OfflineGuideItem guide, {bool shareDirectly = false}) async {
     try {
       Directory docDir;
       try {
@@ -6509,53 +6590,60 @@ String _stripDiacritics(String str) {
       }
       final localGuideFile = File('${docDir.path}/guides/${guide.fileName}');
 
+      Uint8List? pdfBytes;
+
       if (await localGuideFile.exists()) {
-        final bytes = await localGuideFile.readAsBytes();
-        await Printing.sharePdf(bytes: bytes, filename: guide.fileName);
-        return;
+        pdfBytes = await localGuideFile.readAsBytes();
       }
 
-      try {
-        final assetData = await rootBundle.load('assets/Guides/${guide.fileName}');
-        final bytes = assetData.buffer.asUint8List();
-        await Printing.sharePdf(bytes: bytes, filename: guide.fileName);
-        return;
-      } catch (_) {}
-
-      try {
-        final assetData = await rootBundle.load('assets/guides/${guide.fileName}');
-        final bytes = assetData.buffer.asUint8List();
-        await Printing.sharePdf(bytes: bytes, filename: guide.fileName);
-        return;
-      } catch (_) {}
-
-      if (_downloadingGuideIds.contains(guide.id)) return;
-      setState(() => _downloadingGuideIds.add(guide.id));
-
-      final branch = _selectedJsonBranch;
-      final fileUrlUpper =
-          'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/$branch/assets/Guides/${guide.fileName}';
-      final fileUrlLower =
-          'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/$branch/assets/guides/${guide.fileName}';
-
-      http.Response resp = await http.get(Uri.parse(fileUrlUpper)).timeout(const Duration(seconds: 20));
-      if (resp.statusCode != 200 || resp.bodyBytes.isEmpty) {
-        resp = await http.get(Uri.parse(fileUrlLower)).timeout(const Duration(seconds: 20));
-      }
-
-      if (resp.statusCode == 200 && resp.bodyBytes.isNotEmpty) {
-        final bytes = resp.bodyBytes;
+      if (pdfBytes == null) {
         try {
-          await localGuideFile.parent.create(recursive: true);
-          await localGuideFile.writeAsBytes(bytes, flush: true);
+          final assetData = await rootBundle.load('assets/Guides/${guide.fileName}');
+          pdfBytes = assetData.buffer.asUint8List();
         } catch (_) {}
+      }
 
-        if (mounted) {
-          setState(() => _downloadingGuideIds.remove(guide.id));
+      if (pdfBytes == null) {
+        try {
+          final assetData = await rootBundle.load('assets/guides/${guide.fileName}');
+          pdfBytes = assetData.buffer.asUint8List();
+        } catch (_) {}
+      }
+
+      if (pdfBytes == null) {
+        if (_downloadingGuideIds.contains(guide.id)) return;
+        setState(() => _downloadingGuideIds.add(guide.id));
+
+        final branch = _selectedJsonBranch;
+        final fileUrlUpper =
+            'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/$branch/assets/Guides/${guide.fileName}';
+        final fileUrlLower =
+            'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/$branch/assets/guides/${guide.fileName}';
+
+        http.Response resp = await http.get(Uri.parse(fileUrlUpper)).timeout(const Duration(seconds: 20));
+        if (resp.statusCode != 200 || resp.bodyBytes.isEmpty) {
+          resp = await http.get(Uri.parse(fileUrlLower)).timeout(const Duration(seconds: 20));
         }
-        await Printing.sharePdf(bytes: bytes, filename: guide.fileName);
-      } else {
-        throw Exception('HTTP ${resp.statusCode}');
+
+        if (resp.statusCode == 200 && resp.bodyBytes.isNotEmpty) {
+          pdfBytes = resp.bodyBytes;
+          try {
+            await localGuideFile.parent.create(recursive: true);
+            await localGuideFile.writeAsBytes(pdfBytes, flush: true);
+          } catch (_) {}
+
+          if (mounted) {
+            setState(() => _downloadingGuideIds.remove(guide.id));
+          }
+        } else {
+          throw Exception('HTTP ${resp.statusCode}');
+        }
+      }
+
+      if (shareDirectly) {
+        await Printing.sharePdf(bytes: pdfBytes, filename: guide.fileName);
+      } else if (mounted) {
+        _showInAppPdfViewer(guide, pdfBytes);
       }
     } catch (e) {
       debugPrint('GUIDE PDF ERROR (${guide.fileName}): $e');
@@ -6568,8 +6656,8 @@ String _stripDiacritics(String str) {
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
             content: Text(
               _isFr
-                  ? 'Impossible de télécharger le guide PDF. Vérifiez votre connexion.'
-                  : 'Unable to download PDF guide. Please check your connection.',
+                  ? 'Impossible de charger le guide PDF. Vérifiez votre connexion.'
+                  : 'Unable to load PDF guide. Please check your connection.',
               style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
             ),
           ),
@@ -6807,27 +6895,45 @@ String _stripDiacritics(String str) {
                       style: TextStyle(fontSize: 12.5, color: _textMuted, height: 1.35, fontFamily: _fontRoboto),
                     ),
                     const SizedBox(height: 14),
-                    ElevatedButton.icon(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: _accentText,
-                        foregroundColor: _onAccent,
-                        minimumSize: const Size(double.infinity, 42),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-                      ),
-                      onPressed: isDownloading ? null : () => _openOfflineGuidePdf(guide),
-                      icon: isDownloading
-                          ? SizedBox(
-                              width: 16,
-                              height: 16,
-                              child: CircularProgressIndicator(strokeWidth: 2, color: _onAccent),
-                            )
-                          : const Icon(Icons.picture_as_pdf_rounded, size: 16),
-                      label: Text(
-                        isDownloading
-                            ? (_isFr ? 'Téléchargement...' : 'Downloading...')
-                            : (_isFr ? 'OUVRIR / LIRE LE PDF' : 'OPEN / READ PDF'),
-                        style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 11.5, fontFamily: _fontCondensed),
-                      ),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: ElevatedButton.icon(
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: _accentText,
+                              foregroundColor: _onAccent,
+                              minimumSize: const Size(0, 42),
+                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+                            ),
+                            onPressed: isDownloading ? null : () => _openOfflineGuidePdf(guide, shareDirectly: false),
+                            icon: isDownloading
+                                ? SizedBox(
+                                    width: 16,
+                                    height: 16,
+                                    child: CircularProgressIndicator(strokeWidth: 2, color: _onAccent),
+                                  )
+                                : const Icon(Icons.picture_as_pdf_rounded, size: 16),
+                            label: Text(
+                              isDownloading
+                                  ? (_isFr ? 'Téléchargement...' : 'Downloading...')
+                                  : (_isFr ? 'LIRE LE PDF (IN-APP)' : 'READ PDF (IN-APP)'),
+                              style: TextStyle(fontWeight: FontWeight.w900, fontSize: 11.5, fontFamily: _fontCondensed),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        IconButton.filledTonal(
+                          style: IconButton.styleFrom(
+                            backgroundColor: _accentText.withValues(alpha: 0.15),
+                            foregroundColor: _accentText,
+                            minimumSize: const Size(42, 42),
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                          ),
+                          onPressed: isDownloading ? null : () => _openOfflineGuidePdf(guide, shareDirectly: true),
+                          icon: const Icon(Icons.share_rounded, size: 18),
+                          tooltip: _isFr ? 'Partager / Exporter' : 'Share / Export',
+                        ),
+                      ],
                     ),
                   ],
                 ),
