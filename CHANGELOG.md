@@ -4,6 +4,16 @@ All notable changes to the Indexocial QC Flutter/Android application are documen
 
 ---
 
+## [2.2.1+6] - 2026-11-26
+
+### 🎨 Minor Release & Theme Engine Polish (2.2.0 → 2.2.1)
+
+#### 🎨 Reactive Secret Theme Engine & Adaptive Contrast (`_onAccent`)
+* **Dynamic Palette Accent Binding**: All UI accent elements (Buttons, Category Chips, Favorite Folder Filters, Checkboxes, Switches, Progress Indicators, and SnackBars) dynamically bind to the active secret theme palette (`_accentText`).
+* **Adaptive Contrast Text Color (`_onAccent`)**: Added `_onAccent` getter using `ThemeData.estimateBrightnessForColor(_accentText)` to render white text on dark theme accents (e.g. **Québec Fleurdelisé** `#2B6CB0`) and dark text on light theme accents (e.g. **Jaune Signal** `#FFE600`).
+
+---
+
 ## [2.2.0+6] - 2026-11-26
 
 ### 🚀 Major Update Highlights (2.1.0 → 2.2.0)

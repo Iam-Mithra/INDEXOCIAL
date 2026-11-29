@@ -1,13 +1,13 @@
-# ⚜️ INDEXOCIAL QC — Répertoire d'Aide Sociale & d'Urgence du Québec (v2.1.0+5)
+# ⚜️ INDEXOCIAL QC — Répertoire d'Aide Sociale & d'Urgence du Québec (v2.2.1+6)
 
-INDEXOCIAL QC est une application mobile et multiplateforme bilingue (Français / Anglais) d'orientation sociale et d'assistance d'urgence au Québec. Conçue avec une approche **100 % hors-ligne (Offline-First)** et axée sur la confidentialité, l'application permet de trouver instantanément plus de **10 339 ressources communautaires**, refuges, lignes d'urgence, soutien psychosocial et fiches juridiques/médicales réparties sur les 17 régions administratives du Québec.
+INDEXOCIAL QC est une application mobile et multiplateforme bilingue (Français / Anglais) d'orientation sociale et d'assistance d'urgence au Québec. Conçue avec une approche **100 % hors-ligne (Offline-First)** et axée sur la confidentialité, l'application permet de trouver instantanément plus de **9 222 ressources communautaires**, refuges, lignes d'urgence, soutien psychosocial et fiches juridiques/médicales réparties sur les 17 régions administratives du Québec.
 
 ---
 
 ## 📱 Aperçu des Fonctionnalités Principales
 
 ### 🏠 1. Répertoire d'Aide & Assistant d'Orientation Intégré
-- **10 339 Ressources Communautaires** : Répertoire complet pré-chargé hors-ligne via 17 jeux de données régionaux sous `assets/resources_par_region/`.
+- **9 222 Ressources Communautaires** : Répertoire complet pré-chargé hors-ligne via 17 jeux de données régionaux sous `assets/`.
 - **Filtre GPS « MON SECTEUR »** : Détection automatique de la région administrative du Québec par coordonnées GPS (`geolocator`), évaluant Laval avant Montréal pour éviter tout chevauchement.
 - **Recherche Intelligente & Tri Alphabétique** : Recherche instantanée sans lag (clés de tri pré-calculées $O(1)$) ordonnée par Lettres (`A-Z`), Chiffres (`0-9`), puis Symboles (`#`).
 - **Glisser-pour-rafraîchir (Pull-to-Refresh)** : Mettre à jour les bases de données distantes en parallèle (`Future.wait`) depuis GitHub sans bloquer l'interface.
