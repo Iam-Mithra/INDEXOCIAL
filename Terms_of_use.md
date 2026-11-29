@@ -1,101 +1,121 @@
 # Conditions d'utilisation / Terms of Use — Indexocial
 
-**Date d'entrée en vigueur / Effective Date :** 21 novembre 2026 / November 21, 2026
+**Date d'entrée en vigueur / Effective Date :** 29 novembre 2026 / November 29, 2026
 
 ---
 
 ## Version Française
 
 ### 1. Acceptation des conditions
-En téléchargeant, installant ou utilisant l'application mobile Indexocial (« l'Application »), vous acceptez d'être lié par les présentes Conditions d'utilisation. Si vous n'acceptez pas ces conditions, veuillez ne pas utiliser l'Application.
+En téléchargeant, installant, consultant ou utilisant l'application mobile Indexocial (« l'Application »), vous acceptez d'être lié par les présentes Conditions d'utilisation. Si vous n'acceptez pas l'ensemble de ces conditions, veuillez ne pas utiliser l'Application.
 
 ### 2. Indépendance et absence de représentation gouvernementale
-Indexocial est une initiative indépendante et ne représente aucun gouvernement, ministère ni organisme public (y compris le gouvernement du Québec et le gouvernement du Canada). L'Application n'est affiliée à aucun organisme communautaire ou service public répertorié et ne fournit ni ne traite aucun service gouvernemental officiel. Les renseignements publics proviennent de sources officielles telles que `quebec.ca`, `tal.gouv.qc.ca`, `988.ca`, `canada.ca` et `meteo.gc.ca`, ainsi que de répertoires communautaires tels que `211qc.ca`.
+Indexocial est une initiative citoyenne et indépendante non gouvernementale. L'Application ne représente aucun gouvernement, ministère ni organisme public (y compris le gouvernement du Québec et le gouvernement du Canada). L'Application n'est ni affiliée, ni approuvée, ni mandatée par les organismes communautaires ou services publics répertoriés, et ne fournit ni ne traite aucun service gouvernemental officiel. 
+
+Les renseignements publics et liens de référence proviennent de sources officielles ouvertes (telles que `quebec.ca`, `tal.gouv.qc.ca`, `cnesst.gouv.qc.ca`, `988.ca`, `canada.ca`, `inesss.qc.ca` et `meteo.gc.ca`) ainsi que de répertoires communautaires publics (tels que `211qc.ca`).
 
 ### 3. Licence et accès
-Sous réserve de votre respect des présentes Conditions d'utilisation, l'éditeur d'Indexocial (« nous » ou « notre ») vous accorde une licence non exclusive, non transférable et révocable vous permettant d'utiliser l'Application à des fins personnelles et non commerciales. Vous êtes seul responsable de la compatibilité de votre appareil avec l'Application ainsi que des frais de données ou de télécommunication pouvant s'appliquer.
+Sous réserve de votre respect des présentes Conditions d'utilisation, l'éditeur d'Indexocial (« nous » ou « notre ») vous accorde une licence personnelle, non exclusive, non transférable, gratuite et révocable vous permettant d'utiliser l'Application sur votre appareil mobile à des fins personnelles, éducatives et non commerciales. Vous êtes seul responsable de la compatibilité de votre appareil ainsi que des frais de connexion, de données mobiles ou de télécommunication pouvant s'appliquer.
 
-### 4. Responsabilités de l'utilisateur
+### 4. Guides hors ligne, fiches pratiques et contenu informatif
+L'Application propose des guides juridiques, fiches de sensibilisation (réduction des méfaits, logement, normes du travail, droits des locataires et personnes en situation d'itinérance) et flux d'actualités RSS en consultation locale et hors ligne.
+* **Absence de conseil professionnel :** Ces documents et fiches pratiques sont fournis à titre strictement informatif et éducatif. Ils ne constituent en aucun cas des conseils juridiques, médicaux, psychiatriques, sociaux ou financiers professionnels et ne remplacent pas la consultation d'un avocat, d'un médecin, d'un travailleur social ou d'un organisme spécialisé.
+* **Vérification requise :** Bien que nous nous efforcions de maintenir les répertoires et guides à jour, les lois, règlements et disponibilités des services communautaires évoluent rapidement. L'utilisateur est invité à vérifier l'exactitude des renseignements auprès des organismes et autorités compétentes avant d'entreprendre toute démarche.
+
+### 5. Discrétion et fonctionnalité d'urgence (Masquer Rapide / Secousse)
+L'Application intègre une fonctionnalité d'urgence permettant de masquer ou fermer rapidement l'écran d'affichage (bouton « X HIDE » et détection de secousse). Cette fonction est offerte comme outil de commodité locale et de discrétion personnelle. Nous ne garantissons pas que cette fonction empêchera la découverte de l'utilisation de l'appareil par des tiers ou des systèmes de surveillance matériels ou logiciels externes.
+
+### 6. Responsabilités de l'utilisateur
 Vous vous engagez à ne pas :
-* Utiliser l'Application à des fins illégales ou non autorisées ;
-* Transmettre de logiciels malveillants ou de code nuisible via l'Application ;
-* Entreprendre toute activité visant à perturber ou compromettre le fonctionnement de l'Application ou de ses sources de données ;
-* Reproduire, extraire massivement ou exploiter commercialement les données présentées dans l'Application sans autorisation, sous réserve des permissions expressément accordées par une licence libre applicable au code source, le cas échéant.
+* Utiliser l'Application à des fins illégales, frauduleuses ou dommageables ;
+* Tenter de transmettre des logiciels malveillants, des virus ou du code nuisible via l'Application ;
+* Entreprendre toute activité visant à perturber, compromettre ou surcharger le fonctionnement de l'Application ou de ses serveurs de données distants ;
+* Reproduire, vendre ou exploiter commercialement les données ou le contenu de l'Application sans autorisation, sous réserve des droits expressément accordés par la licence libre du code source.
 
-### 5. Propriété intellectuelle
-L'Application, son interface, ses fonctionnalités et ses droits de propriété intellectuelle connexes appartiennent à son éditeur ou lui sont concédés sous licence, sous réserve des licences libres applicables publiées dans le dépôt officiel du projet (`https://github.com/Iam-Mithra/INDEXOCIAL`). Les noms, marques et contenus appartenant à des organismes tiers ou à des entités publiques demeurent la propriété exclusive de leurs détenteurs respectifs.
+### 7. Propriété intellectuelle et licences libres
+L'Application, son interface visuelle, son code source et son assemblage d'éléments sont protégés par les lois sur le droit d'auteur. Le code source est mis à disposition sous licence libre sur le dépôt GitHub officiel (`https://github.com/Iam-Mithra/INDEXOCIAL`). Les marques de commerce, logos, dénominations et documents PDF appartenant à des tiers ou à des organismes publics demeurent la propriété exclusive de leurs détenteurs respectifs.
 
-### 6. Politique de confidentialité
-En acceptant les présentes Conditions d'utilisation, vous confirmez avoir lu, compris et accepté notre Politique de confidentialité disponible à l'adresse suivante : `https://github.com/Iam-Mithra/INDEXOCIAL/blob/main/Privacy_policy.md`. Vous reconnaissez que cette politique peut être mise à jour périodiquement et que votre utilisation continue de l'Application vaut acceptation de la version mise à jour.
+### 8. Politique de confidentialité
+Votre utilisation de l'Application est également régie par notre Politique de confidentialité accessible à l'adresse suivante : `https://github.com/Iam-Mithra/INDEXOCIAL/blob/main/Privacy_policy.md`. En utilisant l'Application, vous confirmez avoir pris connaissance et accepté les pratiques de gestion des données décrites dans ladite politique.
 
-### 7. Exclusion de garanties, urgences et absence de conseils professionnels
-L'Application est fournie « telle quelle » et « selon sa disponibilité ». Nous n'offrons aucune garantie quant à l'exactitude, l'exhaustivité, la fiabilité ou la disponibilité continue de l'Application ou des renseignements qui y figurent (horaires, admissibilité, adresses, numéros de téléphone). Les services communautaires évoluent rapidement : vérifiez toujours les informations directement auprès de l'organisme avant de vous déplacer.
+### 9. Exclusion de garanties, urgences et lignes de crise
+L'Application est fournie « telle quelle » et « selon sa disponibilité », sans aucune garantie expresse ou implicite. 
 
-**Urgences et crises :** L'Application est un outil d'information et d'orientation, et non un service d'intervention d'urgence ou de crise. En cas de danger immédiat, de détresse psychologique aiguë ou d'urgence médicale, fermez l'Application et composez immédiatement le **911** (ou le **988** pour la ligne d'aide en cas de crise de suicide, ou le **811** pour Info-Santé / Info-Social au Québec).
+**URGENCES ET CRISES IMMÉDIATES :** L'Application n'est pas un service d'intervention d'urgence ou de secours médical. En cas de danger immédiat, de détresse psychologique aiguë ou d'urgence médicale :
+* Composez immédiatement le **911** (Urgences) ;
+* Composez le **988** (Ligne d'aide en cas de crise de suicide et de prévention) ;
+* Composez le **811** (Info-Santé / Info-Social au Québec) ;
+* Composez le **1-800-363-9010** (SOS Violence Conjugale).
 
-**Aucun conseil professionnel :** Le contenu présenté dans l'Application ne constitue en aucun cas un avis médical, psychologique, juridique ou financier et ne remplace pas un professionnel qualifié.
+### 10. Limitation de responsabilité
+Dans toute la mesure permise par les lois de la province de Québec (notamment le *Code civil du Québec* et la *Loi sur la protection du consommateur*), nous ne pourrons être tenus responsables de tout dommage direct, indirect, accessoire, consécutif ou punitif, ni de toute perte de données, blessure ou préjudice découlant de l'utilisation ou de l'impossibilité d'utiliser l'Application, des guides ou des services d'organismes tiers répertoriés.
 
-### 8. Limitation de responsabilité
-Dans toute la mesure permise par les lois applicables (notamment le *Code civil du Québec*), nous ne pourrons être tenus responsables de tout dommage indirect, accessoire, spécial, consécutif ou punitif, ni de toute perte de données ou de revenus découlant de l'utilisation ou de l'incapacité d'utiliser l'Application, ou de votre recours aux services d'organismes tiers répertoriés. Rien dans les présentes conditions n'a pour effet d'exclure ou de limiter une responsabilité qui ne peut être exclue en vertu des lois d'ordre public du Québec.
+### 11. Modifications des conditions
+Nous nous réservons le droit de modifier les présentes Conditions d'utilisation à tout moment. Toute révision sera publiée avec une date d'entrée en vigueur mise à jour. Votre utilisation continue de l'Application après publication vaut acceptation des conditions révisées.
 
-### 9. Résiliation et suspension
-Nous nous réservons le droit de modifier, suspendre ou interrompre l'accès à l'Application ou à certaines de ses fonctionnalités en tout temps, avec ou sans préavis, notamment en cas de violation des présentes Conditions d'utilisation.
+### 12. Lois applicables et juridiction
+Les présentes conditions sont régies et interprétées conformément aux lois de la province de Québec et aux lois fédérales du Canada qui y sont applicables. Tout litige relatif aux présentes sera soumis à la compétence exclusive des tribunaux du district judiciaire de Montréal, Québec, Canada.
 
-### 10. Modifications des conditions
-Nous pouvons mettre à jour les présentes Conditions d'utilisation à notre discrétion. Toute modification prend effet dès sa publication dans l'Application ou sur le dépôt officiel du projet, accompagnée d'une nouvelle date d'entrée en vigueur. Votre utilisation continue de l'Application après une mise à jour constitue votre acceptation des conditions révisées.
-
-### 11. Lois applicables
-Les présentes Conditions d'utilisation sont régies et interprétées conformément aux lois de la province de Québec et aux lois fédérales du Canada qui y sont applicables.
-
-### 12. Coordonnées et intégralité de l'entente
-Les présentes Conditions d'utilisation, conjointement avec la Politique de confidentialité, constituent l'intégralité de l'entente entre vous et l'éditeur d'Indexocial concernant l'utilisation de l'Application. Pour toute question ou préoccupation, contactez-nous à :
+### 13. Contact
+Pour toute question concernant les présentes Conditions d'utilisation :
 * **Courriel :** IamMithra@proton.me
+* **Dépôt officiel :** `https://github.com/Iam-Mithra/INDEXOCIAL`
 
 ---
 
 ## English Version
 
 ### 1. Acceptance of Terms
-By downloading, installing, or using the Indexocial mobile application (the "App"), you agree to be bound by these Terms of Use. If you do not agree to these terms, please refrain from using the App.
+By downloading, installing, browsing, or using the Indexocial mobile application (the "App"), you agree to be bound by these Terms of Use. If you do not agree with all of these terms, please do not use the App.
 
 ### 2. Independence & No Government Representation
-Indexocial is an independent initiative and does not represent any government, ministry, or public body (including the Government of Quebec and the Government of Canada). The App is not affiliated with any listed community organization or public service and does not provide or process official government services. Public information references official sources such as `quebec.ca`, `tal.gouv.qc.ca`, `988.ca`, `canada.ca`, and `meteo.gc.ca`, as well as community directories such as `211qc.ca`.
+Indexocial is an independent, non-governmental civic initiative. The App does not represent any government, ministry, or public agency (including the Government of Quebec and the Government of Canada). The App is not affiliated with, endorsed by, or authorized by any listed community organizations or public services, and does not process or provide official government services.
+
+Public information and reference materials are aggregated from open official sources (such as `quebec.ca`, `tal.gouv.qc.ca`, `cnesst.gouv.qc.ca`, `988.ca`, `canada.ca`, `inesss.qc.ca`, and `meteo.gc.ca`) and public community directories (such as `211qc.ca`).
 
 ### 3. License and Access
-Subject to your compliance with these Terms of Use, the publisher of Indexocial ("we" or "us") grants you a non-exclusive, non-transferable, revocable license to use the App for your personal, non-commercial use. You are solely responsible for ensuring the compatibility of your device with the App and for any mobile data or carrier charges that may apply.
+Subject to your compliance with these Terms of Use, the publisher of Indexocial ("we" or "us") grants you a personal, non-exclusive, non-transferable, free, and revocable license to use the App on your mobile device for personal, educational, and non-commercial purposes. You are solely responsible for ensuring device compatibility and for any mobile data, internet, or carrier charges incurred.
 
-### 4. User Responsibilities
+### 4. Offline Guides, Factsheets & Informational Content
+The App offers offline legal guides, harm reduction factsheets, tenant rights, labor standards, and homelessness rights guides, as well as live RSS feeds.
+* **No Professional Advice:** All guides, factsheets, and directory information are provided strictly for educational and informational purposes. They do not constitute professional legal, medical, psychiatric, social work, or financial advice and cannot replace consultation with a qualified lawyer, physician, social worker, or accredited organization.
+* **User Verification:** Laws, regulations, and community service availability change rapidly. Users must verify critical information directly with the respective organization or authority before taking action.
+
+### 5. Emergency Discretion Feature (Quick Hide / Shake-to-Hide)
+The App includes an emergency feature designed to quickly hide or clear the screen (the "X HIDE" button and shake gesture detection). This feature is provided solely as a local convenience and personal discretion tool. We do not guarantee that this feature will prevent third parties, device monitoring software, or hardware tracking from detecting App usage.
+
+### 6. User Responsibilities
 You agree not to:
-* Use the App for any unlawful or unauthorized purpose;
-* Transmit any malware or harmful code through the App;
-* Engage in any activity that disrupts or interferes with the functionality of the App or its data sources;
-* Scrape, reproduce, or commercially exploit the data presented in the App for unauthorized purposes, except as expressly permitted under an applicable open-source license for the project's source code, if any.
+* Use the App for any unlawful, fraudulent, or harmful purpose;
+* Attempt to transmit malware, viruses, or destructive code through the App;
+* Disrupt, overload, or compromise the operation of the App or its remote data endpoints;
+* Scrape, reproduce, or commercially exploit App content without permission, except as authorized under applicable open-source licenses for the codebase.
 
-### 5. Intellectual Property
-The App, including its interface, features, and related intellectual property rights, is owned by or licensed to us, subject to any applicable open-source license published in the official project repository (`https://github.com/Iam-Mithra/INDEXOCIAL`). Third-party names, trademarks, and content belonging to external organizations or public bodies remain the sole property of their respective owners.
+### 7. Intellectual Property & Open Source
+The App interface, source code, and design assembly are protected by copyright laws. The open-source codebase is hosted on GitHub (`https://github.com/Iam-Mithra/INDEXOCIAL`). Third-party trademarks, logos, organizational names, and PDF documents belong exclusively to their respective owners.
 
-### 6. Privacy Policy
-By agreeing to these Terms of Use, you confirm that you have read, understood, and agreed to our Privacy Policy available at: `https://github.com/Iam-Mithra/INDEXOCIAL/blob/main/Privacy_policy.md`. You acknowledge that the Privacy Policy may be updated from time to time and that continued use of the App constitutes your agreement to the updated Privacy Policy.
+### 8. Privacy Policy
+Your use of the App is also governed by our Privacy Policy available at: `https://github.com/Iam-Mithra/INDEXOCIAL/blob/main/Privacy_policy.md`. By using the App, you acknowledge that you have read and agreed to the data handling practices described therein.
 
-### 7. Disclaimer of Warranties, Emergencies & No Professional Advice
-The App is provided "as is" and "as available." We make no warranties regarding the accuracy, completeness, reliability, or availability of the App or the information made available therein (hours, eligibility, addresses, phone numbers). Community services change rapidly—always verify details directly with the organization before traveling.
+### 9. Disclaimer of Warranties & Crisis Lines
+The App is provided "as is" and "as available" without warranties of any kind, express or implied.
 
-**Emergencies & Crisis:** The App is an informational and referral directory, not an emergency or crisis response service. If you or someone around you is in immediate danger, experiencing acute psychological distress, or requires urgent medical attention, close the App and immediately call **911** (or **988** for the Suicide Crisis Helpline, or **811** for Info-Santé / Info-Social in Quebec).
+**IMMEDIATE EMERGENCIES & CRISES:** The App is an informational referral tool, not an emergency response service. If you or someone near you is in immediate danger or severe distress:
+* Call **911** immediately (Emergency Services);
+* Call **988** (Suicide Crisis Helpline);
+* Call **811** (Info-Santé / Info-Social in Quebec);
+* Call **1-800-363-9010** (SOS Violence Conjugale).
 
-**No Professional Advice:** Content in the App does not constitute medical, psychological, legal, or financial advice and is not a substitute for a qualified professional.
+### 10. Limitation of Liability
+To the maximum extent permitted by applicable law (including the *Civil Code of Québec* and Quebec's *Consumer Protection Act*), we shall not be liable for any direct, indirect, incidental, consequential, or punitive damages, data loss, personal injury, or distress arising out of your use of or inability to use the App, its guides, or third-party resources listed.
 
-### 8. Limitation of Liability
-To the fullest extent permitted by applicable law (including the *Civil Code of Québec*), we shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of data or revenues arising out of or in connection with your use of, or inability to use, the App or any third-party organization listed therein. Nothing in these Terms excludes or limits liability that cannot be lawfully excluded under mandatory Quebec public-order laws.
+### 11. Amendments
+We reserve the right to update these Terms of Use at any time. Revised terms take effect upon publication with an updated effective date. Continued use of the App following any update constitutes acceptance of the revised Terms.
 
-### 9. Termination
-We reserve the right to modify, suspend, or terminate access to the App or any of its features at any time, with or without notice, including for violation of these Terms of Use.
+### 12. Governing Law & Jurisdiction
+These Terms of Use shall be governed by and construed in accordance with the laws of the Province of Quebec and the federal laws of Canada applicable therein. Any legal proceeding shall be submitted to the exclusive jurisdiction of the courts of the judicial district of Montreal, Quebec, Canada.
 
-### 10. Changes to Terms
-We may update these Terms of Use at our discretion. Any changes take effect upon posting within the App or on the official project repository with an updated effective date. Continued use of the App following an update constitutes your consent to the revised Terms of Use.
-
-### 11. Governing Law
-These Terms of Use shall be governed by and construed in accordance with the laws of the Province of Quebec and the federal laws of Canada applicable therein.
-
-### 12. Contact Us & Entire Agreement
-These Terms of Use, together with the Privacy Policy, constitute the entire agreement between you and the publisher of Indexocial regarding your use of the App. If you have any questions or concerns, please contact us at:
+### 13. Contact Information
+For questions regarding these Terms of Use:
 * **Email:** IamMithra@proton.me
+* **GitHub Repository:** `https://github.com/Iam-Mithra/INDEXOCIAL`
