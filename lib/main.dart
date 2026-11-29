@@ -786,6 +786,279 @@ class RssSource {
   }
 }
 
+class OfflineGuideItem {
+  final String id;
+  final String fileName;
+  final String titleFr;
+  final String titleEn;
+  final String categoryFr;
+  final String categoryEn;
+  final String descFr;
+  final String descEn;
+  final String lang;
+  final IconData icon;
+
+  const OfflineGuideItem({
+    required this.id,
+    required this.fileName,
+    required this.titleFr,
+    required this.titleEn,
+    required this.categoryFr,
+    required this.categoryEn,
+    required this.descFr,
+    required this.descEn,
+    required this.lang,
+    this.icon = Icons.picture_as_pdf_rounded,
+  });
+
+  String title(bool fr) => fr ? titleFr : titleEn;
+  String category(bool fr) => fr ? categoryFr : categoryEn;
+  String desc(bool fr) => fr ? descFr : descEn;
+}
+
+const List<OfflineGuideItem> kOfflineGuides = [
+  OfflineGuideItem(
+    id: 'G-01',
+    fileName: 'aide-memoire_droits-itinerance.pdf',
+    titleFr: 'Aide-Mémoire : Droits des Personnes en Situation d’Itinérance',
+    titleEn: 'Homelessness Rights Cheat Sheet',
+    categoryFr: 'Droits & Justice',
+    categoryEn: 'Rights & Justice',
+    descFr: 'Guide synthétique des droits fondamentaux et recours légaux pour les personnes en situation d’itinérance au Québec.',
+    descEn: 'Essential guide to fundamental rights and legal recourse for individuals experiencing homelessness in Quebec.',
+    lang: 'FR',
+    icon: Icons.gavel_rounded,
+  ),
+  OfflineGuideItem(
+    id: 'G-02',
+    fileName: 'Blender2025.pdf',
+    titleFr: 'Le Blender 2025 — Guide de Réduction des Méfaits',
+    titleEn: 'The Blender 2025 — Harm Reduction Guide',
+    categoryFr: 'Santé & Prévention',
+    categoryEn: 'Health & Prevention',
+    descFr: 'Guide de sensibilisation, analyse des substances et conseils de réduction des risques au Québec.',
+    descEn: 'Substance awareness, testing, and harm reduction safety guide for Quebec.',
+    lang: 'FR',
+    icon: Icons.healing_rounded,
+  ),
+  OfflineGuideItem(
+    id: 'G-03',
+    fileName: 'BLENDER_ENG_2018_FIN_280218-1.pdf',
+    titleFr: 'The Blender — Guide de Réduction des Risques (Anglais)',
+    titleEn: 'The Blender — Harm Reduction & Safety Guide',
+    categoryFr: 'Santé & Prévention',
+    categoryEn: 'Health & Prevention',
+    descFr: 'Édition anglaise complète du guide Blender sur l’information et la réduction des risques liés aux substances.',
+    descEn: 'Comprehensive English edition of The Blender guide on substance information and harm reduction.',
+    lang: 'EN',
+    icon: Icons.healing_rounded,
+  ),
+  OfflineGuideItem(
+    id: 'G-04',
+    fileName: 'Charte_simplifiee.pdf',
+    titleFr: 'Charte des Droits et Libertés de la Personne (Version Simplifiée)',
+    titleEn: 'Charter of Human Rights and Freedoms (Simplified Version)',
+    categoryFr: 'Droits & Justice',
+    categoryEn: 'Rights & Justice',
+    descFr: 'Guide explicatif simplifié des droits fondamentaux et de la protection contre la discrimination au Québec (CDPDJ).',
+    descEn: 'Simplified guide to fundamental rights and protection against discrimination in Quebec (CDPDJ).',
+    lang: 'FR',
+    icon: Icons.auto_stories_rounded,
+  ),
+  OfflineGuideItem(
+    id: 'G-05',
+    fileName: 'Charte_simplifiee_EN.pdf',
+    titleFr: 'Charte des Droits et Libertés du Québec (Version Simplifiée EN)',
+    titleEn: 'Quebec Charter of Human Rights and Freedoms (Simplified)',
+    categoryFr: 'Droits & Justice',
+    categoryEn: 'Rights & Justice',
+    descFr: 'Version anglaise simplifiée de la Charte des droits et libertés de la personne du Québec.',
+    descEn: 'English simplified guide to the Quebec Charter of Human Rights and Freedoms.',
+    lang: 'EN',
+    icon: Icons.auto_stories_rounded,
+  ),
+  OfflineGuideItem(
+    id: 'G-06',
+    fileName: 'Constellation-Conditions-de-travail.pdf',
+    titleFr: 'Guide des Conditions de Travail & Droits des Travailleurs',
+    titleEn: 'Guide to Working Conditions & Workers’ Rights',
+    categoryFr: 'Emploi & Travail',
+    categoryEn: 'Employment & Labor',
+    descFr: 'Information essentielle sur les normes du travail, la sécurité au travail et les recours pour les salariés au Québec.',
+    descEn: 'Essential guide on labor standards, workplace safety, and employee rights in Quebec.',
+    lang: 'FR',
+    icon: Icons.work_rounded,
+  ),
+  OfflineGuideItem(
+    id: 'G-07',
+    fileName: 'Dope-Guide_digital.pdf',
+    titleFr: 'Dope Guide Numérique (Réduction des Méfaits EN)',
+    titleEn: 'Dope Guide Digital — Harm Reduction & Drug Info',
+    categoryFr: 'Santé & Prévention',
+    categoryEn: 'Health & Prevention',
+    descFr: 'Guide numérique d’information sur les substances, les dosages et la prévention des surdoses (Anglais).',
+    descEn: 'Digital guide providing drug checking info, dosage safety, and overdose prevention (English).',
+    lang: 'EN',
+    icon: Icons.medication_rounded,
+  ),
+  OfflineGuideItem(
+    id: 'G-08',
+    fileName: 'Guide-Dope_electronique.pdf',
+    titleFr: 'Guide Dope Électronique (Information Drogues & Santé FR)',
+    titleEn: 'Electronic Dope Guide — Drug Info & Harm Reduction',
+    categoryFr: 'Santé & Prévention',
+    categoryEn: 'Health & Prevention',
+    descFr: 'Guide interactif d’information sur les substances et les pratiques de réduction des risques au Québec.',
+    descEn: 'Interactive guide on substance awareness and harm reduction practices in Quebec.',
+    lang: 'FR',
+    icon: Icons.medication_rounded,
+  ),
+  OfflineGuideItem(
+    id: 'G-09',
+    fileName: 'GuideGAM-2017.pdf',
+    titleFr: 'Guide de la Gestion Autonome de la Médication (GAM)',
+    titleEn: 'Autonomous Medication Management Guide (GAM)',
+    categoryFr: 'Santé Mentale',
+    categoryEn: 'Mental Health',
+    descFr: 'Guide d’accompagnement pour une prise de décision éclairée concernant les traitements psychiatriques et médicamenteux.',
+    descEn: 'Support guide for informed decision-making regarding psychiatric treatment and medication.',
+    lang: 'FR',
+    icon: Icons.psychology_rounded,
+  ),
+  OfflineGuideItem(
+    id: 'G-10',
+    fileName: 'GuideGAM-EN-2019.pdf',
+    titleFr: 'Guide GAM — Gestion Autonome de la Médication (Anglais)',
+    titleEn: 'Autonomous Medication Management (GAM Guide - English)',
+    categoryFr: 'Santé Mentale',
+    categoryEn: 'Mental Health',
+    descFr: 'Édition anglaise du guide GAM pour l’auto-gestion et le soutien en santé mentale.',
+    descEn: 'English edition of the GAM guide for mental health self-management and empowerment.',
+    lang: 'EN',
+    icon: Icons.psychology_rounded,
+  ),
+  OfflineGuideItem(
+    id: 'G-11',
+    fileName: 'je-m_engage-le-pdf-mini-trans-101.pdf',
+    titleFr: 'Mini-Guide Trans 101 & Inclusivité LGBTQ+',
+    titleEn: 'Trans 101 & LGBTQ+ Inclusion Mini-Guide',
+    categoryFr: 'LGBTQ+ & Diversité',
+    categoryEn: 'LGBTQ+ & Diversity',
+    descFr: 'Guide pratique de sensibilisation à la diversité de genre, aux pronoms et à l’inclusivité.',
+    descEn: 'Practical awareness guide on gender diversity, pronouns, and inclusive community support.',
+    lang: 'FR',
+    icon: Icons.favorite_rounded,
+  ),
+  OfflineGuideItem(
+    id: 'G-12',
+    fileName: 'labour-standards-quebec.pdf',
+    titleFr: 'Normes du Travail au Québec (Guide Simplifié EN)',
+    titleEn: 'Labour Standards in Quebec — Summary Guide',
+    categoryFr: 'Emploi & Travail',
+    categoryEn: 'Employment & Labor',
+    descFr: 'Résumé en anglais des normes du travail au Québec : salaire minimum, heures supplémentaires, congés et préavis.',
+    descEn: 'Summary guide on Quebec labour standards: minimum wage, overtime, leave, and termination notice.',
+    lang: 'EN',
+    icon: Icons.badge_rounded,
+  ),
+  OfflineGuideItem(
+    id: 'G-13',
+    fileName: 'Lire-entre-les-lignes_version-electronique.pdf',
+    titleFr: 'Lire Entre les Lignes — Analyse de Substances & Santé',
+    titleEn: 'Read Between the Lines — Substance Testing Guide',
+    categoryFr: 'Santé & Prévention',
+    categoryEn: 'Health & Prevention',
+    descFr: 'Guide d’information sur la vérification des substances et l’accompagnement psycho-social.',
+    descEn: 'Informational guide on drug checking services and psychosocial harm reduction support.',
+    lang: 'FR',
+    icon: Icons.science_rounded,
+  ),
+  OfflineGuideItem(
+    id: 'G-14',
+    fileName: 'mini-guide_droits-des-locataires_ang_web.pdf',
+    titleFr: 'Mini-Guide des Droits des Locataires (Anglais)',
+    titleEn: 'Tenants’ Rights Mini-Guide (Quebec)',
+    categoryFr: 'Logement',
+    categoryEn: 'Housing',
+    descFr: 'Résumé pratique des droits des locataires : baux, augmentations de loyer, réparations et recours au TAL (Anglais).',
+    descEn: 'Practical summary of tenant rights: leases, rent increases, repairs, and TAL hearings in Quebec (English).',
+    lang: 'EN',
+    icon: Icons.home_work_rounded,
+  ),
+  OfflineGuideItem(
+    id: 'G-15',
+    fileName: 'mini-guide_droits-des-locataires_fr_web-2.pdf',
+    titleFr: 'Mini-Guide des Droits des Locataires (Français)',
+    titleEn: 'Tenants’ Rights Mini-Guide (French)',
+    categoryFr: 'Logement',
+    categoryEn: 'Housing',
+    descFr: 'Guide essentiel sur les droits des locataires au Québec : reprise de logement, éviction, loyer et droits devant le TAL.',
+    descEn: 'Essential guide to tenant rights in Quebec: repossession, eviction, rent, and TAL hearings.',
+    lang: 'FR',
+    icon: Icons.home_work_rounded,
+  ),
+  OfflineGuideItem(
+    id: 'G-16',
+    fileName: 'MTH_detaille_AQPSUD_2018_web_light.pdf',
+    titleFr: 'Guide Détaillé sur la Réduction des Méfaits (AQPSUD)',
+    titleEn: 'Detailed Harm Reduction Guide (AQPSUD)',
+    categoryFr: 'Santé & Prévention',
+    categoryEn: 'Health & Prevention',
+    descFr: 'Document de référence sur la réduction des méfaits et le soutien communautaire au Québec.',
+    descEn: 'Reference document on harm reduction, safety practices, and community support in Quebec.',
+    lang: 'FR',
+    icon: Icons.health_and_safety_rounded,
+  ),
+  OfflineGuideItem(
+    id: 'G-17',
+    fileName: 'Naloxone_Intranasal_spray_Fiche_INESSS_petit.pdf',
+    titleFr: 'Fiche Naloxone Intranasale (INESSS - Anglais)',
+    titleEn: 'Intranasal Naloxone Spray Factsheet (INESSS)',
+    categoryFr: 'Urgence & Naloxone',
+    categoryEn: 'Emergency & Naloxone',
+    descFr: 'Instructions médicales d’urgence pour l’administration de la Naloxone par spray nasal (Anglais).',
+    descEn: 'Emergency medical instructions for administering intranasal Naloxone spray (INESSS).',
+    lang: 'EN',
+    icon: Icons.emergency_rounded,
+  ),
+  OfflineGuideItem(
+    id: 'G-18',
+    fileName: 'Naloxone_vaporisateur_nasale_Fiche_INESSS.pdf',
+    titleFr: 'Fiche Naloxone Vaporisateur Nasal (INESSS - Français)',
+    titleEn: 'Intranasal Naloxone Spray Factsheet (French)',
+    categoryFr: 'Urgence & Naloxone',
+    categoryEn: 'Emergency & Naloxone',
+    descFr: 'Guide d’intervention d’urgence INESSS pour l’administration du vaporisateur nasal de Naloxone lors d’une surdose.',
+    descEn: 'INESSS emergency response guide for administering Naloxone nasal spray during an overdose.',
+    lang: 'FR',
+    icon: Icons.emergency_rounded,
+  ),
+  OfflineGuideItem(
+    id: 'G-19',
+    fileName: 'normes-travail-quebec_0.pdf',
+    titleFr: 'Normes du Travail au Québec (Guide Général CNESST)',
+    titleEn: 'Labour Standards in Quebec (Complete CNESST Guide)',
+    categoryFr: 'Emploi & Travail',
+    categoryEn: 'Employment & Labor',
+    descFr: 'Guide complet de la CNESST couvrant l’ensemble des droits des salariés et obligations des employeurs au Québec.',
+    descEn: 'Comprehensive CNESST guide covering all employee rights and employer responsibilities in Quebec.',
+    lang: 'FR',
+    icon: Icons.business_center_rounded,
+  ),
+  OfflineGuideItem(
+    id: 'G-20',
+    fileName: 'Read-Between-the-Lines_digital-file.pdf',
+    titleFr: 'Read Between the Lines — Guide d’Analyse (Anglais)',
+    titleEn: 'Read Between the Lines — Drug Awareness Guide',
+    categoryFr: 'Santé & Prévention',
+    categoryEn: 'Health & Prevention',
+    descFr: 'Guide de sensibilisation à l’analyse des drogues et à la prévention des surdoses.',
+    descEn: 'Substance checking and overdose prevention awareness guide.',
+    lang: 'EN',
+    icon: Icons.science_rounded,
+  ),
+];
+
 class CategoryItem {
   final String id;
   final String labelFr;
@@ -1013,6 +1286,12 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   final _searchController = TextEditingController();
   final ScrollController _mainScrollController = ScrollController();
   bool _showScrollToTop = false;
+
+  // --- ÉTAT GUIDES HORS LIGNE ---
+  String _selectedGuideCategory = 'ALL';
+  String _guideSearchQuery = '';
+  final Set<String> _downloadingGuideIds = {};
+  final _guideSearchController = TextEditingController();
 
   // --- ÉTAT RSS FEEDS ---
   bool _isLoadingRss = false;
@@ -3187,6 +3466,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     _descController.dispose();
     _noteTitleController.dispose();
     _noteBodyController.dispose();
+    _guideSearchController.dispose();
     super.dispose();
   }
 
@@ -6219,6 +6499,332 @@ String _stripDiacritics(String str) {
     );
   }
 
+  Future<void> _openOfflineGuidePdf(OfflineGuideItem guide) async {
+    try {
+      Directory docDir;
+      try {
+        docDir = await getApplicationDocumentsDirectory();
+      } catch (_) {
+        docDir = Directory.systemTemp;
+      }
+      final localGuideFile = File('${docDir.path}/guides/${guide.fileName}');
+
+      if (await localGuideFile.exists()) {
+        final bytes = await localGuideFile.readAsBytes();
+        await Printing.sharePdf(bytes: bytes, filename: guide.fileName);
+        return;
+      }
+
+      try {
+        final assetData = await rootBundle.load('assets/guides/${guide.fileName}');
+        final bytes = assetData.buffer.asUint8List();
+        await Printing.sharePdf(bytes: bytes, filename: guide.fileName);
+        return;
+      } catch (_) {}
+
+      if (_downloadingGuideIds.contains(guide.id)) return;
+      setState(() => _downloadingGuideIds.add(guide.id));
+
+      final branch = _selectedJsonBranch;
+      final fileUrl =
+          'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/$branch/assets/guides/${guide.fileName}';
+
+      final resp = await http.get(Uri.parse(fileUrl)).timeout(const Duration(seconds: 25));
+      if (resp.statusCode == 200 && resp.bodyBytes.isNotEmpty) {
+        final bytes = resp.bodyBytes;
+        try {
+          await localGuideFile.parent.create(recursive: true);
+          await localGuideFile.writeAsBytes(bytes, flush: true);
+        } catch (_) {}
+
+        if (mounted) {
+          setState(() => _downloadingGuideIds.remove(guide.id));
+        }
+        await Printing.sharePdf(bytes: bytes, filename: guide.fileName);
+      } else {
+        throw Exception('HTTP ${resp.statusCode}');
+      }
+    } catch (e) {
+      debugPrint('GUIDE PDF ERROR (${guide.fileName}): $e');
+      if (mounted) {
+        setState(() => _downloadingGuideIds.remove(guide.id));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            backgroundColor: CivicPalette.vermilion,
+            behavior: SnackBarBehavior.floating,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+            content: Text(
+              _isFr
+                  ? 'Impossible de télécharger le guide PDF. Vérifiez votre connexion.'
+                  : 'Unable to download PDF guide. Please check your connection.',
+              style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+            ),
+          ),
+        );
+      }
+    }
+  }
+
+  List<OfflineGuideItem> get _filteredOfflineGuides {
+    final q = _guideSearchQuery.trim().toLowerCase();
+    return kOfflineGuides.where((guide) {
+      if (_selectedGuideCategory != 'ALL') {
+        final catName = guide.category(_isFr).toLowerCase();
+        final selectedCatName = _selectedGuideCategory.toLowerCase();
+        if (!catName.contains(selectedCatName) && !selectedCatName.contains(catName)) {
+          return false;
+        }
+      }
+      if (q.isNotEmpty) {
+        final titleStr = guide.title(_isFr).toLowerCase();
+        final descStr = guide.desc(_isFr).toLowerCase();
+        final catStr = guide.category(_isFr).toLowerCase();
+        if (!titleStr.contains(q) && !descStr.contains(q) && !catStr.contains(q)) {
+          return false;
+        }
+      }
+      return true;
+    }).toList();
+  }
+
+  Widget _buildOfflineGuidesView() {
+    final guides = _filteredOfflineGuides;
+
+    final categories = [
+      {'id': 'ALL', 'label': _isFr ? 'Tous les guides' : 'All guides'},
+      {'id': 'Droits & Justice', 'label': _isFr ? 'Droits & Justice' : 'Rights & Justice'},
+      {'id': 'Logement', 'label': _isFr ? 'Logement' : 'Housing'},
+      {'id': 'Santé & Prévention', 'label': _isFr ? 'Santé & Prévention' : 'Health & Prevention'},
+      {'id': 'Santé Mentale', 'label': _isFr ? 'Santé Mentale' : 'Mental Health'},
+      {'id': 'Emploi & Travail', 'label': _isFr ? 'Emploi & Travail' : 'Employment & Labor'},
+      {'id': 'LGBTQ+ & Diversité', 'label': _isFr ? 'LGBTQ+ & Diversité' : 'LGBTQ+ & Diversity'},
+      {'id': 'Urgence & Naloxone', 'label': _isFr ? 'Urgence & Naloxone' : 'Emergency & Naloxone'},
+    ];
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    _isFr ? 'Guides & Fiches Pratiques' : 'Guides & Factsheets',
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: _textPrimary, fontFamily: _fontCondensed),
+                  ),
+                  Text(
+                    _isFr ? '20 guides juridiques, logement, santé et droits' : '20 legal, housing, health, and rights guides',
+                    style: TextStyle(fontSize: 11.5, color: _textMuted, fontFamily: _fontRoboto),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+
+        // BARRE DE RECHERCHE DANS LES GUIDES
+        Container(
+          decoration: BoxDecoration(
+            color: _cardBg,
+            borderRadius: BorderRadius.circular(24),
+            border: Border.all(color: _cardBorder, width: _cardBorderWidth),
+          ),
+          child: Row(
+            children: [
+              const SizedBox(width: 14),
+              Icon(Icons.search_rounded, color: _textMuted, size: 18),
+              const SizedBox(width: 8),
+              Expanded(
+                child: TextField(
+                  controller: _guideSearchController,
+                  onChanged: (v) => setState(() => _guideSearchQuery = v),
+                  style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: _textPrimary, fontFamily: _fontRoboto),
+                  decoration: InputDecoration(
+                    hintText: _isFr ? 'Rechercher un guide, droit, logement...' : 'Search guide, rights, housing...',
+                    hintStyle: TextStyle(color: _textMuted, fontSize: 12.5, fontFamily: _fontRoboto),
+                    fillColor: Colors.transparent,
+                    border: InputBorder.none,
+                    enabledBorder: InputBorder.none,
+                    focusedBorder: InputBorder.none,
+                    contentPadding: const EdgeInsets.symmetric(vertical: 12),
+                  ),
+                ),
+              ),
+              if (_guideSearchQuery.isNotEmpty)
+                IconButton(
+                  icon: Icon(Icons.close_rounded, size: 16, color: _textMuted),
+                  onPressed: () {
+                    _guideSearchController.clear();
+                    setState(() => _guideSearchQuery = '');
+                  },
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+
+        // FILTRES PAR CATÉGORIES DE GUIDES
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: categories.map((cat) {
+              final catId = cat['id']!;
+              final catLabel = cat['label']!;
+              final selected = _selectedGuideCategory == catId;
+              return Padding(
+                padding: const EdgeInsets.only(right: 6),
+                child: ChoiceChip(
+                  showCheckmark: false,
+                  label: Text(
+                    catLabel,
+                    style: TextStyle(
+                      fontWeight: FontWeight.w900,
+                      fontSize: 11.5,
+                      color: selected ? _onAccent : _textPrimary,
+                      fontFamily: _fontRoboto,
+                    ),
+                  ),
+                  selected: selected,
+                  selectedColor: _accentText,
+                  backgroundColor: _cardBg,
+                  side: BorderSide(
+                    color: selected ? _accentText : _cardBorder,
+                    width: _cardBorderWidth,
+                  ),
+                  onSelected: (_) => setState(() => _selectedGuideCategory = catId),
+                ),
+              );
+            }).toList(),
+          ),
+        ),
+        const SizedBox(height: 14),
+
+        // LISTE DES CARTES DE GUIDES
+        if (guides.isEmpty)
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(24),
+            decoration: BoxDecoration(
+              color: _cardBg,
+              borderRadius: BorderRadius.circular(22),
+              border: Border.all(color: _cardBorder, width: _cardBorderWidth),
+            ),
+            child: Column(
+              children: [
+                Icon(Icons.menu_book_rounded, size: 36, color: _textMuted),
+                const SizedBox(height: 10),
+                Text(
+                  _isFr ? 'Aucun guide ne correspond à votre recherche' : 'No guide matches your search',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800, color: _textPrimary, fontFamily: _fontRoboto),
+                ),
+              ],
+            ),
+          )
+        else
+          Column(
+            children: guides.map((guide) {
+              final isDownloading = _downloadingGuideIds.contains(guide.id);
+              return Container(
+                margin: const EdgeInsets.only(bottom: 12),
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: _cardBg,
+                  borderRadius: BorderRadius.circular(22),
+                  border: Border.all(color: _cardBorder, width: _cardBorderWidth),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: widget.isDark ? 0.2 : 0.05),
+                      blurRadius: 8,
+                      offset: const Offset(0, 3),
+                    ),
+                  ],
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                            color: _accentText.withValues(alpha: 0.15),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Icon(guide.icon, color: _accentText, size: 20),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                guide.category(_isFr).toUpperCase(),
+                                style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w900, color: _accentText, fontFamily: _fontCondensed),
+                              ),
+                              const SizedBox(height: 2),
+                              Text(
+                                guide.title(_isFr),
+                                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w900, color: _textPrimary, fontFamily: _fontRoboto),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 6),
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                          decoration: BoxDecoration(
+                            color: _bg,
+                            borderRadius: BorderRadius.circular(10),
+                            border: Border.all(color: _cardBorder, width: 1.0),
+                          ),
+                          child: Text(
+                            guide.lang,
+                            style: TextStyle(fontSize: 10, fontWeight: FontWeight.w900, color: _textMuted, fontFamily: 'Roboto'),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                    Text(
+                      guide.desc(_isFr),
+                      style: TextStyle(fontSize: 12.5, color: _textMuted, height: 1.35, fontFamily: _fontRoboto),
+                    ),
+                    const SizedBox(height: 14),
+                    ElevatedButton.icon(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: _accentText,
+                        foregroundColor: _onAccent,
+                        minimumSize: const Size(double.infinity, 42),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+                      ),
+                      onPressed: isDownloading ? null : () => _openOfflineGuidePdf(guide),
+                      icon: isDownloading
+                          ? SizedBox(
+                              width: 16,
+                              height: 16,
+                              child: CircularProgressIndicator(strokeWidth: 2, color: _onAccent),
+                            )
+                          : const Icon(Icons.picture_as_pdf_rounded, size: 16),
+                      label: Text(
+                        isDownloading
+                            ? (_isFr ? 'Téléchargement...' : 'Downloading...')
+                            : (_isFr ? 'OUVRIR / LIRE LE PDF' : 'OPEN / READ PDF'),
+                        style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 11.5, fontFamily: _fontCondensed),
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            }).toList(),
+          ),
+      ],
+    );
+  }
+
   // ==========================================================================
   // USEFUL DOCUMENTS & GUIDES VIEW (2 BOUTONS : GUIDES HORS LIGNE vs RSS EN LIGNE)
   // ==========================================================================
@@ -6279,49 +6885,7 @@ String _stripDiacritics(String str) {
         ),
         const SizedBox(height: 16),
         if (_docsSubTab == 0)
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(32),
-            decoration: BoxDecoration(
-              color: _cardBg,
-              borderRadius: BorderRadius.circular(24),
-              border: Border.all(color: _cardBorder, width: _cardBorderWidth),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: widget.isDark ? 0.2 : 0.05),
-                  blurRadius: 10,
-                  offset: const Offset(0, 4),
-                ),
-              ],
-            ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(20),
-                  decoration: BoxDecoration(
-                    color: _accentText.withValues(alpha: 0.2),
-                    shape: BoxShape.circle,
-                    border: Border.all(color: _accentText.withValues(alpha: 0.5)),
-                  ),
-                  child: Icon(Icons.upcoming_rounded, size: 40, color: _accentText),
-                ),
-                const SizedBox(height: 18),
-                Text(
-                  _isFr ? 'Bientôt disponible' : 'Coming soon',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: _textPrimary, fontFamily: _fontCondensed),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  _isFr
-                      ? 'La section des guides hors ligne sera disponible dans une prochaine mise à jour de l’application.'
-                      : 'The offline guides section will be available in a future app update.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 13, color: _textMuted, height: 1.4, fontFamily: _fontRoboto),
-                ),
-              ],
-            ),
-          )
+          _buildOfflineGuidesView()
         else
           _buildLiveRssContentView(filteredArticles),
       ],
