@@ -961,6 +961,11 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
 
   Color get _accentText => _activePalette.primaryAccent;
 
+  Color get _onAccent =>
+      ThemeData.estimateBrightnessForColor(_accentText) == Brightness.dark
+          ? Colors.white
+          : CivicPalette.darkBg;
+
   String _searchQuery = '';
   Timer? _searchDebounce;
   String _selectedCategory = 'ALL';
@@ -1292,15 +1297,15 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
         ..clearSnackBars()
         ..showSnackBar(
           SnackBar(
-            backgroundColor: CivicPalette.signalYellow,
+            backgroundColor: _accentText,
             behavior: SnackBarBehavior.floating,
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
             duration: const Duration(seconds: 3),
             content: Text(
               _isFr ? 'RÉGION DÉTECTÉE : $detected' : 'DETECTED REGION: $detected',
-              style: const TextStyle(
+              style: TextStyle(
                 fontWeight: FontWeight.w900,
-                color: CivicPalette.darkBg,
+                color: _onAccent,
               ),
             ),
           ),
@@ -1830,7 +1835,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
               children: [
               Row(
                 children: [
-                  Icon(Icons.ios_share_rounded, color: CivicPalette.signalYellow, size: 22),
+                  Icon(Icons.ios_share_rounded, color: _accentText, size: 22),
                   const SizedBox(width: 8),
                   Text(
                     _isFr ? 'Exporter / Partager' : 'Export / Share',
@@ -1929,7 +1934,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
           title: Row(
             children: [
-              Icon(Icons.create_new_folder_rounded, color: CivicPalette.signalYellow, size: 22),
+              Icon(Icons.create_new_folder_rounded, color: _accentText, size: 22),
               const SizedBox(width: 8),
               Text(
                 _isFr ? 'Créer un groupe' : 'Create group',
@@ -1954,8 +1959,8 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
             ),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
-                backgroundColor: CivicPalette.signalYellow,
-                foregroundColor: CivicPalette.darkBg,
+                backgroundColor: _accentText,
+                foregroundColor: _onAccent,
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
               ),
               onPressed: () {
@@ -1992,7 +1997,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                 children: [
                   Row(
                     children: [
-                      Icon(Icons.folder_special_rounded, color: CivicPalette.signalYellow, size: 22),
+                      Icon(Icons.folder_special_rounded, color: _accentText, size: 22),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
@@ -2027,8 +2032,8 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                     ..._favoriteGroups.map((grp) {
                       final isMember = grp.resourceIds.contains(resource.id);
                       return CheckboxListTile(
-                        activeColor: CivicPalette.signalYellow,
-                        checkColor: CivicPalette.darkBg,
+                        activeColor: _accentText,
+                        checkColor: _onAccent,
                         title: Text(
                           grp.name,
                           style: TextStyle(
@@ -3655,7 +3660,7 @@ String _stripDiacritics(String str) {
                 const SizedBox(height: 16),
                 Row(
                   children: [
-                    const Icon(Icons.privacy_tip_rounded, color: CivicPalette.signalYellow, size: 24),
+                    Icon(Icons.privacy_tip_rounded, color: _accentText, size: 24),
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
@@ -3941,7 +3946,7 @@ String _stripDiacritics(String str) {
               ),
               child: Row(
                 children: [
-                  const Icon(Icons.info_outline_rounded, size: 16, color: CivicPalette.signalYellow),
+                  Icon(Icons.info_outline_rounded, size: 16, color: _accentText),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
@@ -3980,8 +3985,8 @@ String _stripDiacritics(String str) {
           ),
           ElevatedButton.icon(
             style: ElevatedButton.styleFrom(
-              backgroundColor: CivicPalette.signalYellow,
-              foregroundColor: CivicPalette.darkBg,
+              backgroundColor: _accentText,
+              foregroundColor: _onAccent,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
             ),
             onPressed: () {
@@ -4304,7 +4309,7 @@ String _stripDiacritics(String str) {
                         color: _bg,
                         borderRadius: BorderRadius.circular(16),
                         border: Border.all(
-                          color: _submitOnlineToTeam ? CivicPalette.signalYellow : _cardBorder,
+                          color: _submitOnlineToTeam ? _accentText : _cardBorder,
                           width: _cardBorderWidth,
                         ),
                       ),
@@ -4315,8 +4320,8 @@ String _stripDiacritics(String str) {
                             children: [
                               Checkbox(
                                 value: _submitOnlineToTeam,
-                                activeColor: CivicPalette.signalYellow,
-                                checkColor: CivicPalette.darkBg,
+                                activeColor: _accentText,
+                                checkColor: _onAccent,
                                 onChanged: (val) {
                                   setState(() => _submitOnlineToTeam = val ?? false);
                                   setModalState(() {});
@@ -4353,8 +4358,8 @@ String _stripDiacritics(String str) {
                     const SizedBox(height: 14),
                     ElevatedButton.icon(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: CivicPalette.signalYellow,
-                        foregroundColor: CivicPalette.darkBg,
+                        backgroundColor: _accentText,
+                        foregroundColor: _onAccent,
                         minimumSize: const Size(double.infinity, 48),
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
                       ),
@@ -4413,7 +4418,7 @@ String _stripDiacritics(String str) {
                   const SizedBox(height: 16),
                   Row(
                     children: [
-                      const Icon(Icons.accessibility_new_rounded, color: CivicPalette.signalYellow, size: 24),
+                      Icon(Icons.accessibility_new_rounded, color: _accentText, size: 24),
                       const SizedBox(width: 10),
                       Text(
                         _isFr ? 'ACCESSIBILITÉ' : 'ACCESSIBILITY',
@@ -4453,12 +4458,12 @@ String _stripDiacritics(String str) {
                                   style: TextStyle(
                                     fontWeight: FontWeight.w900,
                                     fontSize: 12,
-                                    color: _textScaleFactor == opt.$1 ? CivicPalette.darkBg : _textPrimary,
+                                    color: _textScaleFactor == opt.$1 ? _onAccent : _textPrimary,
                                   ),
                                 ),
                               ),
                               selected: _textScaleFactor == opt.$1,
-                              selectedColor: CivicPalette.signalYellow,
+                              selectedColor: _accentText,
                               backgroundColor: _bg,
                               onSelected: (_) => updateSetting(() => _textScaleFactor = opt.$1),
                             ),
@@ -4469,8 +4474,8 @@ String _stripDiacritics(String str) {
                   const SizedBox(height: 14),
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
-                    activeThumbColor: CivicPalette.signalYellow,
-                    activeTrackColor: CivicPalette.yellowSubtle,
+                    activeThumbColor: _accentText,
+                    activeTrackColor: _accentText.withValues(alpha: 0.3),
                     title: Text(
                       _isFr ? 'Contraste renforcé' : 'High Contrast',
                       style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800, color: _textPrimary, fontFamily: 'Roboto'),
@@ -4486,8 +4491,8 @@ String _stripDiacritics(String str) {
                   ),
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
-                    activeThumbColor: CivicPalette.signalYellow,
-                    activeTrackColor: CivicPalette.yellowSubtle,
+                    activeThumbColor: _accentText,
+                    activeTrackColor: _accentText.withValues(alpha: 0.3),
                     title: Text(
                       _isFr ? 'Confirmation avant les appels (911 / 988 / 811)' : 'Confirm before calls (911 / 988 / 811)',
                       style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800, color: _textPrimary, fontFamily: 'Roboto'),
@@ -4504,8 +4509,8 @@ String _stripDiacritics(String str) {
                   const SizedBox(height: 14),
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: CivicPalette.signalYellow,
-                      foregroundColor: CivicPalette.darkBg,
+                      backgroundColor: _accentText,
+                      foregroundColor: _onAccent,
                       minimumSize: const Size(double.infinity, 44),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
                     ),
@@ -5697,7 +5702,7 @@ String _stripDiacritics(String str) {
         border: Border.all(color: _cardBorder, width: _cardBorderWidth),
       ),
       child: RawScrollbar(
-        thumbColor: CivicPalette.signalYellow,
+        thumbColor: _accentText,
         radius: const Radius.circular(8),
         thickness: 4,
         child: ListView(
@@ -5709,8 +5714,8 @@ String _stripDiacritics(String str) {
               dense: true,
               visualDensity: VisualDensity.compact,
               value: checked,
-              activeColor: CivicPalette.signalYellow,
-              checkColor: CivicPalette.darkBg,
+              activeColor: _accentText,
+              checkColor: _onAccent,
               secondary: Icon(c.icon, size: 16, color: checked ? _accentText : _textMuted),
               title: Text(
                 c.label(_isFr),
@@ -5745,7 +5750,7 @@ String _stripDiacritics(String str) {
         border: Border.all(color: _cardBorder, width: _cardBorderWidth),
       ),
       child: RawScrollbar(
-        thumbColor: CivicPalette.signalYellow,
+        thumbColor: _accentText,
         radius: const Radius.circular(8),
         thickness: 4,
         child: ListView(
@@ -5757,8 +5762,8 @@ String _stripDiacritics(String str) {
               dense: true,
               visualDensity: VisualDensity.compact,
               value: checked,
-              activeColor: CivicPalette.signalYellow,
-              checkColor: CivicPalette.darkBg,
+              activeColor: _accentText,
+              checkColor: _onAccent,
               secondary: Icon(Icons.location_on_rounded, size: 16, color: checked ? _accentText : _textMuted),
               title: Text(
                 _formatRegionDisplay(reg),
@@ -5821,12 +5826,12 @@ String _stripDiacritics(String str) {
                     decoration: BoxDecoration(
                       color: _isRecordingAudio
                           ? CivicPalette.vermilion.withValues(alpha: 0.2)
-                          : CivicPalette.signalYellow.withValues(alpha: 0.15),
+                          : _accentText.withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(14),
                     ),
                     child: Icon(
                       _isRecordingAudio ? Icons.mic_rounded : Icons.mic_none_rounded,
-                      color: _isRecordingAudio ? CivicPalette.vermilion : CivicPalette.signalYellow,
+                      color: _isRecordingAudio ? CivicPalette.vermilion : _accentText,
                       size: 22,
                     ),
                   ),
@@ -5874,8 +5879,8 @@ String _stripDiacritics(String str) {
               ] else
                 ElevatedButton.icon(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: CivicPalette.signalYellow,
-                    foregroundColor: CivicPalette.darkBg,
+                    backgroundColor: _accentText,
+                    foregroundColor: _onAccent,
                     minimumSize: const Size(double.infinity, 44),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
                   ),
@@ -5953,12 +5958,12 @@ String _stripDiacritics(String str) {
             if (_notes.isNotEmpty)
               TextButton.icon(
                 style: TextButton.styleFrom(
-                  backgroundColor: CivicPalette.signalYellow.withValues(alpha: 0.15),
+                  backgroundColor: _accentText.withValues(alpha: 0.15),
                   foregroundColor: _accentText,
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(16),
-                    side: BorderSide(color: CivicPalette.signalYellow.withValues(alpha: 0.5)),
+                    side: BorderSide(color: _accentText.withValues(alpha: 0.5)),
                   ),
                 ),
                 onPressed: _copyAllNotes,
@@ -6007,8 +6012,8 @@ String _stripDiacritics(String str) {
                             const SizedBox(height: 8),
                             ElevatedButton.icon(
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: isPlaying ? CivicPalette.vermilion : CivicPalette.signalYellow,
-                                foregroundColor: isPlaying ? Colors.white : CivicPalette.darkBg,
+                                backgroundColor: isPlaying ? CivicPalette.vermilion : _accentText,
+                                foregroundColor: isPlaying ? Colors.white : _onAccent,
                                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                               ),
@@ -6050,13 +6055,13 @@ String _stripDiacritics(String str) {
             Expanded(
               child: ElevatedButton.icon(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: _docsSubTab == 0 ? CivicPalette.signalYellow : _cardBg,
-                  foregroundColor: _docsSubTab == 0 ? CivicPalette.darkBg : _textPrimary,
+                  backgroundColor: _docsSubTab == 0 ? _accentText : _cardBg,
+                  foregroundColor: _docsSubTab == 0 ? _onAccent : _textPrimary,
                   padding: const EdgeInsets.symmetric(vertical: 12),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(20),
                     side: BorderSide(
-                      color: _docsSubTab == 0 ? CivicPalette.signalYellow : _cardBorder,
+                      color: _docsSubTab == 0 ? _accentText : _cardBorder,
                       width: _cardBorderWidth,
                     ),
                   ),
@@ -6073,13 +6078,13 @@ String _stripDiacritics(String str) {
             Expanded(
               child: ElevatedButton.icon(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: _docsSubTab == 1 ? CivicPalette.signalYellow : _cardBg,
-                  foregroundColor: _docsSubTab == 1 ? CivicPalette.darkBg : _textPrimary,
+                  backgroundColor: _docsSubTab == 1 ? _accentText : _cardBg,
+                  foregroundColor: _docsSubTab == 1 ? _onAccent : _textPrimary,
                   padding: const EdgeInsets.symmetric(vertical: 12),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(20),
                     side: BorderSide(
-                      color: _docsSubTab == 1 ? CivicPalette.signalYellow : _cardBorder,
+                      color: _docsSubTab == 1 ? _accentText : _cardBorder,
                       width: _cardBorderWidth,
                     ),
                   ),
@@ -6117,11 +6122,11 @@ String _stripDiacritics(String str) {
                 Container(
                   padding: const EdgeInsets.all(20),
                   decoration: BoxDecoration(
-                    color: CivicPalette.signalYellow.withValues(alpha: 0.2),
+                    color: _accentText.withValues(alpha: 0.2),
                     shape: BoxShape.circle,
-                    border: Border.all(color: CivicPalette.signalYellow.withValues(alpha: 0.5)),
+                    border: Border.all(color: _accentText.withValues(alpha: 0.5)),
                   ),
-                  child: const Icon(Icons.upcoming_rounded, size: 40, color: CivicPalette.signalYellow),
+                  child: Icon(Icons.upcoming_rounded, size: 40, color: _accentText),
                 ),
                 const SizedBox(height: 18),
                 Text(
@@ -6170,12 +6175,12 @@ String _stripDiacritics(String str) {
             ),
             IconButton(
               icon: _isLoadingRss
-                  ? const SizedBox(
+                  ? SizedBox(
                       width: 18,
                       height: 18,
-                      child: CircularProgressIndicator(strokeWidth: 2.2, color: CivicPalette.signalYellow),
+                      child: CircularProgressIndicator(strokeWidth: 2.2, color: _accentText),
                     )
-                  : const Icon(Icons.refresh_rounded, size: 22, color: CivicPalette.signalYellow),
+                  : Icon(Icons.refresh_rounded, size: 22, color: _accentText),
               onPressed: _isLoadingRss ? null : () => _fetchAndCacheRssFeeds(showFeedback: true),
               tooltip: _isFr ? 'Actualiser les flux RSS' : 'Refresh RSS feeds',
             ),
@@ -6203,22 +6208,22 @@ String _stripDiacritics(String str) {
                     avatar: Icon(
                       srcName == 'ALL' ? Icons.filter_alt_rounded : Icons.newspaper_rounded,
                       size: 14,
-                      color: _selectedRssSource == srcName ? CivicPalette.darkBg : _accentText,
+                      color: _selectedRssSource == srcName ? _onAccent : _accentText,
                     ),
                     label: Text(
                       srcName == 'ALL' ? (_isFr ? 'Toutes les sources' : 'All sources') : srcName,
                       style: TextStyle(
                         fontWeight: FontWeight.w900,
                         fontSize: 11.5,
-                        color: _selectedRssSource == srcName ? CivicPalette.darkBg : _textPrimary,
+                        color: _selectedRssSource == srcName ? _onAccent : _textPrimary,
                         fontFamily: _fontRoboto,
                       ),
                     ),
                     selected: _selectedRssSource == srcName,
-                    selectedColor: CivicPalette.signalYellow,
+                    selectedColor: _accentText,
                     backgroundColor: _cardBg,
                     side: BorderSide(
-                      color: _selectedRssSource == srcName ? CivicPalette.signalYellow : _cardBorder,
+                      color: _selectedRssSource == srcName ? _accentText : _cardBorder,
                       width: _cardBorderWidth,
                     ),
                     onSelected: (_) => setState(() => _selectedRssSource = srcName),
@@ -6240,10 +6245,10 @@ String _stripDiacritics(String str) {
             ),
             child: Row(
               children: [
-                const SizedBox(
+                SizedBox(
                   width: 18,
                   height: 18,
-                  child: CircularProgressIndicator(strokeWidth: 2, color: CivicPalette.signalYellow),
+                  child: CircularProgressIndicator(strokeWidth: 2, color: _accentText),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -6356,20 +6361,20 @@ String _stripDiacritics(String str) {
                         child: Container(
                           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
                           decoration: BoxDecoration(
-                            color: CivicPalette.signalYellow,
+                            color: _accentText,
                             borderRadius: BorderRadius.circular(14),
                           ),
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              const Icon(Icons.open_in_new_rounded, size: 14, color: CivicPalette.darkBg),
+                              Icon(Icons.open_in_new_rounded, size: 14, color: _onAccent),
                               const SizedBox(width: 6),
                               Text(
                                 _isFr ? 'Lire l’article complet' : 'Read full article',
                                 style: TextStyle(
                                   fontSize: 11.5,
                                   fontWeight: FontWeight.w900,
-                                  color: CivicPalette.darkBg,
+                                  color: _onAccent,
                                   fontFamily: _fontRoboto,
                                 ),
                               ),
@@ -6401,7 +6406,7 @@ String _stripDiacritics(String str) {
         const SizedBox(height: 12),
         _buildMoreCard(
           icon: Icons.settings_rounded,
-          iconColor: CivicPalette.signalYellow,
+          iconColor: _accentText,
           title: _isFr ? 'Paramètres, Données & Accessibilité' : 'Settings, Data & Accessibility',
           subtitle: isSystemTheme
               ? (_isFr
@@ -6413,8 +6418,8 @@ String _stripDiacritics(String str) {
           children: [
             ElevatedButton.icon(
               style: ElevatedButton.styleFrom(
-                backgroundColor: CivicPalette.signalYellow,
-                foregroundColor: CivicPalette.darkBg,
+                backgroundColor: _accentText,
+                foregroundColor: _onAccent,
                 minimumSize: const Size(double.infinity, 44),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
               ),
@@ -6423,10 +6428,10 @@ String _stripDiacritics(String str) {
                 if (!mounted) return;
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    backgroundColor: CivicPalette.signalYellow,
+                    backgroundColor: _accentText,
                     behavior: SnackBarBehavior.floating,
                     content: Text(_isFr ? 'Actualisé avec succès !' : 'Data updated successfully !',
-                        style: const TextStyle(fontWeight: FontWeight.bold, color: CivicPalette.darkBg)),
+                        style: TextStyle(fontWeight: FontWeight.bold, color: _onAccent)),
                   ),
                 );
               },
@@ -6484,7 +6489,7 @@ String _stripDiacritics(String str) {
                 ),
               ),
               onPressed: _openAccessibilitySheet,
-              icon: const Icon(Icons.accessibility_new_rounded, size: 18, color: CivicPalette.signalYellow),
+              icon: Icon(Icons.accessibility_new_rounded, size: 18, color: _accentText),
               label: Text(
                 _isFr ? 'Options d’accessibilité' : 'Accessibility Options',
                 style: const TextStyle(fontWeight: FontWeight.w900, fontFamily: 'sans-serif-condensed'),
@@ -6495,7 +6500,7 @@ String _stripDiacritics(String str) {
         const SizedBox(height: 14),
         _buildMoreCard(
           icon: Icons.explore_rounded,
-          iconColor: CivicPalette.signalYellow,
+          iconColor: _accentText,
           title: _isFr ? 'Tour de l’application' : 'App Tour & Features',
           subtitle: _isFr
               ? 'Visite guidée rapide des fonctionnalités d’Indexocial QC'
@@ -6503,8 +6508,8 @@ String _stripDiacritics(String str) {
           children: [
             ElevatedButton.icon(
               style: ElevatedButton.styleFrom(
-                backgroundColor: CivicPalette.signalYellow,
-                foregroundColor: CivicPalette.darkBg,
+                backgroundColor: _accentText,
+                foregroundColor: _onAccent,
                 minimumSize: const Size(double.infinity, 44),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
               ),
@@ -6526,8 +6531,8 @@ String _stripDiacritics(String str) {
           children: [
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
-              activeThumbColor: CivicPalette.signalYellow,
-              activeTrackColor: CivicPalette.yellowSubtle,
+              activeThumbColor: _accentText,
+              activeTrackColor: _accentText.withValues(alpha: 0.3),
               title: Text(_isFr ? 'Détection de secousse active' : 'Shake detection active',
                   style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: _textPrimary, fontFamily: 'Roboto')),
               subtitle: Text(
@@ -6557,14 +6562,14 @@ String _stripDiacritics(String str) {
         const SizedBox(height: 14),
         _buildMoreCard(
           icon: Icons.support_agent_rounded,
-          iconColor: CivicPalette.signalYellow,
+          iconColor: _accentText,
           title: _isFr ? 'Support Technique & Signalement' : 'Technical Support & Reporting',
           subtitle: _isFr ? 'Signaler un bogue ou proposer une ressource' : 'Report a bug or suggest a resource',
           children: [
             ElevatedButton.icon(
               style: ElevatedButton.styleFrom(
-                backgroundColor: CivicPalette.signalYellow,
-                foregroundColor: CivicPalette.darkBg,
+                backgroundColor: _accentText,
+                foregroundColor: _onAccent,
                 minimumSize: const Size(double.infinity, 44),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
               ),
@@ -6578,7 +6583,7 @@ String _stripDiacritics(String str) {
         const SizedBox(height: 14),
         _buildMoreCard(
           icon: Icons.local_cafe_rounded,
-          iconColor: CivicPalette.signalYellow,
+          iconColor: _accentText,
           title: _isFr ? 'Faire un don (Ko-fi)' : 'Donate (Ko-fi)',
           subtitle: _isFr
               ? 'Indexocial est gratuit et sans publicité. Soutenez le développement de l’app !'
@@ -6586,8 +6591,8 @@ String _stripDiacritics(String str) {
           children: [
             ElevatedButton.icon(
               style: ElevatedButton.styleFrom(
-                backgroundColor: CivicPalette.signalYellow,
-                foregroundColor: CivicPalette.darkBg,
+                backgroundColor: _accentText,
+                foregroundColor: _onAccent,
                 minimumSize: const Size(double.infinity, 44),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
               ),
@@ -6603,7 +6608,7 @@ String _stripDiacritics(String str) {
         const SizedBox(height: 14),
         _buildMoreCard(
           icon: Icons.account_balance_rounded,
-          iconColor: CivicPalette.signalYellow,
+          iconColor: _accentText,
           title: _isFr ? 'Sources officielles' : 'Official Sources',
           subtitle: _isFr
               ? 'Application indépendante (non gouvernementale). Liens vers les portails officiels :'
