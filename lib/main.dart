@@ -1816,16 +1816,18 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     showModalBottomSheet(
       context: context,
       backgroundColor: _cardBg,
+      useSafeArea: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       builder: (context) {
-        return Padding(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
               Row(
                 children: [
                   Icon(Icons.ios_share_rounded, color: CivicPalette.signalYellow, size: 22),
@@ -1911,9 +1913,10 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
               ),
             ],
           ),
-        );
-      },
-    );
+        ),
+      );
+    },
+  );
   }
 
   void _openCreateGroupDialog() {
@@ -1973,15 +1976,17 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     showModalBottomSheet(
       context: context,
       backgroundColor: _cardBg,
+      useSafeArea: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       builder: (context) {
         return StatefulBuilder(
           builder: (context, setSheetState) {
-            return Padding(
-              padding: const EdgeInsets.all(20),
-              child: Column(
+            return SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.all(20),
+                child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -2062,11 +2067,12 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                   ),
                 ],
               ),
-            );
-          },
-        );
-      },
-    );
+            ),
+          );
+        },
+      );
+    },
+  );
   }
 
   void _confirmDeleteFavoriteGroup(FavoriteGroup group) {
