@@ -2511,61 +2511,42 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     if (mounted && loadedResources.isNotEmpty) {
       setState(() {
         _resources = loadedResources;
+        _recomputeFilteredResources();
       });
-      debugPrint('Set state with ${_resources.length} resources');
+      debugPrint('Set state with ${_resources.length} resources from regional assets');
     }
 
     try {
-      final cacheBuster = DateTime.now().millisecondsSinceEpoch;
-      final response = await http.get(
-        Uri.parse('$_resourcesJsonUrl?t=$cacheBuster'),
-      ).timeout(const Duration(seconds: 15));
-      if (response.statusCode == 200) {
-        final decodedBody = const Utf8Decoder(allowMalformed: true).convert(response.bodyBytes);
-        final netResources = await computeParseSocialResources(decodedBody);
+      if (!_simulatedOfflineMode) {
+        final cacheBuster = DateTime.now().millisecondsSinceEpoch;
+        final List<SocialResource> netResources = [];
 
-        // Fetch secondary added resources from GitHub
-        List<SocialResource> netAdded = [];
-        try {
-          final addedResp = await http.get(
-            Uri.parse('$_addedResourcesJsonUrl?t=$cacheBuster'),
-          ).timeout(const Duration(seconds: 10));
-          if (addedResp.statusCode == 200) {
-            final addedBody = const Utf8Decoder(allowMalformed: true).convert(addedResp.bodyBytes);
-            netAdded = await computeParseSocialResources(addedBody);
-          }
-        } catch (_) {}
-
-        if (netAdded.isEmpty) {
+        for (final fileName in kRegionJsonFiles) {
           try {
-            final addedJson = await rootBundle.loadString('assets/added_resources.json');
-            if (addedJson.trim().isNotEmpty) {
-              netAdded = await computeParseSocialResources(addedJson);
+            final fileUrl =
+                'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/main/assets/$fileName?t=$cacheBuster';
+            final resp = await http.get(Uri.parse(fileUrl)).timeout(const Duration(seconds: 6));
+            if (resp.statusCode == 200 && resp.body.isNotEmpty) {
+              final decodedBody = const Utf8Decoder(allowMalformed: true).convert(resp.bodyBytes);
+              final parsed = await computeParseSocialResources(decodedBody);
+              netResources.addAll(parsed);
             }
           } catch (_) {}
         }
 
-        _addedAssetIds.clear();
-        for (final r in netAdded) {
-          _addedAssetIds.add(r.id);
-        }
-
         if (netResources.isNotEmpty) {
-          await prefs.setString('indexocial_cached_resources', decodedBody);
-
           final customOnly = _resources.where((r) => r.isCustom).toList();
-          final netFiltered = netResources.where((r) => !_addedAssetIds.contains(r.id)).toList();
-
           if (mounted) {
             setState(() {
-              _resources = [...customOnly, ...netAdded, ...netFiltered];
+              _resources = [...customOnly, ...netResources];
+              _recomputeFilteredResources();
             });
-            debugPrint('Updated state with total ${_resources.length} resources (${netAdded.length} added + ${netFiltered.length} net)');
+            debugPrint('Synced ${netResources.length} remote resources from GitHub assets');
           }
         }
       }
     } catch (e) {
-      debugPrint('FETCH ERROR: $e');
+      debugPrint('FETCH REMOTE REGIONAL ERROR: $e');
     }
 
     Future.delayed(const Duration(milliseconds: 600), () {
@@ -3096,7 +3077,9 @@ String _stripDiacritics(String str) {
   return result;
 }
 
-  List<SocialResource> get _filteredResources {
+  List<SocialResource> _cachedFilteredResources = [];
+
+  void _recomputeFilteredResources() {
     final q = _searchQuery.toLowerCase().trim();
     final list = _resources.where((item) {
       if (_activeTab == NavTab.saved) {
@@ -3142,7 +3125,14 @@ String _stripDiacritics(String str) {
       return a.sortKey(_isFr).compareTo(b.sortKey(_isFr));
     });
 
-    return list;
+    _cachedFilteredResources = list;
+  }
+
+  List<SocialResource> get _filteredResources {
+    if (_cachedFilteredResources.isEmpty && _resources.isNotEmpty) {
+      _recomputeFilteredResources();
+    }
+    return _cachedFilteredResources;
   }
 
   Future<void> _startVoiceRecording() async {
