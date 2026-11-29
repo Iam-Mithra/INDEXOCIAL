@@ -1,44 +1,40 @@
-# ⚜️ INDEXOCIAL QC — Répertoire d'Aide Sociale & d'Urgence du Québec
+# ⚜️ INDEXOCIAL QC — Répertoire d'Aide Sociale & d'Urgence du Québec (v2.1.0+5)
 
-INDEXOCIAL QC est une application mobile et multiplateforme bilingue (Français / Anglais) d'orientation sociale et d'assistance d'urgence au Québec. Conçue avec une approche **100 % hors-ligne (Offline-First)** et axée sur la confidentialité, l'application permet de trouver instantanément des organismes communautaires, des refuges, des lignes d'urgence, du soutien psychosocial et des fiches juridiques/médicales.
+INDEXOCIAL QC est une application mobile et multiplateforme bilingue (Français / Anglais) d'orientation sociale et d'assistance d'urgence au Québec. Conçue avec une approche **100 % hors-ligne (Offline-First)** et axée sur la confidentialité, l'application permet de trouver instantanément plus de **10 339 ressources communautaires**, refuges, lignes d'urgence, soutien psychosocial et fiches juridiques/médicales réparties sur les 17 régions administratives du Québec.
 
 ---
 
 ## 📱 Aperçu des Fonctionnalités Principales
 
 ### 🏠 1. Répertoire d'Aide & Assistant d'Orientation Intégré
-- **Assistant de Triage Rapide** : Filtrage combiné par besoins spécifiques (logement, nourriture, santé mentale, dépendances, aînés, jeunesse...) et détection automatique de la région administrative du Québec par GPS (`geolocator`).
-- **Recherche Intelligente & Tri Alphabétique** : Recherche instantanée dans les noms, descriptions, adresses et étiquettes. Les résultats sont présentés en ordre alphabétique strict.
-- **Fiche d'Assistance 211** : En cas de recherche sans résultat, une carte d'assistance directe invite l'utilisateur à contacter gratuitement le **211 Québec** (service 24/7).
-- **Glisser-pour-rafraîchir (Pull-to-Refresh)** : Mettre à jour en un geste le répertoire `resources.json` directement depuis GitHub.
+- **10 339 Ressources Communautaires** : Répertoire complet pré-chargé hors-ligne via 17 jeux de données régionaux sous `assets/resources_par_region/`.
+- **Filtre GPS « MON SECTEUR »** : Détection automatique de la région administrative du Québec par coordonnées GPS (`geolocator`), évaluant Laval avant Montréal pour éviter tout chevauchement.
+- **Recherche Intelligente & Tri Alphabétique** : Recherche instantanée sans lag (clés de tri pré-calculées $O(1)$) ordonnée par Lettres (`A-Z`), Chiffres (`0-9`), puis Symboles (`#`).
+- **Glisser-pour-rafraîchir (Pull-to-Refresh)** : Mettre à jour les bases de données distantes en parallèle (`Future.wait`) depuis GitHub sans bloquer l'interface.
 
 ### 🚨 2. Lignes d'Urgence & Mode « Urgence Discrète » (✕ HIDE)
 - **Accès 1-Tap aux Numéros d'Urgence** : Boutons directs pour le **911** (Urgence), **811** (Info-Santé / Info-Social), **988** (Ligne de crise du suicide) et **211** (Soutien communautaire).
 - **Mode Urgence Discrète (✕ HIDE)** : Bouton rouge en en-tête et **détection de secousse du téléphone** (`sensors_plus`) redirigeant immédiatement l'utilisateur vers `Google.ca` pour masquer l'application en cas de besoin de confidentialité ou de sécurité personnelle.
 
 ### ⭐ 3. Favoris, Exportation PDF & Code QR vCard
-- **Gestion des Contacts** : Sauvegarde locale de vos organismes favoris.
+- **Dossiers de Favoris Personnalisés** : Création de dossiers nommés (Logement, Santé, Famille) et classement rapide.
 - **Exportation PDF Multi-Pages** : Génération d'un document PDF formaté A4 (`pdf` & `printing`) prêt à être imprimé ou partagé hors-ligne.
 - **Génération de Code QR vCard** : Génération hors-ligne d'un code QR vCard (`qr_flutter`) scannable avec l'appareil photo d'un téléphone pour enregistrer une ressource directement dans ses contacts système.
 
 ### 🎙️ 4. Carnet de Notes & Dictaphone Privé
-- **Mémos Vocaux Confidentiels** : Enregistreur vocal intégré (`record` & `audioplayers`) stockant les fichiers audio localement sur l'appareil.
+- **Mémos Vocaux Confidentiels** : Enregistreur vocal intégré (`record` & `audioplayers`) stockant les fichiers audio localement sur l'appareil. Supprimer une note supprime définitivement le fichier `.m4a` du disque.
 - **Notes Écrites & Édition** : Prise de notes (rendez-vous, numéros de dossier) avec possibilité de modifier le titre et les détails à tout moment.
 - **Exportation Presse-Papier** : Copie intégrale de toutes les notes en un seul clic.
 
 ### 📚 5. Guides, Fiches Pratiques & Flux RSS/Atom XML en Direct
 - **Guides Juridiques et Logement** : Fiches pratiques synthétiques pour Éducaloi, le Tribunal administratif du logement (TAL), le Protecteur du citoyen, etc.
-- **Flux RSS / Atom XML en Direct avec Cache Hors-Ligne** : Analyseur XML client léger (`xml`) téléchargeant et mettant en cache les chaînes XML brutes dans `SharedPreferences` pour les sources clés (Éducaloi, Québec.ca, Protecteur du citoyen, INSPQ) afin de permettre la lecture d'actualités même sans connexion Internet.
+- **Flux RSS / Atom XML en Direct avec Cache Hors-Ligne** : Analyseur XML client léger (`xml`) téléchargeant en parallèle et mettant en cache les chaînes XML brutes dans `SharedPreferences` pour les sources clés (Éducaloi, Québec.ca, Protecteur du citoyen, INSPQ).
 
 ### 🌤️ 6. Alertes Météorologiques Extrêmes ECCC
-- **Intégration GeoMet d'Environnement Canada** : Détection et affichage en temps réel des avertissements météo graves (froid extrême, vagues de chaleur, tempêtes, verglas) filtrés selon la position GPS de l'utilisateur.
+- **Intégration GeoMet d'Environnement Canada** : Détection et affichage bilingue (FR/EN) en temps réel des avertissements météo graves (froid extrême, vagues de chaleur, tempêtes, verglas) filtrés selon la position GPS de l'utilisateur.
 
-### ⚡ 7. Menu Développeur & Outils de Diagnostic (Dev Mode)
-- **Accès Sécurisé** : Déverrouillage exclusif par **7 clics consécutifs** sur le numéro de version (`INDEXOCIAL QC v1.0.0+2`).
-- **Sélecteur de Branche GitHub** : Basculement entre les branches `main` (prod) et `dev` (test).
-- **Simulation Hors-Ligne HTTP** : Blocage simulé des requêtes réseau pour valider les comportements du cache.
-- **Injecteur de Fausses Alertes Météo** : Tests en direct des composants d'alerte.
-- **Bouton de Masquage & Reset** : Bouton `[DÉSACTIVER & MASQUER LE MODE DEV]` réinitialisant l'état dev et purgeant les données de test.
+### ⚜️ 7. Menu Secret des Thèmes (Easter Egg)
+- **Menu Secret 10-Taps** : Tapez 10 fois sur le logo `INDEXOCIAL // QC` en haut à gauche pour déverrouiller 6 palettes de couleurs exclusives, dont le thème officiel **Québec Fleurdelisé** (`#2B6CB0`).
 
 ---
 
@@ -47,18 +43,18 @@ INDEXOCIAL QC est une application mobile et multiplateforme bilingue (Français 
 | Composant | Technologie / Paquet | Rôle / Description |
 | :--- | :--- | :--- |
 | **Framework** | Flutter 3.x / Dart 3.14+ | Développement UI multiplateforme réactif |
-| **Design System** | Material 3 (`material_ui`) | Palette civique (Jaune Signal `#FFE600`, Vermillon `#FF3B30`, Sombre/Clair) |
-| **Persistance Locale** | `shared_preferences`, `path_provider` | Stockage hors-ligne des favoris, notes, réglages et chaînes XML/JSON brutes |
-| **Réseau & XML** | `http`, `xml` | Synchro GitHub, alertes ECCC et analyse RSS/Atom XML directe sur l'appareil |
+| **Design System** | Material 3 (`material_ui`) | Palette civique (Jaune Signal `#FFE600`, Vermillon `#FF3B30`, Sombre/Clair, 6 Thèmes) |
+| **Persistance Locale** | `shared_preferences` | Stockage hors-ligne des favoris, notes, réglages et cache JSON/XML |
+| **Réseau & XML** | `http`, `xml` | Synchro GitHub parallèle, alertes ECCC et analyse RSS/Atom XML |
 | **Audio & Dictaphone** | `record`, `audioplayers` | Enregistrement et lecture de mémos vocaux confidentiels |
 | **Capteurs & GPS** | `geolocator`, `sensors_plus` | Géolocalisation pour le triage/météo et détection de secousse (Quick Hide) |
 | **Exportation & Partage** | `pdf`, `printing`, `qr_flutter`, `share_plus` | Export PDF A4, codes QR vCard et partage système |
 
 ---
 
-## 📄 Structure du Fichier `resources.json`
+## 📄 Structure des Données Régionales
 
-Les ressources officielles de l'application sont synchronisées depuis le fichier `resources.json`. Voici la structure d'une ressource :
+Les ressources de l'application sont réparties sur 17 fichiers JSON sous `assets/resources_par_region/`. Voici la structure d'une ressource :
 
 ```json
 {
@@ -91,7 +87,7 @@ Les ressources officielles de l'application sont synchronisées depuis le fichie
 1. **Cloner le dépôt** :
    ```bash
    git clone https://github.com/Iam-Mithra/INDEXOCIAL.git
-   cd Alt-INDEXOCIAL
+   cd INDEXOCIAL
    ```
 
 2. **Installer les dépendances** :
@@ -104,14 +100,9 @@ Les ressources officielles de l'application sont synchronisées depuis le fichie
    flutter analyze
    ```
 
-4. **Exécuter les tests unitaires et composants** :
+4. **Générer le bundle de release signé** :
    ```bash
-   flutter test
-   ```
-
-5. **Lancer l'application** :
-   ```bash
-   flutter run
+   flutter build appbundle --release
    ```
 
 ---
