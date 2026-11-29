@@ -4,6 +4,15 @@ All notable changes to the Indexocial QC Flutter/Android application are documen
 
 ---
 
+## [2.2.2+7] - 2026-11-26
+
+### 🚀 Maintenance & Asset Sync Update (2.2.1 → 2.2.2)
+
+#### 📂 Asset List Integration (`added_resources.json`)
+* **`added_resources.json` Integration**: Included `added_resources.json` in `kRegionJsonFiles` to guarantee offline loading and remote GitHub synchronization for secondary added resources without data loss.
+
+---
+
 ## [2.2.1+7] - 2026-11-26
 
 ### 🎨 Minor Release & Theme Engine Polish (2.2.0 → 2.2.1)

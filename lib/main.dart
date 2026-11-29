@@ -569,8 +569,8 @@ class SocialResource {
             ].join(' ').toLowerCase();
 
   String get categoryId => categoryIds.isNotEmpty ? categoryIds.first : 'ALL';
-  String name(bool fr) => fr ? nameFr : (nameEn.trim().isNotEmpty ? nameEn : nameFr);
-  String desc(bool fr) => fr ? descFr : (descEn.trim().isNotEmpty ? descEn : descFr);
+  String name(bool fr) => fr ? nameFr : nameEn;
+  String desc(bool fr) => fr ? descFr : descEn;
 
   String sortKey(bool fr) => fr ? sortKeyFr : sortKeyEn;
 
@@ -6707,7 +6707,7 @@ String _stripDiacritics(String str) {
         const SizedBox(height: 24),
         Center(
           child: Text(
-            'INDEXOCIAL QC v2.2.1',
+            'INDEXOCIAL QC v2.2.2',
             style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w900,
