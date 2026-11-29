@@ -4,7 +4,7 @@ All notable changes to the Indexocial QC Flutter/Android application are documen
 
 ---
 
-## [2.2.1+6] - 2026-11-26
+## [2.2.1+7] - 2026-11-26
 
 ### 🎨 Minor Release & Theme Engine Polish (2.2.0 → 2.2.1)
 

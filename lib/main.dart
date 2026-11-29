@@ -6706,7 +6706,7 @@ String _stripDiacritics(String str) {
         const SizedBox(height: 24),
         Center(
           child: Text(
-            'INDEXOCIAL QC v2.1.0+5',
+            'INDEXOCIAL QC v2.2.1',
             style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w900,

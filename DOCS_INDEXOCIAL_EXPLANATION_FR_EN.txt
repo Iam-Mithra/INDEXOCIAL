@@ -1,5 +1,5 @@
 ================================================================================
-  INDEXOCIAL QC (v2.2.1+6) - MANUEL D'ARCHITECTURE ET DÉCORTIQUE COMPLET DU CODE
+  INDEXOCIAL QC (v2.2.1+7) - MANUEL D'ARCHITECTURE ET DÉCORTIQUE COMPLET DU CODE
   COMPLETE CODE DISSECTION, ARCHITECTURE & SCRIPT DOCUMENTATION
 ================================================================================
 
@@ -15,7 +15,7 @@
 ================================================================================
 Nom de l'application : INDEXOCIAL QC
 Package Android       : com.iammithra.indexocial
-Version               : 2.2.1+6 (versionName: 2.2.1, versionCode: 6)
+Version               : 2.2.1+7 (versionName: 2.2.1, versionCode: 7)
 Plateforme            : Flutter (Dart 3) / Android SDK 36
 
 Objectif :
@@ -377,7 +377,7 @@ INDEXOCIAL/
 ================================================================================
 Application Name : INDEXOCIAL QC
 Android Package  : com.iammithra.indexocial
-Version          : 2.2.1+6 (versionName: 2.2.1, versionCode: 6)
+Version          : 2.2.1+7 (versionName: 2.2.1, versionCode: 7)
 Platform         : Flutter (Dart 3) / Android SDK 36
 
 Goal:
