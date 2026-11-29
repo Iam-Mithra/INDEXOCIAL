@@ -548,8 +548,8 @@ class SocialResource {
             ].join(' ').toLowerCase();
 
   String get categoryId => categoryIds.isNotEmpty ? categoryIds.first : 'ALL';
-  String name(bool fr) => fr ? nameFr : nameEn;
-  String desc(bool fr) => fr ? descFr : descEn;
+  String name(bool fr) => fr ? nameFr : (nameEn.trim().isNotEmpty ? nameEn : nameFr);
+  String desc(bool fr) => fr ? descFr : (descEn.trim().isNotEmpty ? descEn : descFr);
 
   String sortKey(bool fr) => fr ? sortKeyFr : sortKeyEn;
 
@@ -2387,23 +2387,23 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   void _quickHideEmergency() => _launchUri(_hideRedirectUrl);
 
   static const List<String> kRegionJsonFiles = [
-    'region_provincial.json',
-    'region_01.json',
-    'region_02.json',
-    'region_03.json',
-    'region_04.json',
-    'region_05.json',
-    'region_06.json',
-    'region_07.json',
-    'region_08.json',
-    'region_09.json',
-    'region_10.json',
-    'region_11.json',
-    'region_12.json',
-    'region_13.json',
-    'region_14.json',
-    'region_15.json',
-    'region_16.json',
+    '01_bas_saint_laurent.json',
+    '02_saguenaylac_saint_jean.json',
+    '03_capitale_nationale.json',
+    '04_mauricie_et_centre_du_quebec.json',
+    '05_estrie.json',
+    '06_montreal.json',
+    '07_outaouais.json',
+    '08_abitibi_temiscamingue.json',
+    '09_cote_nord.json',
+    '10_nord_du_quebec.json',
+    '11_gaspesieiles_de_la_madeleine.json',
+    '12_chaudiere_appalaches.json',
+    '13_laval.json',
+    '14_lanaudiere.json',
+    '15_laurentides.json',
+    '16_monteregie_incl_suroit.json',
+    'provincial_tout_le_quebec.json',
   ];
 
   Future<List<SocialResource>> _loadAllRegionAssets() async {
@@ -2412,10 +2412,10 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
       try {
         var jsonStr = '';
         try {
-          jsonStr = await rootBundle.loadString('assets/resources_par_region/$fileName');
+          jsonStr = await rootBundle.loadString('assets/$fileName');
         } catch (_) {
           try {
-            jsonStr = await rootBundle.loadString('assets/$fileName');
+            jsonStr = await rootBundle.loadString('assets/resources_par_region/$fileName');
           } catch (_) {}
         }
         if (jsonStr.isNotEmpty) {
