@@ -5,7 +5,7 @@ import 'dart:isolate';
 import 'dart:math';
 
 import 'package:audioplayers/audioplayers.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
@@ -871,8 +871,6 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
       'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/main/assets/resources.json';
   static const String _addedResourcesJsonUrl =
       'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/main/assets/added_resources.json';
-  static const String _remoteRegionalBaseUrl =
-      'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/main/assets/resources_par_region';
   static const String _privacyPolicyRawUrl =
       'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/main/Privacy_policy.md';
   static const String _privacyPolicyWebUrl =
@@ -893,7 +891,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   bool _hasAcceptedDisclaimer = false;
   bool _disclaimerChecked = false;
   bool _hasSeenTour = false;
-  bool _simulatedOfflineMode = false;
+  final bool _simulatedOfflineMode = false;
   bool _showFilterOptions = false;
   String _cachedPrivacyPolicyText = '';
 
@@ -1110,9 +1108,9 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
       final List<dynamic> features = (geoJson['features'] as List<dynamic>?) ?? [];
 
       final parsedAlerts = features
-          .where((feature) => feature is Map)
+          .whereType<Map>()
           .map((feature) {
-        final rawProps = (feature as Map)['properties'];
+        final rawProps = feature['properties'];
         final props = rawProps is Map ? rawProps : {};
         return EcccWeatherAlert.fromProperties(props);
       })
@@ -2568,7 +2566,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     });
   }
 
-  String _selectedJsonBranch = 'main';
+  final String _selectedJsonBranch = 'main';
   static const String _fontRoboto = 'Roboto';
   static const String _fontCondensed = 'sans-serif-condensed';
 
@@ -3972,24 +3970,6 @@ String _stripDiacritics(String str) {
     );
   }
 
-  void _copyNumber(String phone) {
-    Clipboard.setData(ClipboardData(text: phone));
-    ScaffoldMessenger.of(context)
-      ..clearSnackBars()
-      ..showSnackBar(
-        SnackBar(
-          backgroundColor: CivicPalette.signalYellow,
-          behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          duration: const Duration(seconds: 2),
-          content: Text(
-            _isFr ? 'NUMÉRO COPIÉ : $phone' : 'NUMBER COPIED: $phone',
-            style: const TextStyle(fontWeight: FontWeight.w900, color: CivicPalette.darkBg),
-          ),
-        ),
-      );
-  }
-
   void _toggleSave(String id) {
     setState(() {
       if (_savedIds.contains(id)) {
@@ -4449,7 +4429,7 @@ String _stripDiacritics(String str) {
                   const SizedBox(height: 14),
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
-                    activeColor: CivicPalette.signalYellow,
+                    activeThumbColor: CivicPalette.signalYellow,
                     activeTrackColor: CivicPalette.yellowSubtle,
                     title: Text(
                       _isFr ? 'Contraste renforcé' : 'High Contrast',
@@ -4466,7 +4446,7 @@ String _stripDiacritics(String str) {
                   ),
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
-                    activeColor: CivicPalette.signalYellow,
+                    activeThumbColor: CivicPalette.signalYellow,
                     activeTrackColor: CivicPalette.yellowSubtle,
                     title: Text(
                       _isFr ? 'Confirmation avant les appels (911 / 988 / 811)' : 'Confirm before calls (911 / 988 / 811)',
@@ -6495,7 +6475,7 @@ String _stripDiacritics(String str) {
           children: [
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
-              activeColor: CivicPalette.signalYellow,
+              activeThumbColor: CivicPalette.signalYellow,
               activeTrackColor: CivicPalette.yellowSubtle,
               title: Text(_isFr ? 'Détection de secousse active' : 'Shake detection active',
                   style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: _textPrimary, fontFamily: 'Roboto')),
