@@ -6516,6 +6516,13 @@ String _stripDiacritics(String str) {
       }
 
       try {
+        final assetData = await rootBundle.load('assets/Guides/${guide.fileName}');
+        final bytes = assetData.buffer.asUint8List();
+        await Printing.sharePdf(bytes: bytes, filename: guide.fileName);
+        return;
+      } catch (_) {}
+
+      try {
         final assetData = await rootBundle.load('assets/guides/${guide.fileName}');
         final bytes = assetData.buffer.asUint8List();
         await Printing.sharePdf(bytes: bytes, filename: guide.fileName);
@@ -6526,10 +6533,16 @@ String _stripDiacritics(String str) {
       setState(() => _downloadingGuideIds.add(guide.id));
 
       final branch = _selectedJsonBranch;
-      final fileUrl =
+      final fileUrlUpper =
+          'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/$branch/assets/Guides/${guide.fileName}';
+      final fileUrlLower =
           'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/$branch/assets/guides/${guide.fileName}';
 
-      final resp = await http.get(Uri.parse(fileUrl)).timeout(const Duration(seconds: 25));
+      http.Response resp = await http.get(Uri.parse(fileUrlUpper)).timeout(const Duration(seconds: 20));
+      if (resp.statusCode != 200 || resp.bodyBytes.isEmpty) {
+        resp = await http.get(Uri.parse(fileUrlLower)).timeout(const Duration(seconds: 20));
+      }
+
       if (resp.statusCode == 200 && resp.bodyBytes.isNotEmpty) {
         final bytes = resp.bodyBytes;
         try {
