@@ -1005,10 +1005,12 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   Set<String> _newCatIds = {'HEALTH'};
   bool _submitOnlineToTeam = false;
 
-  // Notes & Search Controllers
+  // Notes & Search Controllers & Scroll Controller
   final _noteTitleController = TextEditingController();
   final _noteBodyController = TextEditingController();
   final _searchController = TextEditingController();
+  final ScrollController _mainScrollController = ScrollController();
+  bool _showScrollToTop = false;
 
   // --- ÉTAT RSS FEEDS ---
   bool _isLoadingRss = false;
@@ -1043,6 +1045,12 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   void initState() {
     super.initState();
     _resources = List<SocialResource>.from(kFallbackResources);
+    _mainScrollController.addListener(() {
+      final show = _mainScrollController.offset >= 300;
+      if (show != _showScrollToTop && mounted) {
+        setState(() => _showScrollToTop = show);
+      }
+    });
     _loadAccessibilityPrefs();
     _loadCachedAndRemoteData();
     _fetchEcccWeatherAlerts();
@@ -3104,6 +3112,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     _recordTimer?.cancel();
     _searchDebounce?.cancel();
     _logoTapTimer?.cancel();
+    _mainScrollController.dispose();
     _audioRecorder.dispose();
     _audioPlayer.dispose();
     _searchController.dispose();
@@ -4551,6 +4560,23 @@ String _stripDiacritics(String str) {
 
     return Scaffold(
       backgroundColor: _bg,
+      floatingActionButton: _showScrollToTop
+          ? FloatingActionButton.small(
+              elevation: 4,
+              backgroundColor: _accentText,
+              foregroundColor: _onAccent,
+              shape: const CircleBorder(),
+              onPressed: () {
+                _mainScrollController.animateTo(
+                  0,
+                  duration: const Duration(milliseconds: 400),
+                  curve: Curves.easeOutCubic,
+                );
+              },
+              tooltip: _isFr ? 'Retourner en haut' : 'Scroll to top',
+              child: const Icon(Icons.arrow_upward_rounded, size: 20),
+            )
+          : null,
       body: SafeArea(
         child: Column(
           children: [
@@ -4563,6 +4589,7 @@ String _stripDiacritics(String str) {
                   await _loadCachedAndRemoteData();
                 },
                 child: CustomScrollView(
+                  controller: _mainScrollController,
                   physics: const AlwaysScrollableScrollPhysics(),
                   slivers: [
                     SliverPadding(
