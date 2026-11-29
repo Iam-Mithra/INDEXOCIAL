@@ -1,18 +1,18 @@
 <fr-CA>
-Nouveautés v2.1.0 :
-- Filtre GPS « MON SECTEUR » pour trouver l'aide locale.
+Nouveautés v2.2.0 :
+- Mettre à jour 9 222 ressources régionales corrigées et standardisées.
+- Filtre GPS « MON SECTEUR » évaluant Laval avant Montréal.
+- Support bilingue intégral des alertes météo ECCC.
 - Dossiers de favoris avec exportation PDF et texte.
-- Tri alphabétique unifié (Lettres, Chiffres, Symboles).
-- Cartes d'alertes météo compactes avec rafraîchissement.
-- Menu secret de thèmes (dont le drapeau du Québec).
-- 9 004 ressources hors-ligne fluides à 60 FPS.
+- Chargement parallèle ultra-rapide des données et flux RSS.
+- Compatibilité edge-to-edge fluide sur Android 15+.
 </fr-CA>
 <en-CA>
-What's new in v2.1.0:
-- "MY SECTOR" GPS filter for instant local aid.
+What's new in v2.2.0:
+- Updated 9,222 corrected and standardized regional resources.
+- "MY SECTOR" GPS filter evaluating Laval before Montreal.
+- Complete bilingual support for live ECCC weather alerts.
 - Custom favorite folders with PDF & text export.
-- Unified alphabetical sorting (Letters, Numbers, Symbols).
-- Compact weather alert cards with live refresh.
-- Secret color palettes menu (including Quebec Flag theme).
-- 9,004 offline resources with smooth 60 FPS performance.
+- Ultra-fast parallel data loading & RSS feeds sync.
+- Smooth edge-to-edge compatibility on Android 15+.
 </en-CA>

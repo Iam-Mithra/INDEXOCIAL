@@ -4,6 +4,29 @@ All notable changes to the Indexocial QC Flutter/Android application are documen
 
 ---
 
+## [2.2.0+6] - 2026-11-26
+
+### 🚀 Major Update Highlights (2.1.0 → 2.2.0)
+
+#### 📊 Corrected & Standardized Datasets (9,222 Resources)
+* **17 Corrected Regional JSON Datasets**: Replaced and standardized all regional datasets (`01_bas_saint_laurent.json` through `provincial_tout_le_quebec.json`) containing 9,222 verified community and emergency resources.
+* **Typographic Standardization**: Replaced all en-dashes (`–`) and em-dashes (`—`) with standard hyphens (`-`).
+
+#### ⚡ Performance & Parallel Remote Sync
+* **Parallel Asset Loading**: Bundled regional assets are loaded concurrently via `Future.wait` and parsed inside a single background Dart Isolate in under 150 ms.
+* **Lightweight Pull-To-Refresh**: Remote sync fetches all 17 remote regional JSON files in parallel with per-request error handling and merges them inside a single Isolate call before caching in `SharedPreferences`.
+* **Zero-Lag O(1) Sort Keys**: Pre-computed `sortKeyFr` and `sortKeyEn` string keys allow 0ms sorting during scrolling without main-thread Regex evaluations.
+
+#### 📍 GPS Sector & Bilingual Weather Alerts
+* **Laval GPS Bounding Box Fix**: Evaluates `13 - LAVAL` coordinates before `06 - MONTRÉAL` so Laval users are accurately geolocated.
+* **Full Bilingual ECCC Weather Alerts**: Environment Canada weather alert banners, risk badges, and alert texts render dynamically in English or French.
+
+#### 📱 Android 15+ Edge-To-Edge Compatibility
+* **SystemUI SystemChrome Polish**: Enabled `SystemUiMode.edgeToEdge` with transparent system navigation and status bars.
+* **SafeArea Modal Bottom Sheets**: Applied `useSafeArea: true` and bottom `SafeArea` padding across all modal bottom sheets to prevent navigation bar overlap.
+
+---
+
 ## [2.1.0+5] - 2026-11-26
 
 ### 🚀 Major Update Highlights (2.0.1 → 2.1.0)

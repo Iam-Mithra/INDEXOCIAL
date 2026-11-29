@@ -1,5 +1,5 @@
 ================================================================================
-  INDEXOCIAL QC (v2.1.0+5) - MANUEL D'ARCHITECTURE ET DÉCORTIQUE COMPLET DU CODE
+  INDEXOCIAL QC (v2.2.0+6) - MANUEL D'ARCHITECTURE ET DÉCORTIQUE COMPLET DU CODE
   COMPLETE CODE DISSECTION, ARCHITECTURE & SCRIPT DOCUMENTATION
 ================================================================================
 
@@ -15,12 +15,12 @@
 ================================================================================
 Nom de l'application : INDEXOCIAL QC
 Package Android       : com.iammithra.indexocial
-Version               : 2.1.0+5 (versionName: 2.1.0, versionCode: 5)
+Version               : 2.2.0+6 (versionName: 2.2.0, versionCode: 6)
 Plateforme            : Flutter (Dart 3) / Android SDK 36
 
 Objectif :
 Répertoire civique, d'aide sociale et de ressources d'urgence hors-ligne pour
-le Québec contenant 9 004 organismes et services communautaires vérifiés,
+le Québec contenant 9 222 organismes et services communautaires vérifiés,
 structurés à travers les 17 régions administratives du Québec.
 
 Principes Fondamentaux d'Architecture :
@@ -377,12 +377,12 @@ INDEXOCIAL/
 ================================================================================
 Application Name : INDEXOCIAL QC
 Android Package  : com.iammithra.indexocial
-Version          : 2.1.0+5 (versionName: 2.1.0, versionCode: 5)
+Version          : 2.2.0+6 (versionName: 2.2.0, versionCode: 6)
 Platform         : Flutter (Dart 3) / Android SDK 36
 
 Goal:
 An offline-first civic, social aid, and emergency resource directory for Quebec
-containing 9,004 verified community resources across 17 administrative regions.
+containing 9,222 verified community resources across 17 administrative regions.
 
 Core Architectural Principles:
 - Offline-First: All 9,004 resources are stored locally on the device using
