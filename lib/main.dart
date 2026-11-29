@@ -2442,6 +2442,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     '15_laurentides.json',
     '16_monteregie_incl_suroit.json',
     'provincial_tout_le_quebec.json',
+    'added_resources.json',
   ];
 
   Future<List<SocialResource>> _loadAllRegionAssets() async {
