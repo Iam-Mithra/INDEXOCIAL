@@ -2410,7 +2410,14 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     final List<SocialResource> allLoaded = [];
     for (final fileName in kRegionJsonFiles) {
       try {
-        final jsonStr = await rootBundle.loadString('assets/resources_par_region/$fileName');
+        var jsonStr = '';
+        try {
+          jsonStr = await rootBundle.loadString('assets/resources_par_region/$fileName');
+        } catch (_) {
+          try {
+            jsonStr = await rootBundle.loadString('assets/$fileName');
+          } catch (_) {}
+        }
         if (jsonStr.isNotEmpty) {
           final parsed = await computeParseSocialResources(jsonStr);
           allLoaded.addAll(parsed);
