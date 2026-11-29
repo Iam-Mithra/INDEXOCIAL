@@ -4984,7 +4984,10 @@ String _stripDiacritics(String str) {
                 _searchDebounce?.cancel();
                 _searchDebounce = Timer(const Duration(milliseconds: 250), () {
                   if (mounted) {
-                    setState(() => _searchQuery = v);
+                    setState(() {
+                      _searchQuery = v;
+                      _recomputeFilteredResources();
+                    });
                   }
                 });
               },
@@ -5005,7 +5008,10 @@ String _stripDiacritics(String str) {
               icon: Icon(Icons.close_rounded, size: 18, color: _textMuted),
               onPressed: () {
                 _searchController.clear();
-                setState(() => _searchQuery = '');
+                setState(() {
+                  _searchQuery = '';
+                  _recomputeFilteredResources();
+                });
               },
             )
           else
@@ -5036,7 +5042,12 @@ String _stripDiacritics(String str) {
             margin: EdgeInsets.only(right: idx < kCategories.length - 1 ? 8 : 0),
             child: InkWell(
               borderRadius: BorderRadius.circular(20),
-              onTap: () => setState(() => _selectedCategory = cat.id),
+              onTap: () {
+                setState(() {
+                  _selectedCategory = cat.id;
+                  _recomputeFilteredResources();
+                });
+              },
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 200),
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
