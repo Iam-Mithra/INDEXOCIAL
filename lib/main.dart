@@ -2133,7 +2133,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
             children: [
               Row(
                 children: [
-                  Icon(Icons.folder_special_rounded, color: CivicPalette.signalYellow, size: 20),
+                  Icon(Icons.folder_special_rounded, color: _accentText, size: 20),
                   const SizedBox(width: 8),
                   Text(
                     _isFr ? 'DOSSIERS FAVORIS' : 'FAVORITE FOLDERS',
@@ -2150,8 +2150,8 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                 children: [
                   ElevatedButton.icon(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: CivicPalette.signalYellow,
-                      foregroundColor: CivicPalette.darkBg,
+                      backgroundColor: _accentText,
+                      foregroundColor: _onAccent,
                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                       minimumSize: const Size(0, 32),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
@@ -2199,14 +2199,17 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                 FilterChip(
                   selected: _selectedFavoriteGroupId == 'ALL',
                   backgroundColor: _bg,
-                  selectedColor: CivicPalette.signalYellow,
+                  selectedColor: _accentText,
                   labelStyle: TextStyle(
                     fontWeight: FontWeight.w900,
                     fontSize: 11.5,
-                    color: _selectedFavoriteGroupId == 'ALL' ? CivicPalette.darkBg : _textPrimary,
+                    color: _selectedFavoriteGroupId == 'ALL' ? _onAccent : _textPrimary,
                   ),
                   label: Text(_isFr ? 'TOUS (${_savedIds.length})' : 'ALL (${_savedIds.length})'),
-                  onSelected: (_) => setState(() => _selectedFavoriteGroupId = 'ALL'),
+                  onSelected: (_) => setState(() {
+                    _selectedFavoriteGroupId = 'ALL';
+                    _recomputeFilteredResources();
+                  }),
                 ),
                 ..._favoriteGroups.map((grp) {
                   final isSelected = _selectedFavoriteGroupId == grp.id;
@@ -2217,17 +2220,20 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                     child: FilterChip(
                       selected: isSelected,
                       backgroundColor: _bg,
-                      selectedColor: CivicPalette.signalYellow,
+                      selectedColor: _accentText,
                       avatar: isSelected
                           ? null
                           : Icon(Icons.folder_rounded, size: 16, color: _accentText),
                       labelStyle: TextStyle(
                         fontWeight: FontWeight.w900,
                         fontSize: 11.5,
-                        color: isSelected ? CivicPalette.darkBg : _textPrimary,
+                        color: isSelected ? _onAccent : _textPrimary,
                       ),
                       label: Text('${grp.name.toUpperCase()} ($count)'),
-                      onSelected: (_) => setState(() => _selectedFavoriteGroupId = grp.id),
+                      onSelected: (_) => setState(() {
+                        _selectedFavoriteGroupId = grp.id;
+                        _recomputeFilteredResources();
+                      }),
                     ),
                   );
                 }),
