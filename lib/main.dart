@@ -500,6 +500,27 @@ String _computeSortKey(String name) {
   return '2_$clean';
 }
 
+String _mapToStandardCategoryId(String raw) {
+  final upper = raw.trim().toUpperCase();
+  if (upper.isEmpty) return 'OTHER';
+
+  if (upper == 'CRISIS' || upper.contains('CRISE') || upper.contains('SUICIDE')) return 'CRISIS';
+  if (upper == 'HEALTH' || upper.contains('SANTE') || upper.contains('SANTÉ') || upper.contains('PSYCHO') || upper.contains('ECOUTE') || upper.contains('ÉCOUTE')) return 'HEALTH';
+  if (upper == 'FOOD' || upper.contains('ALIMENTAIRE') || upper.contains('NOURRITURE') || upper.contains('REPAS') || upper.contains('POPOTE')) return 'FOOD';
+  if (upper == 'HOUSING' || upper.contains('LOGEMENT') || upper.contains('REFUGE') || upper.contains('ABRI') || upper.contains('SHELTER')) return 'HOUSING';
+  if (upper == 'STUDENT' || upper.contains('ETUDIANT') || upper.contains('ÉTUDIANT') || upper.contains('EDUCATION') || upper.contains('ÉDUCATION') || upper.contains('ECOLE') || upper.contains('ÉCOLE')) return 'STUDENT';
+  if (upper == 'VIOLENCE' || upper.contains('VIOLENCE') || upper.contains('SECURITE') || upper.contains('SÉCURITÉ') || upper.contains('CONJUGALE')) return 'VIOLENCE';
+  if (upper == 'EMPLOYMENT' || upper.contains('EMPLOI') || upper.contains('TRAVAIL') || upper.contains('REINSERTION') || upper.contains('RÉINSERTION') || upper.contains('JOB')) return 'EMPLOYMENT';
+  if (upper == 'INDIGENOUS' || upper.contains('AUTOCHTONE') || upper.contains('PREMIERE') || upper.contains('PREMIÈRE') || upper.contains('NATION') || upper.contains('INDIGENOUS')) return 'INDIGENOUS';
+  if (upper == 'YOUTH' || upper.contains('JEUNESSE') || upper.contains('FAMILLE') || upper.contains('ENFANT') || upper.contains('PARENT')) return 'YOUTH';
+  if (upper == 'ADDICTION' || upper.contains('DEPENDANCE') || upper.contains('DÉPENDANCE') || upper.contains('DROGUE') || upper.contains('ALCOOL') || upper.contains('SIS')) return 'ADDICTION';
+  if (upper == 'LGBTQ' || upper.contains('LGBT') || upper.contains('GAY') || upper.contains('TRANS') || upper.contains('IDENTITE') || upper.contains('IDENTITÉ')) return 'LGBTQ';
+  if (upper == 'SENIORS' || upper.contains('AINE') || upper.contains('AÎNÉ') || upper.contains('RETRAITE') || upper.contains('RETRAITÉ') || upper.contains('SENIOR') || upper.contains('AIDANCE')) return 'SENIORS';
+  if (upper == 'LEGAL' || upper.contains('DROIT') || upper.contains('JUSTICE') || upper.contains('AVOCAT') || upper.contains('JURIDIQUE')) return 'LEGAL';
+
+  return 'OTHER';
+}
+
 class SocialResource {
   final String id;
   final String nameFr;
@@ -606,12 +627,12 @@ class SocialResource {
 
     List<String> categoryIds = [];
     if (json['categoryIds'] is List) {
-      categoryIds = (json['categoryIds'] as List).map((e) => e.toString()).toList();
+      categoryIds = (json['categoryIds'] as List).map((e) => _mapToStandardCategoryId(e.toString())).toList();
     } else if (json['categoryId'] != null) {
-      categoryIds = [json['categoryId'].toString()];
+      categoryIds = [_mapToStandardCategoryId(json['categoryId'].toString())];
     }
     if (categoryIds.isEmpty) {
-      categoryIds = ['ALL'];
+      categoryIds = ['OTHER'];
     }
 
     final searchIndex = [
