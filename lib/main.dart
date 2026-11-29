@@ -927,6 +927,8 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   double _textScaleFactor = 1.0;
   bool _highContrast = false;
   bool _confirmEmergencyCalls = true;
+  bool _lowDataMode = false;
+  bool _lowBatteryMode = false;
   String _selectedPaletteId = 'ORIGINAL';
   int _logoTapCount = 0;
   Timer? _logoTapTimer;
@@ -1060,8 +1062,9 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   // ==========================================================================
   // ECCC GEOMET-OGC WEATHER ALERTS (GEOLOCATOR + BBOX +/- 0.05)
   // ==========================================================================
-  Future<void> _fetchEcccWeatherAlerts() async {
+  Future<void> _fetchEcccWeatherAlerts({bool force = false}) async {
     if (!mounted) return;
+    if (_lowDataMode && !force && _weatherAlerts.isNotEmpty) return;
     setState(() {
       _isLoadingWeather = true;
       _weatherError = null;
@@ -1582,6 +1585,8 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
       _textScaleFactor = prefs.getDouble('indexocial_text_scale') ?? 1.0;
       _highContrast = prefs.getBool('indexocial_high_contrast') ?? false;
       _confirmEmergencyCalls = prefs.getBool('indexocial_confirm_calls') ?? true;
+      _lowDataMode = prefs.getBool('indexocial_low_data_mode') ?? false;
+      _lowBatteryMode = prefs.getBool('indexocial_low_battery_mode') ?? false;
     });
   }
 
@@ -1590,10 +1595,69 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     await prefs.setDouble('indexocial_text_scale', _textScaleFactor);
     await prefs.setBool('indexocial_high_contrast', _highContrast);
     await prefs.setBool('indexocial_confirm_calls', _confirmEmergencyCalls);
+    await prefs.setBool('indexocial_low_data_mode', _lowDataMode);
+    await prefs.setBool('indexocial_low_battery_mode', _lowBatteryMode);
+  }
+
+  void _toggleLowBatteryMode(bool val) {
+    if (val && _enableShakeHide) {
+      _showShakeDeactivatedDialog();
+    }
+    setState(() {
+      _lowBatteryMode = val;
+    });
+    _saveAccessibilityPrefs();
+    _startShakeDetector();
+  }
+
+  void _showShakeDeactivatedDialog() {
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: _cardBg,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(22),
+          side: BorderSide(color: _cardBorder, width: _cardBorderWidth),
+        ),
+        title: Row(
+          children: [
+            const Icon(Icons.battery_saver_rounded, color: CivicPalette.vermilion, size: 24),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                _isFr ? 'DÉTECTION DE SECOUSSE DÉSACTIVÉE' : 'SHAKE DETECTION DEACTIVATED',
+                style: TextStyle(fontSize: 15, fontWeight: FontWeight.w900, color: _textPrimary, fontFamily: 'sans-serif-condensed'),
+              ),
+            ),
+          ],
+        ),
+        content: Text(
+          _isFr
+              ? 'La détection de secousse (Mode Urgence Discrète) a été désactivée automatiquement afin d’économiser l’accéléromètre et préserver l’autonomie de votre batterie.'
+              : 'Shake-to-Hide detection (Discreet Emergency Mode) has been automatically deactivated to reduce accelerometer usage and preserve battery life.',
+          style: TextStyle(fontSize: 13, color: _textPrimary, fontFamily: 'Roboto', height: 1.4),
+        ),
+        actions: [
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: _accentText,
+              foregroundColor: _onAccent,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+            ),
+            onPressed: () => Navigator.pop(ctx),
+            child: Text(
+              _isFr ? 'COMPRIS' : 'GOT IT',
+              style: const TextStyle(fontWeight: FontWeight.w900, fontFamily: 'sans-serif-condensed'),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   void _startShakeDetector() {
     _shakeSubscription?.cancel();
+    if (_lowBatteryMode) return;
     _shakeSubscription = userAccelerometerEventStream().listen((event) {
       if (!_enableShakeHide) return;
 
@@ -2564,7 +2628,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     }
 
     try {
-      if (!_simulatedOfflineMode) {
+      if (!_simulatedOfflineMode && !_lowDataMode) {
         final cacheBuster = DateTime.now().millisecondsSinceEpoch;
         final List<SocialResource> netResources = [];
 
@@ -2724,8 +2788,8 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   }
 
   Future<void> _fetchAndCacheRssFeeds({bool showFeedback = false}) async {
-    if (_simulatedOfflineMode) {
-      debugPrint('RSS FETCH SKIPPED: Simulated Offline Mode');
+    if (_simulatedOfflineMode || (_lowDataMode && !showFeedback && _rssArticles.isNotEmpty)) {
+      debugPrint('RSS FETCH SKIPPED: Simulated Offline or Low Data Mode');
       if (showFeedback && mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -4522,6 +4586,42 @@ String _stripDiacritics(String str) {
                     value: _confirmEmergencyCalls,
                     onChanged: (val) => updateSetting(() => _confirmEmergencyCalls = val),
                   ),
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    activeThumbColor: _accentText,
+                    activeTrackColor: _accentText.withValues(alpha: 0.3),
+                    title: Text(
+                      _isFr ? 'Mode Économie de données' : 'Low Data Mode',
+                      style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800, color: _textPrimary, fontFamily: 'Roboto'),
+                    ),
+                    subtitle: Text(
+                      _isFr
+                          ? 'Désactive la synchronisation automatique en arrière-plan et réduit les requêtes réseau.'
+                          : 'Disables automatic background network sync and reduces cellular data usage.',
+                      style: TextStyle(fontSize: 11.5, color: _textMuted, fontFamily: 'Roboto'),
+                    ),
+                    value: _lowDataMode,
+                    onChanged: (val) => updateSetting(() => _lowDataMode = val),
+                  ),
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    activeThumbColor: _accentText,
+                    activeTrackColor: _accentText.withValues(alpha: 0.3),
+                    title: Text(
+                      _isFr ? 'Mode Économie de batterie' : 'Low Battery Mode',
+                      style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800, color: _textPrimary, fontFamily: 'Roboto'),
+                    ),
+                    subtitle: Text(
+                      _isFr
+                          ? 'Désactive la détection de secousse (capteur) et réduit les animations pour économiser l’énergie.'
+                          : 'Disables shake detection sensor and reduces animations to save battery power.',
+                      style: TextStyle(fontSize: 11.5, color: _textMuted, fontFamily: 'Roboto'),
+                    ),
+                    value: _lowBatteryMode,
+                    onChanged: (val) {
+                      updateSetting(() => _toggleLowBatteryMode(val));
+                    },
+                  ),
                   const SizedBox(height: 14),
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
@@ -4710,6 +4810,50 @@ String _stripDiacritics(String str) {
                   ),
                 ),
               ),
+              if (_lowDataMode) ...[
+                const SizedBox(width: 4),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 5),
+                  decoration: BoxDecoration(
+                    color: _accentText.withValues(alpha: 0.15),
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: _accentText.withValues(alpha: 0.5)),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.bolt_rounded, size: 12, color: _accentText),
+                      const SizedBox(width: 2),
+                      Text(
+                        _isFr ? 'ÉCO DATA' : 'LOW DATA',
+                        style: TextStyle(fontSize: 9.5, fontWeight: FontWeight.w900, color: _accentText, fontFamily: 'sans-serif-condensed'),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+              if (_lowBatteryMode) ...[
+                const SizedBox(width: 4),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 5),
+                  decoration: BoxDecoration(
+                    color: CivicPalette.vermilion.withValues(alpha: 0.15),
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: CivicPalette.vermilion.withValues(alpha: 0.5)),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Icons.battery_saver_rounded, size: 12, color: CivicPalette.vermilion),
+                      const SizedBox(width: 2),
+                      Text(
+                        _isFr ? 'ÉCO BATT' : 'LOW BATT',
+                        style: const TextStyle(fontSize: 9.5, fontWeight: FontWeight.w900, color: CivicPalette.vermilion, fontFamily: 'sans-serif-condensed'),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
               const SizedBox(width: 4),
               InkWell(
                 borderRadius: BorderRadius.circular(20),
