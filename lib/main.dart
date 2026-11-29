@@ -995,7 +995,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   String get _rssJsonUrl {
     final branch = _selectedJsonBranch;
     final ts = DateTime.now().millisecondsSinceEpoch;
-    return 'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/$branch/Rssfeed.json?t=$ts';
+    return 'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/$branch/assets/Rssfeed.json?t=$ts';
   }
 
   List<String> get _availableRssSourceNames {
@@ -2655,6 +2655,22 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
       } catch (e) {
         debugPrint('CACHE TEMP RSSFEED.JSON ERROR: $e');
       }
+    }
+
+    try {
+      final assetJson = await rootBundle.loadString('assets/Rssfeed.json');
+      if (assetJson.isNotEmpty) {
+        final List decoded = jsonDecode(assetJson);
+        final sources = decoded.map((e) => RssSource.fromJson(e)).where((s) => s.urlFr.isNotEmpty || s.urlEn.isNotEmpty).toList();
+        if (sources.isNotEmpty) {
+          if (mounted) {
+            setState(() => _rssSources = sources);
+          }
+          return sources;
+        }
+      }
+    } catch (e) {
+      debugPrint('LOCAL RSSFEED.JSON LOAD NOTICE: $e');
     }
 
     return _rssSources;
