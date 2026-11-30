@@ -38,7 +38,7 @@
   {
     "id": "G-04",
     "fileNameFr": "Constellation-Conditions-de-travail.pdf",
-    "fileNameEn": "labour-standards-quebec.pdf",
+    "fileNameEn": null,
     "titleFr": "Guide des Conditions de Travail & Droits des Travailleurs",
     "titleEn": "Guide to Working Conditions & Workers’ Rights",
     "categoryFr": "Emploi & Travail",
@@ -134,7 +134,7 @@
   {
     "id": "G-12",
     "fileNameFr": "normes-travail-quebec_0.pdf",
-    "fileNameEn": null,
+    "fileNameEn": "labour-standards-quebec.pdf",
     "titleFr": "Normes du Travail au Québec (Guide Général CNESST)",
     "titleEn": "Labour Standards in Quebec (Complete CNESST Guide)",
     "categoryFr": "Emploi & Travail",
