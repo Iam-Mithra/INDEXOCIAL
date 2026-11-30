@@ -1647,12 +1647,12 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
         ),
         child: Row(
           children: [
-            const SizedBox(
+            SizedBox(
               width: 18,
               height: 18,
               child: CircularProgressIndicator(
                 strokeWidth: 2.2,
-                color: CivicPalette.signalYellow,
+                color: _accentText,
               ),
             ),
             const SizedBox(width: 12),
@@ -1682,7 +1682,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
           children: [
             Row(
               children: [
-                const Icon(Icons.location_off_rounded, color: CivicPalette.signalYellow, size: 20),
+                Icon(Icons.location_off_rounded, color: _accentText, size: 20),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
@@ -1700,8 +1700,8 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                 if (_locationPermissionDeniedForever)
                   ElevatedButton.icon(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: CivicPalette.signalYellow,
-                      foregroundColor: CivicPalette.darkBg,
+                      backgroundColor: _accentText,
+                      foregroundColor: _onAccent,
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
                     ),
                     onPressed: () async {
@@ -1716,8 +1716,8 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                 if (_locationServiceDisabled)
                   ElevatedButton.icon(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: CivicPalette.signalYellow,
-                      foregroundColor: CivicPalette.darkBg,
+                      backgroundColor: _accentText,
+                      foregroundColor: _onAccent,
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
                     ),
                     onPressed: () async {
@@ -1817,10 +1817,10 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                 padding: EdgeInsets.zero,
                 constraints: const BoxConstraints(),
                 icon: _isLoadingWeather
-                    ? const SizedBox(
+                    ? SizedBox(
                         width: 14,
                         height: 14,
-                        child: CircularProgressIndicator(strokeWidth: 2, color: CivicPalette.signalYellow),
+                        child: CircularProgressIndicator(strokeWidth: 2, color: _accentText),
                       )
                     : Icon(Icons.refresh_rounded, size: 18, color: _textMuted),
                 onPressed: _fetchEcccWeatherAlerts,
@@ -1839,7 +1839,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
               levelColor = const Color(0xFFFF8C00);
               break;
             default:
-              levelColor = CivicPalette.signalYellow;
+              levelColor = _accentText;
           }
 
           final String endFormatted = _formatAlertEndDatetime(alert.eventEndDatetime);
@@ -2238,7 +2238,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                 leading: Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: CivicPalette.signalYellow.withValues(alpha: 0.2),
+                    color: _accentText.withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Icon(Icons.description_rounded, color: _accentText, size: 22),
@@ -3163,13 +3163,13 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
         if (showFeedback) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              backgroundColor: CivicPalette.signalYellow,
+              backgroundColor: _accentText,
               behavior: SnackBarBehavior.floating,
               content: Text(
                 _isFr
                     ? 'Rssfeed.json & flux actualisés (${sources.length} sources, ${allFetchedArticles.length} articles) !'
                     : 'Rssfeed.json & RSS feeds refreshed (${sources.length} sources, ${allFetchedArticles.length} articles)!',
-                style: const TextStyle(fontWeight: FontWeight.bold, color: CivicPalette.darkBg),
+                style: TextStyle(fontWeight: FontWeight.bold, color: _onAccent),
               ),
             ),
           );
@@ -3181,13 +3181,13 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
         if (showFeedback) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              backgroundColor: CivicPalette.signalYellow,
+              backgroundColor: _accentText,
               behavior: SnackBarBehavior.floating,
               content: Text(
                 _isFr
                     ? 'Rssfeed.json synchronisé (${sources.length} sources).'
                     : 'Rssfeed.json synced (${sources.length} sources).',
-                style: const TextStyle(fontWeight: FontWeight.bold, color: CivicPalette.darkBg),
+                style: TextStyle(fontWeight: FontWeight.bold, color: _onAccent),
               ),
             ),
           );
@@ -3451,7 +3451,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
       ..clearSnackBars()
       ..showSnackBar(
         SnackBar(
-          backgroundColor: CivicPalette.signalYellow,
+          backgroundColor: _accentText,
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           duration: const Duration(seconds: 3),
@@ -3459,9 +3459,9 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
             _isFr
                 ? 'TOUTES VOS NOTES ONT ÉTÉ COPIÉES (${_notes.length}) !'
                 : 'ALL YOUR NOTES HAVE BEEN COPIED (${_notes.length})!',
-            style: const TextStyle(
+            style: TextStyle(
               fontWeight: FontWeight.w900,
-              color: CivicPalette.darkBg,
+              color: _onAccent,
             ),
           ),
         ),
@@ -3674,10 +3674,10 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: CivicPalette.signalYellow.withValues(alpha: 0.2),
+                  color: _accentText.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: const Icon(Icons.phone_in_talk_rounded, color: CivicPalette.signalYellow, size: 22),
+                child: Icon(Icons.phone_in_talk_rounded, color: _accentText, size: 22),
               ),
               const SizedBox(width: 10),
               Expanded(
@@ -3704,8 +3704,8 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
             ),
             ElevatedButton.icon(
               style: ElevatedButton.styleFrom(
-                backgroundColor: CivicPalette.signalYellow,
-                foregroundColor: CivicPalette.darkBg,
+                backgroundColor: _accentText,
+                foregroundColor: _onAccent,
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
               ),
               onPressed: () => Navigator.pop(ctx, true),
@@ -4110,8 +4110,8 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                     Expanded(
                       child: ElevatedButton(
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: CivicPalette.signalYellow,
-                          foregroundColor: CivicPalette.darkBg,
+                          backgroundColor: _accentText,
+                          foregroundColor: _onAccent,
                           minimumSize: const Size(0, 44),
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
                         ),
@@ -4209,8 +4209,8 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: CivicPalette.signalYellow,
-              foregroundColor: CivicPalette.darkBg,
+              backgroundColor: _accentText,
+              foregroundColor: _onAccent,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
             ),
             onPressed: () {
@@ -4279,8 +4279,8 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
         actions: [
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: CivicPalette.signalYellow,
-              foregroundColor: CivicPalette.darkBg,
+              backgroundColor: _accentText,
+              foregroundColor: _onAccent,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
             ),
             onPressed: () => Navigator.pop(context),
@@ -5272,8 +5272,8 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
             _buildTopNavBar(showSubtitle: true),
             Expanded(
               child: RefreshIndicator(
-                color: CivicPalette.darkBg,
-                backgroundColor: CivicPalette.signalYellow,
+                color: _onAccent,
+                backgroundColor: _accentText,
                 onRefresh: () async {
                   await _loadCachedAndRemoteData();
                 },
@@ -5567,7 +5567,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                         color: _cardBg,
                         borderRadius: BorderRadius.circular(16),
                         border: Border.all(
-                          color: _disclaimerChecked ? CivicPalette.signalYellow : _cardBorder,
+                          color: _disclaimerChecked ? _accentText : _cardBorder,
                           width: _cardBorderWidth,
                         ),
                       ),
@@ -5575,8 +5575,8 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                         children: [
                           Checkbox(
                             value: _disclaimerChecked,
-                            activeColor: CivicPalette.signalYellow,
-                            checkColor: CivicPalette.darkBg,
+                            activeColor: _accentText,
+                            checkColor: _onAccent,
                             onChanged: (val) => setState(() => _disclaimerChecked = val ?? false),
                           ),
                           Expanded(
@@ -5596,8 +5596,8 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                     const SizedBox(height: 16),
                     ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: _disclaimerChecked ? CivicPalette.signalYellow : _cardBorder,
-                        foregroundColor: _disclaimerChecked ? CivicPalette.darkBg : _textMuted,
+                        backgroundColor: _disclaimerChecked ? _accentText : _cardBorder,
+                        foregroundColor: _disclaimerChecked ? _onAccent : _textMuted,
                         minimumSize: const Size(double.infinity, 50),
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
                       ),
@@ -7496,9 +7496,9 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                           decoration: BoxDecoration(
-                            color: CivicPalette.signalYellow.withValues(alpha: 0.2),
+                            color: _accentText.withValues(alpha: 0.2),
                             borderRadius: BorderRadius.circular(12),
-                            border: Border.all(color: CivicPalette.signalYellow.withValues(alpha: 0.4)),
+                            border: Border.all(color: _accentText.withValues(alpha: 0.4)),
                           ),
                           child: Text(
                             article.sourceName,
@@ -7846,7 +7846,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
         const SizedBox(height: 14),
         _buildMoreCard(
           icon: Icons.gavel_rounded,
-          iconColor: CivicPalette.signalYellow,
+          iconColor: _accentText,
           title: _isFr ? 'Conditions & Confidentialité' : 'Terms & Privacy',
           subtitle: _isFr ? 'Avis légaux et politique de confidentialité' : 'Legal notices and privacy policy',
           children: [
