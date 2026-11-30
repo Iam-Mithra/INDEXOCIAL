@@ -1205,6 +1205,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   bool _lowDataMode = false;
   bool _lowBatteryMode = false;
   String _selectedPaletteId = 'ORIGINAL';
+  bool _secretPalettesUnlocked = false;
   int _logoTapCount = 0;
   Timer? _logoTapTimer;
 
@@ -2616,12 +2617,15 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   Future<void> _loadPalettePref() async {
     final prefs = await SharedPreferences.getInstance();
     final savedId = prefs.getString('indexocial_active_palette');
-    if (savedId != null && savedId.isNotEmpty) {
-      if (mounted) {
-        setState(() {
+    final unlocked = prefs.getBool('indexocial_secret_palettes_unlocked') ?? false;
+
+    if (mounted) {
+      setState(() {
+        if (savedId != null && savedId.isNotEmpty) {
           _selectedPaletteId = savedId;
-        });
-      }
+        }
+        _secretPalettesUnlocked = unlocked || (_selectedPaletteId != 'ORIGINAL');
+      });
     }
   }
 
@@ -2639,6 +2643,28 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     if (_logoTapCount >= 10) {
       _logoTapCount = 0;
       HapticFeedback.heavyImpact();
+      setState(() {
+        _secretPalettesUnlocked = true;
+      });
+      SharedPreferences.getInstance().then((prefs) {
+        prefs.setBool('indexocial_secret_palettes_unlocked', true);
+      });
+      ScaffoldMessenger.of(context)
+        ..clearSnackBars()
+        ..showSnackBar(
+          SnackBar(
+            duration: const Duration(seconds: 3),
+            backgroundColor: _accentText,
+            behavior: SnackBarBehavior.floating,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+            content: Text(
+              _isFr
+                  ? '🔓 Menu secret des palettes déverrouillé ! Raccourci disponible dans ...Plus'
+                  : '🔓 Secret palette menu unlocked! Shortcut available in ...More',
+              style: TextStyle(fontWeight: FontWeight.w900, color: _onAccent),
+            ),
+          ),
+        );
       _openSecretPaletteSheet();
     } else {
       _logoTapTimer = Timer(const Duration(seconds: 3), () {
@@ -7674,6 +7700,23 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                 style: const TextStyle(fontWeight: FontWeight.w900, fontFamily: 'sans-serif-condensed'),
               ),
             ),
+            if (_secretPalettesUnlocked) ...[
+              const SizedBox(height: 10),
+              ElevatedButton.icon(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: _accentText,
+                  foregroundColor: _onAccent,
+                  minimumSize: const Size(double.infinity, 44),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+                ),
+                onPressed: _openSecretPaletteSheet,
+                icon: const Icon(Icons.palette_rounded, size: 18),
+                label: Text(
+                  _isFr ? 'Menu des Palettes de Couleurs (Secret)' : 'Secret Color Palette Menu',
+                  style: const TextStyle(fontWeight: FontWeight.w900, fontFamily: 'sans-serif-condensed'),
+                ),
+              ),
+            ],
           ],
         ),
         const SizedBox(height: 14),
