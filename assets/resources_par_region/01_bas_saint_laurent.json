@@ -1,0 +1,502 @@
+[
+  {
+    "id": "QC-59",
+    "nameFr": "CENTRE DE PRÉVENTION DU SUICIDE ET D’INTERVENTION DE CRISE DU BSL",
+    "nameEn": "BAS-SAINT-LAURENT CRISIS & SUICIDE PREVENTION CENTER",
+    "categoryIds": [
+      "CRISIS",
+      "HOUSING",
+      "HEALTH"
+    ],
+    "region": "01 - BAS-SAINT-LAURENT",
+    "phone": "418-724-4633",
+    "website": "https://www.cpsbsl.org",
+    "address": "Rimouski, QC",
+    "descFr": "Intervention de crise téléphonique 24/7, lits d’hébergement temporaire de crise et soutien postvention pour tout le Bas-Saint-Laurent.",
+    "descEn": "24/7 telephone crisis intervention, temporary crisis beds, and postvention support across the Bas-Saint-Laurent region.",
+    "tags": [
+      "crise",
+      "rimouski",
+      "bas-saint-laurent",
+      "suicide",
+      "hebergement",
+      "riviere-du-loup"
+    ]
+  },
+  {
+    "id": "QC-158",
+    "nameFr": "LE MURMURE — CALACS DU BAS-SAINT-LAURENT (RIMOUSKI)",
+    "nameEn": "LE MURMURE — SEXUAL ASSAULT CENTER (RIMOUSKI)",
+    "categoryIds": [
+      "VIOLENCE",
+      "LEGAL"
+    ],
+    "region": "01 - BAS-SAINT-LAURENT",
+    "phone": "418-723-3939",
+    "website": "https://www.calacslemurmure.com",
+    "address": "Rimouski, QC",
+    "descFr": "Aide, écoute confidentielle, groupes de soutien et accompagnement médical ou judiciaire pour les femmes victimes d’agression sexuelle.",
+    "descEn": "Confidential listening, support groups, and medical or legal accompaniment for women who have experienced sexual assault.",
+    "tags": [
+      "calacs",
+      "agression",
+      "rimouski",
+      "violence sexuelle",
+      "femme",
+      "bas-saint-laurent"
+    ]
+  },
+  {
+    "id": "QC-256",
+    "nameFr": "SERVICES AUX ÉTUDIANTS DE L’UQAR (RIMOUSKI / LÉVIS)",
+    "nameEn": "UQAR STUDENT SERVICES (RIMOUSKI / LÉVIS)",
+    "categoryIds": [
+      "STUDENT",
+      "HEALTH"
+    ],
+    "region": "01 - BAS-SAINT-LAURENT",
+    "phone": "418-723-1986",
+    "website": "https://www.uqar.ca/luniversite/respect-et-bien-etre-des-personnes/ressources-d-aide/",
+    "address": "300, allée des Ursulines, Rimouski, QC",
+    "descFr": "Consultation psychologique gratuite, soutien à la réussite et fonds de dépannage d’urgence pour les étudiants de l’UQAR à Rimouski et Lévis.",
+    "descEn": "Free psychological counseling, academic success support, and emergency relief funds for UQAR students in Rimouski and Lévis.",
+    "tags": [
+      "etudiant",
+      "uqar",
+      "rimouski",
+      "levis",
+      "bas-saint-laurent",
+      "universite"
+    ]
+  },
+  {
+    "id": "QC-1427",
+    "nameFr": "Centraide Bas-Saint-Laurent",
+    "nameEn": "Centraide Bas-Saint-Laurent",
+    "categoryIds": [
+      "HEALTH"
+    ],
+    "region": "01 - BAS-SAINT-LAURENT",
+    "phone": null,
+    "website": "https://centraidebsl.org",
+    "address": "Service en ligne / Partout au Québec",
+    "descFr": "Soutien aux organismes communautaires locaux grâce à une campagne de financement et aux dons recueillis.",
+    "descEn": "Support for local community organizations through a fundraising campaign and donations collected.",
+    "tags": [
+      "centraide",
+      "bas-saint-laurent",
+      "sante",
+      "quebec"
+    ]
+  },
+  {
+    "id": "QC-1820",
+    "nameFr": "Centre de réadaptation en dépendance - L'Estran - Matane",
+    "nameEn": "Centre de réadaptation en dépendance - L'Estran - Matane",
+    "categoryIds": [
+      "HEALTH",
+      "ADDICTION",
+      "HOUSING",
+      "YOUTH"
+    ],
+    "region": "01 - BAS-SAINT-LAURENT",
+    "phone": null,
+    "website": "https://cisss-bsl.gouv.qc.ca/par-site/19/centre-de-readaptation-en-dependance-matane",
+    "address": "Service en ligne / Partout au Québec",
+    "descFr": "Services de deuxième ligne en dépendance. Réadaptation interne et externe à durée variable. Réadaptation externe. Réadaptation interne pour adultes avec entente avec le CRD l'Escale Réadaptation interne auprès des ressources d'hébergement en dépendance: Le Tremplin, La Montée ou l'Arrimage. Réadaptation interne pour jeunes en collaboration avec Portage et le Grand... (Clientèle : personnes ayant un trouble d'utilisation de substance (alcool ou drogue), un trouble d'utilisation des jeux de hasard et d'argent ou une cyberdépendance, ainsi que leurs proches)",
+    "descEn": "Second-line dependency services. Internal and external rehabilitation of variable duration. External rehabilitation. Internal rehabilitation for adults with agreement with the CRD l'Escale Internal rehabilitation with dependent accommodation resources: Le Tremplin, La Montée or l'Arrimage. Internal rehabilitation for young people in collaboration with Portage et le Grand... (Clients: people with a substance use disorder (alcohol or drugs), a gambling disorder or an internet addiction, as well as their loved ones)",
+    "tags": [
+      "readaptation",
+      "dependance",
+      "l'estran",
+      "matane",
+      "sante",
+      "logement",
+      "jeunesse",
+      "bas-saint-laurent"
+    ]
+  },
+  {
+    "id": "QC-6537",
+    "nameFr": "Al-Anon / Alateen - Est du Québec - Groupes familiaux",
+    "nameEn": "Al-Anon / Alateen - Est du Québec - Groupes familiaux",
+    "categoryIds": [
+      "ADDICTION",
+      "YOUTH",
+      "LEGAL"
+    ],
+    "region": "01 - BAS-SAINT-LAURENT",
+    "phone": null,
+    "website": "http://al-anon-alateen-quebec-est.ca",
+    "address": "Bas-Saint-Laurent - Région 01 ; Capitale-Nationale - Région 03 ; Chaudière-Appalaches - Région 12 ; Côte-Nord - Région 09 ; Gaspésie-Îles-de-la-Madeleine - Région 11 ; Nouveau-Brunswick ; Saguenay-Lac-Saint-Jean - Région 02",
+    "descFr": "Aide afin d'apprendre à vivre avec une personne alcoolique, qu'elle soit sobre ou non, qu'il s'agisse d'un parent ou d'un ami * réunions offrant de l'aide et du soutien afin de faire face aux conséquences de l'alcoolisme * groupe d'échange, de soutien et d'entraide Liste des réunions https://al-anon-alateen-quebec-est.ca/reunionsquebecestjoursetendroits/ Réunions téléphoniques https://al-anon-alateen-quebec-est.ca/reunion-telephonique/",
+    "descEn": "Help to learn to live with an alcoholic person, whether sober or not, whether a parent or a friend * meetings offering help and support to deal with the consequences of alcoholism * discussion, support and mutual aid group List of meetings https://al-anon-alateen-quebec-est.ca/reunionsquebecestjoursetplaces/ Telephone meetings https://al-anon-alateen-quebec-est.ca/reunion-telephonique/",
+    "tags": [
+      "al-anon",
+      "alateen",
+      "groupes",
+      "familiaux",
+      "dependance",
+      "jeunesse",
+      "droits",
+      "bas-saint-laurent"
+    ]
+  },
+  {
+    "id": "QC-6686",
+    "nameFr": "Association des familles de personnes assassinées ou disparues, Bureau de Québec",
+    "nameEn": "Association des familles de personnes assassinées ou disparues, Bureau de Québec",
+    "categoryIds": [
+      "SENIORS",
+      "YOUTH",
+      "STUDENT",
+      "LEGAL"
+    ],
+    "region": "01 - BAS-SAINT-LAURENT",
+    "phone": "418-686-5443",
+    "website": "http://www.afpad.ca",
+    "address": "1167, Terrasse Fleury, Saint-Joseph de Beauce, QC G0S 2V0",
+    "descFr": "Regroupement de familles de victimes, assassinées ou disparues offrant accompagnement, conseils et défense des intérêts Forum Internet et conférences Accompagnement des familles * accompagnement et présence dans la famille ou à distance * préparation à bien gérer l'impact médiatique de l'événement * information d'ordre juridique et administratif telle que programmes de l'Indemnisation des victimes d'actes criminels (IVAC) * groupes de discussion entre aînés, adolescents et bénévoles, sur Internet ou lors de rencontres * journées d'information sur le processus judiciaire en présence de magistrats, avocats, psychologues et journalistes * accompagnement lors des enquêtes préliminaires ou...",
+    "descEn": "Group of families of murdered or missing victims offering support, advice and defense of interests Internet forum and conferences Support for families * support and presence in the family or remotely * preparation to properly manage the media impact of the event * legal and administrative information such as Compensation for Victims of Criminal Acts (IVAC) programs * discussion groups between seniors, adolescents and volunteers, on the Internet or during meetings * information days on the legal process in the presence of magistrates, lawyers, psychologists and journalists * support during preliminary investigations or...",
+    "tags": [
+      "familles",
+      "personnes",
+      "assassinees",
+      "disparues",
+      "aines",
+      "jeunesse",
+      "education",
+      "droits"
+    ]
+  },
+  {
+    "id": "QC-7230",
+    "nameFr": "Centre de ressources pour les familles militaires Valcartier",
+    "nameEn": "Centre de ressources pour les familles militaires Valcartier",
+    "categoryIds": [
+      "CRISIS",
+      "YOUTH"
+    ],
+    "region": "01 - BAS-SAINT-LAURENT",
+    "phone": "418-844-6060",
+    "website": "http://crfmv.com/fr",
+    "address": "Édifice 93, Courcelette, QC G0A 4Z0",
+    "descFr": "Aide aux personnes et familles à développer leur potentiel * promotion de la solidarité à l'intérieur de la communauté militaire de l'est du Québec. Sensibilisation de la communauté civile au mode de vie militaire et aux impacts de ce dernier. Services pour militaires, vétérans et leur famille * halte-garderie, service de garde d’urgence (disponibilité 24/7) * local parents-enfants pour jeunes familles (développement psychomoteur) * soutien pendant les absences et lors de mutations, prévention, relation d’aide * coopérative jeunesse, services pour les jeunes et local pour eux \"Le Repaire\" * bénévolat, activités sociocommunautaires * cours de langues secondes Pour militaires ou anglophones...",
+    "descEn": "Helping individuals and families develop their potential * promotion of solidarity within the military community of eastern Quebec. Raising awareness among the civilian community about the military lifestyle and its impacts. Services for military personnel, veterans and their families * daycare, emergency daycare service (availability 24/7) * parent-child room for young families (psychomotor development) * support during absences and during transfers, prevention, helping relationships * youth cooperative, services for young people and room for them \"Le Repaire\" * volunteering, socio-community activities * second language courses For military personnel or English speakers...",
+    "tags": [
+      "ressources",
+      "familles",
+      "militaires",
+      "valcartier",
+      "crise",
+      "jeunesse",
+      "bas-saint-laurent",
+      "quebec"
+    ]
+  },
+  {
+    "id": "QC-7888",
+    "nameFr": "Club des ornithologues de Québec",
+    "nameEn": "Club des ornithologues de Québec",
+    "categoryIds": [
+      "HEALTH"
+    ],
+    "region": "01 - BAS-SAINT-LAURENT",
+    "phone": null,
+    "website": "http://www.coq.qc.ca",
+    "address": "Québec",
+    "descFr": "Regroupement de personnes intéressés à l'étude, l'observation et la protection des oiseaux au Québec * conservation et protection des oiseaux du Québec et de leurs habitats * promotion du loisir ornithologique * partage et amélioration des connaissances * excursions dans les milieux naturels * conférences thématiques * recensements * activités sociales : 5 à 7, cabane à sucre, activités de plein-air * cours d'ornithologie débutants et avancés * publication de la revue « Bulletin ornithologique » Carte du territoire https://coq.qc.ca/documents/territoire_coq_2012.jpg",
+    "descEn": "Group of people interested in the study, observation and protection of birds in Quebec * conservation and protection of Quebec birds and their habitats * promotion of ornithological leisure * sharing and improvement of knowledge * excursions in natural environments * thematic conferences * censuses * social activities: 5 to 7, sugar shack, outdoor activities * beginner and advanced ornithology courses * publication of the magazine “Ornithological Bulletin” Map of the territory https://coq.qc.ca/documents/territoire_coq_2012.jpg",
+    "tags": [
+      "club",
+      "ornithologues",
+      "sante",
+      "bas-saint-laurent",
+      "quebec"
+    ]
+  },
+  {
+    "id": "QC-9100",
+    "nameFr": "Mouvement Retrouvailles adopté(e)s - non adopté(e)s - parents, Québec - Portneuf - Beauce - KRTB - Gaspésie/Les Iles - Bas-Saint-Laurent",
+    "nameEn": "Mouvement Retrouvailles adopté(e)s - non adopté(e)s - parents, Québec - Portneuf - Beauce - KRTB - Gaspésie/Les Iles - Bas-Saint-Laurent",
+    "categoryIds": [
+      "YOUTH",
+      "STUDENT",
+      "LEGAL"
+    ],
+    "region": "01 - BAS-SAINT-LAURENT",
+    "phone": "418-990-2799",
+    "website": "http://www.mouvement-retrouvailles.qc.ca",
+    "address": "Bas-Saint-Laurent - Région 01 ; Capitale-Nationale - Région 03 ; Chaudière-Appalaches - Région 12 ; Gaspésie-Îles-de-la-Madeleine - Région 11",
+    "descFr": "Défense des droits des personnes confiées à l'adoption, parents biologiques et adoptants * sensibilisation à la problématique des retrouvailles en vue d'éliminer les tabous face à l'adoption * soutien aux personnes vivant une difficulté avant, pendant et après les retrouvailles Pour personnes concernées par l'adoption seulement * service retrouvaille (adoption) * banque de données * accompagnement individuel ou de groupe * informations médiatiques * réseau téléphonique * cafés-rencontres * traitement de dossiers Voir dossiers individuels pour les bureaux régionaux",
+    "descEn": "Defense of the rights of people placed for adoption, biological parents and adopters * awareness of the issue of reunions with a view to eliminating taboos regarding adoption * support for people experiencing difficulty before, during and after reunion For people affected by adoption only * reunion service (adoption) * database * individual or group support * media information * telephone network * coffee meetings * processing of files See individual files for regional offices",
+    "tags": [
+      "mouvement",
+      "retrouvailles",
+      "adopte",
+      "non",
+      "parents",
+      "jeunesse",
+      "education",
+      "droits"
+    ]
+  },
+  {
+    "id": "QC-9343",
+    "nameFr": "Portage, Centre résidentiel Saint-Malachie",
+    "nameEn": "Portage, Centre résidentiel Saint-Malachie",
+    "categoryIds": [
+      "ADDICTION",
+      "YOUTH",
+      "STUDENT",
+      "EMPLOYMENT"
+    ],
+    "region": "01 - BAS-SAINT-LAURENT",
+    "phone": "418-642-2472",
+    "website": "https://portage.ca/fr/quebec/programme-adolescents-francais-est/",
+    "address": "244, chemin de la Montagne, Saint-Malachie, QC G0R 3N0",
+    "descFr": "Programme de réadaptation en dépendance pour adolescents et jeunes adultes (14-21 ans) qui vivent des troubles de l'usage des substances et qui souhaitent débuter un parcours de rétablissement dans un milieu structuré et bienveillant. Thérapie résidentielle de 3 à 6 mois : * gratuit et confidentiel * communauté thérapeutique * école de l’Envol : école sur place pour poursuivre les études * plans de traitement personnalisés * environnement sécuritaire * activités culturelles et récréatives : sports, musique, judo, plein-air, arts plastique, etc. * soutien à la famille et à l'entourage * suivi post-cure et réinsertion sociale (18 mois)",
+    "descEn": "Addiction rehabilitation program for adolescents and young adults (14-21 years old) who are experiencing substance use disorders and who wish to begin a recovery journey in a structured and caring environment. Residential therapy for 3 to 6 months: * free and confidential * therapeutic community * Ecole de l’Envol: school on site to continue studies * personalized treatment plans * safe environment * cultural and recreational activities: sports, music, judo, outdoors, plastic arts, etc. * support for family and friends * post-treatment follow-up and social reintegration (18 months)",
+    "tags": [
+      "portage",
+      "residentiel",
+      "saint-malachie",
+      "dependance",
+      "jeunesse",
+      "education",
+      "emploi",
+      "bas-saint-laurent"
+    ]
+  },
+  {
+    "id": "QC-9643",
+    "nameFr": "Ruche (La)",
+    "nameEn": "Ruche (La)",
+    "categoryIds": [
+      "HEALTH"
+    ],
+    "region": "01 - BAS-SAINT-LAURENT",
+    "phone": "418-286-0373",
+    "website": "http://laruchequebec.com",
+    "address": "Bas-Saint-Laurent - Région 01 ; Capitale-Nationale - Région 03 ; Chaudière-Appalaches - Région 12 ; Estrie - Région 05 ; Gaspésie-Îles-de-la-Madeleine - Région 11 ; Mauricie - Région 04 ; Montérégie - Région 16 ; Montréal (Ville) ; Saguenay",
+    "descFr": "Financement participatif de projets contribuant à favoriser l’économie, la vitalité et le rayonnement du Québec et de ses régions * plateforme de sociofinancement : outil en ligne pour lancer des campagnes de financement et recueillir des contributions de la communauté​ * accompagnement personnalisé * référence aux programmes de financement additionnel * maillage régional : référence vers des professionnels locaux offrant mentorat et soutien pour développer les compétences entrepreneuriales et assurer la pérennité des projets",
+    "descEn": "Crowdfunding of projects contributing to promoting the economy, vitality and influence of Quebec and its regions * crowdfunding platform: online tool to launch financing campaigns and collect contributions from the community * personalized support * reference to additional financing programs * regional network: reference to local professionals offering mentoring and support to develop entrepreneurial skills and ensure the sustainability of projects",
+    "tags": [
+      "ruche",
+      "sante",
+      "bas-saint-laurent",
+      "quebec"
+    ]
+  },
+  {
+    "id": "QC-10200",
+    "nameFr": "Tel-Aide Québec",
+    "nameEn": "Tel-Aide Québec",
+    "categoryIds": [
+      "CRISIS",
+      "STUDENT"
+    ],
+    "region": "01 - BAS-SAINT-LAURENT",
+    "phone": "418-686-2433",
+    "website": "http://www.telaide.qc.ca",
+    "address": "Québec",
+    "descFr": "Écoute téléphonique et référence à toute personne vivant notamment solitude, anxiété ou détresse de même qu’aux personnes ayant des idées suicidaires * service d'écoute téléphonique confidentiel et universel, sans discrimination de race, d'opinion, d'âge ou de religion * référence aux organismes appropriés * formation aux écoutants voulant devenir bénévoles (30 heures)",
+    "descEn": "Telephone listening and referral to any person experiencing loneliness, anxiety or distress, as well as to people with suicidal thoughts * confidential and universal telephone listening service, without discrimination based on race, opinion, age or religion * referral to appropriate organizations * training for listeners wanting to become volunteers (30 hours)",
+    "tags": [
+      "tel-aide",
+      "crise",
+      "education",
+      "bas-saint-laurent",
+      "quebec"
+    ]
+  },
+  {
+    "id": "QC-1818",
+    "nameFr": "Centre de réadaptation en dépendance - L'Estran - Amqui",
+    "nameEn": "Centre de réadaptation en dépendance - L'Estran - Amqui",
+    "categoryIds": [
+      "HEALTH",
+      "ADDICTION",
+      "HOUSING",
+      "YOUTH"
+    ],
+    "region": "01 - BAS-SAINT-LAURENT",
+    "phone": "418-629-2211",
+    "website": "https://cisss-bsl.gouv.qc.ca/par-site/16/centre-de-readaptation-en-dependance-amqui",
+    "address": "135, rue Gaétan-Archambault, Amqui, QC, Canada, G5J 2K5",
+    "descFr": "Services de deuxième ligne en dépendance. Réadaptation interne et externe à durée variable. Réadaptation externe. Réadaptation interne pour adultes avec entente avec le CRD l'Escale Réadaptation interne auprès des ressources d'hébergement en dépendance: Le Tremplin, La Montée ou l'Arrimage. Réadaptation interne pour jeunes en collaboration avec Portage et le Grand... (Clientèle : personnes ayant un trouble d'utilisation de substance (alcool ou drogue), un trouble d'utilisation des jeux de hasard et d'argent ou une cyberdépendance, ainsi que leurs proches)",
+    "descEn": "Second-line dependency services. Internal and external rehabilitation of variable duration. External rehabilitation. Internal rehabilitation for adults with agreement with the CRD l'Escale Internal rehabilitation with dependent accommodation resources: Le Tremplin, La Montée or l'Arrimage. Internal rehabilitation for young people in collaboration with Portage et le Grand... (Clients: people with a substance use disorder (alcohol or drugs), a gambling disorder or an internet addiction, as well as their loved ones)",
+    "tags": [
+      "readaptation",
+      "dependance",
+      "l'estran",
+      "amqui",
+      "sante",
+      "logement",
+      "jeunesse",
+      "provincial"
+    ]
+  },
+  {
+    "id": "QC-1819",
+    "nameFr": "Centre de réadaptation en dépendance - L'Estran - La Pocatière",
+    "nameEn": "Centre de réadaptation en dépendance - L'Estran - La Pocatière",
+    "categoryIds": [
+      "HEALTH",
+      "ADDICTION",
+      "HOUSING",
+      "YOUTH"
+    ],
+    "region": "01 - BAS-SAINT-LAURENT",
+    "phone": "418-856-7000",
+    "website": "https://cisss-bsl.gouv.qc.ca/par-site/5/centre-de-readaptation-en-dependance-la-pocatiere",
+    "address": "1201, 6e avenue Pilote, La Pocatière, QC, Canada, G0R 1Z0",
+    "descFr": "Services de deuxième ligne en dépendance. Réadaptation interne et externe à durée variable. Réadaptation externe. Réadaptation interne pour adultes avec entente avec le CRD l'Escale Réadaptation interne auprès des ressources d'hébergement en dépendance: Le Tremplin, La Montée ou l'Arrimage. Réadaptation interne pour jeunes en collaboration avec Portage et le Grand... (Clientèle : personnes ayant un trouble d'utilisation de substance (alcool ou drogue), un trouble d'utilisation des jeux de hasard et d'argent ou une cyberdépendance, ainsi que leurs proches)",
+    "descEn": "Second-line dependency services. Internal and external rehabilitation of variable duration. External rehabilitation. Internal rehabilitation for adults with agreement with the CRD l'Escale Internal rehabilitation with dependent accommodation resources: Le Tremplin, La Montée or l'Arrimage. Internal rehabilitation for young people in collaboration with Portage et le Grand... (Clients: people with a substance use disorder (alcohol or drugs), a gambling disorder or an internet addiction, as well as their loved ones)",
+    "tags": [
+      "readaptation",
+      "dependance",
+      "l'estran",
+      "pocatiere",
+      "sante",
+      "logement",
+      "jeunesse",
+      "provincial"
+    ]
+  },
+  {
+    "id": "QC-1821",
+    "nameFr": "Centre de réadaptation en dépendance - L'Estran - Mont-Joli",
+    "nameEn": "Centre de réadaptation en dépendance - L'Estran - Mont-Joli",
+    "categoryIds": [
+      "HEALTH",
+      "ADDICTION",
+      "HOUSING",
+      "YOUTH"
+    ],
+    "region": "01 - BAS-SAINT-LAURENT",
+    "phone": "418-775-7261",
+    "website": "https://cisss-bsl.gouv.qc.ca/par-site/17/centre-de-readaptation-en-dependance-mont-joli",
+    "address": "800, avenue du Sanatorium, Mont-Joli, QC, Canada, G5H 3L6",
+    "descFr": "Services de deuxième ligne en dépendance. Réadaptation interne et externe à durée variable. Réadaptation externe. Réadaptation interne pour adultes avec entente avec le CRD l'Escale Réadaptation interne auprès des ressources d'hébergement en dépendance: Le Tremplin, La Montée ou l'Arrimage. Réadaptation interne pour jeunes en collaboration avec Portage et le Grand... (Clientèle : personnes ayant un trouble d'utilisation de substance (alcool ou drogue), un trouble d'utilisation des jeux de hasard et d'argent ou une cyberdépendance, ainsi que leurs proches)",
+    "descEn": "Second-line dependency services. Internal and external rehabilitation of variable duration. External rehabilitation. Internal rehabilitation for adults with agreement with the CRD l'Escale Internal rehabilitation with dependent accommodation resources: Le Tremplin, La Montée or l'Arrimage. Internal rehabilitation for young people in collaboration with Portage et le Grand... (Clients: people with a substance use disorder (alcohol or drugs), a gambling disorder or an internet addiction, as well as their loved ones)",
+    "tags": [
+      "readaptation",
+      "dependance",
+      "l'estran",
+      "mont-joli",
+      "sante",
+      "logement",
+      "jeunesse",
+      "provincial"
+    ]
+  },
+  {
+    "id": "QC-1822",
+    "nameFr": "Centre de réadaptation en dépendance - L'Estran - Rimouski",
+    "nameEn": "Centre de réadaptation en dépendance - L'Estran - Rimouski",
+    "categoryIds": [
+      "HEALTH",
+      "ADDICTION",
+      "HOUSING",
+      "YOUTH"
+    ],
+    "region": "01 - BAS-SAINT-LAURENT",
+    "phone": "418-724-7204",
+    "website": "https://cisss-bsl.gouv.qc.ca/par-site/10/rimouski-clsc-du-135",
+    "address": "165, rue des Gouverneurs, Rimouski, QC, Canada, G5L 7R2",
+    "descFr": "Services de deuxième ligne en dépendance. Réadaptation interne et externe à durée variable. Réadaptation externe. Réadaptation interne pour adultes avec entente avec le CRD l'Escale Réadaptation interne auprès des ressources d'hébergement en dépendance: Le Tremplin, La Montée ou l'Arrimage. Réadaptation interne pour jeunes en collaboration avec Portage et le Grand... (Clientèle : personnes ayant un trouble d'utilisation de substance (alcool ou drogue), un trouble d'utilisation des jeux de hasard et d'argent ou une cyberdépendance, ainsi que leurs proches)",
+    "descEn": "Second-line dependency services. Internal and external rehabilitation of variable duration. External rehabilitation. Internal rehabilitation for adults with agreement with the CRD l'Escale Internal rehabilitation with dependent accommodation resources: Le Tremplin, La Montée or l'Arrimage. Internal rehabilitation for young people in collaboration with Portage et le Grand... (Clients: people with a substance use disorder (alcohol or drugs), a gambling disorder or an internet addiction, as well as their loved ones)",
+    "tags": [
+      "readaptation",
+      "dependance",
+      "l'estran",
+      "rimouski",
+      "sante",
+      "logement",
+      "jeunesse",
+      "provincial"
+    ]
+  },
+  {
+    "id": "QC-1823",
+    "nameFr": "Centre de réadaptation en dépendance - L'Estran - Rivière-du-Loup",
+    "nameEn": "Centre de réadaptation en dépendance - L'Estran - Rivière-du-Loup",
+    "categoryIds": [
+      "HEALTH",
+      "ADDICTION",
+      "HOUSING",
+      "YOUTH"
+    ],
+    "region": "01 - BAS-SAINT-LAURENT",
+    "phone": "418-868-1010",
+    "website": "https://cisss-bsl.gouv.qc.ca/par-site/6/centre-de-readaptation-en-dependance-riviere-du-loup",
+    "address": "35, rue Saint-Louis, RIVIÈRE-DU-LOUP, QC, Canada, G5R 2V3",
+    "descFr": "Services de deuxième ligne en dépendance. Réadaptation interne et externe à durée variable. Réadaptation externe. Réadaptation interne pour adultes avec entente avec le CRD l'Escale Réadaptation interne auprès des ressources d'hébergement en dépendance: Le Tremplin, La Montée ou l'Arrimage. Réadaptation interne pour jeunes en collaboration avec Portage et le Grand... (Clientèle : personnes ayant un trouble d'utilisation de substance (alcool ou drogue), un trouble d'utilisation des jeux de hasard et d'argent ou une cyberdépendance, ainsi que leurs proches)",
+    "descEn": "Second-line dependency services. Internal and external rehabilitation of variable duration. External rehabilitation. Internal rehabilitation for adults with agreement with the CRD l'Escale Internal rehabilitation with dependent accommodation resources: Le Tremplin, La Montée or l'Arrimage. Internal rehabilitation for young people in collaboration with Portage et le Grand... (Clients: people with a substance use disorder (alcohol or drugs), a gambling disorder or an internet addiction, as well as their loved ones)",
+    "tags": [
+      "readaptation",
+      "dependance",
+      "l'estran",
+      "riviere-du-loup",
+      "sante",
+      "logement",
+      "jeunesse",
+      "provincial"
+    ]
+  },
+  {
+    "id": "QC-1824",
+    "nameFr": "Centre de réadaptation en dépendance - L'Estran - Saint-Pascal",
+    "nameEn": "Centre de réadaptation en dépendance - L'Estran - Saint-Pascal",
+    "categoryIds": [
+      "HEALTH",
+      "ADDICTION",
+      "HOUSING",
+      "YOUTH"
+    ],
+    "region": "01 - BAS-SAINT-LAURENT",
+    "phone": "418-856-7000",
+    "website": "https://cisss-bsl.gouv.qc.ca/par-site/5/centre-de-readaptation-en-dependance-saint-pascal",
+    "address": "595, avenue Martin, Saint-Pascal, QC, Canada, G0L 3Y0",
+    "descFr": "Services de deuxième ligne en dépendance. Réadaptation interne et externe à durée variable. Réadaptation externe. Réadaptation interne pour adultes avec entente avec le CRD l'Escale Réadaptation interne auprès des ressources d'hébergement en dépendance: Le Tremplin, La Montée ou l'Arrimage. Réadaptation interne pour jeunes en collaboration avec Portage et le Grand... (Clientèle : personnes ayant un trouble d'utilisation de substance (alcool ou drogue), un trouble d'utilisation des jeux de hasard et d'argent ou une cyberdépendance, ainsi que leurs proches)",
+    "descEn": "Second-line dependency services. Internal and external rehabilitation of variable duration. External rehabilitation. Internal rehabilitation for adults with agreement with the CRD l'Escale Internal rehabilitation with dependent accommodation resources: Le Tremplin, La Montée or l'Arrimage. Internal rehabilitation for young people in collaboration with Portage et le Grand... (Clients: people with a substance use disorder (alcohol or drugs), a gambling disorder or an internet addiction, as well as their loved ones)",
+    "tags": [
+      "readaptation",
+      "dependance",
+      "l'estran",
+      "saint-pascal",
+      "sante",
+      "logement",
+      "jeunesse",
+      "provincial"
+    ]
+  },
+  {
+    "id": "QC-1826",
+    "nameFr": "Centre de réadaptation en dépendance - L'Estran - Trois-Pistoles",
+    "nameEn": "Centre de réadaptation en dépendance - L'Estran - Trois-Pistoles",
+    "categoryIds": [
+      "HEALTH",
+      "ADDICTION",
+      "HOUSING",
+      "YOUTH"
+    ],
+    "region": "01 - BAS-SAINT-LAURENT",
+    "phone": "418-851-3700",
+    "website": "https://cisss-bsl.gouv.qc.ca/par-site/18/centre-de-readaptation-en-dependance-trois-pistoles",
+    "address": "550, rue Notre-Dame Est, Trois-Pistoles, QC, Canada, G0L 4K0",
+    "descFr": "Services de deuxième ligne en dépendance. Réadaptation interne et externe à durée variable. Réadaptation externe. Réadaptation interne pour adultes avec entente avec le CRD l'Escale Réadaptation interne auprès des ressources d'hébergement en dépendance: Le Tremplin, La Montée ou l'Arrimage. Réadaptation interne pour jeunes en collaboration avec Portage et le Grand... (Clientèle : personnes ayant un trouble d'utilisation de substance (alcool ou drogue), un trouble d'utilisation des jeux de hasard et d'argent ou une cyberdépendance, ainsi que leurs proches)",
+    "descEn": "Second-line dependency services. Internal and external rehabilitation of variable duration. External rehabilitation. Internal rehabilitation for adults with agreement with the CRD l'Escale Internal rehabilitation with dependent accommodation resources: Le Tremplin, La Montée or l'Arrimage. Internal rehabilitation for young people in collaboration with Portage et le Grand... (Clients: people with a substance use disorder (alcohol or drugs), a gambling disorder or an internet addiction, as well as their loved ones)",
+    "tags": [
+      "readaptation",
+      "dependance",
+      "l'estran",
+      "trois-pistoles",
+      "sante",
+      "logement",
+      "jeunesse",
+      "provincial"
+    ]
+  }
+]

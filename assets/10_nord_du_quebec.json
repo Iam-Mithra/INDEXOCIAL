@@ -1,1 +1,208 @@
-[{"id": "QC-66", "nameFr": "CENTRE D’AMITIÉ AUTOCHTONE DE CHIBOUGAMAU (EENOU)", "nameEn": "CHIBOUGAMAU EENOU FRIENDSHIP CENTRE", "categoryIds": ["INDIGENOUS", "HOUSING", "FOOD", "HEALTH"], "region": "10 - NORD-DU-QUÉBEC", "phone": "418-748-7667", "website": "https://www.cefc.ca", "address": "95, rue Jaculet, Chibougamau, QC", "descFr": "Carrefour de services gratuits pour les Premières Nations Cries et Jamésiennes : hébergement de passage, sécurité alimentaire, santé et soutien social.", "descEn": "Hub of free services for Cree and Jamesian First Nations offering transient shelter, food security, health, and social support.", "tags": ["autochtone", "cri", "chibougamau", "nord-du-quebec", "centre amitie", "eenou"]}, {"id": "QC-1509", "nameFr": "Centre communautaire Radisson", "nameEn": "Centre communautaire Radisson", "categoryIds": ["STUDENT", "HEALTH", "YOUTH"], "region": "10 - NORD-DU-QUÉBEC", "phone": null, "website": "https://centreradisson.com", "address": "Service en ligne / Partout au Québec", "descFr": "Développement de la participation citoyenne des personnes vivant avec une ou plusieurs déficiences physiques. Activités éducatives, socioculturelles et de loisir. Soutien aux personnes dans la découverte et le développement de leurs capacités. Volet jeunesse 18 à 35 ans: réseautage des jeunes vivant avec une limitation physique. Cours variés. Ateliers d'informatique. (Clientèle : adultes et jeunes adultes vivant avec un handicap physique)", "descEn": "", "tags": ["communautaire", "radisson", "education", "sante", "jeunesse", "nord-du-quebec", "quebec"]}, {"id": "QC-1654", "nameFr": "Centre d'amitié Eenou de Chibougamau", "nameEn": "Centre d'amitié Eenou de Chibougamau", "categoryIds": ["INDIGENOUS", "STUDENT", "LEGAL", "FOOD"], "region": "10 - NORD-DU-QUÉBEC", "phone": null, "website": "https://cefc.ca", "address": "Service en ligne / Partout au Québec", "descFr": "Centre multiservice autochtone urbain. Écoute et aiguillage. Cercle des femmes Eenou de Chibougamau: rencontres, ateliers de développement et artisanat. Soirées actives en famille. Bibliothèque: centre de documentation, aide aux devoirs et espace de travail. Location de la salle de conférence (accueille jusqu'à 12 personnes). La cuisine: service de repas sur... (Clientèle : personnes autochtones)", "descEn": "", "tags": ["d'amitie", "eenou", "chibougamau", "autochtone", "education", "droits", "alimentaire", "nord-du-quebec"]}, {"id": "QC-1809", "nameFr": "Centre de réadaptation en déficience physique Raymond-Dewar Radisson", "nameEn": "Centre de réadaptation en déficience physique Raymond-Dewar Radisson", "categoryIds": ["HEALTH"], "region": "10 - NORD-DU-QUÉBEC", "phone": null, "website": "https://ciusss-centresudmtl.gouv.qc.ca/etablissement/centre-de-readaptation-en-deficience-physique-raymond-dewar-radisson", "address": "Service en ligne / Partout au Québec", "descFr": "Centre de réadaptation spécialisé en surdité, surdicécité et en communication. Accueil et évaluation. Services de première ligne pour clientèle sourde gestuelle. Clinique de basse vision. Distribution d'aides de suppléance à l'audition payées par la RAMQ (qui ne sont pas des prothèses auditives). Prêt d'aides visuelles. Programme Sourds: aide et soutien... (Clientèle : personnes sourdes, malentendantes ou sourdes-aveugles de tous âges, personnes atteintes de déficience visuelle)", "descEn": "", "tags": ["readaptation", "deficience", "physique", "raymond-dewar", "radisson", "sante", "nord-du-quebec", "quebec"]}, {"id": "QC-1894", "nameFr": "Centre de santé de Radisson", "nameEn": "Centre de santé de Radisson", "categoryIds": ["HEALTH", "ADDICTION", "YOUTH", "EMPLOYMENT"], "region": "10 - NORD-DU-QUÉBEC", "phone": null, "website": "https://crsssbaiejames.gouv.qc.ca/1391/Centre_de_sante_de_Radisson.crsssbaiejames", "address": "Service en ligne / Partout au Québec", "descFr": "Centre de soins généraux et spécialisés. Services généraux et activités cliniques. Santé publique. Déficience physique, déficiance intellectuelle et TED. Dépendances: réadaptation externe et réinsertion sociale. Perte d'autonomie liée au vieillissement. Jeunes en difficulté. Santé mentale. Santé physique.", "descEn": "", "tags": ["sante", "radisson", "dependance", "jeunesse", "emploi", "nord-du-quebec", "quebec"]}, {"id": "QC-1898", "nameFr": "Centre de santé René-Ricard (Chapais)", "nameEn": "Centre de santé René-Ricard (Chapais)", "categoryIds": ["HEALTH", "ADDICTION", "YOUTH", "EMPLOYMENT"], "region": "10 - NORD-DU-QUÉBEC", "phone": null, "website": "https://crsssbaiejames.gouv.qc.ca/1388/Centre_de_sante_Rene-Ricard.crsssbaiejames#", "address": "Service en ligne / Partout au Québec", "descFr": "Centre de soins généraux et spécialisés. Services généraux et activités cliniques. Santé publique. Déficience physique, déficience intellectuelle et TED. Dépendances: désintoxication, réadaptation externe et réinsertion sociale. Perte d'autonomie liée au vieillissement. Jeunes en difficulté. Santé mentale. Santé physique.", "descEn": "", "tags": ["sante", "rene-ricard", "chapais", "dependance", "jeunesse", "emploi", "nord-du-quebec", "quebec"]}, {"id": "QC-1891", "nameFr": "Centre de santé de Chibougamau", "nameEn": "Centre de santé de Chibougamau", "categoryIds": ["HEALTH", "ADDICTION", "YOUTH", "EMPLOYMENT"], "region": "10 - NORD-DU-QUÉBEC", "phone": "418-748-6435", "website": "https://crsssbaiejames.gouv.qc.ca/1387/Centre_de_sante_de_Chibougamau.crsssbaiejames", "address": "51, 3e rue, Chibougamau, QC, Canada, G8P 1N1", "descFr": "Centre de soins généraux et spécialisés. Services généraux et activités cliniques. Santé publique. Déficience physique, déficiance intellectuelle et TED. Dépendances: désintoxication, réadaptation externe et réinsertion sociale. Perte d'autonomie liée au vieillissement. Jeunes en difficulté. Santé mentale. Santé physique.", "descEn": "", "tags": ["sante", "chibougamau", "dependance", "jeunesse", "emploi", "provincial", "quebec"]}, {"id": "QC-1896", "nameFr": "Centre de santé Isle-Dieu", "nameEn": "Centre de santé Isle-Dieu", "categoryIds": ["HEALTH", "ADDICTION", "YOUTH", "EMPLOYMENT"], "region": "10 - NORD-DU-QUÉBEC", "phone": "819-739-2515", "website": "https://crsssbaiejames.gouv.qc.ca/1389/Centre_de_sante_Isle-Dieu.crsssbaiejames", "address": "130, boulevard Matagami, Matagami, QC, Canada, J0Y 2A0", "descFr": "Centre de soins généraux et spécialisés. Services généraux et activités cliniques. Santé publique. Déficience physique, déficience intellectuelle et TED. Dépendances: désintoxication, réadaptation externe et réinsertion sociale. Perte d'autonomie liée au vieillissement. Jeunes en difficulté. Santé mentale. Santé physique.", "descEn": "", "tags": ["sante", "isle-dieu", "dependance", "jeunesse", "emploi", "provincial", "quebec"]}]
+[
+  {
+    "id": "QC-66",
+    "nameFr": "CENTRE D’AMITIÉ AUTOCHTONE DE CHIBOUGAMAU (EENOU)",
+    "nameEn": "CHIBOUGAMAU EENOU FRIENDSHIP CENTRE",
+    "categoryIds": [
+      "INDIGENOUS",
+      "HOUSING",
+      "FOOD",
+      "HEALTH"
+    ],
+    "region": "10 - NORD-DU-QUÉBEC",
+    "phone": "418-748-7667",
+    "website": "https://www.cefc.ca",
+    "address": "95, rue Jaculet, Chibougamau, QC",
+    "descFr": "Carrefour de services gratuits pour les Premières Nations Cries et Jamésiennes : hébergement de passage, sécurité alimentaire, santé et soutien social.",
+    "descEn": "Hub of free services for Cree and Jamesian First Nations offering transient shelter, food security, health, and social support.",
+    "tags": [
+      "autochtone",
+      "cri",
+      "chibougamau",
+      "nord-du-quebec",
+      "centre amitie",
+      "eenou"
+    ]
+  },
+  {
+    "id": "QC-1509",
+    "nameFr": "Centre communautaire Radisson",
+    "nameEn": "Centre communautaire Radisson",
+    "categoryIds": [
+      "STUDENT",
+      "HEALTH",
+      "YOUTH"
+    ],
+    "region": "10 - NORD-DU-QUÉBEC",
+    "phone": null,
+    "website": "https://centreradisson.com",
+    "address": "Service en ligne / Partout au Québec",
+    "descFr": "Développement de la participation citoyenne des personnes vivant avec une ou plusieurs déficiences physiques. Activités éducatives, socioculturelles et de loisir. Soutien aux personnes dans la découverte et le développement de leurs capacités. Volet jeunesse 18 à 35 ans: réseautage des jeunes vivant avec une limitation physique. Cours variés. Ateliers d'informatique. (Clientèle : adultes et jeunes adultes vivant avec un handicap physique)",
+    "descEn": "Development of civic participation of people living with one or more physical disabilities. Educational, socio-cultural and leisure activities. Supporting people in the discovery and development of their abilities. Youth component 18 to 35 years old: networking for young people living with physical limitations. Varied courses. Computer workshops. (Client: adults and young adults living with a physical disability)",
+    "tags": [
+      "communautaire",
+      "radisson",
+      "education",
+      "sante",
+      "jeunesse",
+      "nord-du-quebec",
+      "quebec"
+    ]
+  },
+  {
+    "id": "QC-1654",
+    "nameFr": "Centre d'amitié Eenou de Chibougamau",
+    "nameEn": "Centre d'amitié Eenou de Chibougamau",
+    "categoryIds": [
+      "INDIGENOUS",
+      "STUDENT",
+      "LEGAL",
+      "FOOD"
+    ],
+    "region": "10 - NORD-DU-QUÉBEC",
+    "phone": null,
+    "website": "https://cefc.ca",
+    "address": "Service en ligne / Partout au Québec",
+    "descFr": "Centre multiservice autochtone urbain. Écoute et aiguillage. Cercle des femmes Eenou de Chibougamau: rencontres, ateliers de développement et artisanat. Soirées actives en famille. Bibliothèque: centre de documentation, aide aux devoirs et espace de travail. Location de la salle de conférence (accueille jusqu'à 12 personnes). La cuisine: service de repas sur... (Clientèle : personnes autochtones)",
+    "descEn": "Urban Indigenous multi-service center. Listening and referral. Circle of Eenou women of Chibougamau: meetings, development workshops and crafts. Active evenings with family. Library: documentation center, homework help and work space. Conference room rental (accommodates up to 12 people). The kitchen: meal service on... (Customer: indigenous people)",
+    "tags": [
+      "d'amitie",
+      "eenou",
+      "chibougamau",
+      "autochtone",
+      "education",
+      "droits",
+      "alimentaire",
+      "nord-du-quebec"
+    ]
+  },
+  {
+    "id": "QC-1809",
+    "nameFr": "Centre de réadaptation en déficience physique Raymond-Dewar Radisson",
+    "nameEn": "Centre de réadaptation en déficience physique Raymond-Dewar Radisson",
+    "categoryIds": [
+      "HEALTH"
+    ],
+    "region": "10 - NORD-DU-QUÉBEC",
+    "phone": null,
+    "website": "https://ciusss-centresudmtl.gouv.qc.ca/etablissement/centre-de-readaptation-en-deficience-physique-raymond-dewar-radisson",
+    "address": "Service en ligne / Partout au Québec",
+    "descFr": "Centre de réadaptation spécialisé en surdité, surdicécité et en communication. Accueil et évaluation. Services de première ligne pour clientèle sourde gestuelle. Clinique de basse vision. Distribution d'aides de suppléance à l'audition payées par la RAMQ (qui ne sont pas des prothèses auditives). Prêt d'aides visuelles. Programme Sourds: aide et soutien... (Clientèle : personnes sourdes, malentendantes ou sourdes-aveugles de tous âges, personnes atteintes de déficience visuelle)",
+    "descEn": "Rehabilitation center specializing in deafness, deafblindness and communication. Reception and evaluation. Front-line services for gesture-deaf clients. Low vision clinic. Distribution of hearing aids paid for by RAMQ (which are not hearing aids). Loan of visual aids. Deaf Program: help and support... (Clients: deaf, hard of hearing or deafblind people of all ages, people with visual impairments)",
+    "tags": [
+      "readaptation",
+      "deficience",
+      "physique",
+      "raymond-dewar",
+      "radisson",
+      "sante",
+      "nord-du-quebec",
+      "quebec"
+    ]
+  },
+  {
+    "id": "QC-1894",
+    "nameFr": "Centre de santé de Radisson",
+    "nameEn": "Centre de santé de Radisson",
+    "categoryIds": [
+      "HEALTH",
+      "ADDICTION",
+      "YOUTH",
+      "EMPLOYMENT"
+    ],
+    "region": "10 - NORD-DU-QUÉBEC",
+    "phone": null,
+    "website": "https://crsssbaiejames.gouv.qc.ca/1391/Centre_de_sante_de_Radisson.crsssbaiejames",
+    "address": "Service en ligne / Partout au Québec",
+    "descFr": "Centre de soins généraux et spécialisés. Services généraux et activités cliniques. Santé publique. Déficience physique, déficiance intellectuelle et TED. Dépendances: réadaptation externe et réinsertion sociale. Perte d'autonomie liée au vieillissement. Jeunes en difficulté. Santé mentale. Santé physique.",
+    "descEn": "General and specialized care center. General services and clinical activities. Public health. Physical disability, intellectual disability and PDD. Dependencies: external rehabilitation and social reintegration. Loss of autonomy linked to aging. Young people in difficulty. Mental health. Physical health.",
+    "tags": [
+      "sante",
+      "radisson",
+      "dependance",
+      "jeunesse",
+      "emploi",
+      "nord-du-quebec",
+      "quebec"
+    ]
+  },
+  {
+    "id": "QC-1898",
+    "nameFr": "Centre de santé René-Ricard (Chapais)",
+    "nameEn": "Centre de santé René-Ricard (Chapais)",
+    "categoryIds": [
+      "HEALTH",
+      "ADDICTION",
+      "YOUTH",
+      "EMPLOYMENT"
+    ],
+    "region": "10 - NORD-DU-QUÉBEC",
+    "phone": null,
+    "website": "https://crsssbaiejames.gouv.qc.ca/1388/Centre_de_sante_Rene-Ricard.crsssbaiejames#",
+    "address": "Service en ligne / Partout au Québec",
+    "descFr": "Centre de soins généraux et spécialisés. Services généraux et activités cliniques. Santé publique. Déficience physique, déficience intellectuelle et TED. Dépendances: désintoxication, réadaptation externe et réinsertion sociale. Perte d'autonomie liée au vieillissement. Jeunes en difficulté. Santé mentale. Santé physique.",
+    "descEn": "General and specialized care center. General services and clinical activities. Public health. Physical disability, intellectual disability and PDD. Addictions: detoxification, external rehabilitation and social reintegration. Loss of autonomy linked to aging. Young people in difficulty. Mental health. Physical health.",
+    "tags": [
+      "sante",
+      "rene-ricard",
+      "chapais",
+      "dependance",
+      "jeunesse",
+      "emploi",
+      "nord-du-quebec",
+      "quebec"
+    ]
+  },
+  {
+    "id": "QC-1891",
+    "nameFr": "Centre de santé de Chibougamau",
+    "nameEn": "Centre de santé de Chibougamau",
+    "categoryIds": [
+      "HEALTH",
+      "ADDICTION",
+      "YOUTH",
+      "EMPLOYMENT"
+    ],
+    "region": "10 - NORD-DU-QUÉBEC",
+    "phone": "418-748-6435",
+    "website": "https://crsssbaiejames.gouv.qc.ca/1387/Centre_de_sante_de_Chibougamau.crsssbaiejames",
+    "address": "51, 3e rue, Chibougamau, QC, Canada, G8P 1N1",
+    "descFr": "Centre de soins généraux et spécialisés. Services généraux et activités cliniques. Santé publique. Déficience physique, déficiance intellectuelle et TED. Dépendances: désintoxication, réadaptation externe et réinsertion sociale. Perte d'autonomie liée au vieillissement. Jeunes en difficulté. Santé mentale. Santé physique.",
+    "descEn": "General and specialized care center. General services and clinical activities. Public health. Physical disability, intellectual disability and PDD. Addictions: detoxification, external rehabilitation and social reintegration. Loss of autonomy linked to aging. Young people in difficulty. Mental health. Physical health.",
+    "tags": [
+      "sante",
+      "chibougamau",
+      "dependance",
+      "jeunesse",
+      "emploi",
+      "provincial",
+      "quebec"
+    ]
+  },
+  {
+    "id": "QC-1896",
+    "nameFr": "Centre de santé Isle-Dieu",
+    "nameEn": "Centre de santé Isle-Dieu",
+    "categoryIds": [
+      "HEALTH",
+      "ADDICTION",
+      "YOUTH",
+      "EMPLOYMENT"
+    ],
+    "region": "10 - NORD-DU-QUÉBEC",
+    "phone": "819-739-2515",
+    "website": "https://crsssbaiejames.gouv.qc.ca/1389/Centre_de_sante_Isle-Dieu.crsssbaiejames",
+    "address": "130, boulevard Matagami, Matagami, QC, Canada, J0Y 2A0",
+    "descFr": "Centre de soins généraux et spécialisés. Services généraux et activités cliniques. Santé publique. Déficience physique, déficience intellectuelle et TED. Dépendances: désintoxication, réadaptation externe et réinsertion sociale. Perte d'autonomie liée au vieillissement. Jeunes en difficulté. Santé mentale. Santé physique.",
+    "descEn": "General and specialized care center. General services and clinical activities. Public health. Physical disability, intellectual disability and PDD. Addictions: detoxification, external rehabilitation and social reintegration. Loss of autonomy linked to aging. Young people in difficulty. Mental health. Physical health.",
+    "tags": [
+      "sante",
+      "isle-dieu",
+      "dependance",
+      "jeunesse",
+      "emploi",
+      "provincial",
+      "quebec"
+    ]
+  }
+]

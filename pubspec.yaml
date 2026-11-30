@@ -64,3 +64,4 @@ flutter:
   assets:
     - assets/
     - assets/Guides/
+    - assets/resources_par_region/
