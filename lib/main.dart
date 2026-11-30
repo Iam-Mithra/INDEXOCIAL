@@ -476,16 +476,16 @@ Future<List<SocialResource>> computeParseSocialResources(String jsonStr) {
 String _computeSortKey(String name) {
   var s = name.trim().toLowerCase();
   if (s.isEmpty) return '2_';
-  s = s.replaceAll(RegExp(r'[àáâãäå]'), 'a');
-  s = s.replaceAll(RegExp(r'[æ]'), 'ae');
-  s = s.replaceAll(RegExp(r'[ç]'), 'c');
-  s = s.replaceAll(RegExp(r'[èéêë]'), 'e');
-  s = s.replaceAll(RegExp(r'[ìíîï]'), 'i');
-  s = s.replaceAll(RegExp(r'[ñ]'), 'n');
-  s = s.replaceAll(RegExp(r'[òóôõö]'), 'o');
-  s = s.replaceAll(RegExp(r'[œ]'), 'oe');
-  s = s.replaceAll(RegExp(r'[ùúûü]'), 'u');
-  s = s.replaceAll(RegExp(r'[ýÿ]'), 'y');
+  s = s.replaceAll(RegExp(r'àáâãäå'), 'a');
+  s = s.replaceAll(RegExp(r'æ'), 'ae');
+  s = s.replaceAll(RegExp(r'ç'), 'c');
+  s = s.replaceAll(RegExp(r'èéêë'), 'e');
+  s = s.replaceAll(RegExp(r'ìíîï'), 'i');
+  s = s.replaceAll(RegExp(r'ñ'), 'n');
+  s = s.replaceAll(RegExp(r'òóôõö'), 'o');
+  s = s.replaceAll(RegExp(r'œ'), 'oe');
+  s = s.replaceAll(RegExp(r'ùúûü'), 'u');
+  s = s.replaceAll(RegExp(r'ýÿ'), 'y');
 
   final clean = s.replaceAll(RegExp(r'[^a-z0-9]'), '');
   final firstChar = s.trim()[0];
@@ -2534,6 +2534,14 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                   IconButton(
                     padding: EdgeInsets.zero,
                     constraints: const BoxConstraints(),
+                    icon: Icon(Icons.add_location_alt_rounded, color: _accentText, size: 22),
+                    onPressed: _openAddResourceSheet,
+                    tooltip: _isFr ? 'Ajouter une ressource locale' : 'Add local resource',
+                  ),
+                  const SizedBox(width: 6),
+                  IconButton(
+                    padding: EdgeInsets.zero,
+                    constraints: const BoxConstraints(),
                     icon: Icon(Icons.create_new_folder_rounded, color: _accentText, size: 22),
                     onPressed: _openCreateGroupDialog,
                     tooltip: _isFr ? 'Créer un groupe' : 'Create group',
@@ -3472,16 +3480,16 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
 
 String _stripDiacritics(String str) {
   var result = str.toLowerCase();
-  result = result.replaceAll(RegExp(r'[àáâãäå]'), 'a');
-  result = result.replaceAll(RegExp(r'[æ]'), 'ae');
-  result = result.replaceAll(RegExp(r'[ç]'), 'c');
-  result = result.replaceAll(RegExp(r'[èéêë]'), 'e');
-  result = result.replaceAll(RegExp(r'[ìíîï]'), 'i');
-  result = result.replaceAll(RegExp(r'[ñ]'), 'n');
-  result = result.replaceAll(RegExp(r'[òóôõö]'), 'o');
-  result = result.replaceAll(RegExp(r'[œ]'), 'oe');
-  result = result.replaceAll(RegExp(r'[ùúûü]'), 'u');
-  result = result.replaceAll(RegExp(r'[ýÿ]'), 'y');
+  result = result.replaceAll(RegExp(r'àáâãäå'), 'a');
+  result = result.replaceAll(RegExp(r'æ'), 'ae');
+  result = result.replaceAll(RegExp(r'ç'), 'c');
+  result = result.replaceAll(RegExp(r'èéêë'), 'e');
+  result = result.replaceAll(RegExp(r'ìíîï'), 'i');
+  result = result.replaceAll(RegExp(r'ñ'), 'n');
+  result = result.replaceAll(RegExp(r'òóôõö'), 'o');
+  result = result.replaceAll(RegExp(r'œ'), 'oe');
+  result = result.replaceAll(RegExp(r'ùúûü'), 'u');
+  result = result.replaceAll(RegExp(r'ýÿ'), 'y');
   return result;
 }
 
@@ -5791,17 +5799,42 @@ String _stripDiacritics(String str) {
       SliverToBoxAdapter(
         child: Padding(
           padding: const EdgeInsets.only(bottom: 12),
-          child: Text(
-            _activeTab == NavTab.saved
-                ? (_isFr ? 'CONTACTS SAUVEGARDÉS (${items.length})' : 'SAVED CONTACTS (${items.length})')
-                : (_isFr ? 'RÉPERTOIRE (${items.length})' : 'DIRECTORY (${items.length})'),
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w900,
-              color: _textPrimary,
-              letterSpacing: 0.5,
-              fontFamily: 'sans-serif-condensed',
-            ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                _activeTab == NavTab.saved
+                    ? (_isFr ? 'CONTACTS SAUVEGARDÉS (${items.length})' : 'SAVED CONTACTS (${items.length})')
+                    : (_isFr ? 'RÉPERTOIRE (${items.length})' : 'DIRECTORY (${items.length})'),
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w900,
+                  color: _textPrimary,
+                  letterSpacing: 0.5,
+                  fontFamily: 'sans-serif-condensed',
+                ),
+              ),
+              if (_activeTab == NavTab.saved)
+                ElevatedButton.icon(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: _accentText,
+                    foregroundColor: _onAccent,
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                    minimumSize: const Size(0, 32),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                  ),
+                  onPressed: _openAddResourceSheet,
+                  icon: const Icon(Icons.add_rounded, size: 16),
+                  label: Text(
+                    _isFr ? 'AJOUTER RESSOURCE' : 'ADD RESOURCE',
+                    style: const TextStyle(
+                      fontSize: 10.5,
+                      fontWeight: FontWeight.w900,
+                      fontFamily: 'sans-serif-condensed',
+                    ),
+                  ),
+                ),
+            ],
           ),
         ),
       ),
@@ -5832,6 +5865,23 @@ String _stripDiacritics(String str) {
                   textAlign: TextAlign.center,
                   style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: _textPrimary, fontFamily: 'Roboto'),
                 ),
+                if (_activeTab == NavTab.saved && !hasActiveFilter) ...[
+                  const SizedBox(height: 14),
+                  ElevatedButton.icon(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: _accentText,
+                      foregroundColor: _onAccent,
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                    ),
+                    onPressed: _openAddResourceSheet,
+                    icon: const Icon(Icons.add_location_alt_rounded, size: 18),
+                    label: Text(
+                      _isFr ? 'Ajouter une ressource locale' : 'Add local resource',
+                      style: const TextStyle(fontWeight: FontWeight.w900, fontFamily: 'sans-serif-condensed'),
+                    ),
+                  ),
+                ],
                 if (hasActiveFilter) ...[
                   const SizedBox(height: 12),
                   ElevatedButton(
