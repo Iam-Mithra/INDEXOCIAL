@@ -6950,18 +6950,6 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
       if (bytes.isNotEmpty) return bytes;
     }
 
-    try {
-      final assetData = await rootBundle.load('assets/Guides/$fileName');
-      final bytes = assetData.buffer.asUint8List();
-      if (bytes.isNotEmpty) return bytes;
-    } catch (_) {}
-
-    try {
-      final assetData = await rootBundle.load('assets/guides/$fileName');
-      final bytes = assetData.buffer.asUint8List();
-      if (bytes.isNotEmpty) return bytes;
-    } catch (_) {}
-
     final branch = _selectedJsonBranch;
     final urlUpper =
         'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/$branch/assets/Guides/$fileName';
