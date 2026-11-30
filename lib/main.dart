@@ -2327,6 +2327,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
 
     showModalBottomSheet(
       context: context,
+      isScrollControlled: true,
       backgroundColor: _cardBg,
       useSafeArea: true,
       shape: const RoundedRectangleBorder(
@@ -2335,146 +2336,156 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
       builder: (context) {
         return SafeArea(
           child: Padding(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-              Row(
+            padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(Icons.ios_share_rounded, color: _accentText, size: 22),
-                  const SizedBox(width: 8),
+                  Row(
+                    children: [
+                      Icon(Icons.ios_share_rounded, color: _accentText, size: 22),
+                      const SizedBox(width: 8),
+                      Text(
+                        _isFr ? 'Exporter / Partager' : 'Export / Share',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w900,
+                          color: _textPrimary,
+                          fontFamily: 'sans-serif-condensed',
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
                   Text(
-                    _isFr ? 'Exporter / Partager' : 'Export / Share',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w900,
-                      color: _textPrimary,
-                      fontFamily: 'sans-serif-condensed',
+                    '${groupTitle.toUpperCase()} (${itemsToExport.length} contacts)',
+                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: _accentText),
+                  ),
+                  const SizedBox(height: 12),
+                  ListTile(
+                    dense: true,
+                    contentPadding: EdgeInsets.zero,
+                    leading: Container(
+                      padding: const EdgeInsets.all(7),
+                      decoration: BoxDecoration(
+                        color: CivicPalette.vermilion.withValues(alpha: 0.15),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: const Icon(Icons.picture_as_pdf_rounded, color: CivicPalette.vermilion, size: 20),
                     ),
+                    title: Text(
+                      _isFr ? 'APERÇU & EXPORT PDF (Visualiser / Imprimer)' : 'PREVIEW & EXPORT PDF (View / Print)',
+                      style: TextStyle(fontSize: 13, fontWeight: FontWeight.w900, color: _textPrimary, fontFamily: 'sans-serif-condensed'),
+                    ),
+                    subtitle: Text(
+                      _isFr ? 'Voir le document PDF dans l’application avant d’imprimer ou partager' : 'Preview PDF document in-app before printing or sharing',
+                      style: TextStyle(fontSize: 11, color: _textMuted),
+                    ),
+                    onTap: () {
+                      Navigator.pop(context);
+                      _exportFavoriteGroupPdf(title: groupTitle, resources: itemsToExport, shareDirectly: false);
+                    },
+                  ),
+                  const SizedBox(height: 4),
+                  ListTile(
+                    dense: true,
+                    contentPadding: EdgeInsets.zero,
+                    leading: Container(
+                      padding: const EdgeInsets.all(7),
+                      decoration: BoxDecoration(
+                        color: _accentText.withValues(alpha: 0.2),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Icon(Icons.download_rounded, color: _accentText, size: 20),
+                    ),
+                    title: Text(
+                      _isFr ? 'ENREGISTRER SUR L’APPAREIL (Téléchargements)' : 'SAVE TO DEVICE (Downloads)',
+                      style: TextStyle(fontSize: 13, fontWeight: FontWeight.w900, color: _textPrimary, fontFamily: 'sans-serif-condensed'),
+                    ),
+                    subtitle: Text(
+                      _isFr ? 'Télécharger le fichier PDF directement dans la mémoire du téléphone' : 'Download PDF file directly to device storage',
+                      style: TextStyle(fontSize: 11, color: _textMuted),
+                    ),
+                    onTap: () {
+                      Navigator.pop(context);
+                      _exportFavoriteGroupPdf(title: groupTitle, resources: itemsToExport, saveToPhoneOnly: true);
+                    },
+                  ),
+                  const SizedBox(height: 4),
+                  ListTile(
+                    dense: true,
+                    contentPadding: EdgeInsets.zero,
+                    leading: Container(
+                      padding: const EdgeInsets.all(7),
+                      decoration: BoxDecoration(
+                        color: _accentText.withValues(alpha: 0.2),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Icon(Icons.share_rounded, color: _accentText, size: 20),
+                    ),
+                    title: Text(
+                      _isFr ? 'PARTAGE DIRECT PDF (Sans aperçu)' : 'DIRECT PDF SHARE (No preview)',
+                      style: TextStyle(fontSize: 13, fontWeight: FontWeight.w900, color: _textPrimary, fontFamily: 'sans-serif-condensed'),
+                    ),
+                    subtitle: Text(
+                      _isFr ? 'Envoyer directement le fichier PDF vers une autre application' : 'Send PDF file directly to another application',
+                      style: TextStyle(fontSize: 11, color: _textMuted),
+                    ),
+                    onTap: () {
+                      Navigator.pop(context);
+                      _exportFavoriteGroupPdf(title: groupTitle, resources: itemsToExport, shareDirectly: true);
+                    },
+                  ),
+                  const SizedBox(height: 4),
+                  ListTile(
+                    dense: true,
+                    contentPadding: EdgeInsets.zero,
+                    leading: Container(
+                      padding: const EdgeInsets.all(7),
+                      decoration: BoxDecoration(
+                        color: _accentText.withValues(alpha: 0.2),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Icon(Icons.description_rounded, color: _accentText, size: 20),
+                    ),
+                    title: Text(
+                      _isFr ? 'TEXTE BRUT (SMS / WhatsApp / Courriel)' : 'PLAIN TEXT (SMS / WhatsApp / Email)',
+                      style: TextStyle(fontSize: 13, fontWeight: FontWeight.w900, color: _textPrimary, fontFamily: 'sans-serif-condensed'),
+                    ),
+                    subtitle: Text(
+                      _isFr ? 'Partager la liste sous forme de message texte' : 'Share contact list as formatted text message',
+                      style: TextStyle(fontSize: 11, color: _textMuted),
+                    ),
+                    onTap: () {
+                      Navigator.pop(context);
+                      final buffer = StringBuffer();
+                      buffer.writeln('📋 INDEXOCIAL QC - ${groupTitle.toUpperCase()}');
+                      buffer.writeln('Nombre de contacts : ${itemsToExport.length}');
+                      buffer.writeln('----------------------------------------');
+
+                      for (int i = 0; i < itemsToExport.length; i++) {
+                        final r = itemsToExport[i];
+                        buffer.writeln('${i + 1}. ${r.name(_isFr)}');
+                        if (r.phone.isNotEmpty) buffer.writeln('   📞 Tél : ${r.phone}');
+                        if (r.website.isNotEmpty) buffer.writeln('   🌐 Web : ${r.website}');
+                        if (r.region.isNotEmpty) buffer.writeln('   📍 Région : ${r.region}');
+                        buffer.writeln('');
+                      }
+
+                      buffer.writeln('----------------------------------------');
+                      buffer.writeln('Partagé via INDEXOCIAL QC - Répertoire civique du Québec');
+
+                      Share.share(buffer.toString(), subject: 'INDEXOCIAL QC - $groupTitle');
+                    },
                   ),
                 ],
               ),
-              const SizedBox(height: 6),
-              Text(
-                '${groupTitle.toUpperCase()} (${itemsToExport.length} contacts)',
-                style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: _accentText),
-              ),
-              const SizedBox(height: 16),
-              ListTile(
-                leading: Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: CivicPalette.vermilion.withValues(alpha: 0.15),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: const Icon(Icons.picture_as_pdf_rounded, color: CivicPalette.vermilion, size: 22),
-                ),
-                title: Text(
-                  _isFr ? 'APERÇU & EXPORT PDF (Visualiser / Imprimer)' : 'PREVIEW & EXPORT PDF (View / Print)',
-                  style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w900, color: _textPrimary, fontFamily: 'sans-serif-condensed'),
-                ),
-                subtitle: Text(
-                  _isFr ? 'Voir le document PDF dans l’application avant d’imprimer ou partager' : 'Preview PDF document in-app before printing or sharing',
-                  style: TextStyle(fontSize: 11.5, color: _textMuted),
-                ),
-                onTap: () {
-                  Navigator.pop(context);
-                  _exportFavoriteGroupPdf(title: groupTitle, resources: itemsToExport, shareDirectly: false);
-                },
-              ),
-              const SizedBox(height: 8),
-              ListTile(
-                leading: Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: _accentText.withValues(alpha: 0.2),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Icon(Icons.download_rounded, color: _accentText, size: 22),
-                ),
-                title: Text(
-                  _isFr ? 'ENREGISTRER SUR L’APPAREIL (Téléchargements)' : 'SAVE TO DEVICE (Downloads)',
-                  style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w900, color: _textPrimary, fontFamily: 'sans-serif-condensed'),
-                ),
-                subtitle: Text(
-                  _isFr ? 'Télécharger le fichier PDF directement dans la mémoire du téléphone' : 'Download PDF file directly to device storage',
-                  style: TextStyle(fontSize: 11.5, color: _textMuted),
-                ),
-                onTap: () {
-                  Navigator.pop(context);
-                  _exportFavoriteGroupPdf(title: groupTitle, resources: itemsToExport, saveToPhoneOnly: true);
-                },
-              ),
-              const SizedBox(height: 8),
-              ListTile(
-                leading: Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: _accentText.withValues(alpha: 0.2),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Icon(Icons.share_rounded, color: _accentText, size: 22),
-                ),
-                title: Text(
-                  _isFr ? 'PARTAGE DIRECT PDF (Sans aperçu)' : 'DIRECT PDF SHARE (No preview)',
-                  style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w900, color: _textPrimary, fontFamily: 'sans-serif-condensed'),
-                ),
-                subtitle: Text(
-                  _isFr ? 'Envoyer directement le fichier PDF vers une autre application' : 'Send PDF file directly to another application',
-                  style: TextStyle(fontSize: 11.5, color: _textMuted),
-                ),
-                onTap: () {
-                  Navigator.pop(context);
-                  _exportFavoriteGroupPdf(title: groupTitle, resources: itemsToExport, shareDirectly: true);
-                },
-              ),
-              const SizedBox(height: 8),
-              ListTile(
-                leading: Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: _accentText.withValues(alpha: 0.2),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Icon(Icons.description_rounded, color: _accentText, size: 22),
-                ),
-                title: Text(
-                  _isFr ? 'TEXTE BRUT (SMS / WhatsApp / Courriel)' : 'PLAIN TEXT (SMS / WhatsApp / Email)',
-                  style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w900, color: _textPrimary, fontFamily: 'sans-serif-condensed'),
-                ),
-                subtitle: Text(
-                  _isFr ? 'Partager la liste sous forme de message texte' : 'Share contact list as formatted text message',
-                  style: TextStyle(fontSize: 11.5, color: _textMuted),
-                ),
-                onTap: () {
-                  Navigator.pop(context);
-                  final buffer = StringBuffer();
-                  buffer.writeln('📋 INDEXOCIAL QC - ${groupTitle.toUpperCase()}');
-                  buffer.writeln('Nombre de contacts : ${itemsToExport.length}');
-                  buffer.writeln('----------------------------------------');
-
-                  for (int i = 0; i < itemsToExport.length; i++) {
-                    final r = itemsToExport[i];
-                    buffer.writeln('${i + 1}. ${r.name(_isFr)}');
-                    if (r.phone.isNotEmpty) buffer.writeln('   📞 Tél : ${r.phone}');
-                    if (r.website.isNotEmpty) buffer.writeln('   🌐 Web : ${r.website}');
-                    if (r.region.isNotEmpty) buffer.writeln('   📍 Région : ${r.region}');
-                    buffer.writeln('');
-                  }
-
-                  buffer.writeln('----------------------------------------');
-                  buffer.writeln('Partagé via INDEXOCIAL QC - Répertoire civique du Québec');
-
-                  Share.share(buffer.toString(), subject: 'INDEXOCIAL QC - $groupTitle');
-                },
-              ),
-            ],
+            ),
           ),
-        ),
-      );
-    },
-  );
+        );
+      },
+    );
   }
 
   void _openCreateGroupDialog() {
