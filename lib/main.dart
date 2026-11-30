@@ -4765,6 +4765,262 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     );
   }
 
+  void _openEditResourceSheet(SocialResource item) {
+    _nameController.text = item.nameFr;
+    _phoneController.text = item.phone == 'N/A' ? '' : item.phone;
+    _addressController.text = item.address == 'Québec, QC' ? '' : item.address;
+    _webController.text = item.website == 'https://www.211qc.ca' ? '' : item.website;
+    _descController.text = item.descFr.startsWith('Ressource locale') ? '' : item.descFr;
+    _newCatIds = Set<String>.from(item.categoryIds);
+    _submitOnlineToTeam = false;
+
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: _cardBg,
+      shape: RoundedRectangleBorder(
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+        side: BorderSide(color: _cardBorder, width: _cardBorderWidth),
+      ),
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setModalState) => SafeArea(
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(
+              20,
+              14,
+              20,
+              MediaQuery.of(ctx).viewInsets.bottom + 24,
+            ),
+            child: SingleChildScrollView(
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Center(
+                      child: Container(
+                        width: 40,
+                        height: 4,
+                        decoration: BoxDecoration(color: _cardBorder, borderRadius: BorderRadius.circular(2)),
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Expanded(
+                          child: Text(
+                            _isFr ? 'Modifier Ma Ressource' : 'Edit My Resource',
+                            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: _textPrimary, fontFamily: 'Roboto'),
+                          ),
+                        ),
+                        IconButton(
+                          icon: Icon(Icons.close_rounded, color: _textMuted),
+                          onPressed: () => Navigator.pop(ctx),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    TextFormField(
+                      controller: _nameController,
+                      style: TextStyle(color: _textPrimary, fontFamily: 'Roboto'),
+                      validator: (v) => (v == null || v.trim().isEmpty) ? (_isFr ? 'Nom requis' : 'Name required') : null,
+                      decoration: InputDecoration(labelText: _isFr ? 'Nom de la ressource *' : 'Resource Name *'),
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      _isFr ? 'Catégories (Sélection multiple) :' : 'Categories (Multi-select):',
+                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: _textPrimary, fontFamily: 'Roboto'),
+                    ),
+                    const SizedBox(height: 6),
+                    _buildCategoryChecklist(
+                      maxHeight: 180,
+                      selectedIds: _newCatIds,
+                      onChanged: (id, checked) {
+                        setState(() {
+                          if (checked) {
+                            _newCatIds.add(id);
+                          } else if (_newCatIds.length > 1) {
+                            _newCatIds.remove(id);
+                          }
+                        });
+                        setModalState(() {});
+                      },
+                    ),
+                    const SizedBox(height: 10),
+                    TextFormField(
+                      controller: _addressController,
+                      style: TextStyle(color: _textPrimary, fontFamily: 'Roboto'),
+                      decoration: InputDecoration(labelText: _isFr ? 'Adresse physique (Optionnel)' : 'Physical Address (Optional)'),
+                    ),
+                    const SizedBox(height: 10),
+                    TextFormField(
+                      controller: _phoneController,
+                      style: TextStyle(color: _textPrimary, fontFamily: 'Roboto'),
+                      decoration: InputDecoration(labelText: _isFr ? 'Numéro de téléphone (Optionnel)' : 'Phone Number (Optional)'),
+                    ),
+                    const SizedBox(height: 10),
+                    TextFormField(
+                      controller: _webController,
+                      style: TextStyle(color: _textPrimary, fontFamily: 'Roboto'),
+                      decoration: InputDecoration(labelText: _isFr ? 'Site web / Lien (Optionnel)' : 'Website / Link (Optional)'),
+                    ),
+                    const SizedBox(height: 10),
+                    TextFormField(
+                      controller: _descController,
+                      style: TextStyle(color: _textPrimary, fontFamily: 'Roboto'),
+                      maxLines: 3,
+                      decoration: InputDecoration(labelText: _isFr ? 'Description des services (Optionnel)' : 'Description (Optional)'),
+                    ),
+                    const SizedBox(height: 16),
+                    ElevatedButton.icon(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: _accentText,
+                        foregroundColor: _onAccent,
+                        minimumSize: const Size(double.infinity, 48),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+                      ),
+                      onPressed: () {
+                        if (!_formKey.currentState!.validate()) return;
+                        final nameInput = _nameController.text.trim().toUpperCase();
+                        final phoneInput = _phoneController.text.trim();
+                        final addressInput = _addressController.text.trim();
+                        final descInput = _descController.text.trim();
+                        final webInput = _webController.text.trim();
+
+                        final updated = SocialResource(
+                          id: item.id,
+                          nameFr: nameInput,
+                          nameEn: nameInput,
+                          categoryIds: _newCatIds.isEmpty ? ['HEALTH'] : _newCatIds.toList(),
+                          region: item.region,
+                          phone: phoneInput.isEmpty ? 'N/A' : phoneInput,
+                          website: webInput.isEmpty ? 'https://www.211qc.ca' : webInput,
+                          address: addressInput.isEmpty ? 'Québec, QC' : addressInput,
+                          descFr: descInput.isEmpty ? 'Ressource locale ajoutée par l’utilisateur.' : descInput,
+                          descEn: descInput.isEmpty ? 'Local resource added by user.' : descInput,
+                          tags: item.tags,
+                          isCustom: true,
+                        );
+
+                        final idx = _resources.indexWhere((r) => r.id == item.id);
+                        if (idx != -1) {
+                          setState(() {
+                            _resources[idx] = updated;
+                            _filtersDirty = true;
+                            _nameController.clear();
+                            _phoneController.clear();
+                            _webController.clear();
+                            _addressController.clear();
+                            _descController.clear();
+                            _newCatIds = {'HEALTH'};
+                          });
+                          _persistCustomResources();
+                        }
+                        Navigator.pop(ctx);
+                      },
+                      icon: const Icon(Icons.check_rounded),
+                      label: Text(
+                        _isFr ? 'Enregistrer les modifications' : 'Save Changes',
+                        style: const TextStyle(fontWeight: FontWeight.w900, fontFamily: 'sans-serif-condensed'),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _openEditNoteDialog(PersonalNote note) {
+    final titleEditController = TextEditingController(text: note.title);
+    final bodyEditController = TextEditingController(text: note.content);
+
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: _cardBg,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(24),
+          side: BorderSide(color: _cardBorder, width: _cardBorderWidth),
+        ),
+        title: Text(
+          _isFr ? 'MODIFIER LA NOTE' : 'EDIT NOTE',
+          style: TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w900,
+            color: _textPrimary,
+            fontFamily: 'sans-serif-condensed',
+          ),
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              controller: titleEditController,
+              style: TextStyle(color: _textPrimary, fontFamily: 'Roboto'),
+              decoration: InputDecoration(
+                labelText: _isFr ? 'Titre de la note' : 'Note Title',
+              ),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: bodyEditController,
+              maxLines: 4,
+              style: TextStyle(color: _textPrimary, fontFamily: 'Roboto'),
+              decoration: InputDecoration(
+                labelText: _isFr ? 'Contenu de la note' : 'Note Content',
+              ),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: Text(
+              _isFr ? 'ANNULER' : 'CANCEL',
+              style: TextStyle(color: _textMuted, fontWeight: FontWeight.w700),
+            ),
+          ),
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: _accentText,
+              foregroundColor: _onAccent,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+            ),
+            onPressed: () {
+              final newTitle = titleEditController.text.trim();
+              final newContent = bodyEditController.text.trim();
+              if (newTitle.isEmpty && newContent.isEmpty) return;
+
+              final idx = _notes.indexWhere((n) => n.id == note.id);
+              if (idx != -1) {
+                final updated = PersonalNote(
+                  id: note.id,
+                  title: newTitle.isEmpty ? (_isFr ? 'NOTE SANS TITRE' : 'UNTITLED NOTE') : newTitle.toUpperCase(),
+                  content: newContent,
+                  dateStr: note.dateStr,
+                  audioPath: note.audioPath,
+                );
+                setState(() => _notes[idx] = updated);
+                _persistNotes();
+              }
+              Navigator.pop(ctx);
+            },
+            child: Text(
+              _isFr ? 'ENREGISTRER' : 'SAVE',
+              style: const TextStyle(fontWeight: FontWeight.w900),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   void _openAccessibilitySheet() {
     showModalBottomSheet(
       context: context,
@@ -6002,12 +6258,18 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  if (item.isCustom)
+                  if (item.isCustom) ...[
+                    IconButton(
+                      icon: Icon(Icons.edit_rounded, color: _accentText, size: 22),
+                      onPressed: () => _openEditResourceSheet(item),
+                      tooltip: _isFr ? 'Modifier ma ressource' : 'Edit my resource',
+                    ),
                     IconButton(
                       icon: const Icon(Icons.delete_outline_rounded, color: CivicPalette.vermilion, size: 22),
                       onPressed: () => _confirmDeleteCustomResource(item),
                       tooltip: _isFr ? 'Supprimer ma ressource' : 'Delete my resource',
                     ),
+                  ],
                   if (isSaved)
                     IconButton(
                       icon: Icon(Icons.folder_open_rounded, color: _accentText, size: 22),
@@ -6455,9 +6717,20 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                         ],
                       ),
                     ),
-                    IconButton(
-                      icon: const Icon(Icons.delete_outline_rounded, color: CivicPalette.vermilion),
-                      onPressed: () => _deletePersonalNote(note.id),
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        IconButton(
+                          icon: Icon(Icons.edit_rounded, color: _accentText, size: 20),
+                          onPressed: () => _openEditNoteDialog(note),
+                          tooltip: _isFr ? 'Modifier cette note' : 'Edit this note',
+                        ),
+                        IconButton(
+                          icon: const Icon(Icons.delete_outline_rounded, color: CivicPalette.vermilion, size: 20),
+                          onPressed: () => _deletePersonalNote(note.id),
+                          tooltip: _isFr ? 'Supprimer cette note' : 'Delete this note',
+                        ),
+                      ],
                     ),
                   ],
                 ),
