@@ -2486,73 +2486,76 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Row(
-                children: [
-                  Icon(Icons.folder_special_rounded, color: _accentText, size: 20),
-                  const SizedBox(width: 8),
-                  Text(
-                    _isFr ? 'DOSSIERS FAVORIS' : 'FAVORITE FOLDERS',
-                    style: TextStyle(
-                      fontSize: 12.5,
-                      fontWeight: FontWeight.w900,
-                      color: _textPrimary,
-                      fontFamily: 'sans-serif-condensed',
-                    ),
-                  ),
-                ],
-              ),
-              Row(
-                children: [
-                  ElevatedButton.icon(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: _accentText,
-                      foregroundColor: _onAccent,
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                      minimumSize: const Size(0, 32),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                    ),
-                    onPressed: () => _exportFavoriteGroup(
-                      group: _selectedFavoriteGroupId == 'ALL' ? null : currentGroup,
-                    ),
-                    icon: const Icon(Icons.share_rounded, size: 15),
-                    label: Text(
-                      _isFr ? 'EXPORTER' : 'EXPORT',
-                      style: const TextStyle(
-                        fontSize: 10.5,
-                        fontWeight: FontWeight.w900,
-                        fontFamily: 'sans-serif-condensed',
+              Expanded(
+                child: Row(
+                  children: [
+                    Icon(Icons.folder_special_rounded, color: _accentText, size: 18),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(
+                        _isFr ? 'DOSSIERS FAVORIS' : 'FAVORITE FOLDERS',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w900,
+                          color: _textPrimary,
+                          fontFamily: 'sans-serif-condensed',
+                        ),
                       ),
                     ),
-                  ),
-                  if (_selectedFavoriteGroupId != 'ALL') ...[
-                    const SizedBox(width: 4),
-                    IconButton(
-                      padding: EdgeInsets.zero,
-                      constraints: const BoxConstraints(),
-                      icon: const Icon(Icons.delete_outline_rounded, color: CivicPalette.vermilion, size: 20),
-                      onPressed: () => _confirmDeleteFavoriteGroup(currentGroup),
-                      tooltip: _isFr ? 'Supprimer ce groupe' : 'Delete this group',
-                    ),
                   ],
-                  const SizedBox(width: 6),
-                  IconButton(
-                    padding: EdgeInsets.zero,
-                    constraints: const BoxConstraints(),
-                    icon: Icon(Icons.add_location_alt_rounded, color: _accentText, size: 22),
-                    onPressed: _openAddResourceSheet,
-                    tooltip: _isFr ? 'Ajouter une ressource locale' : 'Add local resource',
+                ),
+              ),
+              const SizedBox(width: 6),
+              ElevatedButton.icon(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: _accentText,
+                  foregroundColor: _onAccent,
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  minimumSize: const Size(0, 30),
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                ),
+                onPressed: () => _exportFavoriteGroup(
+                  group: _selectedFavoriteGroupId == 'ALL' ? null : currentGroup,
+                ),
+                icon: const Icon(Icons.share_rounded, size: 14),
+                label: Text(
+                  _isFr ? 'EXPORTER' : 'EXPORT',
+                  style: const TextStyle(
+                    fontSize: 10,
+                    fontWeight: FontWeight.w900,
+                    fontFamily: 'sans-serif-condensed',
                   ),
-                  const SizedBox(width: 6),
-                  IconButton(
-                    padding: EdgeInsets.zero,
-                    constraints: const BoxConstraints(),
-                    icon: Icon(Icons.create_new_folder_rounded, color: _accentText, size: 22),
-                    onPressed: _openCreateGroupDialog,
-                    tooltip: _isFr ? 'Créer un groupe' : 'Create group',
-                  ),
-                ],
+                ),
+              ),
+              if (_selectedFavoriteGroupId != 'ALL') ...[
+                const SizedBox(width: 4),
+                IconButton(
+                  padding: EdgeInsets.zero,
+                  constraints: const BoxConstraints(minWidth: 26, minHeight: 26),
+                  icon: const Icon(Icons.delete_outline_rounded, color: CivicPalette.vermilion, size: 18),
+                  onPressed: () => _confirmDeleteFavoriteGroup(currentGroup),
+                  tooltip: _isFr ? 'Supprimer ce groupe' : 'Delete this group',
+                ),
+              ],
+              const SizedBox(width: 4),
+              IconButton(
+                padding: EdgeInsets.zero,
+                constraints: const BoxConstraints(minWidth: 26, minHeight: 26),
+                icon: Icon(Icons.add_location_alt_rounded, color: _accentText, size: 20),
+                onPressed: _openAddResourceSheet,
+                tooltip: _isFr ? 'Ajouter une ressource locale' : 'Add local resource',
+              ),
+              const SizedBox(width: 4),
+              IconButton(
+                padding: EdgeInsets.zero,
+                constraints: const BoxConstraints(minWidth: 26, minHeight: 26),
+                icon: Icon(Icons.create_new_folder_rounded, color: _accentText, size: 20),
+                onPressed: _openCreateGroupDialog,
+                tooltip: _isFr ? 'Créer un groupe' : 'Create group',
               ),
             ],
           ),
