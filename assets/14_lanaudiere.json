@@ -116,33 +116,6 @@
     ]
   },
   {
-    "id": "QC-440",
-    "nameFr": "Aire ouverte de Joliette",
-    "nameEn": "Aire ouverte de Joliette",
-    "categoryIds": [
-      "STUDENT",
-      "YOUTH",
-      "HEALTH",
-      "VIOLENCE"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://www.cisss-lanaudiere.gouv.qc.ca/aire-ouverte",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Services confidentiels variés avec ou sans rendez-vous pour les jeunes de 12 à 25 ans. Suivi psychosocial individuel. Clinique de santé sexuelle. Prévention et éducation sur l'alcool, les drogues, le jeu et l'utilisation problématique d'Internet. Orientation scolaire et professionnelle. Prévention de la violence domestique.",
-    "descEn": "Various confidential services with or without appointment for young people aged 12 to 25. Individual psychosocial monitoring. Sexual health clinic. Prevention and education on alcohol, drugs, gambling and problematic Internet use. Educational and professional guidance. Prevention of domestic violence.",
-    "tags": [
-      "aire",
-      "ouverte",
-      "joliette",
-      "education",
-      "jeunesse",
-      "sante",
-      "violence",
-      "lanaudiere"
-    ]
-  },
-  {
     "id": "QC-458",
     "nameFr": "Albatros Lanaudière",
     "nameEn": "Albatros Lanaudière",
@@ -651,150 +624,6 @@
     ]
   },
   {
-    "id": "QC-1416",
-    "nameFr": "Cégep régional de Lanaudière",
-    "nameEn": "Cégep régional de Lanaudière",
-    "categoryIds": [
-      "STUDENT"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://www.cegep-lanaudiere.qc.ca",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Établissement public d'enseignement de niveau collégial réparti en 3 collèges constituants. Programmes préuniversitaires et techniques (DEC), attestation d'études collégiales (AEC). Formation continue et à distance, reconnaissance des acquis et des compétences (RAC), perfectionnement en ligne et services aux entreprises. Siège social à Repentigny.",
-    "descEn": "Public college-level educational establishment divided into 3 constituent colleges. Pre-university and technical programs (DEC), attestation of college studies (AEC). Continuing and distance learning, recognition of prior learning and skills (RAC), online professional development and business services. Head office in Repentigny.",
-    "tags": [
-      "cegep",
-      "regional",
-      "lanaudiere",
-      "education",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-1417",
-    "nameFr": "Cégep régional de Lanaudière - Clinique d'hygiène dentaire du collège constituant de Terrebonne",
-    "nameEn": "Cégep régional de Lanaudière - Clinique d'hygiène dentaire du collège constituant de Terrebonne",
-    "categoryIds": [
-      "HEALTH",
-      "STUDENT"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://cegep-lanaudiere.qc.ca/terrebonne/espace-de-vie/clinique-hygiene-dentaire",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Soins d'hygiène dentaire à prix modique dispensés par les étudiant·e·s du programme de Techniques d'hygiène dentaire, sous la supervision d'hygiénistes dentaires. Évaluation buccodentaire complète et suivi. Radiographies. Détartrage et polissage. Conseils préventifs adaptés. Application de vernis fluorés. Blanchiment dentaire. Scellant dentaire. Obturations (plombages). Fabrication de protecteur buccal sur mesure.",
-    "descEn": "Low-cost dental hygiene care provided by students in the Dental Hygiene Techniques program, under the supervision of dental hygienists. Complete oral assessment and follow-up. X-rays. Descaling and polishing. Adapted preventive advice. Application of fluoride varnish. Teeth whitening. Dental sealant. Obturations (fillings). Manufacturing of custom mouth guards.",
-    "tags": [
-      "cegep",
-      "regional",
-      "lanaudiere",
-      "clinique",
-      "d'hygiene",
-      "sante",
-      "education",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-1418",
-    "nameFr": "Cégep régional de Lanaudière - Clinique d'Optique et lunetterie",
-    "nameEn": "Cégep régional de Lanaudière - Clinique d'Optique et lunetterie",
-    "categoryIds": [
-      "HEALTH",
-      "STUDENT"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://cegep-lanaudiere.qc.ca/lassomption/espace-de-vie/clinique-ortheses-visuelles",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Examen visuel complet par un·e optométriste diplômé·e (prescriptions de l'extérieur acceptées). Vente, ajustement et réparation de lunettes de vue et de lunettes de soleil. Vente et ajustement de lentilles cornéennes.",
-    "descEn": "Complete visual examination by a qualified optometrist (external prescriptions accepted). Sale, adjustment and repair of eyeglasses and sunglasses. Sale and fitting of contact lenses.",
-    "tags": [
-      "cegep",
-      "regional",
-      "lanaudiere",
-      "clinique",
-      "d'optique",
-      "sante",
-      "education",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-1419",
-    "nameFr": "Cégep régional de Lanaudière - Collège constituant de Joliette",
-    "nameEn": "Cégep régional de Lanaudière - Collège constituant de Joliette",
-    "categoryIds": [
-      "STUDENT",
-      "YOUTH",
-      "LEGAL",
-      "FOOD"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://www.cegep-lanaudiere.qc.ca/joliette",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Établissement public d'enseignement de niveau collégial. 21 programmes préuniversitaires et techniques (DEC). Bio.Enviro.In: centre d'innovation et de recherche visant des systèmes de productions bioalimentaires et horticoles durables. Ferme-école. CPE La Cabotine. (Clientèle : CPE: 18 mois à 5 ans)",
-    "descEn": "Public college-level educational establishment. 21 pre-university and technical programs (DEC). Bio.Enviro.In: innovation and research center targeting sustainable biofood and horticultural production systems. Farm school. CPE La Cabotine. (Customer: CPE: 18 months to 5 years)",
-    "tags": [
-      "cegep",
-      "regional",
-      "lanaudiere",
-      "college",
-      "constituant",
-      "education",
-      "jeunesse",
-      "droits"
-    ]
-  },
-  {
-    "id": "QC-1420",
-    "nameFr": "Cégep régional de Lanaudière - Collège constituant de L'Assomption",
-    "nameEn": "Cégep régional de Lanaudière - Collège constituant de L'Assomption",
-    "categoryIds": [
-      "STUDENT"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://www.cegep-lanaudiere.qc.ca/lassomption",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Établissement public d'enseignement de niveau collégial. 12 programmes préuniversitaires et techniques (DEC). Garderie La Cabotine (CPE). (Clientèle : CPE: 18 mois à 5 ans)",
-    "descEn": "Public college-level educational establishment. 12 pre-university and technical programs (DEC). La Cabotine Daycare (CPE). (Customer: CPE: 18 months to 5 years)",
-    "tags": [
-      "cegep",
-      "regional",
-      "lanaudiere",
-      "college",
-      "constituant",
-      "education",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-1421",
-    "nameFr": "Cégep régional de Lanaudière - Collège constituant de Terrebonne",
-    "nameEn": "Cégep régional de Lanaudière - Collège constituant de Terrebonne",
-    "categoryIds": [
-      "STUDENT"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://www.cegep-lanaudiere.qc.ca/terrebonne",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Établissement public d'enseignement de niveau collégial. 8 programmes préuniversitaires et techniques (DEC). Clinique d'hygiène dentaire.",
-    "descEn": "Public college-level educational establishment. 8 pre-university and technical programs (DEC). Dental hygiene clinic.",
-    "tags": [
-      "cegep",
-      "regional",
-      "lanaudiere",
-      "college",
-      "constituant",
-      "education",
-      "quebec"
-    ]
-  },
-  {
     "id": "QC-1434",
     "nameFr": "Centraide Lanaudière",
     "nameEn": "Centraide Lanaudière",
@@ -949,178 +778,6 @@
     ]
   },
   {
-    "id": "QC-1778",
-    "nameFr": "Centre de protection de l'enfance et de la jeunesse de Lanaudière",
-    "nameEn": "Centre de protection de l'enfance et de la jeunesse de Lanaudière",
-    "categoryIds": [
-      "YOUTH",
-      "LEGAL",
-      "VIOLENCE"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://www.cisss-lanaudiere.gouv.qc.ca/votre-cisss/coordonnees-et-horaires/centres-de-protection-de-lenfance-et-de-la-jeunessecentres-de-readaptation-pour-les-jeunes-en-difficulte-dadaptation",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Administration des centres jeunesse et direction de la protection de la jeunesse. Réception et évaluation des signalements d'actes de négligence, de violence, d'abus à l'égard d'un jeune ou de ses troubles de comportement, en vertu de la Loi sur la protection de la jeunesse. Services psychosociaux pour jeunes contrevenants lorsque... (Clientèle : enfants et adolescent·e·s en difficulté, jeunes contrevenant·e·s, parents, tuteur·trice·s, personnes intervenantes)",
-    "descEn": "Administration of youth centers and youth protection department. Reception and evaluation of reports of acts of neglect, violence, abuse against a young person or their behavioral problems, under the Youth Protection Act. Psychosocial services for young offenders when... (Clients: children and adolescents in difficulty, young offenders, parents, guardians, caregivers)",
-    "tags": [
-      "protection",
-      "l'enfance",
-      "jeunesse",
-      "lanaudiere",
-      "droits",
-      "violence",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-1780",
-    "nameFr": "Centre de protection de l'enfance et de la jeunesse de Mascouche",
-    "nameEn": "Centre de protection de l'enfance et de la jeunesse de Mascouche",
-    "categoryIds": [
-      "YOUTH",
-      "EMPLOYMENT"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://sante.gouv.qc.ca/repertoire-ressources/ressource/?nofiche=107392",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Services psychosociaux et de réadaptation externe.* Accompagnement. Aide aux victimes d'actes criminels. Soutien à domicile. Travail social. (Clientèle : enfants et jeunes en difficulté, jeunes contrevenant·e·s, parents, tuteur·trice·s, intervenant·e·s)",
-    "descEn": "Psychosocial and external rehabilitation services.* Support. Help for victims of crime. Home support. Social work. (Clients: children and young people in difficulty, young offenders, parents, guardians, workers)",
-    "tags": [
-      "protection",
-      "l'enfance",
-      "jeunesse",
-      "mascouche",
-      "emploi",
-      "lanaudiere",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-1789",
-    "nameFr": "Centre de réadaptation en déficience intellectuelle et en trouble du spectre de l'autisme de Mascouche",
-    "nameEn": "Centre de réadaptation en déficience intellectuelle et en trouble du spectre de l'autisme de Mascouche",
-    "categoryIds": [
-      "HEALTH",
-      "STUDENT",
-      "EMPLOYMENT"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://www.cisss-lanaudiere.gouv.qc.ca/",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Services d'adaptation et de réadaptation pour personnes autistes ou personnes vivant avec une déficience intellectuelle.* Ergothérapie. Kinésiologie. Nutrition. Orthophonie. Physiatrie. Physiothérapie. * Psychologie. * Psychoéducation. * Réadaptation intellectuelle. * Réadaptation physique. * Travail social. * Éducation spécialisée. (Clientèle : personnes vivant une déficience intellectuelle, personnes autistes)",
-    "descEn": "Adaptation and rehabilitation services for autistic people or people living with an intellectual disability.* Occupational therapy. Kinesiology. Nutrition. Speech therapy. Physiatry. Physiotherapy. * Psychology. * Psychoeducation. * Intellectual rehabilitation. * Physical rehabilitation. * Social work. * Special education. (Client: people with intellectual disabilities, autistic people)",
-    "tags": [
-      "readaptation",
-      "deficience",
-      "intellectuelle",
-      "trouble",
-      "spectre",
-      "sante",
-      "education",
-      "emploi"
-    ]
-  },
-  {
-    "id": "QC-1790",
-    "nameFr": "Centre de réadaptation en déficience intellectuelle et en trouble du spectre de l'autisme de Repentigny",
-    "nameEn": "Centre de réadaptation en déficience intellectuelle et en trouble du spectre de l'autisme de Repentigny",
-    "categoryIds": [
-      "HEALTH"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://sante.gouv.qc.ca/repertoire-ressources/ressource/?nofiche=44663",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Services d'adaptation et de réadaptation pour personnes autistes ou personnes vivant avec une déficience intellectuelle. (Clientèle : personnes vivant avec une déficience intellectuelle, personnes autistes)",
-    "descEn": "Adaptation and rehabilitation services for autistic people or people living with an intellectual disability. (Client: people living with an intellectual disability, autistic people)",
-    "tags": [
-      "readaptation",
-      "deficience",
-      "intellectuelle",
-      "trouble",
-      "spectre",
-      "sante",
-      "lanaudiere",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-1803",
-    "nameFr": "Centre de réadaptation en déficience physique de Repentigny",
-    "nameEn": "Centre de réadaptation en déficience physique de Repentigny",
-    "categoryIds": [
-      "HEALTH"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://www.cisss-lanaudiere.gouv.qc.ca/votre-cisss/coordonnees-et-horaires/crdp",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Services pluridisciplinaires de réadaptation. (Clientèle : personnes vivant avec une déficience physique)",
-    "descEn": "Multidisciplinary rehabilitation services. (Client: people living with a physical disability)",
-    "tags": [
-      "readaptation",
-      "deficience",
-      "physique",
-      "repentigny",
-      "sante",
-      "lanaudiere",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-1806",
-    "nameFr": "Centre de réadaptation en déficience physique de Terrebonne",
-    "nameEn": "Centre de réadaptation en déficience physique de Terrebonne",
-    "categoryIds": [
-      "HEALTH"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://www.cisss-lanaudiere.gouv.qc.ca/votre-cisss/coordonnees-et-horaires/crdp",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Services pluridisciplinaires de réadaptation. (Clientèle : personnes vivant avec une déficience physique)",
-    "descEn": "Multidisciplinary rehabilitation services. (Client: people living with a physical disability)",
-    "tags": [
-      "readaptation",
-      "deficience",
-      "physique",
-      "terrebonne",
-      "sante",
-      "lanaudiere",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-1807",
-    "nameFr": "Centre de protection de l'enfance et de la jeunesse de Repentigny",
-    "nameEn": "Centre de protection de l'enfance et de la jeunesse de Repentigny",
-    "categoryIds": [
-      "YOUTH",
-      "HEALTH",
-      "EMPLOYMENT",
-      "LEGAL"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://sante.gouv.qc.ca/repertoire-ressources/ressource/?nofiche=1948&ch_nom=centre+de+protection+de+l%27enfance&bt_rechNom=&ch_choixReg=&ch_rayon=0&ch_code=&page=4",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Accompagnement. Adaptation sociale. Aide aux victimes d'actes criminels. Défense des droits. Soutien à domicile. Travail social. (Clientèle : enfants et jeunes en difficulté)",
-    "descEn": "Accompaniment. Social adaptation. Help for victims of crime. Defense of rights. Home support. Social work. (Client: children and young people in difficulty)",
-    "tags": [
-      "protection",
-      "l'enfance",
-      "jeunesse",
-      "repentigny",
-      "sante",
-      "emploi",
-      "droits",
-      "lanaudiere"
-    ]
-  },
-  {
     "id": "QC-1884",
     "nameFr": "Centre de ressources pour hommes du sud de Lanaudière",
     "nameEn": "Centre de ressources pour hommes du sud de Lanaudière",
@@ -1145,54 +802,6 @@
       "sante",
       "violence",
       "lgbtq"
-    ]
-  },
-  {
-    "id": "QC-1902",
-    "nameFr": "Centre de services ambulatoires en pédopsychiatrie de Repentigny",
-    "nameEn": "Centre de services ambulatoires en pédopsychiatrie de Repentigny",
-    "categoryIds": [
-      "HEALTH",
-      "YOUTH"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://sante.gouv.qc.ca/repertoire-ressources/ressource/?nofiche=1614&ch_nom=pedopsychiatrie&ch_rayon=0",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Services psychiatriques pour les enfants et adolescent·e·s. (Clientèle : enfants, adolescent·e·s)",
-    "descEn": "Psychiatric services for children and adolescents. (Customer: children, adolescents)",
-    "tags": [
-      "ambulatoires",
-      "pedopsychiatrie",
-      "repentigny",
-      "sante",
-      "jeunesse",
-      "lanaudiere",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-1904",
-    "nameFr": "Centre de services ambulatoires en santé mentale de Terrebonne",
-    "nameEn": "Centre de services ambulatoires en santé mentale de Terrebonne",
-    "categoryIds": [
-      "HEALTH",
-      "CRISIS"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://sante.gouv.qc.ca/repertoire-ressources/ressource/?nofiche=1079&ch_nom=centre+sante+mentale&ch_rayon=0",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Clinique externe de psychiatrie. Soutien psychiatrique d'intensité variable. Suivi intensif dans le milieu. Prévention du suicide. Soins à domicile. Soutien à domicile.",
-    "descEn": "Outpatient psychiatry clinic. Psychiatric support of varying intensity. Intensive monitoring in the community. Suicide prevention. Home care. Home support.",
-    "tags": [
-      "ambulatoires",
-      "sante",
-      "mentale",
-      "terrebonne",
-      "crise",
-      "lanaudiere",
-      "quebec"
     ]
   },
   {
@@ -1243,84 +852,6 @@
     ]
   },
   {
-    "id": "QC-2048",
-    "nameFr": "Centre d'hébergement de Repentigny",
-    "nameEn": "Centre d'hébergement de Repentigny",
-    "categoryIds": [
-      "SENIORS",
-      "HOUSING",
-      "HEALTH"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://sante.gouv.qc.ca/repertoire-ressources/ressource/?nofiche=1288&ch_nom=repentigny&bt_rechNom=&ch_choixReg=&ch_rayon=0&ch_code=&page=2",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Centre d'hébergement public pour personnes aînées et personnes en perte d'autonomie. Hébergement et soins de longue durée. (Clientèle : personnes aînées, personnes en perte d'autonomie)",
-    "descEn": "Public accommodation center for seniors and people losing their autonomy. Accommodation and long-term care. (Customer: elderly people, people losing their autonomy)",
-    "tags": [
-      "d'hebergement",
-      "repentigny",
-      "aines",
-      "logement",
-      "sante",
-      "lanaudiere",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-2052",
-    "nameFr": "Centre d'hébergement de Saint-Gabriel-de-Brandon",
-    "nameEn": "Centre d'hébergement de Saint-Gabriel-de-Brandon",
-    "categoryIds": [
-      "SENIORS",
-      "HOUSING",
-      "EMPLOYMENT",
-      "HEALTH"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://sante.gouv.qc.ca/repertoire-ressources/ressource/?nofiche=660",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Centre d'hébergement public pour personnes aînées et personnes en perte d'autonomie. Hébergement et soins de longue durée. * Adaptation sociale. * Ergothérapie. Omnipratique. Répit. Soins infirmiers. * Travail social. (Clientèle : personnes aînées, personnes en perte d'autonomie)",
-    "descEn": "Public accommodation center for seniors and people losing their autonomy. Accommodation and long-term care. * Social adaptation. * Occupational therapy. Omnipractical. Respite. Nursing. * Social work. (Customer: elderly people, people losing their autonomy)",
-    "tags": [
-      "d'hebergement",
-      "saint-gabriel-de-brandon",
-      "aines",
-      "logement",
-      "emploi",
-      "sante",
-      "lanaudiere",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-2066",
-    "nameFr": "Centre d'hébergement et de réadaptation en déficience physique de L'Assomption",
-    "nameEn": "Centre d'hébergement et de réadaptation en déficience physique de L'Assomption",
-    "categoryIds": [
-      "SENIORS",
-      "HEALTH",
-      "HOUSING"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://sante.gouv.qc.ca/en/repertoire-ressources/ressource/?nofiche=686",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Hébergement et soins de longue durée. Services pluridisciplinaires de réadaptation. (Clientèle : personnes aînées, personnes en perte d'autonomie, personnes vivant avec une déficience physique)",
-    "descEn": "Accommodation and long-term care. Multidisciplinary rehabilitation services. (Customer: seniors, people losing their autonomy, people living with a physical disability)",
-    "tags": [
-      "d'hebergement",
-      "readaptation",
-      "deficience",
-      "physique",
-      "l'assomption",
-      "aines",
-      "sante",
-      "logement"
-    ]
-  },
-  {
     "id": "QC-2108",
     "nameFr": "Centre d'intégration professionnelle de Lanaudière",
     "nameEn": "Centre d'intégration professionnelle de Lanaudière",
@@ -1342,171 +873,6 @@
       "education",
       "emploi",
       "aines",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-2145",
-    "nameFr": "Centre hospitalier de Lanaudière",
-    "nameEn": "Centre hospitalier de Lanaudière",
-    "categoryIds": [
-      "HEALTH",
-      "CRISIS",
-      "ADDICTION",
-      "VIOLENCE"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://sante.gouv.qc.ca/repertoire-ressources/ressource/?nofiche=1203",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Centre hospitalier de soins généraux et spécialisés. Urgences. Services spécialisés pour les victimes d'agression sexuelle. Contraception. Contraception orale d'urgence. Distribution de matériel d'injection neuf aux personnes qui consomment des drogues et récupération des seringues et des aiguilles usagées. Désintoxication. Prélèvements. Radiologie. Résonance magnétique. Salle d'allaitement. Soins en fin de vie.",
-    "descEn": "General and specialized care hospital center. EMERGENCIES. Specialized services for victims of sexual assault. Contraception. Emergency oral contraception. Distribution of new injection equipment to people who use drugs and recovery of used syringes and needles. Detoxification. Collections. Radiology. Magnetic resonance. Breastfeeding room. End of life care.",
-    "tags": [
-      "hospitalier",
-      "lanaudiere",
-      "sante",
-      "crise",
-      "dependance",
-      "violence",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-2165",
-    "nameFr": "Santé Québec Lanaudière",
-    "nameEn": "Santé Québec Lanaudière",
-    "categoryIds": [
-      "EMPLOYMENT",
-      "LEGAL",
-      "HEALTH",
-      "HOUSING"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://www.cisss-lanaudiere.gouv.qc.ca",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Planification, coordination et organisation de l'offre de services sociaux et de santé. Prise en charge de l'ensemble de la population du territoire, notamment des clientèles plus vulnérables. Gestion de l'accès simplifié aux services. Administration de partenariats avec les ressources intermédiaires en hébergement. Traitement des plaintes en matière d'insatisfaction et de...",
-    "descEn": "Planning, coordination and organization of the provision of social and health services. Support for the entire population of the territory, particularly the most vulnerable clienteles. Management of simplified access to services. Administration of partnerships with intermediate accommodation resources. Handling complaints regarding dissatisfaction and...",
-    "tags": [
-      "sante",
-      "lanaudiere",
-      "emploi",
-      "droits",
-      "logement",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-2166",
-    "nameFr": "Santé Québec Lanaudière - Commissaire aux plaintes et à la qualité des services",
-    "nameEn": "Santé Québec Lanaudière - Commissaire aux plaintes et à la qualité des services",
-    "categoryIds": [
-      "LEGAL",
-      "HEALTH"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://www.cisss-lanaudiere.gouv.qc.ca/votre-etablissement/commissaire-aux-plaintes-et-a-la-qualite-des-services/",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Responsable du respect des droits des personnes usagères. Réception et analyse les plaintes. Émission de recommandations à l'établissement et au conseil d'administration concernant l'amélioration de la qualité et de la sécurité des services offerts.",
-    "descEn": "Responsible for respecting the rights of users. Reception and analysis of complaints. Issuance of recommendations to the establishment and the board of directors regarding improving the quality and safety of the services offered.",
-    "tags": [
-      "sante",
-      "lanaudiere",
-      "commissaire",
-      "plaintes",
-      "qualite",
-      "droits",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-2167",
-    "nameFr": "Santé Québec Lanaudière - Guichet d'accès centralisé déficience intellectuelle, trouble du spectre de l'autisme et déficience physique",
-    "nameEn": "Santé Québec Lanaudière - Guichet d'accès centralisé déficience intellectuelle, trouble du spectre de l'autisme et déficience physique",
-    "categoryIds": [
-      "HEALTH",
-      "YOUTH"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://www.cisss-lanaudiere.gouv.qc.ca/liste-de-soins-et-services/liste-par-clientele/personnes-agees/deficiences",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Coordination des services de réadaptation. Réception et traitement des demandes de service. (Clientèle : enfants et adultes vivant avec une déficience physique, visuelle, auditive, langagière, motrice, intellectuelle, enfants ou adultes autistes)",
-    "descEn": "Coordination of rehabilitation services. Receiving and processing service requests. (Client: children and adults living with physical, visual, hearing, language, motor, intellectual disabilities, autistic children or adults)",
-    "tags": [
-      "sante",
-      "lanaudiere",
-      "guichet",
-      "d'acces",
-      "centralise",
-      "jeunesse",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-2168",
-    "nameFr": "Centre intégré de santé et de services sociaux de Lanaudière - Programme Premier Épisode Psychotique du Nord de Lanaudière",
-    "nameEn": "Centre intégré de santé et de services sociaux de Lanaudière - Programme Premier Épisode Psychotique du Nord de Lanaudière",
-    "categoryIds": [
-      "HEALTH"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://www.cisss-lanaudiere.gouv.qc.ca/liste-de-soins-et-services/liste-par-clientele/adultes/sante-mentale",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Clinique spécialisée pour les personnes vivant un premier épisode psychotique non traité. * Accueil et évaluation. Traitement et réadaptation. (Clientèle : personnes de 12 à 35 ans vivant un premier épisode psychotique)",
-    "descEn": "Specialized clinic for people experiencing a first untreated psychotic episode. * Reception and evaluation. Treatment and rehabilitation. (Client: people aged 12 to 35 experiencing a first psychotic episode)",
-    "tags": [
-      "integre",
-      "sante",
-      "sociaux",
-      "lanaudiere",
-      "programme",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-2169",
-    "nameFr": "Centre intégré de santé et de services sociaux de Lanaudière - Programme Premier Épisode Psychotique du Sud de Lanaudière",
-    "nameEn": "Centre intégré de santé et de services sociaux de Lanaudière - Programme Premier Épisode Psychotique du Sud de Lanaudière",
-    "categoryIds": [
-      "HEALTH"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://www.cisss-lanaudiere.gouv.qc.ca/liste-de-soins-et-services/liste-par-clientele/adultes/sante-mentale",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Clinique spécialisée pour les personnes vivant un premier épisode psychotique non traité. * Accueil et évaluation. Traitement et réadaptation. (Clientèle : personnes de 12 à 35 ans vivant un premier épisode psychotique)",
-    "descEn": "Specialized clinic for people experiencing a first untreated psychotic episode. * Reception and evaluation. Treatment and rehabilitation. (Client: people aged 12 to 35 experiencing a first psychotic episode)",
-    "tags": [
-      "integre",
-      "sante",
-      "sociaux",
-      "lanaudiere",
-      "programme",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-2170",
-    "nameFr": "Santé Québec Lanaudière - Vaccination contre la grippe",
-    "nameEn": "Santé Québec Lanaudière - Vaccination contre la grippe",
-    "categoryIds": [
-      "HEALTH"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://www.quebec.ca/sante/conseils-et-prevention/vaccination/vaccination-contre-la-grippe",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Campagne de vaccination contre la grippe saisonnière. Système de prise de rendez-vous par Internet: portal3.clicsante.ca",
-    "descEn": "Seasonal flu vaccination campaign. Internet appointment booking system: portal3.clicsante.ca",
-    "tags": [
-      "sante",
-      "lanaudiere",
-      "vaccination",
-      "contre",
-      "grippe",
       "quebec"
     ]
   },
@@ -1612,150 +978,6 @@
     ]
   },
   {
-    "id": "QC-2439",
-    "nameFr": "CLSC de Berthierville",
-    "nameEn": "CLSC de Berthierville",
-    "categoryIds": [
-      "HEALTH",
-      "ADDICTION"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://sante.gouv.qc.ca/repertoire-ressources/ressource/?nofiche=707",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Services de première ligne en matière de santé et de services sociaux. Cessation tabagisme. Dépistage. Distribution de matériel d'injection neuf aux personnes qui consomment des drogues (service gratuit). Récupération des seringues et des aiguilles usagées. SIDEP - Service intégré de dépistage et de prévention des ITSS. Services complets listés ici:...",
-    "descEn": "Front-line health and social services. Smoking cessation. Screening. Distribution of new injection equipment to people who use drugs (free service). Collection of used syringes and needles. SIDEP - Integrated STBBI screening and prevention service. Full services listed here:...",
-    "tags": [
-      "clsc",
-      "berthierville",
-      "sante",
-      "dependance",
-      "lanaudiere",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-2463",
-    "nameFr": "CLSC de Joliette",
-    "nameEn": "CLSC de Joliette",
-    "categoryIds": [
-      "YOUTH",
-      "HEALTH",
-      "ADDICTION"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://sante.gouv.qc.ca/repertoire-ressources/ressource/?nofiche=1337",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Services de première ligne en matière de santé et de services sociaux. Cessation tabagisme. Distribution de matériel d'injection neuf aux personnes qui consomment des drogues (service gratuit). Récupération des seringues et des aiguilles usagées. SIDEP - Service intégré de dépistage et de prévention des ITSS. Services complets listés ici: Répertoire...",
-    "descEn": "Front-line health and social services. Smoking cessation. Distribution of new injection equipment to people who use drugs (free service). Collection of used syringes and needles. SIDEP - Integrated STBBI screening and prevention service. Full services listed here: Directory...",
-    "tags": [
-      "clsc",
-      "joliette",
-      "jeunesse",
-      "sante",
-      "dependance",
-      "lanaudiere",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-2546",
-    "nameFr": "CLSC et Centre de réadaptation en déficience intellectuelle et en trouble du spectre de l'autisme de Saint-Gabriel-de-Brandon",
-    "nameEn": "CLSC et Centre de réadaptation en déficience intellectuelle et en trouble du spectre de l'autisme de Saint-Gabriel-de-Brandon",
-    "categoryIds": [
-      "HEALTH",
-      "ADDICTION"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://sante.gouv.qc.ca/repertoire-ressources/ressource/?nofiche=1749",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Services de première ligne en matière de santé et de services sociaux. Cessation tabagisme. Distribution de matériel d'injection neuf aux personnes qui consomment des drogues (service gratuit). Récupération des seringues et des aiguilles usagées. SIDEP - Service intégré de dépistage et de prévention des ITSS. Services complets listés ici: Répertoire...",
-    "descEn": "Front-line health and social services. Smoking cessation. Distribution of new injection equipment to people who use drugs (free service). Collection of used syringes and needles. SIDEP - Integrated STBBI screening and prevention service. Full services listed here: Directory...",
-    "tags": [
-      "clsc",
-      "readaptation",
-      "deficience",
-      "intellectuelle",
-      "trouble",
-      "sante",
-      "dependance",
-      "lanaudiere"
-    ]
-  },
-  {
-    "id": "QC-2556",
-    "nameFr": "CLSC Lamater de Terrebonne",
-    "nameEn": "CLSC Lamater de Terrebonne",
-    "categoryIds": [
-      "HEALTH",
-      "ADDICTION"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://sante.gouv.qc.ca/repertoire-ressources/ressource/?nofiche=1145&ch_type%5B6%5D=1201&bt_rechType=&theme=clsc&ch_choixReg=&ch_rayon=0&ch_code=J6W5B1",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Services de première ligne en matière de santé et de services sociaux. Authentification de la carte d'assurance maladie. Avortement. Distribution de matériel d'injection neuf aux personnes qui consomment des drogues (service gratuit). Récupération des seringues et des aiguilles usagées. Prévention et de dépistage des ITSS.",
-    "descEn": "Front-line health and social services. Authentication of the health insurance card. Abortion. Distribution of new injection equipment to people who use drugs (free service). Collection of used syringes and needles. Prevention and screening of STBBIs.",
-    "tags": [
-      "clsc",
-      "lamater",
-      "terrebonne",
-      "sante",
-      "dependance",
-      "lanaudiere",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-2560",
-    "nameFr": "CLSC Meilleur de Repentigny",
-    "nameEn": "CLSC Meilleur de Repentigny",
-    "categoryIds": [
-      "HEALTH"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://sante.gouv.qc.ca/repertoire-ressources/ressource/?nofiche=659&ch_type%5B6%5D=1201&bt_rechType=&theme=clsc&ch_choixReg=&ch_rayon=0&ch_code=J5Z3C4",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Services de première ligne en matière de santé et de services sociaux. Médecine familiale. Récupération des seringues et des aiguilles usagées. Dépistage des ITSS. Contraception.",
-    "descEn": "Front-line health and social services. Family medicine. Collection of used syringes and needles. Screening for STIs. Contraception.",
-    "tags": [
-      "clsc",
-      "meilleur",
-      "repentigny",
-      "sante",
-      "lanaudiere",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-2724",
-    "nameFr": "Comité des usagers des Centres de protection de l'enfance et de la jeunesse de Lanaudière",
-    "nameEn": "Comité des usagers des Centres de protection de l'enfance et de la jeunesse de Lanaudière",
-    "categoryIds": [
-      "LEGAL",
-      "YOUTH"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://www.cisss-lanaudiere.gouv.qc.ca/votre-cisss/comites-des-usagers",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Comité des personnes usagères. Renseignements sur les droits et obligations. Défense des droits et intérêts. Accompagnement dans les démarches pour porter plainte. (Clientèle : personnes usagères des centres de protection de l'enfance et de la jeunesse)",
-    "descEn": "Users Committee. Information on rights and obligations. Defense of rights and interests. Support in the process of filing a complaint. (Customer: people using child and youth protection centers)",
-    "tags": [
-      "comite",
-      "usagers",
-      "centres",
-      "protection",
-      "l'enfance",
-      "droits",
-      "jeunesse",
-      "lanaudiere"
-    ]
-  },
-  {
     "id": "QC-2745",
     "nameFr": "Comité des usagers du Sud de Lanaudière",
     "nameEn": "Comité des usagers du Sud de Lanaudière",
@@ -1803,32 +1025,6 @@
       "international",
       "droits",
       "education",
-      "lanaudiere"
-    ]
-  },
-  {
-    "id": "QC-2789",
-    "nameFr": "Commission des normes, de l'équité, de la santé et de la sécurité du travail - Lanaudière - Point de service de Terrebonne",
-    "nameEn": "Commission des normes, de l'équité, de la santé et de la sécurité du travail - Lanaudière - Point de service de Terrebonne",
-    "categoryIds": [
-      "EMPLOYMENT",
-      "LEGAL",
-      "HEALTH"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://www.cnesst.gouv.qc.ca",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Santé et sécurité au travail Soutien aux travailleur·euse·s et aux employeur·euse·s dans leurs démarches pour éliminer à la source les dangers présents dans leur milieu de travail. Inspection des lieux de travail. Promotion de la santé et de la sécurité du travail. Indemnisation des travailleur·euse·s ayant subi une lésion professionnelle.... (Clientèle : employeur·euse·s, travailleur·euse·s)",
-    "descEn": "Health and safety at work Support for workers and employers in their efforts to eliminate the dangers present in their workplace at the source. Inspection of workplaces. Promotion of occupational health and safety. Compensation for workers who have suffered an occupational injury.... (Clients: employers, workers)",
-    "tags": [
-      "commission",
-      "normes",
-      "l'equite",
-      "sante",
-      "securite",
-      "emploi",
-      "droits",
       "lanaudiere"
     ]
   },
@@ -1883,32 +1079,6 @@
       "aines",
       "lgbtq",
       "sante"
-    ]
-  },
-  {
-    "id": "QC-2916",
-    "nameFr": "Coopérative d'initiation à l'entrepreneuriat collectif - Terrebonne",
-    "nameEn": "Coopérative d'initiation à l'entrepreneuriat collectif - Terrebonne",
-    "categoryIds": [
-      "SENIORS",
-      "HOUSING",
-      "YOUTH"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://www.cqcm.coop/microsites/coop-dinitiation-a-lentrepreneuriat-collectif",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Projets d'entrepreneuriat jeunesse. Services variables selon les coopératives: entretien ménager, gardiennage, tonte de pelouse, aide au déménagement, etc. (Clientèle : grand public)",
-    "descEn": "Youth entrepreneurship projects. Services vary depending on the cooperative: housekeeping, security, lawn mowing, moving assistance, etc. (Customer: general public)",
-    "tags": [
-      "cooperative",
-      "d'initiation",
-      "l'entrepreneuriat",
-      "collectif",
-      "terrebonne",
-      "aines",
-      "logement",
-      "jeunesse"
     ]
   },
   {
@@ -1984,173 +1154,6 @@
     ]
   },
   {
-    "id": "QC-2977",
-    "nameFr": "Cour du Québec - Chambre civile - Joliette",
-    "nameEn": "Cour du Québec - Chambre civile - Joliette",
-    "categoryIds": [
-      "LEGAL",
-      "HEALTH",
-      "SENIORS",
-      "STUDENT"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://www.justice.gouv.qc.ca/nous-joindre/trouver-un-palais-de-justice/palais-de-justice-de-joliette",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Cour de justice de l'appareil judiciaire du Québec. Audition de causes où la somme en litige est inférieure à 100 000$. Audition de certaines demandes portant sur les affaires municipales et scolaires. Audition des demandes d'évaluation psychiatrique: administration des jugements en matière de garde provisoire et autorisée en vue d'une...",
-    "descEn": "Court of Justice of the Quebec judicial system. Hearing of cases where the amount in dispute is less than $100,000. Hearing of certain requests relating to municipal and school affairs. Hearing of requests for psychiatric evaluation: administration of judgments regarding provisional and authorized custody with a view to...",
-    "tags": [
-      "cour",
-      "chambre",
-      "civile",
-      "joliette",
-      "droits",
-      "sante",
-      "aines",
-      "education"
-    ]
-  },
-  {
-    "id": "QC-2986",
-    "nameFr": "Cour du Québec - Chambre criminelle et pénale - Joliette",
-    "nameEn": "Cour du Québec - Chambre criminelle et pénale - Joliette",
-    "categoryIds": [
-      "LEGAL"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://www.justice.gouv.qc.ca/nous-joindre/trouver-un-palais-de-justice/palais-de-justice-de-joliette",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Cour de justice de l'appareil judiciaire du Québec. Auditions des poursuites entreprises en vertu du Code criminel, du Code de procédure pénale ou de toute autre loi pénale.",
-    "descEn": "Court of Justice of the Quebec judicial system. Hearings of proceedings undertaken under the Criminal Code, the Code of Criminal Procedure or any other criminal law.",
-    "tags": [
-      "cour",
-      "chambre",
-      "criminelle",
-      "penale",
-      "joliette",
-      "droits",
-      "lanaudiere",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-3003",
-    "nameFr": "Cour du Québec - Division des petites créances - Joliette",
-    "nameEn": "Cour du Québec - Division des petites créances - Joliette",
-    "categoryIds": [
-      "LEGAL"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://www.justice.gouv.qc.ca/nous-joindre/trouver-un-palais-de-justice/palais-de-justice-de-joliette",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Tribunal qui entend les causes dont la somme d'argent en litige est inférieure à 15 000$ et où les gens se représentent eux-mêmes, sans avocat. Service de médiation gratuit aux parties souhaitant régler leur litige par une entente avant l'audition de leur cause par le ou la juge. (Clientèle : personne physique ou morale et société ayant employé au plus 10 personnes au cours des 12 mois précédant la date de la réclamation)",
-    "descEn": "Court that hears cases where the amount of money in dispute is less than $15,000 and where people represent themselves, without a lawyer. Free mediation service for parties wishing to resolve their dispute through an agreement before their case is heard by the judge. (Customer: natural or legal person and company having employed at most 10 people during the 12 months preceding the date of the complaint)",
-    "tags": [
-      "cour",
-      "division",
-      "petites",
-      "creances",
-      "joliette",
-      "droits",
-      "lanaudiere",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-3014",
-    "nameFr": "Cour supérieure - Joliette",
-    "nameEn": "Cour supérieure - Joliette",
-    "categoryIds": [
-      "LEGAL"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://www.justice.gouv.qc.ca/nous-joindre/trouver-un-palais-de-justice/palais-de-justice-de-joliette",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Cour de justice de l'appareil judiciaire du Québec. Audition des causes dont la somme en litige est de 85 000$ et plus. Audition des litiges administratifs, familiaux et de faillite. Audition des procès devant le jury en matière pénale et des appels en matière de poursuites sommaires.",
-    "descEn": "Court of Justice of the Quebec judicial system. Hearing of cases where the amount in dispute is $85,000 or more. Hearing of administrative, family and bankruptcy disputes. Hearing criminal jury trials and summary conviction appeals.",
-    "tags": [
-      "cour",
-      "superieure",
-      "joliette",
-      "droits",
-      "lanaudiere",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-3024",
-    "nameFr": "Court du Québec - Chambre de la jeunesse - Joliette",
-    "nameEn": "Court du Québec - Chambre de la jeunesse - Joliette",
-    "categoryIds": [
-      "YOUTH",
-      "LEGAL"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://www.justice.gouv.qc.ca/nous-joindre/trouver-un-palais-de-justice/palais-de-justice-de-joliette",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Cour de justice de l'appareil judiciaire du Québec. Audition de toutes les causes impliquant une personne mineure. Audition des causes d'adoption.",
-    "descEn": "Court of Justice of the Quebec judicial system. Hearing of all cases involving a minor. Hearing of the causes of adoption.",
-    "tags": [
-      "court",
-      "chambre",
-      "jeunesse",
-      "joliette",
-      "droits",
-      "lanaudiere",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-3123",
-    "nameFr": "Direction de la santé publique de Lanaudière",
-    "nameEn": "Direction de la santé publique de Lanaudière",
-    "categoryIds": [
-      "HEALTH"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://www.cisss-lanaudiere.gouv.qc.ca/sante-publique/presentation/",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Surveillance continue de la santé publique. Informer la population de l'état de santé général de la population, des problèmes de santé prioritaires, des groupes vulnérables, des principaux facteurs de risque et des interventions efficaces. Identification des situations susceptibles de porter atteinte à la santé. Prévention et promotion de la santé.",
-    "descEn": "Ongoing public health surveillance. Inform the population about the general health status of the population, priority health problems, vulnerable groups, main risk factors and effective interventions. Identification of situations likely to harm health. Prevention and health promotion.",
-    "tags": [
-      "direction",
-      "sante",
-      "publique",
-      "lanaudiere",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-3137",
-    "nameFr": "Direction régionale de la sécurité civile et de la sécurité incendie - Laurentides et Lanaudière",
-    "nameEn": "Direction régionale de la sécurité civile et de la sécurité incendie - Laurentides et Lanaudière",
-    "categoryIds": [
-      "HOUSING",
-      "LEGAL"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://www.quebec.ca/securite-situations-urgence/securite-civile/soutien-municipalites/coordonnees-bureaux-sc#c180949",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Soutien des municipalités locales et régionales dans l'application de la Loi sur la sécurité civile et de la Loi sur la sécurité incendie. Accompagnement des municipalités dans l'établissement et la mise en oeuvre de plans d'intervention. Intervention en cas de sinistre. Mise en oeuvre régionale et locale de programmes de... (Clientèle : municipalité, entreprise ou organisme)",
-    "descEn": "Support for local and regional municipalities in the application of the Civil Security Act and the Fire Safety Act. Support for municipalities in establishing and implementing intervention plans. Intervention in the event of a disaster. Regional and local implementation of... (Client: municipality, business or organization)",
-    "tags": [
-      "direction",
-      "regionale",
-      "securite",
-      "civile",
-      "incendie",
-      "logement",
-      "droits",
-      "lanaudiere"
-    ]
-  },
-  {
     "id": "QC-3239",
     "nameFr": "Enfance Libre Lanaudière",
     "nameEn": "Enfance Libre Lanaudière",
@@ -2199,30 +1202,6 @@
       "droits",
       "violence",
       "education",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-3378",
-    "nameFr": "FADOQ Lanaudière",
-    "nameEn": "FADOQ Lanaudière",
-    "categoryIds": [
-      "SENIORS",
-      "LEGAL",
-      "HEALTH"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://www.fadoq.ca/lanaudiere",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Regroupement des personnes de 50 ans et plus et représentation dans toutes les instances nécessitant la reconnaissance de leurs droits et de leurs besoins. Organisation d'activités récréatives et sportives. Programme privilèges donnant accès à des rabais sur divers produits et services.",
-    "descEn": "Grouping of people aged 50 and over and representation in all bodies requiring recognition of their rights and needs. Organization of recreational and sporting activities. Privilege program giving access to discounts on various products and services.",
-    "tags": [
-      "fadoq",
-      "lanaudiere",
-      "aines",
-      "droits",
-      "sante",
       "quebec"
     ]
   },
@@ -2318,32 +1297,6 @@
       "sante",
       "crise",
       "education",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-3820",
-    "nameFr": "Hôpital Pierre-Le Gardeur",
-    "nameEn": "Hôpital Pierre-Le Gardeur",
-    "categoryIds": [
-      "HEALTH",
-      "CRISIS",
-      "ADDICTION"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://sante.gouv.qc.ca/repertoire-ressources/ressource/?nofiche=1130",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Centre hospitalier de soins généraux et spécialisés. Urgences. Soins en santé physique et mentale. Chirurgie mineure. Cliniques ambulatoires et cliniques spécialisées. Centre d'oncologie. Imagerie médicale et prélèvements. Désintoxication. Soins en fin de vie.",
-    "descEn": "General and specialized care hospital center. EMERGENCIES. Physical and mental health care. Minor surgery. Outpatient clinics and specialized clinics. Oncology center. Medical imaging and samples. Detoxification. End of life care.",
-    "tags": [
-      "hopital",
-      "pierre-le",
-      "gardeur",
-      "sante",
-      "crise",
-      "dependance",
-      "lanaudiere",
       "quebec"
     ]
   },
@@ -2509,31 +1462,6 @@
     ]
   },
   {
-    "id": "QC-3881",
-    "nameFr": "Info-Social 8-1-1 - Lanaudière",
-    "nameEn": "Info-Social 8-1-1 - Lanaudière",
-    "categoryIds": [
-      "HEALTH",
-      "VIOLENCE",
-      "STUDENT"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://www.quebec.ca/sante/trouver-une-ressource/info-social-811",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Consultation psychosociale gratuite et confidentielle par téléphone. Information et référence vers les ressources d'aide.",
-    "descEn": "Free and confidential psychosocial consultation by telephone. Information and referral to help resources.",
-    "tags": [
-      "info-social",
-      "8-1-1",
-      "lanaudiere",
-      "sante",
-      "violence",
-      "education",
-      "quebec"
-    ]
-  },
-  {
     "id": "QC-4004",
     "nameFr": "Lachenaie Action Jeunesse",
     "nameEn": "Lachenaie Action Jeunesse",
@@ -2552,30 +1480,6 @@
       "action",
       "jeunesse",
       "sante",
-      "lanaudiere",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-4019",
-    "nameFr": "L'Assomption - Cour municipale",
-    "nameEn": "L'Assomption - Cour municipale",
-    "categoryIds": [
-      "LEGAL",
-      "SENIORS"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://www.ville.lassomption.qc.ca/cour-municipale",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Cour de justice de première instance où sont entendus les litiges en matière de règlements municipaux, d'infractions au Code de la sécurité routière ainsi que certaines infractions criminelles (conduite avec facultés affaiblies, vols de moins de 5000$ et méfaits). Paiement ou contestation de contraventions. Recouvrement de sommes dues. Travaux compensatoires.",
-    "descEn": "Court of first instance where disputes regarding municipal by-laws, violations of the Highway Safety Code and certain criminal offenses (impaired driving, theft under $5,000 and mischief) are heard. Payment or contestation of fines. Recovery of amounts owed. Compensatory work.",
-    "tags": [
-      "l'assomption",
-      "cour",
-      "municipale",
-      "droits",
-      "aines",
       "lanaudiere",
       "quebec"
     ]
@@ -2759,30 +1663,6 @@
     ]
   },
   {
-    "id": "QC-4452",
-    "nameFr": "Mascouche - Cour municipale",
-    "nameEn": "Mascouche - Cour municipale",
-    "categoryIds": [
-      "LEGAL",
-      "SENIORS"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://mascouche.ca/services-aux-citoyens/cour-municipale",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Cour de justice de première instance où sont entendus les litiges en matière de règlements municipaux, d'infractions au Code de la sécurité routière ainsi que certaines infractions criminelles (conduite avec facultés affaiblies, vols de moins de 5000$ et méfaits). Paiement ou contestation de contraventions. Recouvrement de sommes dues. Travaux compensatoires.",
-    "descEn": "Court of first instance where disputes regarding municipal by-laws, violations of the Highway Safety Code and certain criminal offenses (impaired driving, theft under $5,000 and mischief) are heard. Payment or contestation of fines. Recovery of amounts owed. Compensatory work.",
-    "tags": [
-      "mascouche",
-      "cour",
-      "municipale",
-      "droits",
-      "aines",
-      "lanaudiere",
-      "quebec"
-    ]
-  },
-  {
     "id": "QC-4453",
     "nameFr": "Mascouche - Ville",
     "nameEn": "Mascouche - Ville",
@@ -2952,30 +1832,6 @@
       "jeunesse",
       "alimentaire",
       "aines",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-4881",
-    "nameFr": "Palais de justice de Joliette",
-    "nameEn": "Palais de justice de Joliette",
-    "categoryIds": [
-      "LEGAL",
-      "FOOD"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://www.justice.gouv.qc.ca/nous-joindre/trouver-un-palais-de-justice/palais-de-justice-de-joliette",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Administration des services judiciaires de Joliette. Soutien aux différentes cours de justice constituant l'appareil judiciaire du Québec ainsi qu'à certains tribunaux spécialisés. Services judiciaires: curatelle, tutelle ou testament, mariage ou union civile, archives des divorces, médiation familiale et pension alimentaire.",
-    "descEn": "Administration of Judicial Services of Joliette. Support for the various courts of justice constituting the Quebec judicial system as well as certain specialized courts. Judicial services: curatorship, guardianship or will, marriage or civil union, divorce archives, family mediation and alimony.",
-    "tags": [
-      "palais",
-      "justice",
-      "joliette",
-      "droits",
-      "alimentaire",
-      "lanaudiere",
       "quebec"
     ]
   },
@@ -3305,30 +2161,6 @@
     ]
   },
   {
-    "id": "QC-5332",
-    "nameFr": "Repentigny - Cour municipale",
-    "nameEn": "Repentigny - Cour municipale",
-    "categoryIds": [
-      "LEGAL",
-      "SENIORS"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://repentigny.ca/services/citoyens/cour-municipale",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Cour de justice de première instance où sont entendus les litiges en matière de règlements municipaux, d'infractions au Code de la sécurité routière ainsi que certaines infractions criminelles (conduite avec facultés affaiblies, vols de moins de 5000$ et méfaits). Paiement ou contestation de contraventions. Recouvrement de sommes dues. Travaux compensatoires.",
-    "descEn": "Court of first instance where disputes regarding municipal by-laws, violations of the Highway Safety Code and certain criminal offenses (impaired driving, theft under $5,000 and mischief) are heard. Payment or contestation of fines. Recovery of amounts owed. Compensatory work.",
-    "tags": [
-      "repentigny",
-      "cour",
-      "municipale",
-      "droits",
-      "aines",
-      "lanaudiere",
-      "quebec"
-    ]
-  },
-  {
     "id": "QC-5334",
     "nameFr": "Repentigny - Ville",
     "nameEn": "Repentigny - Ville",
@@ -3503,33 +2335,6 @@
     ]
   },
   {
-    "id": "QC-5599",
-    "nameFr": "Santé Québec Montérégie-Ouest - CRD rue Joliette",
-    "nameEn": "Santé Québec Montérégie-Ouest - CRD rue Joliette",
-    "categoryIds": [
-      "HEALTH",
-      "ADDICTION",
-      "HOUSING",
-      "YOUTH"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://santemonteregie.qc.ca/services/dependances",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Services de deuxième ligne en dépendance. * Services externes à durée variable. * Services internes pour adultes et adolescents en collaboration avec des ressources d'hébergement en dépendance. * Désintoxication interne niveau 3.7 (CRD St-Philippe). Distribution de matériel d'injection neuf aux personnes qui consomment des drogues (service gratuit). * Soutien face... (Clientèle : personnes de 12 ans et plus présentant un trouble de l'usage aux substances, d'utilisation problématique d'Internet ou d'utilisation des jeux de hasard et d'argent, leurs proches, personnes sur le programme de substitution)",
-    "descEn": "Second-line dependency services. * External services of variable duration. * Internal services for adults and adolescents in collaboration with dependency accommodation resources. * Internal detoxification level 3.7 (CRD St-Philippe). Distribution of new injection equipment to people who use drugs (free service). * Support for... (Clients: people aged 12 and over with a substance use disorder, problematic use of the Internet or use of games of chance and gambling, their loved ones, people on the substitution program)",
-    "tags": [
-      "sante",
-      "monteregie-ouest",
-      "crd",
-      "rue",
-      "joliette",
-      "dependance",
-      "logement",
-      "jeunesse"
-    ]
-  },
-  {
     "id": "QC-5637",
     "nameFr": "Serlan - Repentigny",
     "nameEn": "Serlan - Repentigny",
@@ -3577,106 +2382,6 @@
       "education",
       "droits",
       "violence"
-    ]
-  },
-  {
-    "id": "QC-5741",
-    "nameFr": "Service de police de Mascouche",
-    "nameEn": "Service de police de Mascouche",
-    "categoryIds": [
-      "SENIORS",
-      "YOUTH",
-      "LEGAL",
-      "VIOLENCE"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://mascouche.ca/services/securite-et-sante-publique/service-de-police",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Maintien de la paix, de l'ordre et de la sécurité publique. Prévention et répression des crimes et infractions. Vérification des antécédents judiciaires. Sensibilisation. Espace d'échange de biens pour les personnes avec qui une transaction sur des sites de ventes en ligne a été effectuée. Espace sous surveillance pour l'échange de... (Clientèle : programme Sécur+Or: personnes aînées de 65 ans et plus)",
-    "descEn": "Maintenance of peace, order and public safety. Prevention and repression of crimes and offenses. Criminal background check. Awareness. Space for the exchange of goods for people with whom a transaction on online sales sites has been carried out. Space under surveillance for the exchange of... (Customer: Sécur+Or program: seniors aged 65 and over)",
-    "tags": [
-      "police",
-      "mascouche",
-      "aines",
-      "jeunesse",
-      "droits",
-      "violence",
-      "lanaudiere",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-5742",
-    "nameFr": "Service de police de Repentigny",
-    "nameEn": "Service de police de Repentigny",
-    "categoryIds": [
-      "SENIORS",
-      "LEGAL",
-      "VIOLENCE",
-      "STUDENT"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://repentigny.ca/services/citoyens/sante-securite-publiques/police-prevention-criminalite",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Maintien de la paix, de l'ordre et de la sécurité publique. Prévention et répression des crimes et infractions. Vérification des antécédents judiciaires. Soutien à la communauté: éducation, prévention et rapprochement avec la population. Sensibilisation.",
-    "descEn": "Maintenance of peace, order and public safety. Prevention and repression of crimes and offenses. Criminal background check. Support for the community: education, prevention and rapprochement with the population. Awareness.",
-    "tags": [
-      "police",
-      "repentigny",
-      "aines",
-      "droits",
-      "violence",
-      "education",
-      "lanaudiere",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-5743",
-    "nameFr": "Service de police de Terrebonne",
-    "nameEn": "Service de police de Terrebonne",
-    "categoryIds": [
-      "SENIORS",
-      "LEGAL",
-      "VIOLENCE"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://terrebonne.ca/service-de-police",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Maintien de la paix, de l'ordre et de la sécurité publique. Prévention et répression des crimes et infractions. Vérification des antécédents judiciaires. Programme PAIR: appels informatisés de sécurité et de rappel pour la prise de médicaments. Sensibilisation.",
-    "descEn": "Maintenance of peace, order and public safety. Prevention and repression of crimes and offenses. Criminal background check. PAIR program: computerized safety and medication reminder calls. Awareness.",
-    "tags": [
-      "police",
-      "terrebonne",
-      "aines",
-      "droits",
-      "violence",
-      "lanaudiere",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-5748",
-    "nameFr": "Service de sages-femmes et Maison de naissance de Lanaudière",
-    "nameEn": "Service de sages-femmes et Maison de naissance de Lanaudière",
-    "categoryIds": [
-      "YOUTH"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://www.cisss-lanaudiere.gouv.qc.ca/votre-etablissement/coordonnees-et-horaires/service-de-sages-femmes",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Services de première ligne en périnatalité. Suivi de grossesse. Suivi postnatal. Accouchement. Services de sages-femmes. (Clientèle : femmes enceintes)",
-    "descEn": "Front-line perinatal services. Pregnancy monitoring. Postnatal follow-up. Childbirth. Midwifery services. (Customer: pregnant women)",
-    "tags": [
-      "sages-femmes",
-      "naissance",
-      "lanaudiere",
-      "jeunesse",
-      "quebec"
     ]
   },
   {
@@ -3912,28 +2617,6 @@
     ]
   },
   {
-    "id": "QC-6182",
-    "nameFr": "Terrebonne - Cour municipale",
-    "nameEn": "Terrebonne - Cour municipale",
-    "categoryIds": [
-      "LEGAL"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://www.ville.terrebonne.qc.ca",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Cour de justice de première instance où sont entendus les litiges en matière de règlements municipaux ou d'infractions au Code de la sécurité routière. Paiement ou contestation de contraventions. Recouvrement de sommes dues. Travaux compensatoires.",
-    "descEn": "Court of first instance where disputes regarding municipal regulations or violations of the Highway Safety Code are heard. Payment or contestation of fines. Recovery of amounts owed. Compensatory work.",
-    "tags": [
-      "terrebonne",
-      "cour",
-      "municipale",
-      "droits",
-      "lanaudiere",
-      "quebec"
-    ]
-  },
-  {
     "id": "QC-6183",
     "nameFr": "Terrebonne - Ville",
     "nameEn": "Terrebonne - Ville",
@@ -4011,30 +2694,6 @@
       "logement",
       "droits",
       "lanaudiere"
-    ]
-  },
-  {
-    "id": "QC-6292",
-    "nameFr": "Université du troisième âge - Lanaudière",
-    "nameEn": "Université du troisième âge - Lanaudière",
-    "categoryIds": [
-      "SENIORS",
-      "STUDENT"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://usherbrooke.ca/uta/prog/lanaudiere",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Programmation pédagogique répartie en 30 antennes universitaires pour personnes de 50 ans et plus. Activités éducatives de type auditeur·trice libre sans travaux ni examens, non créditées. Différentes formules pédagogiques: cours, séminaires, causeries, ateliers, etc. Associations étudiantes favorisant l'intégration à la vie culturelle et sociale. Activités en personne dans plusieurs villes... (Clientèle : personnes de 50 ans et plus, aucun diplôme préalable n'est exigé)",
-    "descEn": "Educational programming distributed across 30 university branches for people aged 50 and over. Free auditor type educational activities without work or exams, not credited. Different educational formats: courses, seminars, talks, workshops, etc. Student associations promoting integration into cultural and social life. In-person activities in several cities... (Client: people aged 50 and over, no prior diploma required)",
-    "tags": [
-      "universite",
-      "troisieme",
-      "age",
-      "lanaudiere",
-      "aines",
-      "education",
-      "quebec"
     ]
   },
   {
@@ -4335,30 +2994,6 @@
     ]
   },
   {
-    "id": "QC-649",
-    "nameFr": "Association de l'Âge d'Or Bois-des-Filion",
-    "nameEn": "Association de l'Âge d'Or Bois-des-Filion",
-    "categoryIds": [
-      "SENIORS",
-      "FOOD"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": "514-947-8672",
-    "website": "https://www.agedorbdf.com",
-    "address": "30, rue Montée Gagnon, Terrebonne, QC, Canada, J6Y 0H4",
-    "descFr": "Activités récréatives et sociales pour personnes aînées. Bingo, jeux de cartes et quilles. Cours de danse. Sorties: casino, cabane à sucre, théâtre et cueillette de pommes. Dîners communautaires. Ciné-club. Spectacles. (Clientèle : personnes de 50 ans et plus)",
-    "descEn": "Recreational and social activities for seniors. Bingo, card games and bowling. Dance lessons. Outings: casino, sugar shack, theater and apple picking. Community dinners. Cinema club. Shows. (Customer: people aged 50 and over)",
-    "tags": [
-      "l'age",
-      "d'or",
-      "bois-des-filion",
-      "aines",
-      "alimentaire",
-      "provincial",
-      "quebec"
-    ]
-  },
-  {
     "id": "QC-656",
     "nameFr": "Association de parents d'enfants présentant Trisomie-21 Lanaudière (L')",
     "nameEn": "Association de parents d'enfants présentant Trisomie-21 Lanaudière (L')",
@@ -4488,33 +3123,6 @@
       "education",
       "provincial",
       "quebec"
-    ]
-  },
-  {
-    "id": "QC-1195",
-    "nameFr": "Bureau des infractions et amendes - Joliette",
-    "nameEn": "Bureau des infractions et amendes - Joliette",
-    "categoryIds": [
-      "LEGAL",
-      "FOOD",
-      "SENIORS",
-      "EMPLOYMENT"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": "1-866-536-5140",
-    "website": "https://www.quebec.ca/gouvernement/ministeres-organismes/justice/coordonnees-structure/coordonnees-heures-ouverture-bia",
-    "address": "200, rue Saint-Marc, bureau RC-36, JOLIETTE, QC, Canada, J6E 8C2",
-    "descFr": "Traitement des constats d'infraction liés à la majorité des lois pénales du Québec et à certaines lois fédérales concernant la sécurité routière, les relations de travail dans le domaine de la construction, les produits alimentaires et autres. Recouvrement des amendes et des frais judiciaires non acquittés. Services de paiement en...",
-    "descEn": "Processing of tickets relating to the majority of Quebec criminal laws and certain federal laws concerning road safety, labor relations in the construction field, food products and others. Recovery of unpaid fines and court costs. Payment services in...",
-    "tags": [
-      "infractions",
-      "amendes",
-      "joliette",
-      "droits",
-      "alimentaire",
-      "aines",
-      "emploi",
-      "provincial"
     ]
   },
   {
@@ -4723,58 +3331,6 @@
     ]
   },
   {
-    "id": "QC-1905",
-    "nameFr": "Centre de services ambulatoires en santé mentale et de réadaptation en dépendance de Sud de Lanaudière",
-    "nameEn": "Centre de services ambulatoires en santé mentale et de réadaptation en dépendance de Sud de Lanaudière",
-    "categoryIds": [
-      "HEALTH",
-      "ADDICTION",
-      "HOUSING"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": "450-657-0071",
-    "website": "https://www.cisss-lanaudiere.gouv.qc.ca",
-    "address": "155, rue Notre-Dame, bureau 19, Repentigny, QC, Canada, J6A 5L3",
-    "descFr": "Services de deuxième ligne en dépendance Réadaptation externe de 3 à 6 mois (possibilité de prolongement) pour les personnes de 12 ans et plus: individuel ou de groupe. Référence vers les ressources d'hébergement en dépendance (RHD) pour les problématiques liés aux jeux de hasard et d'argent. Référence vers les RHD... (Clientèle : personnes de 12 ans et plus vivant avec un problème de dépendance (alcool, drogue, jeu, usage problématique d'Internet), membres de l'entourage, clientèle avec un handicap sensoriel ou sur programme de substitution acceptée)",
-    "descEn": "Second-line dependency services External rehabilitation of 3 to 6 months (possibility of extension) for people aged 12 and over: individual or group. Referral to dependency accommodation resources (RHD) for issues related to games of chance and gambling. Referral to RHD... (Customer: people aged 12 and over living with an addiction problem (alcohol, drugs, gambling, problematic use of the Internet), members of their entourage, customers with a sensory disability or on an accepted substitution program)",
-    "tags": [
-      "ambulatoires",
-      "sante",
-      "mentale",
-      "readaptation",
-      "dependance",
-      "logement",
-      "provincial",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-1906",
-    "nameFr": "Centre de services ambulatoires en santé mentale et de réadaptation en dépendance du Nord de Lanaudière",
-    "nameEn": "Centre de services ambulatoires en santé mentale et de réadaptation en dépendance du Nord de Lanaudière",
-    "categoryIds": [
-      "HEALTH",
-      "ADDICTION",
-      "HOUSING"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": "450-755-6655",
-    "website": "https://www.cisss-lanaudiere.gouv.qc.ca",
-    "address": "339, boulevard Base-de-Roc, Joliette, QC, Canada, J6E 5P3",
-    "descFr": "Services de deuxième ligne en dépendance Réadaptation externe de 3 à 6 mois (possibilité de prolongement) pour les personnes de 12 ans et plus: individuel ou de groupe. Référence vers les ressources d'hébergement en dépendance (RHD) pour les problématiques liés aux jeux de hasard et d'argent. Référence vers les RHD... (Clientèle : personnes de 12 ans et plus vivant avec un problème de dépendance (alcool, drogue, jeu, usage problématique d'Internet), membres de l'entourage, clientèle avec un handicap sensoriel ou sur programme de substitution acceptée)",
-    "descEn": "Second-line dependency services External rehabilitation of 3 to 6 months (possibility of extension) for people aged 12 and over: individual or group. Referral to dependency accommodation resources (RHD) for issues related to games of chance and gambling. Referral to RHD... (Customer: people aged 12 and over living with an addiction problem (alcohol, drugs, gambling, problematic use of the Internet), members of their entourage, customers with a sensory disability or on an accepted substitution program)",
-    "tags": [
-      "ambulatoires",
-      "sante",
-      "mentale",
-      "readaptation",
-      "dependance",
-      "logement",
-      "provincial",
-      "quebec"
-    ]
-  },
-  {
     "id": "QC-1977",
     "nameFr": "Centre d'entraide de Mascouche",
     "nameEn": "Centre d'entraide de Mascouche",
@@ -4825,87 +3381,6 @@
     ]
   },
   {
-    "id": "QC-2082",
-    "nameFr": "Centre d'hébergement Parphilia-Ferland",
-    "nameEn": "Centre d'hébergement Parphilia-Ferland",
-    "categoryIds": [
-      "SENIORS",
-      "HOUSING",
-      "STUDENT",
-      "EMPLOYMENT"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": "1-866-337-5200",
-    "website": "https://sante.gouv.qc.ca/repertoire-ressources/ressource/?nofiche=1142179#info-generale",
-    "address": "1000, boulevard Sainte-Anne, 6e étage aile D, Saint-Charles-Borromée, QC, Canada, J6E 6J2",
-    "descFr": "Centre d'hébergement public pour personnes aînées et personnes en perte d'autonomie. Hébergement et soins de longue durée. Adaptation sociale. ?* Diététique. * Ergothérapie. * Nutrition. * Orthophonie. ?* Physiothérapie. Psychologie et neuropsychologie. * Réinsertion sociale. Sexologie. * Éducation spécialisée. (Clientèle : personnes aînées, personnes en perte d'autonomie)",
-    "descEn": "Public accommodation center for seniors and people losing their autonomy. Accommodation and long-term care. Social adaptation. ?* Dietetics. * Occupational therapy. * Nutrition. * Speech therapy. ?* Physiotherapy. Psychology and neuropsychology. * Social reintegration. Sexology. * Special education. (Customer: elderly people, people losing their autonomy)",
-    "tags": [
-      "d'hebergement",
-      "parphilia-ferland",
-      "aines",
-      "logement",
-      "education",
-      "emploi",
-      "provincial",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-2088",
-    "nameFr": "Centre d'hébergement Saint-Antoine-de-Padoue",
-    "nameEn": "Centre d'hébergement Saint-Antoine-de-Padoue",
-    "categoryIds": [
-      "SENIORS",
-      "HOUSING",
-      "STUDENT",
-      "EMPLOYMENT"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": "450-439-2609",
-    "website": "https://sante.gouv.qc.ca/repertoire-ressources/ressource/?nofiche=1996",
-    "address": "521, rue Saint-Antoine, Saint-Lin-Laurentides, QC, Canada, J5M 3A3",
-    "descFr": "Centre d'hébergement public pour personnes aînées et personnes en perte d'autonomie. Hébergement et soins de longue durée. Adaptation sociale. * Ergothérapie. * Omnipratique. Physiothérapie. * Répit avec hébergement. * Soins infirmiers. * Travail social. * Éducation spécialisée. (Clientèle : personnes aînées, personnes en perte d'autonomie)",
-    "descEn": "Public accommodation center for seniors and people losing their autonomy. Accommodation and long-term care. Social adaptation. * Occupational therapy. * Omni-practical. Physiotherapy. * Respite with accommodation. * Nursing care. * Social work. * Special education. (Customer: elderly people, people losing their autonomy)",
-    "tags": [
-      "d'hebergement",
-      "saint-antoine-de-padoue",
-      "aines",
-      "logement",
-      "education",
-      "emploi",
-      "provincial",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-2092",
-    "nameFr": "Centre d'hébergement Sylvie-Lespérance",
-    "nameEn": "Centre d'hébergement Sylvie-Lespérance",
-    "categoryIds": [
-      "SENIORS",
-      "HOUSING",
-      "EMPLOYMENT",
-      "HEALTH"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": "450-756-2300",
-    "website": "https://sante.gouv.qc.ca/repertoire-ressources/ressource/?nofiche=946584",
-    "address": "200, rue Marie-Curie, JOLIETTE, QC, Canada, J6E 7M7",
-    "descFr": "Centre d'hébergement public pour personnes aînées et personnes en perte d'autonomie. Hébergement et soins de longue durée. Adaptation sociale. Diététique. Loisir. Nutrition. Soins infirmiers. Travail social. (Clientèle : personnes aînées, personnes en perte d'autonomie)",
-    "descEn": "Public accommodation center for seniors and people losing their autonomy. Accommodation and long-term care. Social adaptation. Dietetic. Leisure. Nutrition. Nursing. Social work. (Customer: elderly people, people losing their autonomy)",
-    "tags": [
-      "d'hebergement",
-      "sylvie-lesperance",
-      "aines",
-      "logement",
-      "emploi",
-      "sante",
-      "provincial",
-      "quebec"
-    ]
-  },
-  {
     "id": "QC-2202",
     "nameFr": "Centre l'Avenir",
     "nameEn": "Centre l'Avenir",
@@ -4927,58 +3402,6 @@
       "sante",
       "droits",
       "aines",
-      "provincial",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-2267",
-    "nameFr": "Centre Service Canada - Repentigny",
-    "nameEn": "Centre Service Canada - Repentigny",
-    "categoryIds": [
-      "STUDENT",
-      "EMPLOYMENT",
-      "LEGAL",
-      "HEALTH"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": "1-800-622-6232",
-    "website": "https://bureaux.service.canada.ca/fr/Bureau/2420",
-    "address": "667, rue Notre-Dame, bureau 200, REPENTIGNY, QC, Canada, J6A 2W5",
-    "descFr": "Porte d'entrée des services gouvernementaux au niveau fédéral. Tous les canadiens Trouver un bureau de Service Canada: www.servicecanada.gc.ca/tbsc-fsco/sc-hme.jsp?lang=fra Chercheur de prestations: www.canada.ca/fr/services/prestations/chercheur.html Babillard d'offres d'emplois: www.guichetemplois.gc.ca/jobsearch/rechercheemplois Demande de numéro d'assurance emploi (NAS). Demande de passeport. Bureau des plaintes. Prévention et signalement de la fraude. Travailleur·euse·s et entreprises Assurance-emploi et prestations... (Clientèle : grand public)",
-    "descEn": "Gateway to government services at the federal level. All Canadians Find a Service Canada office: www.servicecanada.gc.ca/tbsc-fsco/sc-hme.jsp?lang=fra Benefits seeker: www.canada.ca/fr/services/prestations/chercheur.html Job offer board: www.guichetemplois.gc.ca/jobsearch/rechercheemplois Request for employment insurance number (SIN). Passport application. Complaints Office. Fraud prevention and reporting. Workers and businesses Employment insurance and benefits... (Customer: general public)",
-    "tags": [
-      "repentigny",
-      "education",
-      "emploi",
-      "droits",
-      "sante",
-      "provincial",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-2272",
-    "nameFr": "Centre Service Canada - Terrebonne",
-    "nameEn": "Centre Service Canada - Terrebonne",
-    "categoryIds": [
-      "STUDENT",
-      "EMPLOYMENT",
-      "LEGAL",
-      "HEALTH"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": "1-800-622-6232",
-    "website": "https://offices.service.canada.ca/fr/Bureau/2362",
-    "address": "835, montée Masson, Terrebonne, QC, Canada, J6W 2C7",
-    "descFr": "Porte d'entrée des services gouvernementaux au niveau fédéral. Tous les canadiens Trouver un bureau de Service Canada: www.servicecanada.gc.ca/tbsc-fsco/sc-hme.jsp?lang=fra Chercheur de prestations: www.canada.ca/fr/services/prestations/chercheur.html Babillard d'offres d'emplois: www.guichetemplois.gc.ca/jobsearch/rechercheemplois Demande de numéro d'assurance emploi (NAS). Demande de passeport. Bureau des plaintes. Prévention et signalement de la fraude. Travailleur·euse·s et entreprises Assurance-emploi et prestations... (Clientèle : grand public)",
-    "descEn": "Gateway to government services at the federal level. All Canadians Find a Service Canada office: www.servicecanada.gc.ca/tbsc-fsco/sc-hme.jsp?lang=fra Benefits seeker: www.canada.ca/fr/services/prestations/chercheur.html Job offer board: www.guichetemplois.gc.ca/jobsearch/rechercheemplois Request for employment insurance number (SIN). Passport application. Complaints Office. Fraud prevention and reporting. Workers and businesses Employment insurance and benefits... (Customer: general public)",
-    "tags": [
-      "terrebonne",
-      "education",
-      "emploi",
-      "droits",
-      "sante",
       "provincial",
       "quebec"
     ]
@@ -5053,31 +3476,6 @@
     ]
   },
   {
-    "id": "QC-2725",
-    "nameFr": "Comité des usagers des centres de réadaptation en déficience intellectuelle et trouble du spectre de l'autisme",
-    "nameEn": "Comité des usagers des centres de réadaptation en déficience intellectuelle et trouble du spectre de l'autisme",
-    "categoryIds": [
-      "LEGAL",
-      "HEALTH"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": "1-866-252-9600",
-    "website": "https://www.lavalensante.com/comites-des-usagers-et-de-residents/comite-des-usagers-du-crditsa-de-laval/#:~:text=Le%20comit%C3%A9%20des%20usagers%20du,des%20services%20et%20de%20leurs",
-    "address": "1075, boulevard Firestone, bureau 2014, Joliette, QC, Canada, J6E 6X6",
-    "descFr": "Comité des usagers. Renseignements sur les droits et obligations. Promotion de l'amélioration de la qualité des conditions de vie et évaluation du degré de satisfaction des services. Défense des droits et intérêts. Accompagnement dans les démarches et pour porter plainte. (Clientèle : personnes usagères des centres de réadaptation en déficience intellectuelle et trouble du spectre de l'autisme du CISSS de Lanaudière)",
-    "descEn": "Users’ committee. Information on rights and obligations. Promotion of improvement in the quality of living conditions and evaluation of the degree of satisfaction of services. Defense of rights and interests. Support in the procedures and in filing a complaint. (Clients: users of the intellectual disability and autism spectrum disorder rehabilitation centers of the CISSS de Lanaudière)",
-    "tags": [
-      "comite",
-      "usagers",
-      "centres",
-      "readaptation",
-      "deficience",
-      "droits",
-      "sante",
-      "provincial"
-    ]
-  },
-  {
     "id": "QC-2828",
     "nameFr": "Comptoir familial de Terrebonne",
     "nameEn": "Comptoir familial de Terrebonne",
@@ -5097,33 +3495,6 @@
       "alimentaire",
       "provincial",
       "quebec"
-    ]
-  },
-  {
-    "id": "QC-2914",
-    "nameFr": "Coopérative d'initiation à l'entrepreneuriat collectif - L'Assomption",
-    "nameEn": "Coopérative d'initiation à l'entrepreneuriat collectif - L'Assomption",
-    "categoryIds": [
-      "SENIORS",
-      "HOUSING",
-      "YOUTH",
-      "STUDENT"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": "450-705-4811",
-    "website": "https://www.cqcm.coop/microsites/coop-dinitiation-a-lentrepreneuriat-collectif",
-    "address": "379, rue Dorval, L'Assomption, QC, Canada, J5W 1A1",
-    "descFr": "Projets d'entrepreneuriat offert par des jeunes du secondaire. Services divers pour tous et toutes: entretien paysager, gardiennage d'enfants, entretien ménager, jardinage, animation de fêtes d'enfants, gardiennage d'animaux, menus travaux, etc. Services aux entreprises. (Clientèle : services: grand public, projets d'entrepreneuriat: étudiant·e·s du secondaire)",
-    "descEn": "Entrepreneurship projects offered by high school students. Various services for everyone: landscaping, childcare, housekeeping, gardening, entertainment for children's parties, pet sitting, odd jobs, etc. Business services. (Customer: services: general public, entrepreneurship projects: secondary school students)",
-    "tags": [
-      "cooperative",
-      "d'initiation",
-      "l'entrepreneuriat",
-      "collectif",
-      "l'assomption",
-      "aines",
-      "logement",
-      "jeunesse"
     ]
   },
   {
@@ -5278,30 +3649,6 @@
       "alimentaire",
       "education",
       "emploi"
-    ]
-  },
-  {
-    "id": "QC-3512",
-    "nameFr": "Fondation Santé Sud Lanaudière",
-    "nameEn": "Fondation Santé Sud Lanaudière",
-    "categoryIds": [
-      "SENIORS",
-      "HEALTH"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": "450-654-7525",
-    "website": "https://fondationssl.ca",
-    "address": "911, montée des Pionniers, bureau B1-024, Terrebonne, QC, Canada, J6V 2H2",
-    "descFr": "Financement de projets dans le domaine des soins de santé. (Clientèle : grand public)",
-    "descEn": "Financing of projects in the field of health care. (Customer: general public)",
-    "tags": [
-      "fondation",
-      "sante",
-      "sud",
-      "lanaudiere",
-      "aines",
-      "provincial",
-      "quebec"
     ]
   },
   {
@@ -5831,80 +4178,6 @@
     ]
   },
   {
-    "id": "QC-5647",
-    "nameFr": "Service correctionnel Canada - Bureau de libération conditionnelle de Lanaudière",
-    "nameEn": "Service correctionnel Canada - Bureau de libération conditionnelle de Lanaudière",
-    "categoryIds": [
-      "LEGAL"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": "450-756-1117",
-    "website": "https://www.canada.ca/fr/service-correctionnel.html",
-    "address": "3, rue Papineau, bureau 107, Terrebonne, QC, Canada, J6E 2K3?",
-    "descFr": "Bureau relevant de la Commission des libérations conditionnelles du Canada (CLCC). Supervision des contrevenant·e·s purgeant une partie de leur peine en libération conditionnelle totale ou en semi-liberté dans la société. (Clientèle : personnes purgeant une peine dans un établissement de détention fédéral)",
-    "descEn": "Office reporting to the Parole Board of Canada (PBC). Supervision of offenders serving part of their sentence on full parole or semi-release in society. (Client: people serving a sentence in a federal detention facility)",
-    "tags": [
-      "correctionnel",
-      "liberation",
-      "conditionnelle",
-      "lanaudiere",
-      "droits",
-      "provincial",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-5666",
-    "nameFr": "Service correctionnel Canada - Établissement Joliette",
-    "nameEn": "Service correctionnel Canada - Établissement Joliette",
-    "categoryIds": [
-      "LEGAL",
-      "LGBTQ",
-      "HOUSING",
-      "HEALTH"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": "450-752-5257",
-    "website": "https://www.canada.ca/fr/service-correctionnel.html",
-    "address": "400, rue Marsolais, Joliette, QC, Canada, J6E 8V4",
-    "descFr": "Établissement à niveaux de sécurité multiples pour femmes contrevenantes. Évaluations et suivi des personnes contrevenantes. Élaboration de plans correctionnels. Gestion des programmes de garde, d'hébergement, d'encadrement et d'accompagnement. Transport, escortes et encadrement pour les comparutions à la cour et transferts vers d'autres établissements carcéraux et hospitaliers. (Clientèle : personnes contrevenantes condamnées à des peines supérieures à 2 ans)",
-    "descEn": "Multi-level security facility for female offenders. Assessments and monitoring of offenders. Development of correctional plans. Management of childcare, accommodation, supervision and support programs. Transportation, escorts and supervision for court appearances and transfers to other prison and hospital facilities. (Client: offenders sentenced to sentences of more than 2 years)",
-    "tags": [
-      "correctionnel",
-      "etablissement",
-      "joliette",
-      "droits",
-      "lgbtq",
-      "logement",
-      "sante",
-      "provincial"
-    ]
-  },
-  {
-    "id": "QC-5736",
-    "nameFr": "Service de police de L'Assomption - Saint-Sulpice",
-    "nameEn": "Service de police de L'Assomption - Saint-Sulpice",
-    "categoryIds": [
-      "LEGAL",
-      "VIOLENCE"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": "450-589-4777",
-    "website": "https://www.ville.lassomption.qc.ca/service-police",
-    "address": "399, rue Dorval, L'Assomption, QC, Canada, J5W 1A1",
-    "descFr": "Maintien de la paix, de l'ordre et de la sécurité publique. Prévention et répression des crimes et infractions. Vérification des antécédents judiciaires. Sensibilisation. Ateliers d'autodéfense pour femmes. (Clientèle : ateliers d'autodéfense: femmes de 14 ans et plus)",
-    "descEn": "Maintenance of peace, order and public safety. Prevention and repression of crimes and offenses. Criminal background check. Awareness. Self-defense workshops for women. (Client: self-defense workshops: women aged 14 and over)",
-    "tags": [
-      "police",
-      "l'assomption",
-      "saint-sulpice",
-      "droits",
-      "violence",
-      "provincial",
-      "quebec"
-    ]
-  },
-  {
     "id": "QC-5782",
     "nameFr": "Service Spécialisé de Main-d'oeuvre Essor II",
     "nameEn": "Service Spécialisé de Main-d'oeuvre Essor II",
@@ -5924,32 +4197,6 @@
       "main-d'oeuvre",
       "essor",
       "emploi",
-      "sante",
-      "education",
-      "provincial",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-5856",
-    "nameFr": "Services d'intervention précoce en dépendance - Lanaudière",
-    "nameEn": "Services d'intervention précoce en dépendance - Lanaudière",
-    "categoryIds": [
-      "HEALTH",
-      "ADDICTION",
-      "STUDENT"
-    ],
-    "region": "14 - LANAUDIÈRE",
-    "phone": null,
-    "website": "https://www.cisss-lanaudiere.gouv.qc.ca",
-    "address": "Joliette, QC, Canada",
-    "descFr": "Prévention et éducation face à la consommation et les facteurs de risques. Mes choix alcool. (Clientèle : personnes se questionnant sur les habitudes de consommation d'alcool, de drogues, de jeux de hasard et d'argent ou d'utilisation d'Internet)",
-    "descEn": "Prevention and education regarding consumption and risk factors. My alcohol choices. (Customer: people wondering about their habits of alcohol consumption, drugs, gambling or Internet use)",
-    "tags": [
-      "d'intervention",
-      "precoce",
-      "dependance",
-      "lanaudiere",
       "sante",
       "education",
       "provincial",
