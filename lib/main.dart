@@ -473,19 +473,24 @@ Future<List<SocialResource>> computeParseSocialResources(String jsonStr) {
   return Isolate.run(() => parseSocialResourcesJson(jsonStr));
 }
 
+String stripDiacritics(String str) {
+  var result = str.toLowerCase();
+  result = result.replaceAll(RegExp(r'[àáâãäå]'), 'a');
+  result = result.replaceAll(RegExp(r'[æ]'), 'ae');
+  result = result.replaceAll(RegExp(r'[ç]'), 'c');
+  result = result.replaceAll(RegExp(r'[èéêë]'), 'e');
+  result = result.replaceAll(RegExp(r'[ìíîï]'), 'i');
+  result = result.replaceAll(RegExp(r'[ñ]'), 'n');
+  result = result.replaceAll(RegExp(r'[òóôõö]'), 'o');
+  result = result.replaceAll(RegExp(r'[œ]'), 'oe');
+  result = result.replaceAll(RegExp(r'[ùúûü]'), 'u');
+  result = result.replaceAll(RegExp(r'[ýÿ]'), 'y');
+  return result;
+}
+
 String _computeSortKey(String name) {
-  var s = name.trim().toLowerCase();
+  var s = stripDiacritics(name.trim());
   if (s.isEmpty) return '2_';
-  s = s.replaceAll(RegExp(r'àáâãäå'), 'a');
-  s = s.replaceAll(RegExp(r'æ'), 'ae');
-  s = s.replaceAll(RegExp(r'ç'), 'c');
-  s = s.replaceAll(RegExp(r'èéêë'), 'e');
-  s = s.replaceAll(RegExp(r'ìíîï'), 'i');
-  s = s.replaceAll(RegExp(r'ñ'), 'n');
-  s = s.replaceAll(RegExp(r'òóôõö'), 'o');
-  s = s.replaceAll(RegExp(r'œ'), 'oe');
-  s = s.replaceAll(RegExp(r'ùúûü'), 'u');
-  s = s.replaceAll(RegExp(r'ýÿ'), 'y');
 
   final clean = s.replaceAll(RegExp(r'[^a-z0-9]'), '');
   final firstChar = s.trim()[0];
@@ -557,7 +562,7 @@ class SocialResource {
   })  : sortKeyFr = sortKeyFr ?? _computeSortKey(nameFr),
         sortKeyEn = sortKeyEn ?? _computeSortKey(nameEn.isNotEmpty ? nameEn : nameFr),
         searchIndex = searchIndex ??
-            [
+            stripDiacritics([
               nameFr,
               nameEn,
               phone,
@@ -566,7 +571,7 @@ class SocialResource {
               descFr,
               descEn,
               ...tags,
-            ].join(' ').toLowerCase();
+            ].join(' '));
 
   String get categoryId => categoryIds.isNotEmpty ? categoryIds.first : 'ALL';
   String name(bool fr) => fr ? nameFr : nameEn;
@@ -635,7 +640,7 @@ class SocialResource {
       categoryIds = ['OTHER'];
     }
 
-    final searchIndex = [
+    final searchIndex = stripDiacritics([
       nameFr,
       nameEn,
       phone,
@@ -644,7 +649,7 @@ class SocialResource {
       descFr,
       descEn,
       ...tags,
-    ].join(' ').toLowerCase();
+    ].join(' '));
 
     return SocialResource(
       id: id,
@@ -1161,10 +1166,6 @@ class CivicLedgerScreen extends StatefulWidget {
 
 class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   static const String _hideRedirectUrl = 'https://www.google.ca';
-  static const String _resourcesJsonUrl =
-      'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/main/assets/resources.json';
-  static const String _addedResourcesJsonUrl =
-      'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/main/assets/added_resources.json';
   static const String _privacyPolicyRawUrl =
       'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/main/Privacy_policy.md';
   static const String _privacyPolicyWebUrl =
@@ -1180,7 +1181,6 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
 
   bool _isFr = true;
   NavTab _activeTab = NavTab.directory;
-  DisplayMode _displayMode = DisplayMode.ledger;
 
   bool _hasAcceptedDisclaimer = false;
   bool _disclaimerChecked = false;
@@ -3478,25 +3478,10 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     super.dispose();
   }
 
-String _stripDiacritics(String str) {
-  var result = str.toLowerCase();
-  result = result.replaceAll(RegExp(r'àáâãäå'), 'a');
-  result = result.replaceAll(RegExp(r'æ'), 'ae');
-  result = result.replaceAll(RegExp(r'ç'), 'c');
-  result = result.replaceAll(RegExp(r'èéêë'), 'e');
-  result = result.replaceAll(RegExp(r'ìíîï'), 'i');
-  result = result.replaceAll(RegExp(r'ñ'), 'n');
-  result = result.replaceAll(RegExp(r'òóôõö'), 'o');
-  result = result.replaceAll(RegExp(r'œ'), 'oe');
-  result = result.replaceAll(RegExp(r'ùúûü'), 'u');
-  result = result.replaceAll(RegExp(r'ýÿ'), 'y');
-  return result;
-}
-
   List<SocialResource> _cachedFilteredResources = [];
 
   void _recomputeFilteredResources() {
-    final q = _searchQuery.toLowerCase().trim();
+    final q = stripDiacritics(_searchQuery.trim());
     final list = _resources.where((item) {
       if (_activeTab == NavTab.saved) {
         if (!_savedIds.contains(item.id)) return false;
@@ -5908,23 +5893,6 @@ String _stripDiacritics(String str) {
     ];
   }
 
-  Widget _buildDisplayToggle(DisplayMode mode, IconData icon) {
-    final active = _displayMode == mode;
-    return InkWell(
-      borderRadius: BorderRadius.circular(12),
-      onTap: () => setState(() => _displayMode = mode),
-      child: Container(
-        padding: const EdgeInsets.all(6),
-        decoration: BoxDecoration(
-          color: active ? CivicPalette.signalYellow : _cardBg,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: active ? CivicPalette.signalYellow : _cardBorder, width: _cardBorderWidth),
-        ),
-        child: Icon(icon, size: 16, color: active ? CivicPalette.darkBg : _textMuted),
-      ),
-    );
-  }
-
   Widget _buildResourceCard(SocialResource item) {
     final isSaved = _savedIds.contains(item.id);
 
@@ -6077,104 +6045,6 @@ String _stripDiacritics(String str) {
               const SizedBox(width: 6),
               Expanded(child: _buildMiniActionButton(icon: Icons.report_problem_outlined, onTap: () => _showReportIssueDialog(item))),
             ],
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildGridCard(SocialResource item) {
-    final isSaved = _savedIds.contains(item.id);
-    final hasValidPhone = item.phone.isNotEmpty &&
-        item.phone.toLowerCase() != 'n/a' &&
-        item.phone.toLowerCase() != 'null' &&
-        item.phone.trim() != '-';
-    final cleanPhone = hasValidPhone ? item.phone.replaceAll(RegExp(r'[^0-9+]'), '') : '';
-
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: _cardBg,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: _cardBorder, width: _cardBorderWidth),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Wrap(
-                    spacing: 4,
-                    runSpacing: 4,
-                    children: item.categoryIds.take(2).map((cId) {
-                      final catObj = kCategories.firstWhere((c) => c.id == cId, orElse: () => kCategories.first);
-                      return Text(
-                        catObj.label(_isFr),
-                        style: TextStyle(fontSize: 9.5, fontWeight: FontWeight.w900, color: _accentText),
-                      );
-                    }).toList(),
-                  ),
-                  Row(
-                    children: [
-                      if (item.isCustom)
-                        InkWell(
-                          onTap: () => _confirmDeleteCustomResource(item),
-                          child: const Padding(
-                            padding: EdgeInsets.only(right: 6),
-                            child: Icon(Icons.delete_outline_rounded, color: CivicPalette.vermilion, size: 18),
-                          ),
-                        ),
-                      InkWell(
-                        onTap: () => _showReportIssueDialog(item),
-                        child: Padding(
-                          padding: const EdgeInsets.only(right: 6),
-                          child: Icon(Icons.report_problem_outlined, color: _textMuted, size: 18),
-                        ),
-                      ),
-                      InkWell(
-                        onTap: () => _toggleSave(item.id),
-                        child: Icon(
-                          isSaved ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
-                          color: isSaved ? _accentText : _textMuted,
-                          size: 18,
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-              const SizedBox(height: 6),
-              Text(
-                item.name(_isFr),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: _textPrimary, fontFamily: 'Roboto'),
-              ),
-            ],
-          ),
-          ElevatedButton.icon(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: hasValidPhone ? _accentText : _cardBorder,
-              foregroundColor: hasValidPhone ? CivicPalette.darkBg : _textMuted,
-              minimumSize: const Size(double.infinity, 38),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-            ),
-            onPressed: hasValidPhone ? () => _launchUri('tel:$cleanPhone') : null,
-            icon: Icon(Icons.phone_rounded, size: 14, color: hasValidPhone ? CivicPalette.darkBg : _textMuted),
-            label: Text(
-              hasValidPhone ? item.phone : (_isFr ? 'Aucun tél' : 'No phone'),
-              style: TextStyle(
-                fontWeight: FontWeight.w900,
-                fontSize: 11.5,
-                color: hasValidPhone ? CivicPalette.darkBg : _textMuted,
-                fontFamily: 'sans-serif-condensed',
-              ),
-            ),
           ),
         ],
       ),
@@ -6717,20 +6587,25 @@ String _stripDiacritics(String str) {
   }
 
   List<OfflineGuideItem> get _filteredOfflineGuides {
-    final q = _guideSearchQuery.trim().toLowerCase();
+    final q = stripDiacritics(_guideSearchQuery.trim());
     return kOfflineGuides.where((guide) {
       if (_selectedGuideCategory != 'ALL') {
-        final catName = guide.category(_isFr).toLowerCase();
-        final selectedCatName = _selectedGuideCategory.toLowerCase();
-        if (!catName.contains(selectedCatName) && !selectedCatName.contains(catName)) {
+        final catFr = stripDiacritics(guide.categoryFr.toLowerCase());
+        final catEn = stripDiacritics(guide.categoryEn.toLowerCase());
+        final selectedCat = stripDiacritics(_selectedGuideCategory.toLowerCase());
+        if (!catFr.contains(selectedCat) &&
+            !selectedCat.contains(catFr) &&
+            !catEn.contains(selectedCat) &&
+            !selectedCat.contains(catEn)) {
           return false;
         }
       }
       if (q.isNotEmpty) {
-        final titleStr = guide.title(_isFr).toLowerCase();
-        final descStr = guide.desc(_isFr).toLowerCase();
-        final catStr = guide.category(_isFr).toLowerCase();
-        if (!titleStr.contains(q) && !descStr.contains(q) && !catStr.contains(q)) {
+        final titleStr = stripDiacritics(guide.title(_isFr).toLowerCase());
+        final descStr = stripDiacritics(guide.desc(_isFr).toLowerCase());
+        final catFr = stripDiacritics(guide.categoryFr.toLowerCase());
+        final catEn = stripDiacritics(guide.categoryEn.toLowerCase());
+        if (!titleStr.contains(q) && !descStr.contains(q) && !catFr.contains(q) && !catEn.contains(q)) {
           return false;
         }
       }
