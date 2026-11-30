@@ -6232,16 +6232,21 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
 
   Widget _buildResourceCard(SocialResource item) {
     final isSaved = _savedIds.contains(item.id);
+    final hasValidPhone = item.phone.isNotEmpty &&
+        item.phone.toLowerCase() != 'n/a' &&
+        item.phone.toLowerCase() != 'null' &&
+        item.phone.trim() != '-';
+    final cleanPhone = hasValidPhone ? item.phone.replaceAll(RegExp(r'[^0-9+]'), '') : '';
 
     return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.all(16),
+      margin: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: _cardBg,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(color: _cardBorder, width: _cardBorderWidth),
         boxShadow: [
-          BoxShadow(color: Colors.black.withValues(alpha: 0.1), blurRadius: 10, offset: const Offset(0, 4)),
+          BoxShadow(color: Colors.black.withValues(alpha: 0.06), blurRadius: 6, offset: const Offset(0, 2)),
         ],
       ),
       child: Column(
@@ -6252,36 +6257,36 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
             children: [
               Expanded(
                 child: Wrap(
-                  spacing: 6,
-                  runSpacing: 6,
+                  spacing: 4,
+                  runSpacing: 4,
                   children: [
                     ...item.categoryIds.map((cId) {
                       final catObj = kCategories.firstWhere((c) => c.id == cId, orElse: () => kCategories.first);
                       if (catObj.id == 'ALL') return const SizedBox.shrink();
                       return Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2.5),
                         decoration: BoxDecoration(
                           color: _accentText.withValues(alpha: 0.15),
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: _accentText.withValues(alpha: 0.5)),
+                          borderRadius: BorderRadius.circular(8),
+                          border: Border.all(color: _accentText.withValues(alpha: 0.4)),
                         ),
                         child: Text(
                           catObj.label(_isFr),
-                          style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w900, color: _accentText, fontFamily: 'Roboto'),
+                          style: TextStyle(fontSize: 9.5, fontWeight: FontWeight.w900, color: _accentText, fontFamily: 'Roboto'),
                         ),
                       );
                     }),
                     if (item.isCustom)
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2.5),
                         decoration: BoxDecoration(
                           color: CivicPalette.vermilion.withValues(alpha: 0.18),
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(8),
                           border: Border.all(color: CivicPalette.vermilion.withValues(alpha: 0.4)),
                         ),
                         child: Text(
                           _isFr ? 'PERSO' : 'CUSTOM',
-                          style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w900, color: CivicPalette.vermilion, fontFamily: 'Roboto'),
+                          style: const TextStyle(fontSize: 9, fontWeight: FontWeight.w900, color: CivicPalette.vermilion, fontFamily: 'Roboto'),
                         ),
                       ),
                   ],
@@ -6292,27 +6297,35 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                 children: [
                   if (item.isCustom) ...[
                     IconButton(
-                      icon: Icon(Icons.edit_rounded, color: _accentText, size: 22),
+                      padding: EdgeInsets.zero,
+                      constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
+                      icon: Icon(Icons.edit_rounded, color: _accentText, size: 18),
                       onPressed: () => _openEditResourceSheet(item),
                       tooltip: _isFr ? 'Modifier ma ressource' : 'Edit my resource',
                     ),
                     IconButton(
-                      icon: const Icon(Icons.delete_outline_rounded, color: CivicPalette.vermilion, size: 22),
+                      padding: EdgeInsets.zero,
+                      constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
+                      icon: const Icon(Icons.delete_outline_rounded, color: CivicPalette.vermilion, size: 18),
                       onPressed: () => _confirmDeleteCustomResource(item),
                       tooltip: _isFr ? 'Supprimer ma ressource' : 'Delete my resource',
                     ),
                   ],
                   if (isSaved)
                     IconButton(
-                      icon: Icon(Icons.folder_open_rounded, color: _accentText, size: 22),
+                      padding: EdgeInsets.zero,
+                      constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
+                      icon: Icon(Icons.folder_open_rounded, color: _accentText, size: 18),
                       onPressed: () => _openAssignGroupSheet(item),
                       tooltip: _isFr ? 'Classer dans un groupe' : 'Assign to group',
                     ),
                   IconButton(
+                    padding: EdgeInsets.zero,
+                    constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
                     icon: Icon(
                       isSaved ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
                       color: isSaved ? _accentText : _textMuted,
-                      size: 22,
+                      size: 18,
                     ),
                     onPressed: () => _toggleSave(item.id),
                   ),
@@ -6320,73 +6333,100 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
               ),
             ],
           ),
-          const SizedBox(height: 6),
-          Text(item.name(_isFr), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: _textPrimary, fontFamily: 'Roboto')),
           const SizedBox(height: 4),
-          Text(item.desc(_isFr), style: TextStyle(fontSize: 13, color: _textMuted, height: 1.35, fontFamily: 'Roboto')),
-          const SizedBox(height: 10),
-          InkWell(
-            onTap: () => _openMap(item.address),
-            child: Row(
-              children: [
-                Icon(Icons.location_on_rounded, color: _accentText, size: 15),
-                const SizedBox(width: 4),
-                Expanded(
-                  child: Text(
-                    item.address,
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                      color: _accentText,
-                      decoration: TextDecoration.underline,
-                      fontFamily: 'Roboto',
-                    ),
-                  ),
-                ),
-              ],
-            ),
+          Text(
+            item.name(_isFr),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w900, color: _textPrimary, fontFamily: 'Roboto'),
           ),
-          const SizedBox(height: 14),
-          (() {
-            final hasValidPhone = item.phone.isNotEmpty &&
-                item.phone.toLowerCase() != 'n/a' &&
-                item.phone.toLowerCase() != 'null' &&
-                item.phone.trim() != '-';
-            final cleanPhone = hasValidPhone ? item.phone.replaceAll(RegExp(r'[^0-9+]'), '') : '';
-            return SizedBox(
-              width: double.infinity,
-              child: ElevatedButton.icon(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: hasValidPhone ? _accentText : _cardBorder,
-                  foregroundColor: hasValidPhone ? CivicPalette.darkBg : _textMuted,
-                  padding: const EdgeInsets.symmetric(vertical: 12),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-                ),
-                onPressed: hasValidPhone ? () => _launchUri('tel:$cleanPhone') : null,
-                icon: Icon(Icons.phone_rounded, size: 18, color: hasValidPhone ? CivicPalette.darkBg : _textMuted),
-                label: Text(
-                  hasValidPhone ? item.phone : (_isFr ? 'Aucun téléphone disponible' : 'No phone available'),
-                  style: TextStyle(
-                    fontWeight: FontWeight.w900,
-                    fontSize: 13,
-                    color: hasValidPhone ? CivicPalette.darkBg : _textMuted,
-                    fontFamily: 'sans-serif-condensed',
+          const SizedBox(height: 2),
+          Text(
+            item.desc(_isFr),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(fontSize: 11.5, color: _textMuted, height: 1.25, fontFamily: 'Roboto'),
+          ),
+          const SizedBox(height: 6),
+          Row(
+            children: [
+              Expanded(
+                child: InkWell(
+                  onTap: () => _openMap(item.address),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.location_on_rounded, color: _accentText, size: 14),
+                      const SizedBox(width: 3),
+                      Expanded(
+                        child: Text(
+                          item.address,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w700,
+                            color: _accentText,
+                            decoration: TextDecoration.underline,
+                            fontFamily: 'Roboto',
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),
-            );
-          })(),
+            ],
+          ),
           const SizedBox(height: 8),
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Expanded(child: _buildMiniActionButton(icon: Icons.share_rounded, onTap: () => _shareResource(item))),
+              Expanded(
+                child: ElevatedButton.icon(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: hasValidPhone ? _accentText : _cardBorder,
+                    foregroundColor: hasValidPhone ? _onAccent : _textMuted,
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    minimumSize: const Size(0, 34),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                  ),
+                  onPressed: hasValidPhone ? () => _launchUri('tel:$cleanPhone') : null,
+                  icon: Icon(Icons.phone_rounded, size: 15, color: hasValidPhone ? _onAccent : _textMuted),
+                  label: Text(
+                    hasValidPhone ? item.phone : (_isFr ? 'Aucun téléphone' : 'No phone'),
+                    style: TextStyle(
+                      fontWeight: FontWeight.w900,
+                      fontSize: 11.5,
+                      color: hasValidPhone ? _onAccent : _textMuted,
+                      fontFamily: 'sans-serif-condensed',
+                    ),
+                  ),
+                ),
+              ),
               const SizedBox(width: 6),
-              Expanded(child: _buildMiniActionButton(icon: Icons.language_rounded, onTap: () => _launchUri(item.website))),
-              const SizedBox(width: 6),
-              Expanded(child: _buildMiniActionButton(icon: Icons.qr_code_2_rounded, onTap: () => _showContactQRCode(item))),
-              const SizedBox(width: 6),
-              Expanded(child: _buildMiniActionButton(icon: Icons.report_problem_outlined, onTap: () => _showReportIssueDialog(item))),
+              _buildMiniActionButton(
+                icon: Icons.share_rounded,
+                onTap: () => _shareResource(item),
+                tooltip: _isFr ? 'Partager' : 'Share',
+              ),
+              const SizedBox(width: 4),
+              _buildMiniActionButton(
+                icon: Icons.language_rounded,
+                onTap: () => _launchUri(item.website),
+                tooltip: _isFr ? 'Site Web' : 'Website',
+              ),
+              const SizedBox(width: 4),
+              _buildMiniActionButton(
+                icon: Icons.qr_code_2_rounded,
+                onTap: () => _showContactQRCode(item),
+                tooltip: _isFr ? 'QR Code' : 'QR Code',
+              ),
+              const SizedBox(width: 4),
+              _buildMiniActionButton(
+                icon: Icons.report_problem_outlined,
+                onTap: () => _showReportIssueDialog(item),
+                tooltip: _isFr ? 'Signaler' : 'Report',
+              ),
             ],
           ),
         ],
@@ -6394,18 +6434,21 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     );
   }
 
-  Widget _buildMiniActionButton({required IconData icon, required VoidCallback onTap}) {
+  Widget _buildMiniActionButton({required IconData icon, required VoidCallback onTap, String? tooltip}) {
     return InkWell(
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(12),
       onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: _bg,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: _cardBorder, width: _cardBorderWidth),
+      child: Tooltip(
+        message: tooltip ?? '',
+        child: Container(
+          padding: const EdgeInsets.all(8),
+          decoration: BoxDecoration(
+            color: _bg,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: _cardBorder, width: _cardBorderWidth),
+          ),
+          child: Icon(icon, size: 16, color: _textPrimary),
         ),
-        child: Icon(icon, size: 18, color: _textPrimary),
       ),
     );
   }
