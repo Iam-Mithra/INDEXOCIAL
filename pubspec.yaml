@@ -63,4 +63,4 @@ flutter:
   uses-material-design: true
   assets:
     - assets/
-    - assets/Guides/
+    - assets/guides.json

@@ -801,7 +801,7 @@ class OfflineGuideItem {
   final String descFr;
   final String descEn;
   final String lang;
-  final IconData icon;
+  final String iconName;
 
   const OfflineGuideItem({
     required this.id,
@@ -813,256 +813,60 @@ class OfflineGuideItem {
     required this.descFr,
     required this.descEn,
     required this.lang,
-    this.icon = Icons.picture_as_pdf_rounded,
+    this.iconName = 'picture_as_pdf_rounded',
   });
 
   String title(bool fr) => fr ? titleFr : titleEn;
   String category(bool fr) => fr ? categoryFr : categoryEn;
   String desc(bool fr) => fr ? descFr : descEn;
-}
 
-const List<OfflineGuideItem> kOfflineGuides = [
-  OfflineGuideItem(
-    id: 'G-01',
-    fileName: 'aide-memoire_droits-itinerance.pdf',
-    titleFr: 'Aide-Mémoire : Droits des Personnes en Situation d’Itinérance',
-    titleEn: 'Homelessness Rights Cheat Sheet',
-    categoryFr: 'Droits & Justice',
-    categoryEn: 'Rights & Justice',
-    descFr: 'Guide synthétique des droits fondamentaux et recours légaux pour les personnes en situation d’itinérance au Québec.',
-    descEn: 'Essential guide to fundamental rights and legal recourse for individuals experiencing homelessness in Quebec.',
-    lang: 'FR',
-    icon: Icons.gavel_rounded,
-  ),
-  OfflineGuideItem(
-    id: 'G-02',
-    fileName: 'Blender2025.pdf',
-    titleFr: 'Le Blender 2025 — Guide de Réduction des Méfaits',
-    titleEn: 'The Blender 2025 — Harm Reduction Guide',
-    categoryFr: 'Santé & Prévention',
-    categoryEn: 'Health & Prevention',
-    descFr: 'Guide de sensibilisation, analyse des substances et conseils de réduction des risques au Québec.',
-    descEn: 'Substance awareness, testing, and harm reduction safety guide for Quebec.',
-    lang: 'FR',
-    icon: Icons.healing_rounded,
-  ),
-  OfflineGuideItem(
-    id: 'G-03',
-    fileName: 'BLENDER_ENG_2018_FIN_280218-1.pdf',
-    titleFr: 'The Blender — Guide de Réduction des Risques (Anglais)',
-    titleEn: 'The Blender — Harm Reduction & Safety Guide',
-    categoryFr: 'Santé & Prévention',
-    categoryEn: 'Health & Prevention',
-    descFr: 'Édition anglaise complète du guide Blender sur l’information et la réduction des risques liés aux substances.',
-    descEn: 'Comprehensive English edition of The Blender guide on substance information and harm reduction.',
-    lang: 'EN',
-    icon: Icons.healing_rounded,
-  ),
-  OfflineGuideItem(
-    id: 'G-04',
-    fileName: 'Charte_simplifiee.pdf',
-    titleFr: 'Charte des Droits et Libertés de la Personne (Version Simplifiée)',
-    titleEn: 'Charter of Human Rights and Freedoms (Simplified Version)',
-    categoryFr: 'Droits & Justice',
-    categoryEn: 'Rights & Justice',
-    descFr: 'Guide explicatif simplifié des droits fondamentaux et de la protection contre la discrimination au Québec (CDPDJ).',
-    descEn: 'Simplified guide to fundamental rights and protection against discrimination in Quebec (CDPDJ).',
-    lang: 'FR',
-    icon: Icons.auto_stories_rounded,
-  ),
-  OfflineGuideItem(
-    id: 'G-05',
-    fileName: 'Charte_simplifiee_EN.pdf',
-    titleFr: 'Charte des Droits et Libertés du Québec (Version Simplifiée EN)',
-    titleEn: 'Quebec Charter of Human Rights and Freedoms (Simplified)',
-    categoryFr: 'Droits & Justice',
-    categoryEn: 'Rights & Justice',
-    descFr: 'Version anglaise simplifiée de la Charte des droits et libertés de la personne du Québec.',
-    descEn: 'English simplified guide to the Quebec Charter of Human Rights and Freedoms.',
-    lang: 'EN',
-    icon: Icons.auto_stories_rounded,
-  ),
-  OfflineGuideItem(
-    id: 'G-06',
-    fileName: 'Constellation-Conditions-de-travail.pdf',
-    titleFr: 'Guide des Conditions de Travail & Droits des Travailleurs',
-    titleEn: 'Guide to Working Conditions & Workers’ Rights',
-    categoryFr: 'Emploi & Travail',
-    categoryEn: 'Employment & Labor',
-    descFr: 'Information essentielle sur les normes du travail, la sécurité au travail et les recours pour les salariés au Québec.',
-    descEn: 'Essential guide on labor standards, workplace safety, and employee rights in Quebec.',
-    lang: 'FR',
-    icon: Icons.work_rounded,
-  ),
-  OfflineGuideItem(
-    id: 'G-07',
-    fileName: 'Dope-Guide_digital.pdf',
-    titleFr: 'Dope Guide Numérique (Réduction des Méfaits EN)',
-    titleEn: 'Dope Guide Digital — Harm Reduction & Drug Info',
-    categoryFr: 'Santé & Prévention',
-    categoryEn: 'Health & Prevention',
-    descFr: 'Guide numérique d’information sur les substances, les dosages et la prévention des surdoses (Anglais).',
-    descEn: 'Digital guide providing drug checking info, dosage safety, and overdose prevention (English).',
-    lang: 'EN',
-    icon: Icons.medication_rounded,
-  ),
-  OfflineGuideItem(
-    id: 'G-08',
-    fileName: 'Guide-Dope_electronique.pdf',
-    titleFr: 'Guide Dope Électronique (Information Drogues & Santé FR)',
-    titleEn: 'Electronic Dope Guide — Drug Info & Harm Reduction',
-    categoryFr: 'Santé & Prévention',
-    categoryEn: 'Health & Prevention',
-    descFr: 'Guide interactif d’information sur les substances et les pratiques de réduction des risques au Québec.',
-    descEn: 'Interactive guide on substance awareness and harm reduction practices in Quebec.',
-    lang: 'FR',
-    icon: Icons.medication_rounded,
-  ),
-  OfflineGuideItem(
-    id: 'G-09',
-    fileName: 'GuideGAM-2017.pdf',
-    titleFr: 'Guide de la Gestion Autonome de la Médication (GAM)',
-    titleEn: 'Autonomous Medication Management Guide (GAM)',
-    categoryFr: 'Santé Mentale',
-    categoryEn: 'Mental Health',
-    descFr: 'Guide d’accompagnement pour une prise de décision éclairée concernant les traitements psychiatriques et médicamenteux.',
-    descEn: 'Support guide for informed decision-making regarding psychiatric treatment and medication.',
-    lang: 'FR',
-    icon: Icons.psychology_rounded,
-  ),
-  OfflineGuideItem(
-    id: 'G-10',
-    fileName: 'GuideGAM-EN-2019.pdf',
-    titleFr: 'Guide GAM — Gestion Autonome de la Médication (Anglais)',
-    titleEn: 'Autonomous Medication Management (GAM Guide - English)',
-    categoryFr: 'Santé Mentale',
-    categoryEn: 'Mental Health',
-    descFr: 'Édition anglaise du guide GAM pour l’auto-gestion et le soutien en santé mentale.',
-    descEn: 'English edition of the GAM guide for mental health self-management and empowerment.',
-    lang: 'EN',
-    icon: Icons.psychology_rounded,
-  ),
-  OfflineGuideItem(
-    id: 'G-11',
-    fileName: 'je-m_engage-le-pdf-mini-trans-101.pdf',
-    titleFr: 'Mini-Guide Trans 101 & Inclusivité LGBTQ+',
-    titleEn: 'Trans 101 & LGBTQ+ Inclusion Mini-Guide',
-    categoryFr: 'LGBTQ+ & Diversité',
-    categoryEn: 'LGBTQ+ & Diversity',
-    descFr: 'Guide pratique de sensibilisation à la diversité de genre, aux pronoms et à l’inclusivité.',
-    descEn: 'Practical awareness guide on gender diversity, pronouns, and inclusive community support.',
-    lang: 'FR',
-    icon: Icons.favorite_rounded,
-  ),
-  OfflineGuideItem(
-    id: 'G-12',
-    fileName: 'labour-standards-quebec.pdf',
-    titleFr: 'Normes du Travail au Québec (Guide Simplifié EN)',
-    titleEn: 'Labour Standards in Quebec — Summary Guide',
-    categoryFr: 'Emploi & Travail',
-    categoryEn: 'Employment & Labor',
-    descFr: 'Résumé en anglais des normes du travail au Québec : salaire minimum, heures supplémentaires, congés et préavis.',
-    descEn: 'Summary guide on Quebec labour standards: minimum wage, overtime, leave, and termination notice.',
-    lang: 'EN',
-    icon: Icons.badge_rounded,
-  ),
-  OfflineGuideItem(
-    id: 'G-13',
-    fileName: 'Lire-entre-les-lignes_version-electronique.pdf',
-    titleFr: 'Lire Entre les Lignes — Analyse de Substances & Santé',
-    titleEn: 'Read Between the Lines — Substance Testing Guide',
-    categoryFr: 'Santé & Prévention',
-    categoryEn: 'Health & Prevention',
-    descFr: 'Guide d’information sur la vérification des substances et l’accompagnement psycho-social.',
-    descEn: 'Informational guide on drug checking services and psychosocial harm reduction support.',
-    lang: 'FR',
-    icon: Icons.science_rounded,
-  ),
-  OfflineGuideItem(
-    id: 'G-14',
-    fileName: 'mini-guide_droits-des-locataires_ang_web.pdf',
-    titleFr: 'Mini-Guide des Droits des Locataires (Anglais)',
-    titleEn: 'Tenants’ Rights Mini-Guide (Quebec)',
-    categoryFr: 'Logement',
-    categoryEn: 'Housing',
-    descFr: 'Résumé pratique des droits des locataires : baux, augmentations de loyer, réparations et recours au TAL (Anglais).',
-    descEn: 'Practical summary of tenant rights: leases, rent increases, repairs, and TAL hearings in Quebec (English).',
-    lang: 'EN',
-    icon: Icons.home_work_rounded,
-  ),
-  OfflineGuideItem(
-    id: 'G-15',
-    fileName: 'mini-guide_droits-des-locataires_fr_web-2.pdf',
-    titleFr: 'Mini-Guide des Droits des Locataires (Français)',
-    titleEn: 'Tenants’ Rights Mini-Guide (French)',
-    categoryFr: 'Logement',
-    categoryEn: 'Housing',
-    descFr: 'Guide essentiel sur les droits des locataires au Québec : reprise de logement, éviction, loyer et droits devant le TAL.',
-    descEn: 'Essential guide to tenant rights in Quebec: repossession, eviction, rent, and TAL hearings.',
-    lang: 'FR',
-    icon: Icons.home_work_rounded,
-  ),
-  OfflineGuideItem(
-    id: 'G-16',
-    fileName: 'MTH_detaille_AQPSUD_2018_web_light.pdf',
-    titleFr: 'Guide Détaillé sur la Réduction des Méfaits (AQPSUD)',
-    titleEn: 'Detailed Harm Reduction Guide (AQPSUD)',
-    categoryFr: 'Santé & Prévention',
-    categoryEn: 'Health & Prevention',
-    descFr: 'Document de référence sur la réduction des méfaits et le soutien communautaire au Québec.',
-    descEn: 'Reference document on harm reduction, safety practices, and community support in Quebec.',
-    lang: 'FR',
-    icon: Icons.health_and_safety_rounded,
-  ),
-  OfflineGuideItem(
-    id: 'G-17',
-    fileName: 'Naloxone_Intranasal_spray_Fiche_INESSS_petit.pdf',
-    titleFr: 'Fiche Naloxone Intranasale (INESSS - Anglais)',
-    titleEn: 'Intranasal Naloxone Spray Factsheet (INESSS)',
-    categoryFr: 'Urgence & Naloxone',
-    categoryEn: 'Emergency & Naloxone',
-    descFr: 'Instructions médicales d’urgence pour l’administration de la Naloxone par spray nasal (Anglais).',
-    descEn: 'Emergency medical instructions for administering intranasal Naloxone spray (INESSS).',
-    lang: 'EN',
-    icon: Icons.emergency_rounded,
-  ),
-  OfflineGuideItem(
-    id: 'G-18',
-    fileName: 'Naloxone_vaporisateur_nasale_Fiche_INESSS.pdf',
-    titleFr: 'Fiche Naloxone Vaporisateur Nasal (INESSS - Français)',
-    titleEn: 'Intranasal Naloxone Spray Factsheet (French)',
-    categoryFr: 'Urgence & Naloxone',
-    categoryEn: 'Emergency & Naloxone',
-    descFr: 'Guide d’intervention d’urgence INESSS pour l’administration du vaporisateur nasal de Naloxone lors d’une surdose.',
-    descEn: 'INESSS emergency response guide for administering Naloxone nasal spray during an overdose.',
-    lang: 'FR',
-    icon: Icons.emergency_rounded,
-  ),
-  OfflineGuideItem(
-    id: 'G-19',
-    fileName: 'normes-travail-quebec_0.pdf',
-    titleFr: 'Normes du Travail au Québec (Guide Général CNESST)',
-    titleEn: 'Labour Standards in Quebec (Complete CNESST Guide)',
-    categoryFr: 'Emploi & Travail',
-    categoryEn: 'Employment & Labor',
-    descFr: 'Guide complet de la CNESST couvrant l’ensemble des droits des salariés et obligations des employeurs au Québec.',
-    descEn: 'Comprehensive CNESST guide covering all employee rights and employer responsibilities in Quebec.',
-    lang: 'FR',
-    icon: Icons.business_center_rounded,
-  ),
-  OfflineGuideItem(
-    id: 'G-20',
-    fileName: 'Read-Between-the-Lines_digital-file.pdf',
-    titleFr: 'Read Between the Lines — Guide d’Analyse (Anglais)',
-    titleEn: 'Read Between the Lines — Drug Awareness Guide',
-    categoryFr: 'Santé & Prévention',
-    categoryEn: 'Health & Prevention',
-    descFr: 'Guide de sensibilisation à l’analyse des drogues et à la prévention des surdoses.',
-    descEn: 'Substance checking and overdose prevention awareness guide.',
-    lang: 'EN',
-    icon: Icons.science_rounded,
-  ),
-];
+  IconData get icon {
+    switch (iconName) {
+      case 'gavel_rounded': return Icons.gavel_rounded;
+      case 'healing_rounded': return Icons.healing_rounded;
+      case 'auto_stories_rounded': return Icons.auto_stories_rounded;
+      case 'work_rounded': return Icons.work_rounded;
+      case 'medication_rounded': return Icons.medication_rounded;
+      case 'psychology_rounded': return Icons.psychology_rounded;
+      case 'favorite_rounded': return Icons.favorite_rounded;
+      case 'badge_rounded': return Icons.badge_rounded;
+      case 'science_rounded': return Icons.science_rounded;
+      case 'home_work_rounded': return Icons.home_work_rounded;
+      case 'health_and_safety_rounded': return Icons.health_and_safety_rounded;
+      case 'emergency_rounded': return Icons.emergency_rounded;
+      case 'business_center_rounded': return Icons.business_center_rounded;
+      default: return Icons.picture_as_pdf_rounded;
+    }
+  }
+
+  factory OfflineGuideItem.fromJson(Map<String, dynamic> json) {
+    return OfflineGuideItem(
+      id: json['id'] as String? ?? '',
+      fileName: json['fileName'] as String? ?? '',
+      titleFr: json['titleFr'] as String? ?? '',
+      titleEn: json['titleEn'] as String? ?? '',
+      categoryFr: json['categoryFr'] as String? ?? '',
+      categoryEn: json['categoryEn'] as String? ?? '',
+      descFr: json['descFr'] as String? ?? '',
+      descEn: json['descEn'] as String? ?? '',
+      lang: json['lang'] as String? ?? 'FR',
+      iconName: json['iconName'] as String? ?? 'picture_as_pdf_rounded',
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'fileName': fileName,
+    'titleFr': titleFr,
+    'titleEn': titleEn,
+    'categoryFr': categoryFr,
+    'categoryEn': categoryEn,
+    'descFr': descFr,
+    'descEn': descEn,
+    'lang': lang,
+    'iconName': iconName,
+  };
+}
 
 class CategoryItem {
   final String id;
@@ -1295,6 +1099,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   bool _showScrollToTop = false;
 
   // --- ÉTAT GUIDES HORS LIGNE ---
+  List<OfflineGuideItem> _offlineGuides = [];
   String _selectedGuideCategory = 'ALL';
   String _guideSearchQuery = '';
   final Set<String> _downloadingGuideIds = {};
@@ -3061,11 +2866,63 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     return allLoaded;
   }
 
+  Future<void> _loadGuideMetadata() async {
+    final prefs = await SharedPreferences.getInstance();
+    final cachedJson = prefs.getString('indexocial_cached_guides_json');
+    List<OfflineGuideItem> loaded = [];
+
+    if (cachedJson != null && cachedJson.isNotEmpty) {
+      try {
+        final List parsed = jsonDecode(cachedJson);
+        loaded = parsed.map((e) => OfflineGuideItem.fromJson(e)).toList();
+      } catch (e) {
+        debugPrint('Error parsing cached guides.json: $e');
+      }
+    }
+
+    if (loaded.isEmpty) {
+      try {
+        final jsonStr = await rootBundle.loadString('assets/guides.json');
+        final List parsed = jsonDecode(jsonStr);
+        loaded = parsed.map((e) => OfflineGuideItem.fromJson(e)).toList();
+      } catch (e) {
+        debugPrint('Error loading assets/guides.json: $e');
+      }
+    }
+
+    if (mounted && loaded.isNotEmpty) {
+      setState(() {
+        _offlineGuides = loaded;
+      });
+    }
+
+    try {
+      final branch = _selectedJsonBranch;
+      final url = 'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/$branch/assets/guides.json';
+      final resp = await http.get(Uri.parse(url)).timeout(const Duration(seconds: 10));
+      if (resp.statusCode == 200 && resp.body.isNotEmpty) {
+        final List parsed = jsonDecode(resp.body);
+        final remoteLoaded = parsed.map((e) => OfflineGuideItem.fromJson(e)).toList();
+        if (remoteLoaded.isNotEmpty) {
+          await prefs.setString('indexocial_cached_guides_json', resp.body);
+          if (mounted) {
+            setState(() {
+              _offlineGuides = remoteLoaded;
+            });
+          }
+        }
+      }
+    } catch (e) {
+      debugPrint('Notice: Remote guides.json sync failed: $e');
+    }
+  }
+
   Future<void> _loadCachedAndRemoteData() async {
     final prefs = await SharedPreferences.getInstance();
 
     await _loadFavoriteGroups();
     await _loadPalettePref();
+    await _loadGuideMetadata();
 
     final accepted = prefs.getBool('indexocial_disclaimer_accepted') ?? false;
     final seenTour = prefs.getBool('indexocial_tour_seen') ?? false;
@@ -7269,7 +7126,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
 
   List<OfflineGuideItem> get _filteredOfflineGuides {
     final q = stripDiacritics(_guideSearchQuery.trim());
-    return kOfflineGuides.where((guide) {
+    return _offlineGuides.where((guide) {
       if (_selectedGuideCategory != 'ALL') {
         final catFr = stripDiacritics(guide.categoryFr.toLowerCase());
         final catEn = stripDiacritics(guide.categoryEn.toLowerCase());
@@ -7322,7 +7179,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: _textPrimary, fontFamily: _fontCondensed),
                   ),
                   Text(
-                    _isFr ? '20 guides juridiques, logement, santé et droits' : '20 legal, housing, health, and rights guides',
+                    _isFr ? '${_offlineGuides.length} guides juridiques, logement, santé et droits' : '${_offlineGuides.length} legal, housing, health, and rights guides',
                     style: TextStyle(fontSize: 11.5, color: _textMuted, fontFamily: _fontRoboto),
                   ),
                 ],
