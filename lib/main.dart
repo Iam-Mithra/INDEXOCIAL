@@ -2028,7 +2028,92 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     _saveFavoriteGroups();
   }
 
-  Future<void> _exportFavoriteGroupPdf({required String title, required List<SocialResource> resources}) async {
+  void _showFavoritePdfPreview({required String title, required Uint8List bytes, required String filename}) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      backgroundColor: _bg,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (ctx) {
+        return Container(
+          height: MediaQuery.of(ctx).size.height * 0.92,
+          clipBehavior: Clip.antiAlias,
+          decoration: BoxDecoration(
+            color: _bg,
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+          ),
+          child: Scaffold(
+            backgroundColor: _bg,
+            appBar: AppBar(
+              backgroundColor: _cardBg,
+              elevation: 0,
+              scrolledUnderElevation: 0,
+              centerTitle: false,
+              leading: IconButton(
+                icon: Icon(Icons.close_rounded, color: _textPrimary),
+                onPressed: () => Navigator.of(ctx).pop(),
+              ),
+              title: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    _isFr ? 'APERÇU PDF // FAVORIS' : 'PDF PREVIEW // FAVORITES',
+                    style: TextStyle(
+                      fontSize: 10,
+                      fontWeight: FontWeight.w900,
+                      color: _accentText,
+                      fontFamily: 'sans-serif-condensed',
+                    ),
+                  ),
+                  Text(
+                    title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 13.5,
+                      fontWeight: FontWeight.w900,
+                      color: _textPrimary,
+                      fontFamily: 'Roboto',
+                    ),
+                  ),
+                ],
+              ),
+              actions: [
+                IconButton(
+                  icon: Icon(Icons.share_rounded, color: _accentText),
+                  tooltip: _isFr ? 'Partager / Exporter' : 'Share / Export',
+                  onPressed: () => Printing.sharePdf(bytes: bytes, filename: filename),
+                ),
+                const SizedBox(width: 6),
+              ],
+            ),
+            body: PdfPreview(
+              build: (format) => bytes,
+              allowPrinting: true,
+              allowSharing: true,
+              canChangePageFormat: false,
+              canChangeOrientation: false,
+              canDebug: false,
+              pdfFileName: filename,
+              loadingWidget: Center(
+                child: CircularProgressIndicator(color: _accentText),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> _exportFavoriteGroupPdf({
+    required String title,
+    required List<SocialResource> resources,
+    bool shareDirectly = false,
+  }) async {
     try {
       final pdf = pw.Document();
 
@@ -2136,7 +2221,11 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
       final bytes = await pdf.save();
       final filename = 'indexocial_${title.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]'), '_')}.pdf';
 
-      await Printing.sharePdf(bytes: bytes, filename: filename);
+      if (shareDirectly) {
+        await Printing.sharePdf(bytes: bytes, filename: filename);
+      } else {
+        _showFavoritePdfPreview(title: title, bytes: bytes, filename: filename);
+      }
     } catch (e) {
       debugPrint('PDF EXPORT ERROR: $e');
       if (!mounted) return;
@@ -2222,16 +2311,39 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                   child: const Icon(Icons.picture_as_pdf_rounded, color: CivicPalette.vermilion, size: 22),
                 ),
                 title: Text(
-                  _isFr ? 'DOCUMENT PDF (Imprimable / Fiche)' : 'PDF DOCUMENT (Printable / Sheet)',
+                  _isFr ? 'APERÇU & EXPORT PDF (Visualiser / Imprimer)' : 'PREVIEW & EXPORT PDF (View / Print)',
                   style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w900, color: _textPrimary, fontFamily: 'sans-serif-condensed'),
                 ),
                 subtitle: Text(
-                  _isFr ? 'Générer un PDF propre avec tous les détails' : 'Generate clean PDF with full contact details',
+                  _isFr ? 'Voir le document PDF dans l’application avant d’imprimer ou partager' : 'Preview PDF document in-app before printing or sharing',
                   style: TextStyle(fontSize: 11.5, color: _textMuted),
                 ),
                 onTap: () {
                   Navigator.pop(context);
-                  _exportFavoriteGroupPdf(title: groupTitle, resources: itemsToExport);
+                  _exportFavoriteGroupPdf(title: groupTitle, resources: itemsToExport, shareDirectly: false);
+                },
+              ),
+              const SizedBox(height: 8),
+              ListTile(
+                leading: Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: _accentText.withValues(alpha: 0.2),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Icon(Icons.share_rounded, color: _accentText, size: 22),
+                ),
+                title: Text(
+                  _isFr ? 'PARTAGE DIRECT PDF (Sans aperçu)' : 'DIRECT PDF SHARE (No preview)',
+                  style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w900, color: _textPrimary, fontFamily: 'sans-serif-condensed'),
+                ),
+                subtitle: Text(
+                  _isFr ? 'Envoyer directement le fichier PDF vers une autre application' : 'Send PDF file directly to another application',
+                  style: TextStyle(fontSize: 11.5, color: _textMuted),
+                ),
+                onTap: () {
+                  Navigator.pop(context);
+                  _exportFavoriteGroupPdf(title: groupTitle, resources: itemsToExport, shareDirectly: true);
                 },
               ),
               const SizedBox(height: 8),
