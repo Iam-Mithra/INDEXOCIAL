@@ -4,6 +4,30 @@ All notable changes to the Indexocial QC Flutter/Android application are documen
 
 ---
 
+## [2.2.2+8] - 2026-11-26
+
+### 🚀 Feature & UX Overhaul Update (2.2.2+8)
+
+#### 🔒 Favorite vs Home Filter Isolation
+* **Complete State Separation**: Fully isolated search queries (`_savedSearchQuery`), category filters (`_savedSelectedCategory`), and favorite group chips (`_selectedFavoriteGroupId`) between the Saved Contacts tab and Home directory to prevent cross-tab filter contamination.
+
+#### ✏️ Custom Resource & Note Editing
+* **In-App Editing**: Added direct editing support (`_openEditResourceSheet` and `_openEditNoteDialog`) for custom resources and personal notes with instant local persistence.
+
+#### 📄 In-App PDF Preview & Direct Device Storage Saving
+* **Interactive PDF Viewer**: Integrated `_showFavoritePdfPreview` using `PdfPreview` for inspecting, zooming, and printing favorite PDFs before exporting.
+* **Direct Save to Device**: Added direct device storage saving (`_savePdfFileToPhoneDevice`) for both Favorite PDFs and all 20 offline guides.
+
+#### 🎨 Secret Theme Palettes & Accent Color Binding
+* **Permanent Shortcut**: Unlocked a permanent **Secret Color Palette Menu** shortcut in the **...Plus** tab after 10 logo taps.
+* **Dynamic Palette Accent Binding**: All UI accent elements (Buttons, Category Chips, Checkboxes, Switches, Progress Indicators, SnackBars, and Weather Alerts) dynamically bind to the active theme palette (`_accentText` and `_onAccent`).
+
+#### 📐 Compact Layout & Asset Cleanup
+* **Sleek Compact Cards**: Redesigned resource cards with tight padding, 1-line titles, 2-line descriptions, and an aligned bottom action bar.
+* **Asset Cleanup**: Removed duplicate and obsolete files from `assets/resources_par_region/`.
+
+---
+
 ## [2.2.2+7] - 2026-11-26
 
 ### 🚀 Maintenance & Asset Sync Update (2.2.1 → 2.2.2)

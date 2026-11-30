@@ -1,4 +1,4 @@
-# ⚜️ INDEXOCIAL QC — Répertoire d'Aide Sociale & d'Urgence du Québec (v2.2.2+7)
+# ⚜️ INDEXOCIAL QC — Répertoire d'Aide Sociale & d'Urgence du Québec (v2.2.2+8)
 
 INDEXOCIAL QC est une application mobile et multiplateforme bilingue (Français / Anglais) d'orientation sociale et d'assistance d'urgence au Québec. Conçue avec une approche **100 % hors-ligne (Offline-First)** et axée sur la confidentialité, l'application permet de trouver instantanément plus de **9 222 ressources communautaires**, refuges, lignes d'urgence, soutien psychosocial et fiches juridiques/médicales réparties sur les 17 régions administratives du Québec.
 
