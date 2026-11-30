@@ -1181,6 +1181,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
 
   bool _isFr = true;
   NavTab _activeTab = NavTab.directory;
+  bool _filtersDirty = true;
 
   bool _hasAcceptedDisclaimer = false;
   bool _disclaimerChecked = false;
@@ -1244,6 +1245,10 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   String _searchQuery = '';
   Timer? _searchDebounce;
   String _selectedCategory = 'ALL';
+
+  String _savedSearchQuery = '';
+  final _savedSearchController = TextEditingController();
+  String _savedSelectedCategory = 'ALL';
 
   List<SocialResource> _resources = [];
   final Set<String> _addedAssetIds = {};
@@ -3467,6 +3472,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     _audioRecorder.dispose();
     _audioPlayer.dispose();
     _searchController.dispose();
+    _savedSearchController.dispose();
     _nameController.dispose();
     _phoneController.dispose();
     _webController.dispose();
@@ -3481,7 +3487,6 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   List<SocialResource> _cachedFilteredResources = [];
 
   void _recomputeFilteredResources() {
-    final q = stripDiacritics(_searchQuery.trim());
     final list = _resources.where((item) {
       if (_activeTab == NavTab.saved) {
         if (!_savedIds.contains(item.id)) return false;
@@ -3490,6 +3495,17 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
           if (groupIndex != -1) {
             if (!_favoriteGroups[groupIndex].resourceIds.contains(item.id)) return false;
           }
+        }
+        if (_savedSelectedCategory == 'OTHER') {
+          const knownCatIds = {'CRISIS', 'HEALTH', 'FOOD', 'HOUSING', 'STUDENT', 'VIOLENCE', 'EMPLOYMENT', 'INDIGENOUS', 'YOUTH', 'ADDICTION', 'LGBTQ', 'SENIORS', 'LEGAL'};
+          final matchesOther = item.categoryIds.contains('OTHER') || item.categoryIds.contains('AUTRES') || !item.categoryIds.any((c) => knownCatIds.contains(c));
+          if (!matchesOther) return false;
+        } else if (_savedSelectedCategory != 'ALL' && !item.categoryIds.contains(_savedSelectedCategory)) {
+          return false;
+        }
+        final qSaved = stripDiacritics(_savedSearchQuery.trim());
+        if (qSaved.isNotEmpty && !item.searchIndex.contains(qSaved)) {
+          return false;
         }
       }
       if (_activeTab == NavTab.directory) {
@@ -3515,9 +3531,10 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
           });
           if (!matchesRegion) return false;
         }
-      }
-      if (q.isNotEmpty) {
-        if (!item.searchIndex.contains(q)) return false;
+        final qDir = stripDiacritics(_searchQuery.trim());
+        if (qDir.isNotEmpty && !item.searchIndex.contains(qDir)) {
+          return false;
+        }
       }
       return true;
     }).toList();
@@ -3530,8 +3547,9 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   }
 
   List<SocialResource> get _filteredResources {
-    if (_cachedFilteredResources.isEmpty && _resources.isNotEmpty) {
+    if (_filtersDirty || (_cachedFilteredResources.isEmpty && _resources.isNotEmpty)) {
       _recomputeFilteredResources();
+      _filtersDirty = false;
     }
     return _cachedFilteredResources;
   }
@@ -4381,9 +4399,19 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
 
   void _resetFilters() {
     setState(() {
-      _searchQuery = '';
-      _searchController.clear();
-      _selectedCategory = 'ALL';
+      if (_activeTab == NavTab.saved) {
+        _savedSearchQuery = '';
+        _savedSearchController.clear();
+        _savedSelectedCategory = 'ALL';
+        _selectedFavoriteGroupId = 'ALL';
+      } else {
+        _searchQuery = '';
+        _searchController.clear();
+        _selectedCategory = 'ALL';
+        _wizardCatIds.clear();
+        _wizardRegions.clear();
+      }
+      _filtersDirty = true;
     });
   }
 
@@ -5428,6 +5456,10 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   // SEARCH & CATEGORIES
   // ==========================================================================
   Widget _buildSearchBar() {
+    final isSavedTab = _activeTab == NavTab.saved;
+    final controller = isSavedTab ? _savedSearchController : _searchController;
+    final query = isSavedTab ? _savedSearchQuery : _searchQuery;
+
     return Container(
       decoration: BoxDecoration(
         color: _cardBg,
@@ -5441,21 +5473,27 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
           const SizedBox(width: 10),
           Expanded(
             child: TextField(
-              controller: _searchController,
+              controller: controller,
               onChanged: (v) {
                 _searchDebounce?.cancel();
                 _searchDebounce = Timer(const Duration(milliseconds: 250), () {
                   if (mounted) {
                     setState(() {
-                      _searchQuery = v;
-                      _recomputeFilteredResources();
+                      if (isSavedTab) {
+                        _savedSearchQuery = v;
+                      } else {
+                        _searchQuery = v;
+                      }
+                      _filtersDirty = true;
                     });
                   }
                 });
               },
               style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: _textPrimary, fontFamily: 'Roboto'),
               decoration: InputDecoration(
-                hintText: _isFr ? 'Rechercher refuge, 811, organisme...' : 'Search shelter, 811, service...',
+                hintText: isSavedTab
+                    ? (_isFr ? 'Rechercher dans mes favoris...' : 'Search in my saved contacts...')
+                    : (_isFr ? 'Rechercher refuge, 811, organisme...' : 'Search shelter, 811, service...'),
                 hintStyle: TextStyle(color: _textMuted, fontSize: 13, fontFamily: 'Roboto'),
                 fillColor: Colors.transparent,
                 border: InputBorder.none,
@@ -5465,14 +5503,18 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
               ),
             ),
           ),
-          if (_searchQuery.isNotEmpty)
+          if (query.isNotEmpty)
             IconButton(
               icon: Icon(Icons.close_rounded, size: 18, color: _textMuted),
               onPressed: () {
-                _searchController.clear();
+                controller.clear();
                 setState(() {
-                  _searchQuery = '';
-                  _recomputeFilteredResources();
+                  if (isSavedTab) {
+                    _savedSearchQuery = '';
+                  } else {
+                    _searchQuery = '';
+                  }
+                  _filtersDirty = true;
                 });
               },
             )
@@ -5483,7 +5525,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
               decoration: BoxDecoration(color: _accentText, borderRadius: BorderRadius.circular(22)),
               child: Text(
                 _isFr ? 'FILTRER' : 'FILTER',
-                style: const TextStyle(color: CivicPalette.darkBg, fontWeight: FontWeight.w900, fontSize: 11.5, fontFamily: 'sans-serif-condensed'),
+                style: TextStyle(color: _onAccent, fontWeight: FontWeight.w900, fontSize: 11.5, fontFamily: 'sans-serif-condensed'),
               ),
             ),
         ],
@@ -5492,6 +5534,9 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   }
 
   Widget _buildHorizontalCategorySelector() {
+    final isSavedTab = _activeTab == NavTab.saved;
+    final selectedCat = isSavedTab ? _savedSelectedCategory : _selectedCategory;
+
     return SizedBox(
       height: 40,
       child: ListView.builder(
@@ -5499,15 +5544,19 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
         itemCount: kCategories.length,
         itemBuilder: (context, idx) {
           final cat = kCategories[idx];
-          final selected = _selectedCategory == cat.id;
+          final selected = selectedCat == cat.id;
           return Container(
             margin: EdgeInsets.only(right: idx < kCategories.length - 1 ? 8 : 0),
             child: InkWell(
               borderRadius: BorderRadius.circular(20),
               onTap: () {
                 setState(() {
-                  _selectedCategory = cat.id;
-                  _recomputeFilteredResources();
+                  if (isSavedTab) {
+                    _savedSelectedCategory = cat.id;
+                  } else {
+                    _selectedCategory = cat.id;
+                  }
+                  _filtersDirty = true;
                 });
               },
               child: AnimatedContainer(
@@ -5523,14 +5572,14 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                 ),
                 child: Row(
                   children: [
-                    Icon(cat.icon, size: 15, color: selected ? CivicPalette.darkBg : _textMuted),
+                    Icon(cat.icon, size: 15, color: selected ? _onAccent : _textMuted),
                     const SizedBox(width: 6),
                     Text(
                       cat.label(_isFr),
                       style: TextStyle(
                         fontSize: 11.5,
                         fontWeight: FontWeight.w800,
-                        color: selected ? CivicPalette.darkBg : _textPrimary,
+                        color: selected ? _onAccent : _textPrimary,
                         fontFamily: 'Roboto',
                       ),
                     ),
