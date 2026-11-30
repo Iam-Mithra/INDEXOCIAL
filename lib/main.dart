@@ -1181,7 +1181,8 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
 
   bool _isFr = true;
   NavTab _activeTab = NavTab.directory;
-  bool _filtersDirty = true;
+  bool _directoryFiltersDirty = true;
+  bool _savedFiltersDirty = true;
 
   bool _hasAcceptedDisclaimer = false;
   bool _disclaimerChecked = false;
@@ -2572,7 +2573,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                   label: Text(_isFr ? 'TOUS (${_savedIds.length})' : 'ALL (${_savedIds.length})'),
                   onSelected: (_) => setState(() {
                     _selectedFavoriteGroupId = 'ALL';
-                    _recomputeFilteredResources();
+                    _savedFiltersDirty = true;
                   }),
                 ),
                 ..._favoriteGroups.map((grp) {
@@ -2596,7 +2597,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                       label: Text('${grp.name.toUpperCase()} ($count)'),
                       onSelected: (_) => setState(() {
                         _selectedFavoriteGroupId = grp.id;
-                        _recomputeFilteredResources();
+                        _savedFiltersDirty = true;
                       }),
                     ),
                   );
@@ -2914,7 +2915,8 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     if (mounted && loadedResources.isNotEmpty) {
       setState(() {
         _resources = loadedResources;
-        _recomputeFilteredResources();
+        _directoryFiltersDirty = true;
+        _savedFiltersDirty = true;
       });
       debugPrint('Set state with ${_resources.length} resources from regional assets');
     }
@@ -2942,7 +2944,8 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
           if (mounted) {
             setState(() {
               _resources = [...customOnly, ...netResources];
-              _recomputeFilteredResources();
+              _directoryFiltersDirty = true;
+              _savedFiltersDirty = true;
             });
             debugPrint('Synced ${netResources.length} remote resources from GitHub assets');
           }
@@ -3484,74 +3487,92 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     super.dispose();
   }
 
-  List<SocialResource> _cachedFilteredResources = [];
+  List<SocialResource> _cachedDirectoryResources = [];
+  List<SocialResource> _cachedSavedResources = [];
 
-  void _recomputeFilteredResources() {
+  void _recomputeSavedResources() {
+    final qSaved = stripDiacritics(_savedSearchQuery.trim());
     final list = _resources.where((item) {
-      if (_activeTab == NavTab.saved) {
-        if (!_savedIds.contains(item.id)) return false;
-        if (_selectedFavoriteGroupId != 'ALL') {
-          final groupIndex = _favoriteGroups.indexWhere((g) => g.id == _selectedFavoriteGroupId);
-          if (groupIndex != -1) {
-            if (!_favoriteGroups[groupIndex].resourceIds.contains(item.id)) return false;
-          }
-        }
-        if (_savedSelectedCategory == 'OTHER') {
-          const knownCatIds = {'CRISIS', 'HEALTH', 'FOOD', 'HOUSING', 'STUDENT', 'VIOLENCE', 'EMPLOYMENT', 'INDIGENOUS', 'YOUTH', 'ADDICTION', 'LGBTQ', 'SENIORS', 'LEGAL'};
-          final matchesOther = item.categoryIds.contains('OTHER') || item.categoryIds.contains('AUTRES') || !item.categoryIds.any((c) => knownCatIds.contains(c));
-          if (!matchesOther) return false;
-        } else if (_savedSelectedCategory != 'ALL' && !item.categoryIds.contains(_savedSelectedCategory)) {
-          return false;
-        }
-        final qSaved = stripDiacritics(_savedSearchQuery.trim());
-        if (qSaved.isNotEmpty && !item.searchIndex.contains(qSaved)) {
-          return false;
+      if (!_savedIds.contains(item.id)) return false;
+
+      if (_selectedFavoriteGroupId != 'ALL') {
+        final groupIndex = _favoriteGroups.indexWhere((g) => g.id == _selectedFavoriteGroupId);
+        if (groupIndex != -1) {
+          if (!_favoriteGroups[groupIndex].resourceIds.contains(item.id)) return false;
         }
       }
-      if (_activeTab == NavTab.directory) {
-        if (_selectedCategory == 'OTHER') {
-          const knownCatIds = {'CRISIS', 'HEALTH', 'FOOD', 'HOUSING', 'STUDENT', 'VIOLENCE', 'EMPLOYMENT', 'INDIGENOUS', 'YOUTH', 'ADDICTION', 'LGBTQ', 'SENIORS', 'LEGAL'};
-          final matchesOther = item.categoryIds.contains('OTHER') || item.categoryIds.contains('AUTRES') || !item.categoryIds.any((c) => knownCatIds.contains(c));
-          if (!matchesOther) return false;
-        } else if (_selectedCategory != 'ALL' && !item.categoryIds.contains(_selectedCategory)) {
-          return false;
-        }
-        if (_wizardCatIds.isNotEmpty && !_wizardCatIds.any((cId) => item.categoryIds.contains(cId))) {
-          return false;
-        }
-        if (_wizardRegions.isNotEmpty &&
-            !_wizardRegions.contains(kQuebecRegions.first)) {
-          final matchesRegion = _wizardRegions.any((userReg) {
-            if (userReg == kQuebecRegions.first || item.region == kQuebecRegions.first) return true;
-            if (item.region == userReg) return true;
-            final userCode = userReg.split(' ').first;
-            final itemCode = item.region.split(' ').first;
-            if (userCode.length == 2 && itemCode.length == 2 && userCode == itemCode) return true;
-            return false;
-          });
-          if (!matchesRegion) return false;
-        }
-        final qDir = stripDiacritics(_searchQuery.trim());
-        if (qDir.isNotEmpty && !item.searchIndex.contains(qDir)) {
-          return false;
-        }
+
+      if (_savedSelectedCategory == 'OTHER') {
+        const knownCatIds = {'CRISIS', 'HEALTH', 'FOOD', 'HOUSING', 'STUDENT', 'VIOLENCE', 'EMPLOYMENT', 'INDIGENOUS', 'YOUTH', 'ADDICTION', 'LGBTQ', 'SENIORS', 'LEGAL'};
+        final matchesOther = item.categoryIds.contains('OTHER') || item.categoryIds.contains('AUTRES') || !item.categoryIds.any((c) => knownCatIds.contains(c));
+        if (!matchesOther) return false;
+      } else if (_savedSelectedCategory != 'ALL' && !item.categoryIds.contains(_savedSelectedCategory)) {
+        return false;
       }
+
+      if (qSaved.isNotEmpty && !item.searchIndex.contains(qSaved)) {
+        return false;
+      }
+
       return true;
     }).toList();
 
-    list.sort((a, b) {
-      return a.sortKey(_isFr).compareTo(b.sortKey(_isFr));
-    });
+    list.sort((a, b) => a.sortKey(_isFr).compareTo(b.sortKey(_isFr)));
+    _cachedSavedResources = list;
+  }
 
-    _cachedFilteredResources = list;
+  void _recomputeDirectoryResources() {
+    final qDir = stripDiacritics(_searchQuery.trim());
+    final list = _resources.where((item) {
+      if (_selectedCategory == 'OTHER') {
+        const knownCatIds = {'CRISIS', 'HEALTH', 'FOOD', 'HOUSING', 'STUDENT', 'VIOLENCE', 'EMPLOYMENT', 'INDIGENOUS', 'YOUTH', 'ADDICTION', 'LGBTQ', 'SENIORS', 'LEGAL'};
+        final matchesOther = item.categoryIds.contains('OTHER') || item.categoryIds.contains('AUTRES') || !item.categoryIds.any((c) => knownCatIds.contains(c));
+        if (!matchesOther) return false;
+      } else if (_selectedCategory != 'ALL' && !item.categoryIds.contains(_selectedCategory)) {
+        return false;
+      }
+
+      if (_wizardCatIds.isNotEmpty && !_wizardCatIds.any((cId) => item.categoryIds.contains(cId))) {
+        return false;
+      }
+
+      if (_wizardRegions.isNotEmpty && !_wizardRegions.contains(kQuebecRegions.first)) {
+        final matchesRegion = _wizardRegions.any((userReg) {
+          if (userReg == kQuebecRegions.first || item.region == kQuebecRegions.first) return true;
+          if (item.region == userReg) return true;
+          final userCode = userReg.split(' ').first;
+          final itemCode = item.region.split(' ').first;
+          if (userCode.length == 2 && itemCode.length == 2 && userCode == itemCode) return true;
+          return false;
+        });
+        if (!matchesRegion) return false;
+      }
+
+      if (qDir.isNotEmpty && !item.searchIndex.contains(qDir)) {
+        return false;
+      }
+
+      return true;
+    }).toList();
+
+    list.sort((a, b) => a.sortKey(_isFr).compareTo(b.sortKey(_isFr)));
+    _cachedDirectoryResources = list;
   }
 
   List<SocialResource> get _filteredResources {
-    if (_filtersDirty || (_cachedFilteredResources.isEmpty && _resources.isNotEmpty)) {
-      _recomputeFilteredResources();
-      _filtersDirty = false;
+    if (_activeTab == NavTab.saved) {
+      if (_savedFiltersDirty || (_cachedSavedResources.isEmpty && _savedIds.isNotEmpty)) {
+        _recomputeSavedResources();
+        _savedFiltersDirty = false;
+      }
+      return _cachedSavedResources;
+    } else {
+      if (_directoryFiltersDirty || (_cachedDirectoryResources.isEmpty && _resources.isNotEmpty)) {
+        _recomputeDirectoryResources();
+        _directoryFiltersDirty = false;
+      }
+      return _cachedDirectoryResources;
     }
-    return _cachedFilteredResources;
   }
 
   Future<void> _startVoiceRecording() async {
@@ -4393,6 +4414,8 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
       } else {
         _savedIds.add(id);
       }
+      _directoryFiltersDirty = true;
+      _savedFiltersDirty = true;
     });
     _persistSavedIds();
   }
@@ -4404,14 +4427,15 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
         _savedSearchController.clear();
         _savedSelectedCategory = 'ALL';
         _selectedFavoriteGroupId = 'ALL';
+        _savedFiltersDirty = true;
       } else {
         _searchQuery = '';
         _searchController.clear();
         _selectedCategory = 'ALL';
         _wizardCatIds.clear();
         _wizardRegions.clear();
+        _directoryFiltersDirty = true;
       }
-      _filtersDirty = true;
     });
   }
 
@@ -4475,6 +4499,8 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     setState(() {
       _resources.removeWhere((r) => r.id == id && r.isCustom);
       _savedIds.remove(id);
+      _directoryFiltersDirty = true;
+      _savedFiltersDirty = true;
     });
     _persistSavedIds();
     _persistCustomResources();
@@ -4521,6 +4547,8 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
       _resources.insert(0, created);
       _savedIds.add(created.id);
       _activeTab = NavTab.directory;
+      _directoryFiltersDirty = true;
+      _savedFiltersDirty = true;
       _nameController.clear();
       _phoneController.clear();
       _webController.clear();
@@ -4908,7 +4936,8 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                         if (idx != -1) {
                           setState(() {
                             _resources[idx] = updated;
-                            _filtersDirty = true;
+                            _directoryFiltersDirty = true;
+                            _savedFiltersDirty = true;
                             _nameController.clear();
                             _phoneController.clear();
                             _webController.clear();
@@ -5737,10 +5766,11 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                     setState(() {
                       if (isSavedTab) {
                         _savedSearchQuery = v;
+                        _savedFiltersDirty = true;
                       } else {
                         _searchQuery = v;
+                        _directoryFiltersDirty = true;
                       }
-                      _filtersDirty = true;
                     });
                   }
                 });
@@ -5767,10 +5797,11 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                 setState(() {
                   if (isSavedTab) {
                     _savedSearchQuery = '';
+                    _savedFiltersDirty = true;
                   } else {
                     _searchQuery = '';
+                    _directoryFiltersDirty = true;
                   }
-                  _filtersDirty = true;
                 });
               },
             )
@@ -5809,10 +5840,11 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                 setState(() {
                   if (isSavedTab) {
                     _savedSelectedCategory = cat.id;
+                    _savedFiltersDirty = true;
                   } else {
                     _selectedCategory = cat.id;
+                    _directoryFiltersDirty = true;
                   }
-                  _filtersDirty = true;
                 });
               },
               child: AnimatedContainer(
