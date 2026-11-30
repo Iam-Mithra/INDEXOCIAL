@@ -793,32 +793,52 @@ class RssSource {
 
 class OfflineGuideItem {
   final String id;
-  final String fileName;
+  final String? fileNameFr;
+  final String? fileNameEn;
   final String titleFr;
   final String titleEn;
   final String categoryFr;
   final String categoryEn;
   final String descFr;
   final String descEn;
-  final String lang;
   final String iconName;
 
   const OfflineGuideItem({
     required this.id,
-    required this.fileName,
+    this.fileNameFr,
+    this.fileNameEn,
     required this.titleFr,
     required this.titleEn,
     required this.categoryFr,
     required this.categoryEn,
     required this.descFr,
     required this.descEn,
-    required this.lang,
     this.iconName = 'picture_as_pdf_rounded',
   });
 
   String title(bool fr) => fr ? titleFr : titleEn;
   String category(bool fr) => fr ? categoryFr : categoryEn;
   String desc(bool fr) => fr ? descFr : descEn;
+
+  bool get hasFr => fileNameFr != null && fileNameFr!.isNotEmpty;
+  bool get hasEn => fileNameEn != null && fileNameEn!.isNotEmpty;
+  bool get isBilingual => hasFr && hasEn;
+
+  String get defaultFileName => (hasFr ? fileNameFr : fileNameEn) ?? '';
+
+  String fileNameForLang(bool fr) {
+    if (fr) {
+      return (hasFr ? fileNameFr : fileNameEn) ?? '';
+    } else {
+      return (hasEn ? fileNameEn : fileNameFr) ?? '';
+    }
+  }
+
+  String langBadge(bool fr) {
+    if (isBilingual) return 'FR / EN';
+    if (hasFr) return 'FR';
+    return 'EN';
+  }
 
   IconData get icon {
     switch (iconName) {
@@ -840,30 +860,33 @@ class OfflineGuideItem {
   }
 
   factory OfflineGuideItem.fromJson(Map<String, dynamic> json) {
+    final legacyFile = json['fileName'] as String?;
+    final legacyLang = json['lang'] as String? ?? 'FR';
+
     return OfflineGuideItem(
       id: json['id'] as String? ?? '',
-      fileName: json['fileName'] as String? ?? '',
+      fileNameFr: json['fileNameFr'] as String? ?? (legacyLang == 'FR' ? legacyFile : null),
+      fileNameEn: json['fileNameEn'] as String? ?? (legacyLang == 'EN' ? legacyFile : null),
       titleFr: json['titleFr'] as String? ?? '',
       titleEn: json['titleEn'] as String? ?? '',
       categoryFr: json['categoryFr'] as String? ?? '',
       categoryEn: json['categoryEn'] as String? ?? '',
       descFr: json['descFr'] as String? ?? '',
       descEn: json['descEn'] as String? ?? '',
-      lang: json['lang'] as String? ?? 'FR',
       iconName: json['iconName'] as String? ?? 'picture_as_pdf_rounded',
     );
   }
 
   Map<String, dynamic> toJson() => {
     'id': id,
-    'fileName': fileName,
+    if (fileNameFr != null) 'fileNameFr': fileNameFr,
+    if (fileNameEn != null) 'fileNameEn': fileNameEn,
     'titleFr': titleFr,
     'titleEn': titleEn,
     'categoryFr': categoryFr,
     'categoryEn': categoryEn,
     'descFr': descFr,
     'descEn': descEn,
-    'lang': lang,
     'iconName': iconName,
   };
 }
@@ -6901,7 +6924,75 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     );
   }
 
-  void _showInAppPdfViewer(OfflineGuideItem guide, Uint8List bytes) {
+  Future<Uint8List> _fetchOrLoadGuideBytes(
+    OfflineGuideItem guide, {
+    bool forceEn = false,
+    bool forceFr = false,
+  }) async {
+    final fileName = forceEn
+        ? (guide.fileNameEn ?? guide.fileNameFr)
+        : (forceFr ? (guide.fileNameFr ?? guide.fileNameEn) : guide.fileNameForLang(_isFr));
+
+    if (fileName == null || fileName.isEmpty) {
+      throw Exception('PDF filename missing');
+    }
+
+    Directory docDir;
+    try {
+      docDir = await getApplicationDocumentsDirectory();
+    } catch (_) {
+      docDir = Directory.systemTemp;
+    }
+    final localGuideFile = File('${docDir.path}/guides/$fileName');
+
+    if (await localGuideFile.exists()) {
+      final bytes = await localGuideFile.readAsBytes();
+      if (bytes.isNotEmpty) return bytes;
+    }
+
+    try {
+      final assetData = await rootBundle.load('assets/Guides/$fileName');
+      final bytes = assetData.buffer.asUint8List();
+      if (bytes.isNotEmpty) return bytes;
+    } catch (_) {}
+
+    try {
+      final assetData = await rootBundle.load('assets/guides/$fileName');
+      final bytes = assetData.buffer.asUint8List();
+      if (bytes.isNotEmpty) return bytes;
+    } catch (_) {}
+
+    final branch = _selectedJsonBranch;
+    final urlUpper =
+        'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/$branch/assets/Guides/$fileName';
+    final urlLower =
+        'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/$branch/assets/guides/$fileName';
+
+    http.Response resp = await http.get(Uri.parse(urlUpper)).timeout(const Duration(seconds: 25));
+    if (resp.statusCode != 200 || resp.bodyBytes.isEmpty) {
+      resp = await http.get(Uri.parse(urlLower)).timeout(const Duration(seconds: 25));
+    }
+
+    if (resp.statusCode == 200 && resp.bodyBytes.isNotEmpty) {
+      final pdfBytes = resp.bodyBytes;
+      try {
+        await localGuideFile.parent.create(recursive: true);
+        await localGuideFile.writeAsBytes(pdfBytes, flush: true);
+      } catch (_) {}
+      return pdfBytes;
+    }
+
+    throw Exception('HTTP ${resp.statusCode}');
+  }
+
+  void _showInAppPdfViewer(
+    OfflineGuideItem guide,
+    Uint8List bytes, {
+    String? currentFileName,
+    bool isEnVersion = false,
+  }) {
+    final activeFileName = currentFileName ?? guide.fileNameForLang(_isFr);
+
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -6911,114 +7002,133 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       builder: (ctx) {
-        return Container(
-          height: MediaQuery.of(ctx).size.height * 0.92,
-          clipBehavior: Clip.antiAlias,
-          decoration: BoxDecoration(
-            color: _bg,
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-          ),
-          child: Scaffold(
-            backgroundColor: _bg,
-            appBar: AppBar(
-              backgroundColor: _cardBg,
-              elevation: 0,
-              scrolledUnderElevation: 0,
-              centerTitle: false,
-              leading: IconButton(
-                icon: Icon(Icons.close_rounded, color: _textPrimary),
-                onPressed: () => Navigator.of(ctx).pop(),
+        return StatefulBuilder(
+          builder: (ctx, setViewerState) {
+            return Container(
+              height: MediaQuery.of(ctx).size.height * 0.92,
+              clipBehavior: Clip.antiAlias,
+              decoration: BoxDecoration(
+                color: _bg,
+                borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
               ),
-              title: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    guide.category(_isFr).toUpperCase(),
-                    style: TextStyle(
-                      fontSize: 10,
-                      fontWeight: FontWeight.w900,
-                      color: _accentText,
-                      fontFamily: _fontCondensed,
-                    ),
+              child: Scaffold(
+                backgroundColor: _bg,
+                appBar: AppBar(
+                  backgroundColor: _cardBg,
+                  elevation: 0,
+                  scrolledUnderElevation: 0,
+                  centerTitle: false,
+                  leading: IconButton(
+                    icon: Icon(Icons.close_rounded, color: _textPrimary),
+                    onPressed: () => Navigator.of(ctx).pop(),
                   ),
-                  Text(
-                    guide.title(_isFr),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 13.5,
-                      fontWeight: FontWeight.w900,
-                      color: _textPrimary,
-                      fontFamily: _fontRoboto,
-                    ),
+                  title: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        guide.category(_isFr).toUpperCase(),
+                        style: TextStyle(
+                          fontSize: 10,
+                          fontWeight: FontWeight.w900,
+                          color: _accentText,
+                          fontFamily: _fontCondensed,
+                        ),
+                      ),
+                      Text(
+                        guide.title(_isFr),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 13.5,
+                          fontWeight: FontWeight.w900,
+                          color: _textPrimary,
+                          fontFamily: _fontRoboto,
+                        ),
+                      ),
+                    ],
                   ),
-                ],
-              ),
-              actions: [
-                IconButton(
-                  icon: Icon(Icons.download_rounded, color: _accentText),
-                  tooltip: _isFr ? 'Enregistrer sur le téléphone' : 'Save on phone',
-                  onPressed: () => _savePdfFileToPhoneDevice(bytes, guide.fileName),
+                  actions: [
+                    if (guide.isBilingual) ...[
+                      TextButton.icon(
+                        style: TextButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                          minimumSize: const Size(0, 32),
+                        ),
+                        onPressed: () {
+                          Navigator.of(ctx).pop();
+                          _openOfflineGuidePdf(
+                            guide,
+                            forceEn: !isEnVersion,
+                            forceFr: isEnVersion,
+                          );
+                        },
+                        icon: Icon(Icons.language_rounded, size: 16, color: _accentText),
+                        label: Text(
+                          isEnVersion ? 'VERSION FR' : 'ENGLISH VER',
+                          style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w900,
+                            color: _accentText,
+                            fontFamily: _fontCondensed,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 4),
+                    ],
+                    IconButton(
+                      icon: Icon(Icons.download_rounded, color: _accentText),
+                      tooltip: _isFr ? 'Enregistrer sur le téléphone' : 'Save on phone',
+                      onPressed: () => _savePdfFileToPhoneDevice(bytes, activeFileName),
+                    ),
+                    IconButton(
+                      icon: Icon(Icons.share_rounded, color: _accentText),
+                      tooltip: _isFr ? 'Partager / Exporter' : 'Share / Export',
+                      onPressed: () => Printing.sharePdf(bytes: bytes, filename: activeFileName),
+                    ),
+                    const SizedBox(width: 6),
+                  ],
                 ),
-                IconButton(
-                  icon: Icon(Icons.share_rounded, color: _accentText),
-                  tooltip: _isFr ? 'Partager / Exporter' : 'Share / Export',
-                  onPressed: () => Printing.sharePdf(bytes: bytes, filename: guide.fileName),
+                body: PdfPreview(
+                  build: (format) => bytes,
+                  allowPrinting: true,
+                  allowSharing: true,
+                  canChangePageFormat: false,
+                  canChangeOrientation: false,
+                  canDebug: false,
+                  pdfFileName: activeFileName,
+                  loadingWidget: Center(
+                    child: CircularProgressIndicator(color: _accentText),
+                  ),
                 ),
-                const SizedBox(width: 6),
-              ],
-            ),
-            body: PdfPreview(
-              build: (format) => bytes,
-              allowPrinting: true,
-              allowSharing: true,
-              canChangePageFormat: false,
-              canChangeOrientation: false,
-              canDebug: false,
-              pdfFileName: guide.fileName,
-              loadingWidget: Center(
-                child: CircularProgressIndicator(color: _accentText),
               ),
-            ),
-          ),
+            );
+          },
         );
       },
     );
   }
 
-  Future<void> _downloadGuidePdfToDevice(OfflineGuideItem guide) async {
+  Future<void> _downloadGuidePdfToDevice(OfflineGuideItem guide, {bool forceEn = false, bool forceFr = false}) async {
     if (_downloadingGuideIds.contains(guide.id)) return;
     setState(() => _downloadingGuideIds.add(guide.id));
 
     try {
-      Uint8List? bytes;
+      final fileName = forceEn
+          ? (guide.fileNameEn ?? guide.fileNameFr)
+          : (forceFr ? (guide.fileNameFr ?? guide.fileNameEn) : guide.fileNameForLang(_isFr));
 
-      try {
-        final assetData = await rootBundle.load('assets/Guides/${guide.fileName}');
-        bytes = assetData.buffer.asUint8List();
-      } catch (_) {}
-
-      if (bytes == null || bytes.isEmpty) {
-        final branch = _selectedJsonBranch;
-        final url = 'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/$branch/assets/Guides/${guide.fileName}';
-        final resp = await http.get(Uri.parse(url)).timeout(const Duration(seconds: 15));
-        if (resp.statusCode == 200 && resp.bodyBytes.isNotEmpty) {
-          bytes = resp.bodyBytes;
-        }
-      }
+      final bytes = await _fetchOrLoadGuideBytes(guide, forceEn: forceEn, forceFr: forceFr);
 
       if (mounted) {
         setState(() => _downloadingGuideIds.remove(guide.id));
       }
 
-      if (bytes != null && bytes.isNotEmpty) {
-        await _savePdfFileToPhoneDevice(bytes, guide.fileName);
-      } else {
-        throw Exception(_isFr ? 'Impossible de récupérer le fichier PDF.' : 'Unable to retrieve PDF file.');
+      if (fileName != null && fileName.isNotEmpty) {
+        await _savePdfFileToPhoneDevice(bytes, fileName);
       }
     } catch (e) {
-      debugPrint('DOWNLOAD GUIDE ERROR (${guide.fileName}): $e');
+      debugPrint('DOWNLOAD GUIDE ERROR (${guide.id}): $e');
       if (mounted) {
         setState(() => _downloadingGuideIds.remove(guide.id));
         ScaffoldMessenger.of(context).showSnackBar(
@@ -7038,73 +7148,43 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     }
   }
 
-  Future<void> _openOfflineGuidePdf(OfflineGuideItem guide, {bool shareDirectly = false}) async {
+  Future<void> _openOfflineGuidePdf(
+    OfflineGuideItem guide, {
+    bool forceEn = false,
+    bool forceFr = false,
+    bool shareDirectly = false,
+  }) async {
+    if (_downloadingGuideIds.contains(guide.id)) return;
+    setState(() => _downloadingGuideIds.add(guide.id));
+
     try {
-      Directory docDir;
-      try {
-        docDir = await getApplicationDocumentsDirectory();
-      } catch (_) {
-        docDir = Directory.systemTemp;
-      }
-      final localGuideFile = File('${docDir.path}/guides/${guide.fileName}');
+      final isEnSelected = forceEn || (!forceFr && !_isFr && guide.hasEn);
+      final activeFileName = forceEn
+          ? (guide.fileNameEn ?? guide.fileNameFr)
+          : (forceFr ? (guide.fileNameFr ?? guide.fileNameEn) : guide.fileNameForLang(_isFr));
 
-      Uint8List? pdfBytes;
+      final pdfBytes = await _fetchOrLoadGuideBytes(guide, forceEn: forceEn, forceFr: forceFr);
 
-      if (await localGuideFile.exists()) {
-        pdfBytes = await localGuideFile.readAsBytes();
+      if (mounted) {
+        setState(() => _downloadingGuideIds.remove(guide.id));
       }
 
-      if (pdfBytes == null) {
-        try {
-          final assetData = await rootBundle.load('assets/Guides/${guide.fileName}');
-          pdfBytes = assetData.buffer.asUint8List();
-        } catch (_) {}
-      }
-
-      if (pdfBytes == null) {
-        try {
-          final assetData = await rootBundle.load('assets/guides/${guide.fileName}');
-          pdfBytes = assetData.buffer.asUint8List();
-        } catch (_) {}
-      }
-
-      if (pdfBytes == null) {
-        if (_downloadingGuideIds.contains(guide.id)) return;
-        setState(() => _downloadingGuideIds.add(guide.id));
-
-        final branch = _selectedJsonBranch;
-        final fileUrlUpper =
-            'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/$branch/assets/Guides/${guide.fileName}';
-        final fileUrlLower =
-            'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/$branch/assets/guides/${guide.fileName}';
-
-        http.Response resp = await http.get(Uri.parse(fileUrlUpper)).timeout(const Duration(seconds: 20));
-        if (resp.statusCode != 200 || resp.bodyBytes.isEmpty) {
-          resp = await http.get(Uri.parse(fileUrlLower)).timeout(const Duration(seconds: 20));
-        }
-
-        if (resp.statusCode == 200 && resp.bodyBytes.isNotEmpty) {
-          pdfBytes = resp.bodyBytes;
-          try {
-            await localGuideFile.parent.create(recursive: true);
-            await localGuideFile.writeAsBytes(pdfBytes, flush: true);
-          } catch (_) {}
-
-          if (mounted) {
-            setState(() => _downloadingGuideIds.remove(guide.id));
-          }
-        } else {
-          throw Exception('HTTP ${resp.statusCode}');
-        }
+      if (activeFileName == null || activeFileName.isEmpty) {
+        throw Exception('Filename missing');
       }
 
       if (shareDirectly) {
-        await Printing.sharePdf(bytes: pdfBytes, filename: guide.fileName);
+        await Printing.sharePdf(bytes: pdfBytes, filename: activeFileName);
       } else if (mounted) {
-        _showInAppPdfViewer(guide, pdfBytes);
+        _showInAppPdfViewer(
+          guide,
+          pdfBytes,
+          currentFileName: activeFileName,
+          isEnVersion: isEnSelected,
+        );
       }
     } catch (e) {
-      debugPrint('GUIDE PDF ERROR (${guide.fileName}): $e');
+      debugPrint('GUIDE PDF ERROR (${guide.id}): $e');
       if (mounted) {
         setState(() => _downloadingGuideIds.remove(guide.id));
         ScaffoldMessenger.of(context).showSnackBar(
@@ -7341,13 +7421,18 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                           decoration: BoxDecoration(
-                            color: _bg,
+                            color: guide.isBilingual ? _accentText.withValues(alpha: 0.15) : _bg,
                             borderRadius: BorderRadius.circular(10),
-                            border: Border.all(color: _cardBorder, width: 1.0),
+                            border: Border.all(color: guide.isBilingual ? _accentText.withValues(alpha: 0.5) : _cardBorder, width: 1.0),
                           ),
                           child: Text(
-                            guide.lang,
-                            style: TextStyle(fontSize: 10, fontWeight: FontWeight.w900, color: _textMuted, fontFamily: 'Roboto'),
+                            guide.langBadge(_isFr),
+                            style: TextStyle(
+                              fontSize: 10,
+                              fontWeight: FontWeight.w900,
+                              color: guide.isBilingual ? _accentText : _textMuted,
+                              fontFamily: 'Roboto',
+                            ),
                           ),
                         ),
                       ],
@@ -7384,7 +7469,24 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                             ),
                           ),
                         ),
-                        const SizedBox(width: 8),
+                        if (guide.isBilingual) ...[
+                          const SizedBox(width: 6),
+                          OutlinedButton(
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: _accentText,
+                              minimumSize: const Size(42, 42),
+                              padding: const EdgeInsets.symmetric(horizontal: 8),
+                              side: BorderSide(color: _accentText.withValues(alpha: 0.6), width: 1.2),
+                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                            ),
+                            onPressed: isDownloading ? null : () => _openOfflineGuidePdf(guide, forceEn: _isFr, forceFr: !_isFr),
+                            child: Text(
+                              _isFr ? 'EN' : 'FR',
+                              style: TextStyle(fontWeight: FontWeight.w900, fontSize: 11.5, color: _accentText, fontFamily: _fontCondensed),
+                            ),
+                          ),
+                        ],
+                        const SizedBox(width: 6),
                         IconButton.filledTonal(
                           style: IconButton.styleFrom(
                             backgroundColor: _accentText.withValues(alpha: 0.15),
