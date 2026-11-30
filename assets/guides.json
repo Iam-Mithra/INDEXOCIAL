@@ -142,5 +142,17 @@
     "descFr": "Guide complet de la CNESST couvrant l’ensemble des droits des salariés et obligations des employeurs au Québec.",
     "descEn": "Comprehensive CNESST guide covering all employee rights and employer responsibilities in Quebec.",
     "iconName": "business_center_rounded"
+  },
+  {
+    "id": "G-13",
+    "fileNameFr": "guide_processus_judiciaire_autochtone.pdf",
+    "fileNameEn": "guide_criminal_legal_process_rights_indigenous.pdf",
+    "titleFr": "Guide du Processus Judiciaire et des Droits (Premières Nations & Inuit)",
+    "titleEn": "Guide to the Criminal Legal Process and Rights (Indigenous Peoples)",
+    "categoryFr": "Droits & Justice",
+    "categoryEn": "Rights & Justice",
+    "descFr": "Guide d’information sur le système de justice criminelle, les droits fondamentaux et l’accompagnement adapté pour les personnes Autochtones au Québec.",
+    "descEn": "Informational guide on the criminal justice system, fundamental rights, and culturally adapted support for Indigenous Peoples in Quebec.",
+    "iconName": "gavel_rounded"
   }
 ]
