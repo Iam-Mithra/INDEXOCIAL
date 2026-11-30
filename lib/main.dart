@@ -2028,6 +2028,58 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     _saveFavoriteGroups();
   }
 
+  Future<void> _savePdfFileToPhoneDevice(Uint8List bytes, String filename) async {
+    try {
+      Directory? targetDir;
+      try {
+        targetDir = await getDownloadsDirectory();
+      } catch (_) {}
+      targetDir ??= await getApplicationDocumentsDirectory();
+
+      final file = File('${targetDir.path}/$filename');
+      await file.writeAsBytes(bytes, flush: true);
+
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+        ..clearSnackBars()
+        ..showSnackBar(
+          SnackBar(
+            backgroundColor: _accentText,
+            behavior: SnackBarBehavior.floating,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+            duration: const Duration(seconds: 4),
+            content: Text(
+              _isFr
+                  ? '💾 Fichier enregistré sur l’appareil : $filename'
+                  : '💾 File saved on device: $filename',
+              style: TextStyle(fontWeight: FontWeight.w900, color: _onAccent, fontSize: 12),
+            ),
+            action: SnackBarAction(
+              label: _isFr ? 'PARTAGER' : 'SHARE',
+              textColor: _onAccent,
+              onPressed: () {
+                Share.shareXFiles([XFile(file.path)], text: filename);
+              },
+            ),
+          ),
+        );
+    } catch (e) {
+      debugPrint('SAVE TO DEVICE ERROR: $e');
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          backgroundColor: CivicPalette.vermilion,
+          behavior: SnackBarBehavior.floating,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          content: Text(
+            _isFr ? 'Impossible d’enregistrer le fichier : $e' : 'Failed to save file: $e',
+            style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+          ),
+        ),
+      );
+    }
+  }
+
   void _showFavoritePdfPreview({required String title, required Uint8List bytes, required String filename}) {
     showModalBottomSheet(
       context: context,
@@ -2084,6 +2136,11 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
               ),
               actions: [
                 IconButton(
+                  icon: Icon(Icons.download_rounded, color: _accentText),
+                  tooltip: _isFr ? 'Enregistrer sur le téléphone' : 'Save on phone',
+                  onPressed: () => _savePdfFileToPhoneDevice(bytes, filename),
+                ),
+                IconButton(
                   icon: Icon(Icons.share_rounded, color: _accentText),
                   tooltip: _isFr ? 'Partager / Exporter' : 'Share / Export',
                   onPressed: () => Printing.sharePdf(bytes: bytes, filename: filename),
@@ -2113,6 +2170,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     required String title,
     required List<SocialResource> resources,
     bool shareDirectly = false,
+    bool saveToPhoneOnly = false,
   }) async {
     try {
       final pdf = pw.Document();
@@ -2221,7 +2279,9 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
       final bytes = await pdf.save();
       final filename = 'indexocial_${title.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]'), '_')}.pdf';
 
-      if (shareDirectly) {
+      if (saveToPhoneOnly) {
+        await _savePdfFileToPhoneDevice(bytes, filename);
+      } else if (shareDirectly) {
         await Printing.sharePdf(bytes: bytes, filename: filename);
       } else {
         _showFavoritePdfPreview(title: title, bytes: bytes, filename: filename);
@@ -2321,6 +2381,29 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                 onTap: () {
                   Navigator.pop(context);
                   _exportFavoriteGroupPdf(title: groupTitle, resources: itemsToExport, shareDirectly: false);
+                },
+              ),
+              const SizedBox(height: 8),
+              ListTile(
+                leading: Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: _accentText.withValues(alpha: 0.2),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Icon(Icons.download_rounded, color: _accentText, size: 22),
+                ),
+                title: Text(
+                  _isFr ? 'ENREGISTRER SUR L’APPAREIL (Téléchargements)' : 'SAVE TO DEVICE (Downloads)',
+                  style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w900, color: _textPrimary, fontFamily: 'sans-serif-condensed'),
+                ),
+                subtitle: Text(
+                  _isFr ? 'Télécharger le fichier PDF directement dans la mémoire du téléphone' : 'Download PDF file directly to device storage',
+                  style: TextStyle(fontSize: 11.5, color: _textMuted),
+                ),
+                onTap: () {
+                  Navigator.pop(context);
+                  _exportFavoriteGroupPdf(title: groupTitle, resources: itemsToExport, saveToPhoneOnly: true);
                 },
               ),
               const SizedBox(height: 8),
@@ -7006,6 +7089,11 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
               ),
               actions: [
                 IconButton(
+                  icon: Icon(Icons.download_rounded, color: _accentText),
+                  tooltip: _isFr ? 'Enregistrer sur le téléphone' : 'Save on phone',
+                  onPressed: () => _savePdfFileToPhoneDevice(bytes, guide.fileName),
+                ),
+                IconButton(
                   icon: Icon(Icons.share_rounded, color: _accentText),
                   tooltip: _isFr ? 'Partager / Exporter' : 'Share / Export',
                   onPressed: () => Printing.sharePdf(bytes: bytes, filename: guide.fileName),
@@ -7029,6 +7117,57 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
         );
       },
     );
+  }
+
+  Future<void> _downloadGuidePdfToDevice(OfflineGuideItem guide) async {
+    if (_downloadingGuideIds.contains(guide.id)) return;
+    setState(() => _downloadingGuideIds.add(guide.id));
+
+    try {
+      Uint8List? bytes;
+
+      try {
+        final assetData = await rootBundle.load('assets/Guides/${guide.fileName}');
+        bytes = assetData.buffer.asUint8List();
+      } catch (_) {}
+
+      if (bytes == null || bytes.isEmpty) {
+        final branch = _selectedJsonBranch;
+        final url = 'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/$branch/assets/Guides/${guide.fileName}';
+        final resp = await http.get(Uri.parse(url)).timeout(const Duration(seconds: 15));
+        if (resp.statusCode == 200 && resp.bodyBytes.isNotEmpty) {
+          bytes = resp.bodyBytes;
+        }
+      }
+
+      if (mounted) {
+        setState(() => _downloadingGuideIds.remove(guide.id));
+      }
+
+      if (bytes != null && bytes.isNotEmpty) {
+        await _savePdfFileToPhoneDevice(bytes, guide.fileName);
+      } else {
+        throw Exception(_isFr ? 'Impossible de récupérer le fichier PDF.' : 'Unable to retrieve PDF file.');
+      }
+    } catch (e) {
+      debugPrint('DOWNLOAD GUIDE ERROR (${guide.fileName}): $e');
+      if (mounted) {
+        setState(() => _downloadingGuideIds.remove(guide.id));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            backgroundColor: CivicPalette.vermilion,
+            behavior: SnackBarBehavior.floating,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+            content: Text(
+              _isFr
+                  ? 'Erreur lors du téléchargement du guide sur le téléphone.'
+                  : 'Error downloading guide to device.',
+              style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+            ),
+          ),
+        );
+      }
+    }
   }
 
   Future<void> _openOfflineGuidePdf(OfflineGuideItem guide, {bool shareDirectly = false}) async {
@@ -7378,6 +7517,18 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                           ),
                         ),
                         const SizedBox(width: 8),
+                        IconButton.filledTonal(
+                          style: IconButton.styleFrom(
+                            backgroundColor: _accentText.withValues(alpha: 0.15),
+                            foregroundColor: _accentText,
+                            minimumSize: const Size(42, 42),
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                          ),
+                          onPressed: isDownloading ? null : () => _downloadGuidePdfToDevice(guide),
+                          icon: const Icon(Icons.download_rounded, size: 18),
+                          tooltip: _isFr ? 'Enregistrer sur le téléphone' : 'Save on phone',
+                        ),
+                        const SizedBox(width: 6),
                         IconButton.filledTonal(
                           style: IconButton.styleFrom(
                             backgroundColor: _accentText.withValues(alpha: 0.15),
