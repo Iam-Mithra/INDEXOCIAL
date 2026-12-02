@@ -5,6 +5,7 @@ import 'dart:isolate';
 import 'dart:math';
 
 import 'package:audioplayers/audioplayers.dart';
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:geolocator/geolocator.dart';
@@ -1157,10 +1158,6 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     return _rssArticles.where((a) => a.sourceName == _selectedRssSource).toList();
   }
 
-  bool _isSplashActive = true;
-
-  Timer? _splashTimer;
-
   @override
   void initState() {
     super.initState();
@@ -1172,20 +1169,9 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
       }
     });
     _loadAccessibilityPrefs();
-    _initializeAppAndSplash();
+    _loadCachedAndRemoteData();
     _fetchEcccWeatherAlerts();
     _startShakeDetector();
-  }
-
-  Future<void> _initializeAppAndSplash() async {
-    _splashTimer = Timer(const Duration(milliseconds: 2000), () {
-      if (mounted) {
-        setState(() {
-          _isSplashActive = false;
-        });
-      }
-    });
-    await _loadCachedAndRemoteData();
   }
 
   // ==========================================================================
@@ -1873,6 +1859,11 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
 
   Future<void> _savePdfFileToPhoneDevice(Uint8List bytes, String filename) async {
     try {
+      if (kIsWeb) {
+        await Printing.sharePdf(bytes: bytes, filename: filename);
+        return;
+      }
+
       Directory? targetDir;
       try {
         targetDir = await getDownloadsDirectory();
@@ -3590,7 +3581,6 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
 
   @override
   void dispose() {
-    _splashTimer?.cancel();
     _shakeSubscription?.cancel();
     _recordTimer?.cancel();
     _searchDebounce?.cancel();
@@ -3702,14 +3692,17 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   Future<void> _startVoiceRecording() async {
     try {
       if (await _audioRecorder.hasPermission()) {
-        String dirPath;
-        try {
-          final dir = await getApplicationDocumentsDirectory();
-          dirPath = dir.path;
-        } catch (_) {
-          dirPath = Directory.systemTemp.path;
+        String path = '';
+        if (!kIsWeb) {
+          String dirPath;
+          try {
+            final dir = await getApplicationDocumentsDirectory();
+            dirPath = dir.path;
+          } catch (_) {
+            dirPath = Directory.systemTemp.path;
+          }
+          path = '$dirPath/memo_${DateTime.now().millisecondsSinceEpoch}.m4a';
         }
-        final path = '$dirPath/memo_${DateTime.now().millisecondsSinceEpoch}.m4a';
 
         await _audioRecorder.start(const RecordConfig(encoder: AudioEncoder.aacLc), path: path);
         setState(() {
@@ -3771,7 +3764,11 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
       setState(() => _playingAudioPath = null);
     } else {
       await _audioPlayer.stop();
-      await _audioPlayer.play(DeviceFileSource(path));
+      if (kIsWeb) {
+        await _audioPlayer.play(UrlSource(path));
+      } else {
+        await _audioPlayer.play(DeviceFileSource(path));
+      }
       setState(() => _playingAudioPath = path);
       _audioPlayer.onPlayerComplete.listen((_) {
         if (mounted) setState(() => _playingAudioPath = null);
@@ -5361,99 +5358,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
       data: MediaQuery.of(context).copyWith(
         textScaler: TextScaler.linear(_textScaleFactor),
       ),
-      child: _isSplashActive
-          ? _buildSplashScreen()
-          : (_hasAcceptedDisclaimer ? _buildMainScaffold() : _buildDisclaimerView()),
-    );
-  }
-
-  Widget _buildSplashScreen() {
-    return Scaffold(
-      backgroundColor: _bg,
-      body: SafeArea(
-        child: Center(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 32),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const Spacer(),
-                Container(
-                  padding: const EdgeInsets.all(24),
-                  decoration: BoxDecoration(
-                    color: _cardBg,
-                    shape: BoxShape.circle,
-                    border: Border.all(color: _accentText.withValues(alpha: 0.5), width: 2),
-                    boxShadow: [
-                      BoxShadow(
-                        color: _accentText.withValues(alpha: 0.25),
-                        blurRadius: 28,
-                        spreadRadius: 4,
-                      ),
-                    ],
-                  ),
-                  child: GlobeWireframeIcon(size: 64, color: _accentText),
-                ),
-                const SizedBox(height: 24),
-                Text(
-                  'INDEXOCIAL // QC',
-                  style: TextStyle(
-                    fontFamily: 'sans-serif-condensed',
-                    fontSize: 26,
-                    fontWeight: FontWeight.w900,
-                    color: _accentText,
-                    letterSpacing: 0.5,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  _isFr
-                      ? 'Répertoire d’aide sociale & d’urgence du Québec'
-                      : 'Quebec Social Aid & Emergency Directory',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                    color: _textMuted,
-                    fontFamily: 'Roboto',
-                  ),
-                ),
-                const Spacer(),
-                SizedBox(
-                  width: 24,
-                  height: 24,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2.5,
-                    color: _accentText,
-                  ),
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  _isFr ? 'Chargement des ressources...' : 'Loading resources...',
-                  style: TextStyle(
-                    fontSize: 11.5,
-                    fontWeight: FontWeight.w700,
-                    color: _textMuted,
-                    fontFamily: 'sans-serif-condensed',
-                    letterSpacing: 0.5,
-                  ),
-                ),
-                const SizedBox(height: 28),
-                Text(
-                  'v2.2.2',
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w800,
-                    color: _textMuted.withValues(alpha: 0.5),
-                    fontFamily: 'Roboto',
-                  ),
-                ),
-                const SizedBox(height: 16),
-              ],
-            ),
-          ),
-        ),
-      ),
+      child: _hasAcceptedDisclaimer ? _buildMainScaffold() : _buildDisclaimerView(),
     );
   }
 
