@@ -6999,21 +6999,21 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
           if (bytes.isNotEmpty) return bytes;
         }
       } catch (_) {}
+
+      try {
+        final assetData = await rootBundle.load('assets/Guides/$fileName');
+        final bytes = assetData.buffer.asUint8List();
+        if (bytes.isNotEmpty) return bytes;
+      } catch (_) {}
+
+      try {
+        final assetData = await rootBundle.load('assets/guides/$fileName');
+        final bytes = assetData.buffer.asUint8List();
+        if (bytes.isNotEmpty) return bytes;
+      } catch (_) {}
     }
 
-    try {
-      final assetData = await rootBundle.load('assets/Guides/$fileName');
-      final bytes = assetData.buffer.asUint8List();
-      if (bytes.isNotEmpty) return bytes;
-    } catch (_) {}
-
-    try {
-      final assetData = await rootBundle.load('assets/guides/$fileName');
-      final bytes = assetData.buffer.asUint8List();
-      if (bytes.isNotEmpty) return bytes;
-    } catch (_) {}
-
-    final branches = [_selectedJsonBranch, 'feature/external-pdf-guides', 'main'];
+    final branches = [_selectedJsonBranch, 'release/2.3.0', 'feature/external-pdf-guides', 'main'];
     Uint8List? fetchedBytes;
 
     for (final branch in branches) {
@@ -7024,16 +7024,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
 
       for (final rawUrl in urls) {
         try {
-          String fetchUrl = rawUrl;
-          if (kIsWeb) {
-            fetchUrl = 'https://api.allorigins.win/raw?url=${Uri.encodeComponent(rawUrl)}';
-          }
-
-          http.Response resp = await http.get(Uri.parse(fetchUrl)).timeout(const Duration(seconds: 15));
-          if (resp.statusCode != 200 || resp.bodyBytes.isEmpty) {
-            resp = await http.get(Uri.parse(rawUrl)).timeout(const Duration(seconds: 15));
-          }
-
+          final resp = await http.get(Uri.parse(rawUrl)).timeout(const Duration(seconds: 15));
           if (resp.statusCode == 200 && resp.bodyBytes.isNotEmpty) {
             fetchedBytes = resp.bodyBytes;
             break;
