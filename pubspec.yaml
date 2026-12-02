@@ -53,6 +53,10 @@ dev_dependencies:
     sdk: flutter
   flutter_lints: ^6.0.0
 
+# Forçage de version pour éviter un conflit technique avec le dictaphone (record)
+dependency_overrides:
+  record_platform_interface: 1.1.0
+
 # Configuration visuelle de Flutter
 flutter:
   # Active les icônes standard Material Design

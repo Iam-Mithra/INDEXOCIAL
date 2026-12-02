@@ -1152,12 +1152,6 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   String _selectedRssSource = 'ALL';
   int _docsSubTab = 0; // 0 = Guides hors ligne, 1 = Flux RSS en ligne
 
-  String get _rssJsonUrl {
-    final branch = _selectedJsonBranch;
-    final ts = DateTime.now().millisecondsSinceEpoch;
-    return 'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/$branch/assets/Rssfeed.json?t=$ts';
-  }
-
   List<String> get _availableRssSourceNames {
     final names = <String>{};
     for (final a in _rssArticles) {
@@ -2911,27 +2905,16 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   }
 
   Future<void> _loadGuideMetadata() async {
-    final prefs = await SharedPreferences.getInstance();
-    final cachedJson = prefs.getString('indexocial_cached_guides_json');
     List<OfflineGuideItem> loaded = [];
 
-    if (cachedJson != null && cachedJson.isNotEmpty) {
-      try {
-        final List parsed = jsonDecode(cachedJson);
-        loaded = parsed.map((e) => OfflineGuideItem.fromJson(e)).toList();
-      } catch (e) {
-        debugPrint('Error parsing cached guides.json: $e');
-      }
-    }
-
-    if (loaded.isEmpty) {
-      try {
-        final jsonStr = await rootBundle.loadString('assets/guides.json');
+    try {
+      final jsonStr = await rootBundle.loadString('assets/guides.json');
+      if (jsonStr.isNotEmpty) {
         final List parsed = jsonDecode(jsonStr);
         loaded = parsed.map((e) => OfflineGuideItem.fromJson(e)).toList();
-      } catch (e) {
-        debugPrint('Error loading assets/guides.json: $e');
       }
+    } catch (e) {
+      debugPrint('Error loading assets/guides.json: $e');
     }
 
     if (mounted && loaded.isNotEmpty) {
@@ -2940,24 +2923,45 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
       });
     }
 
-    try {
-      final branch = _selectedJsonBranch;
-      final url = 'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/$branch/assets/guides.json';
-      final resp = await http.get(Uri.parse(url)).timeout(const Duration(seconds: 10));
-      if (resp.statusCode == 200 && resp.body.isNotEmpty) {
-        final List parsed = jsonDecode(resp.body);
-        final remoteLoaded = parsed.map((e) => OfflineGuideItem.fromJson(e)).toList();
-        if (remoteLoaded.isNotEmpty) {
-          await prefs.setString('indexocial_cached_guides_json', resp.body);
-          if (mounted) {
-            setState(() {
-              _offlineGuides = remoteLoaded;
-            });
+    final prefs = await SharedPreferences.getInstance();
+    final cachedJson = prefs.getString('indexocial_cached_guides_json_v230');
+    if (cachedJson != null && cachedJson.isNotEmpty) {
+      try {
+        final List parsed = jsonDecode(cachedJson);
+        final cachedLoaded = parsed.map((e) => OfflineGuideItem.fromJson(e)).toList();
+        if (cachedLoaded.isNotEmpty && mounted) {
+          setState(() {
+            _offlineGuides = cachedLoaded;
+          });
+        }
+      } catch (e) {
+        debugPrint('Error parsing cached guides.json: $e');
+      }
+    }
+
+    if (!_simulatedOfflineMode) {
+      final branches = [_selectedJsonBranch, 'release/2.3.0', 'feature/external-pdf-guides', 'main'];
+      for (final branch in branches) {
+        try {
+          final url = 'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/$branch/assets/guides.json';
+          final resp = await http.get(Uri.parse(url)).timeout(const Duration(seconds: 8));
+          if (resp.statusCode == 200 && resp.body.isNotEmpty) {
+            final List parsed = jsonDecode(resp.body);
+            final remoteLoaded = parsed.map((e) => OfflineGuideItem.fromJson(e)).toList();
+            if (remoteLoaded.isNotEmpty) {
+              await prefs.setString('indexocial_cached_guides_json_v230', resp.body);
+              if (mounted) {
+                setState(() {
+                  _offlineGuides = remoteLoaded;
+                });
+              }
+              break;
+            }
           }
+        } catch (e) {
+          debugPrint('Notice: Remote guides.json sync failed ($branch): $e');
         }
       }
-    } catch (e) {
-      debugPrint('Notice: Remote guides.json sync failed: $e');
     }
   }
 
@@ -3153,29 +3157,46 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   }
 
   Future<List<RssSource>> _getOrFetchRssSources({bool force = false}) async {
-    if (!_simulatedOfflineMode) {
+    if (_rssSources.isEmpty) {
       try {
-        final resp = await http.get(
-          Uri.parse(_rssJsonUrl),
-        ).timeout(const Duration(seconds: 6));
-
-        if (resp.statusCode == 200 && resp.body.isNotEmpty) {
-          final List decoded = jsonDecode(resp.body);
+        final assetJson = await rootBundle.loadString('assets/Rssfeed.json');
+        if (assetJson.isNotEmpty) {
+          final List decoded = jsonDecode(assetJson);
           final sources = decoded.map((e) => RssSource.fromJson(e)).where((s) => s.urlFr.isNotEmpty || s.urlEn.isNotEmpty).toList();
           if (sources.isNotEmpty) {
-            await _writeTempCacheFile('indexocial_cached_rss_sources_json.json', resp.body);
-            if (mounted) {
-              setState(() => _rssSources = sources);
-            }
-            return sources;
+            _rssSources = sources;
           }
         }
       } catch (e) {
-        debugPrint('FETCH RSSFEED.JSON ERROR: $e');
+        debugPrint('LOCAL RSSFEED.JSON LOAD NOTICE: $e');
       }
     }
 
-    final cachedJson = await _readTempCacheFile('indexocial_cached_rss_sources_json.json');
+    if (!_simulatedOfflineMode) {
+      final branches = [_selectedJsonBranch, 'release/2.3.0', 'feature/external-pdf-guides', 'main'];
+      for (final branch in branches) {
+        try {
+          final url = 'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/$branch/assets/Rssfeed.json';
+          final resp = await http.get(Uri.parse(url)).timeout(const Duration(seconds: 6));
+
+          if (resp.statusCode == 200 && resp.body.isNotEmpty) {
+            final List decoded = jsonDecode(resp.body);
+            final sources = decoded.map((e) => RssSource.fromJson(e)).where((s) => s.urlFr.isNotEmpty || s.urlEn.isNotEmpty).toList();
+            if (sources.isNotEmpty) {
+              await _writeTempCacheFile('indexocial_cached_rss_sources_json_v230.json', resp.body);
+              if (mounted) {
+                setState(() => _rssSources = sources);
+              }
+              return sources;
+            }
+          }
+        } catch (e) {
+          debugPrint('FETCH RSSFEED.JSON ERROR ($branch): $e');
+        }
+      }
+    }
+
+    final cachedJson = await _readTempCacheFile('indexocial_cached_rss_sources_json_v230.json');
     if (cachedJson != null && cachedJson.isNotEmpty) {
       try {
         final List decoded = jsonDecode(cachedJson);
@@ -3189,22 +3210,6 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
       } catch (e) {
         debugPrint('CACHE TEMP RSSFEED.JSON ERROR: $e');
       }
-    }
-
-    try {
-      final assetJson = await rootBundle.loadString('assets/Rssfeed.json');
-      if (assetJson.isNotEmpty) {
-        final List decoded = jsonDecode(assetJson);
-        final sources = decoded.map((e) => RssSource.fromJson(e)).where((s) => s.urlFr.isNotEmpty || s.urlEn.isNotEmpty).toList();
-        if (sources.isNotEmpty) {
-          if (mounted) {
-            setState(() => _rssSources = sources);
-          }
-          return sources;
-        }
-      }
-    } catch (e) {
-      debugPrint('LOCAL RSSFEED.JSON LOAD NOTICE: $e');
     }
 
     return _rssSources;
