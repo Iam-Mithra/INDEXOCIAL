@@ -46,60 +46,6 @@
     ]
   },
   {
-    "id": "QC-454",
-    "nameFr": "Aire ouverte Quartier - Laval-des-rapides",
-    "nameEn": "Aire ouverte Quartier - Laval-des-rapides",
-    "categoryIds": [
-      "YOUTH",
-      "HOUSING",
-      "HEALTH",
-      "VIOLENCE"
-    ],
-    "region": "13 - LAVAL",
-    "phone": null,
-    "website": "https://lavalensante.com/aireouverte",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Services confidentiels variés, avec ou sans rendez-vous, pour les 12 à 25 ans. Suivi psychosocial individuel. Clinique de santé sexuelle: contraception, tests de grossesse, dépistage des ITSS, questions sur le genre et l'orientation sexuelle. Renseignements sur l'aide financière et renseignements juridiques. Conseils sur différents sujets: études, travail, logement, dépendances, difficultés... (Clientèle : personnes de 12 à 25 ans)",
-    "descEn": "Various confidential services, with or without appointment, for ages 12 to 25. Individual psychosocial monitoring. Sexual health clinic: contraception, pregnancy tests, STI screening, questions on gender and sexual orientation. Information on financial aid and legal information. Advice on different subjects: studies, work, housing, dependencies, difficulties... (Client: people aged 12 to 25)",
-    "tags": [
-      "aire",
-      "ouverte",
-      "quartier",
-      "laval-des-rapides",
-      "jeunesse",
-      "logement",
-      "sante",
-      "violence"
-    ]
-  },
-  {
-    "id": "QC-455",
-    "nameFr": "Aire ouverte Roi-du-Nord - Sainte-Rose",
-    "nameEn": "Aire ouverte Roi-du-Nord - Sainte-Rose",
-    "categoryIds": [
-      "YOUTH",
-      "HOUSING",
-      "HEALTH",
-      "VIOLENCE"
-    ],
-    "region": "13 - LAVAL",
-    "phone": null,
-    "website": "https://lavalensante.com/aireouverte",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Services confidentiels variés, avec ou sans rendez-vous, pour les 12 à 25 ans. Suivi psychosocial individuel. Clinique de santé sexuelle: contraception, tests de grossesse, dépistage des ITSS, questions sur le genre et l'orientation sexuelle. Renseignements sur l'aide financière et renseignements juridiques. Conseils sur différents sujets: études, travail, logement, dépendances, difficultés... (Clientèle : personnes de 12 à 25 ans)",
-    "descEn": "Various confidential services, with or without appointment, for ages 12 to 25. Individual psychosocial monitoring. Sexual health clinic: contraception, pregnancy tests, STI screening, questions on gender and sexual orientation. Information on financial aid and legal information. Advice on different subjects: studies, work, housing, dependencies, difficulties... (Client: people aged 12 to 25)",
-    "tags": [
-      "aire",
-      "ouverte",
-      "roi-du-nord",
-      "sainte-rose",
-      "jeunesse",
-      "logement",
-      "sante",
-      "violence"
-    ]
-  },
-  {
     "id": "QC-587",
     "nameFr": "Arrimage (L') - bureau de Laval",
     "nameEn": "Arrimage (L') - bureau de Laval",
@@ -462,26 +408,6 @@
     ]
   },
   {
-    "id": "QC-1190",
-    "nameFr": "Bureau de passeport Canada Laval",
-    "nameEn": "Bureau de passeport Canada Laval",
-    "categoryIds": [
-      "LEGAL"
-    ],
-    "region": "13 - LAVAL",
-    "phone": null,
-    "website": "https://www.canada.ca/fr/immigration-refugies-citoyennete/services/passeports-canadiens.html",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Délivrance de passeports canadiens et autres documents de voyage.",
-    "descEn": "Issuance of Canadian passports and other travel documents.",
-    "tags": [
-      "passeport",
-      "laval",
-      "droits",
-      "quebec"
-    ]
-  },
-  {
     "id": "QC-1222",
     "nameFr": "CAFGRAF (Groupe d'entraide en santé mentale de Laval)",
     "nameEn": "CAFGRAF (Groupe d'entraide en santé mentale de Laval)",
@@ -717,129 +643,6 @@
     ]
   },
   {
-    "id": "QC-1777",
-    "nameFr": "Centre de protection de l'enfance et de la jeunesse avenue Laval",
-    "nameEn": "Centre de protection de l'enfance et de la jeunesse avenue Laval",
-    "categoryIds": [
-      "YOUTH",
-      "HEALTH",
-      "CRISIS",
-      "EMPLOYMENT"
-    ],
-    "region": "13 - LAVAL",
-    "phone": null,
-    "website": "https://www.lavalensante.com",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Intervention sociale à toutes les étapes du processus de protection de la jeunesse. Intervention en situation de crise familiale, soutien éducatif aux familles. Soutien à la réinsertion sociale pour jeunes placé·e·s en ressource de réadaptation. Programme qualification des jeunes: développement de l'autonomie au moment de la réinsertion sociale. (Clientèle : enfants et adolescent·e·s en difficulté, jeunes contrevenant·e·s, parents, tuteur·trice·s, personnes intervenantes, programme qualification des jeunes: jeunes de 16 à 19 ans)",
-    "descEn": "Social intervention at all stages of the youth protection process. Intervention in family crisis situations, educational support for families. Support for social reintegration for young people placed in rehabilitation resources. Youth qualification program: development of autonomy during social reintegration. (Customer: children and adolescents in difficulty, young offenders, parents, guardians, caregivers, youth qualification program: young people aged 16 to 19)",
-    "tags": [
-      "protection",
-      "l'enfance",
-      "jeunesse",
-      "avenue",
-      "laval",
-      "sante",
-      "crise",
-      "emploi"
-    ]
-  },
-  {
-    "id": "QC-1779",
-    "nameFr": "Centre de protection de l'enfance et de la jeunesse de Laval",
-    "nameEn": "Centre de protection de l'enfance et de la jeunesse de Laval",
-    "categoryIds": [
-      "YOUTH",
-      "LEGAL",
-      "CRISIS",
-      "VIOLENCE"
-    ],
-    "region": "13 - LAVAL",
-    "phone": null,
-    "website": "https://www.lavalensante.com",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Administration des centres jeunesse. Réception et évaluation des signalements d'actes de négligence, de violence ou d'abus en vertu de la Loi sur la protection de la jeunesse. Adaptation, réadaptation et intégration sociale en internat ou en foyer de groupe. Intervention de milieu, soutien éducatif aux familles et intervention de crise.... (Clientèle : jeunes en difficulté de 0 à 18 ans, jeunes contrevenant·e·s, parents, tuteur·trice·s, personnes intervenantes)",
-    "descEn": "Administration of youth centers. Reception and evaluation of reports of acts of neglect, violence or abuse under the Youth Protection Act. Adaptation, rehabilitation and social integration in a boarding school or group home. Community intervention, educational support for families and crisis intervention.... (Client: young people in difficulty from 0 to 18 years old, young offenders, parents, guardians, caregivers)",
-    "tags": [
-      "protection",
-      "l'enfance",
-      "jeunesse",
-      "laval",
-      "droits",
-      "crise",
-      "violence",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-1865",
-    "nameFr": "Centre de réadaptation pour les jeunes en difficultés d'adaptation de Laval",
-    "nameEn": "Centre de réadaptation pour les jeunes en difficultés d'adaptation de Laval",
-    "categoryIds": [
-      "YOUTH"
-    ],
-    "region": "13 - LAVAL",
-    "phone": null,
-    "website": "https://lavalensante.com",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Centre de réadaptation. (Clientèle : jeunes en difficulté)",
-    "descEn": "Rehabilitation center. (Client: young people in difficulty)",
-    "tags": [
-      "readaptation",
-      "jeunes",
-      "difficultes",
-      "d'adaptation",
-      "laval",
-      "jeunesse",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-1900",
-    "nameFr": "Centre de services ambulatoires de Laval",
-    "nameEn": "Centre de services ambulatoires de Laval",
-    "categoryIds": [
-      "HEALTH",
-      "SENIORS"
-    ],
-    "region": "13 - LAVAL",
-    "phone": null,
-    "website": "https://lavalensante.com",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Cardiologie. Hématologie. Clinique de développement. Centre de prélèvements. Centre du diabète. Centre de gériatrie. Pédiatrie-obstétrique. Pneumologie. Néphrologie. Santé des femmes.",
-    "descEn": "Cardiology. Hematology. Development clinic. Collection center. Diabetes Center. Geriatrics center. Pediatrics-obstetrics. Pneumology. Nephrology. Women's health.",
-    "tags": [
-      "ambulatoires",
-      "laval",
-      "sante",
-      "aines",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-1923",
-    "nameFr": "Centre de services scolaire de Laval",
-    "nameEn": "Centre de services scolaire de Laval",
-    "categoryIds": [
-      "STUDENT",
-      "LEGAL",
-      "EMPLOYMENT"
-    ],
-    "region": "13 - LAVAL",
-    "phone": null,
-    "website": "https://csslaval.gouv.qc.ca",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Centre de services scolaire francophone regroupant écoles primaires, secondaires, spécialisées. Formation professionnelle. Éducation des adultes. Test d'équivalence de niveau secondaire (TENS): évaluation des connaissances des adultes n'ayant pas terminé leurs études secondaires en vue d'obtenir une attestation d'équivalence de niveau de scolarité (AENS) facilitant l'accession à certains emplois et formations...",
-    "descEn": "French-speaking school service center bringing together primary, secondary and specialized schools. Vocational training. Adult education. Secondary level equivalence test (TENS): assessment of the knowledge of adults who have not completed their secondary studies with a view to obtaining a certificate of educational level equivalence (AENS) facilitating access to certain jobs and training...",
-    "tags": [
-      "scolaire",
-      "laval",
-      "education",
-      "droits",
-      "emploi",
-      "quebec"
-    ]
-  },
-  {
     "id": "QC-1947",
     "nameFr": "Centre d'écoute de Laval",
     "nameEn": "Centre d'écoute de Laval",
@@ -945,268 +748,6 @@
     ]
   },
   {
-    "id": "QC-2171",
-    "nameFr": "Centre intégré de santé et de services sociaux de Laval",
-    "nameEn": "Centre intégré de santé et de services sociaux de Laval",
-    "categoryIds": [
-      "EMPLOYMENT",
-      "HEALTH",
-      "HOUSING",
-      "LEGAL"
-    ],
-    "region": "13 - LAVAL",
-    "phone": null,
-    "website": "https://www.lavalensante.com",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Planification, coordination et organisation de l'offre de services sociaux et de santé. Prise en charge de l'ensemble de la population du territoire, notamment des clientèles plus vulnérables. Gestion de l'accès simplifié aux services. Administration de partenariats avec les ressources intermédiaires en hébergement. Traitement des plaintes en matière d'insatisfaction et de...",
-    "descEn": "Planning, coordination and organization of the provision of social and health services. Support for the entire population of the territory, particularly the most vulnerable clienteles. Management of simplified access to services. Administration of partnerships with intermediate accommodation resources. Handling complaints regarding dissatisfaction and...",
-    "tags": [
-      "integre",
-      "sante",
-      "sociaux",
-      "laval",
-      "emploi",
-      "logement",
-      "droits",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-2172",
-    "nameFr": "Centre intégré de santé et de services sociaux de Laval - Commissaire aux plaintes et à la qualité des services",
-    "nameEn": "Centre intégré de santé et de services sociaux de Laval - Commissaire aux plaintes et à la qualité des services",
-    "categoryIds": [
-      "LEGAL",
-      "HEALTH"
-    ],
-    "region": "13 - LAVAL",
-    "phone": null,
-    "website": "https://www.lavalensante.com/informations-pratiques/plaintes-et-qualite-des-services",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Responsable du respect des droits des personnes usagères. Réception et analyse les plaintes. Émission de recommandations à l'établissement et au conseil d'administration concernant l'amélioration de la qualité et de la sécurité des services offerts.",
-    "descEn": "Responsible for respecting the rights of users. Reception and analysis of complaints. Issuance of recommendations to the establishment and the board of directors regarding improving the quality and safety of the services offered.",
-    "tags": [
-      "integre",
-      "sante",
-      "sociaux",
-      "laval",
-      "commissaire",
-      "droits",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-2173",
-    "nameFr": "Centre intégré de santé et de services sociaux de Laval - PIPEP",
-    "nameEn": "Centre intégré de santé et de services sociaux de Laval - PIPEP",
-    "categoryIds": [
-      "HEALTH"
-    ],
-    "region": "13 - LAVAL",
-    "phone": null,
-    "website": "https://www.lavalensante.com",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Clinique spécialisée pour les personnes de 18 à 35 ans vivant un premier épisode psychotique non traité. * Accueil et évaluation. Traitement et réadaptation. (Clientèle : personnes de 18 à 35 ans ayant vécu un premier épisode psychotique, incluant tous types de psychoses confondues, à l'exception des psychoses secondaires dues à un trouble physique)",
-    "descEn": "Specialized clinic for people aged 18 to 35 experiencing a first untreated psychotic episode. * Reception and evaluation. Treatment and rehabilitation. (Client: people aged 18 to 35 who have experienced a first psychotic episode, including all types of psychoses combined, with the exception of secondary psychoses due to a physical disorder)",
-    "tags": [
-      "integre",
-      "sante",
-      "sociaux",
-      "laval",
-      "pipep",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-2174",
-    "nameFr": "Centre intégré de santé et de services sociaux de Laval - Services en déficience intellectuelle, trouble du spectre de l'autisme et déficience physique",
-    "nameEn": "Centre intégré de santé et de services sociaux de Laval - Services en déficience intellectuelle, trouble du spectre de l'autisme et déficience physique",
-    "categoryIds": [
-      "HEALTH",
-      "LGBTQ"
-    ],
-    "region": "13 - LAVAL",
-    "phone": null,
-    "website": "https://www.lavalensante.com/employes-et-medecins/services-en-di-tsa-et-dp",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Services et programmes pédiatriques: développement moteur, du langage et de l'autonomie, soutien et accompagnement, évaluation diagnostique, transition vers la vie adulte, aide à la mobilité. Services pour personnes adultes. (Clientèle : personnes vivant avec une déficience physique ou intellectuelle, personnes avec un trouble du spectre de l'autisme)",
-    "descEn": "Pediatric services and programs: motor, language and autonomy development, support and accompaniment, diagnostic assessment, transition to adult life, mobility assistance. Services for adults. (Client: people living with a physical or intellectual disability, people with an autism spectrum disorder)",
-    "tags": [
-      "integre",
-      "sante",
-      "sociaux",
-      "laval",
-      "deficience",
-      "lgbtq",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-2179",
-    "nameFr": "Centre intégré de santé et des services sociaux de Laval - Vaccination contre la grippe",
-    "nameEn": "Centre intégré de santé et des services sociaux de Laval - Vaccination contre la grippe",
-    "categoryIds": [
-      "HEALTH"
-    ],
-    "region": "13 - LAVAL",
-    "phone": null,
-    "website": "https://www.lavalensante.com/vaccingrippelaval",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Campagne de vaccination contre la grippe saisonnière. Système de prise de rendez-vous par Internet: portal3.clicsante.ca",
-    "descEn": "Seasonal flu vaccination campaign. Internet appointment booking system: portal3.clicsante.ca",
-    "tags": [
-      "integre",
-      "sante",
-      "sociaux",
-      "laval",
-      "vaccination",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-2379",
-    "nameFr": "CHSLD Sainte-Dorothée",
-    "nameEn": "CHSLD Sainte-Dorothée",
-    "categoryIds": [
-      "SENIORS",
-      "HOUSING",
-      "HEALTH"
-    ],
-    "region": "13 - LAVAL",
-    "phone": null,
-    "website": "https://www.lavalensante.com/coordonnees/trouver-un-point-de-service",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Centre d'hébergement public pour personnes aînées et personnes en perte d'autonomie. Hébergement et soins de longue durée. (Clientèle : personnes aînées, personnes en perte d'autonomie)",
-    "descEn": "Public accommodation center for seniors and people losing their autonomy. Accommodation and long-term care. (Customer: elderly people, people losing their autonomy)",
-    "tags": [
-      "chsld",
-      "sainte-dorothee",
-      "aines",
-      "logement",
-      "sante",
-      "laval",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-2380",
-    "nameFr": "CHSLD Sainte-Rose",
-    "nameEn": "CHSLD Sainte-Rose",
-    "categoryIds": [
-      "SENIORS",
-      "HOUSING",
-      "HEALTH"
-    ],
-    "region": "13 - LAVAL",
-    "phone": null,
-    "website": "https://www.lavalensante.com/coordonnees/trouver-un-point-de-service",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Centre d'hébergement public pour personnes aînées et personnes en perte d'autonomie. Hébergement et soins de longue durée. Centre de jour offrant des services thérapeutiques afin de maintenir l'autonomie de personnes vivant à domicile. (Clientèle : personnes aînées, personnes en perte d'autonomie)",
-    "descEn": "Public accommodation center for seniors and people losing their autonomy. Accommodation and long-term care. Day center offering therapeutic services to maintain the autonomy of people living at home. (Customer: elderly people, people losing their autonomy)",
-    "tags": [
-      "chsld",
-      "sainte-rose",
-      "aines",
-      "logement",
-      "sante",
-      "laval",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-2433",
-    "nameFr": "CLSC - Boulevard Chomedey",
-    "nameEn": "CLSC - Boulevard Chomedey",
-    "categoryIds": [
-      "HEALTH"
-    ],
-    "region": "13 - LAVAL",
-    "phone": null,
-    "website": "https://www.lavalensante.com",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Soins à domicile. Vaccination pour les 0 à 17 ans.",
-    "descEn": "Home care. Vaccination for ages 0 to 17.",
-    "tags": [
-      "clsc",
-      "boulevard",
-      "chomedey",
-      "sante",
-      "laval",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-2472",
-    "nameFr": "CLSC de Lavaltrie",
-    "nameEn": "CLSC de Lavaltrie",
-    "categoryIds": [
-      "YOUTH",
-      "HEALTH",
-      "ADDICTION"
-    ],
-    "region": "13 - LAVAL",
-    "phone": null,
-    "website": "https://sante.gouv.qc.ca/repertoire-ressources/ressource/?nofiche=1810",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Services de première ligne en matière de santé et de services sociaux. Cessation tabagisme. Distribution de matériel d'injection neuf aux personnes qui consomment des drogues (service gratuit). Récupération des seringues et des aiguilles usagées. SIDEP - Service intégré de dépistage et de prévention des ITSS Services complets listés ici: Répertoire...",
-    "descEn": "Front-line health and social services. Smoking cessation. Distribution of new injection equipment to people who use drugs (free service). Collection of used syringes and needles. SIDEP - Integrated STBBI screening and prevention service Complete services listed here: Directory...",
-    "tags": [
-      "clsc",
-      "lavaltrie",
-      "jeunesse",
-      "sante",
-      "dependance",
-      "laval",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-2508",
-    "nameFr": "CLSC de Sainte-Rose",
-    "nameEn": "CLSC de Sainte-Rose",
-    "categoryIds": [
-      "HEALTH"
-    ],
-    "region": "13 - LAVAL",
-    "phone": null,
-    "website": "https://sante.gouv.qc.ca/repertoire-ressources/ressource/?nofiche=1193&ch_type%5B6%5D=1201&bt_rechType=&theme=clsc&ch_choixReg=&ch_rayon=0&ch_code=H7L4L2",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Services de première ligne en matière de santé et de services sociaux. Authentification de la carte d'assurance maladie. Consultation d'une infirmière. Médecine familiale. Prélèvements. Radiologie. Vaccination contre la grippe.",
-    "descEn": "Front-line health and social services. Authentication of the health insurance card. Consultation with a nurse. Family medicine. Collections. Radiology. Flu vaccination.",
-    "tags": [
-      "clsc",
-      "sainte-rose",
-      "sante",
-      "laval",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-2542",
-    "nameFr": "CLSC du Marigot - Centre désigné de Laval pour les victimes d'agressions sexuelles",
-    "nameEn": "CLSC du Marigot - Centre désigné de Laval pour les victimes d'agressions sexuelles",
-    "categoryIds": [
-      "HEALTH",
-      "VIOLENCE"
-    ],
-    "region": "13 - LAVAL",
-    "phone": null,
-    "website": "https://www.lavalensante.com/soins-et-services/liste-des-soins-et-services/sante-sexuelle/agression-sexuelle",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Centre désigné en matière d'agression sexuelle. Services psychosociaux dédiés. Pour des soins de santé et les examens appropriés, visitez l'hôpital de la Cité-de-la-Santé de Laval. (Clientèle : victimes d'agression sexuelle de 12 ans et plus)",
-    "descEn": "Designated sexual assault center. Dedicated psychosocial services. For health care and appropriate examinations, visit the Cité-de-la-Santé hospital in Laval. (Client: victims of sexual assault aged 12 and over)",
-    "tags": [
-      "clsc",
-      "marigot",
-      "designe",
-      "laval",
-      "victimes",
-      "sante",
-      "violence",
-      "quebec"
-    ]
-  },
-  {
     "id": "QC-2693",
     "nameFr": "Comité d'animation du troisième âge de Laval - Initiative de travail de milieu auprès des aînés en situation de vulnérabilité",
     "nameEn": "Comité d'animation du troisième âge de Laval - Initiative de travail de milieu auprès des aînés en situation de vulnérabilité",
@@ -1232,32 +773,6 @@
     ]
   },
   {
-    "id": "QC-2739",
-    "nameFr": "Comité des usagers du Centre jeunesse de Laval et du Centre de réadaptation en dépendance de Laval",
-    "nameEn": "Comité des usagers du Centre jeunesse de Laval et du Centre de réadaptation en dépendance de Laval",
-    "categoryIds": [
-      "LEGAL",
-      "ADDICTION",
-      "YOUTH"
-    ],
-    "region": "13 - LAVAL",
-    "phone": null,
-    "website": "https://www.lavalensante.com/comites-des-usagers-et-de-residents/comite-des-usagers-du-centre-jeunesse-de-laval-et-du-centre-de-readaptation-en-dependance-laval/",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Comité des personnes usagères. Renseignements sur les droits et les obligations. Défense des droits et intérêts. Accompagnement dans les démarches pour porter plainte. (Clientèle : personnes usagères des centres jeunesse et des centres de réadaptation en dépendance)",
-    "descEn": "Users Committee. Information on rights and obligations. Defense of rights and interests. Support in the process of filing a complaint. (Customer: users of youth centers and addiction rehabilitation centers)",
-    "tags": [
-      "comite",
-      "usagers",
-      "jeunesse",
-      "laval",
-      "readaptation",
-      "droits",
-      "dependance",
-      "quebec"
-    ]
-  },
-  {
     "id": "QC-2741",
     "nameFr": "Comité des usagers du CSSS de Laval",
     "nameEn": "Comité des usagers du CSSS de Laval",
@@ -1277,32 +792,6 @@
       "laval",
       "droits",
       "quebec"
-    ]
-  },
-  {
-    "id": "QC-2791",
-    "nameFr": "Commission des normes, de l'équité, de la santé et de la sécurité du travail - Laval",
-    "nameEn": "Commission des normes, de l'équité, de la santé et de la sécurité du travail - Laval",
-    "categoryIds": [
-      "EMPLOYMENT",
-      "LEGAL",
-      "HEALTH"
-    ],
-    "region": "13 - LAVAL",
-    "phone": null,
-    "website": "https://www.cnesst.gouv.qc.ca",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Santé et sécurité au travail Soutien aux travailleur·euse·s et aux employeur·euse·s dans leurs démarches pour éliminer à la source les dangers présents dans leur milieu de travail. Inspection des lieux de travail. Promotion de la santé et de la sécurité du travail. Indemnisation des travailleur·euse·s ayant subi une lésion professionnelle.... (Clientèle : employeur·euse·s, travailleur·euse·s)",
-    "descEn": "Health and safety at work Support for workers and employers in their efforts to eliminate the dangers present in their workplace at the source. Inspection of workplaces. Promotion of occupational health and safety. Compensation for workers who have suffered an occupational injury.... (Clients: employers, workers)",
-    "tags": [
-      "commission",
-      "normes",
-      "l'equite",
-      "sante",
-      "securite",
-      "emploi",
-      "droits",
-      "laval"
     ]
   },
   {
@@ -1403,123 +892,6 @@
     ]
   },
   {
-    "id": "QC-2978",
-    "nameFr": "Cour du Québec - Chambre Civile - Laval",
-    "nameEn": "Cour du Québec - Chambre Civile - Laval",
-    "categoryIds": [
-      "LEGAL",
-      "HEALTH",
-      "SENIORS",
-      "STUDENT"
-    ],
-    "region": "13 - LAVAL",
-    "phone": null,
-    "website": "https://www.justice.gouv.qc.ca/nous-joindre/trouver-un-palais-de-justice/palais-de-justice-de-laval",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Cour de justice de l'appareil judiciaire du Québec. Audition de causes où la somme en litige est inférieure à 100 000$. Audition de certaines demandes portant sur les affaires municipales et scolaires. Audition des demandes d'évaluation psychiatrique: administration des jugements en matière de garde provisoire et autorisée en vue d'une...",
-    "descEn": "Court of Justice of the Quebec judicial system. Hearing of cases where the amount in dispute is less than $100,000. Hearing of certain requests relating to municipal and school affairs. Hearing of requests for psychiatric evaluation: administration of judgments regarding provisional and authorized custody with a view to...",
-    "tags": [
-      "cour",
-      "chambre",
-      "civile",
-      "laval",
-      "droits",
-      "sante",
-      "aines",
-      "education"
-    ]
-  },
-  {
-    "id": "QC-2987",
-    "nameFr": "Cour du Québec - Chambre criminelle et pénale - Laval",
-    "nameEn": "Cour du Québec - Chambre criminelle et pénale - Laval",
-    "categoryIds": [
-      "LEGAL"
-    ],
-    "region": "13 - LAVAL",
-    "phone": null,
-    "website": "https://www.justice.gouv.qc.ca/nous-joindre/trouver-un-palais-de-justice/palais-de-justice-de-laval",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Cour de justice de l'appareil judiciaire du Québec. Entend les poursuites entreprises en vertu du Code criminel, du Code de procédure pénale ou de toute autre loi pénale.",
-    "descEn": "Court of Justice of the Quebec judicial system. Hears proceedings undertaken under the Criminal Code, the Code of Criminal Procedure or any other penal law.",
-    "tags": [
-      "cour",
-      "chambre",
-      "criminelle",
-      "penale",
-      "laval",
-      "droits",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-2995",
-    "nameFr": "Cour du Québec - Chambre de la jeunesse - Laval",
-    "nameEn": "Cour du Québec - Chambre de la jeunesse - Laval",
-    "categoryIds": [
-      "YOUTH",
-      "LEGAL"
-    ],
-    "region": "13 - LAVAL",
-    "phone": null,
-    "website": "https://www.justice.gouv.qc.ca/nous-joindre/trouver-un-palais-de-justice/palais-de-justice-de-laval",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Cour de justice de l'appareil judiciaire du Québec. Entend toutes les causes impliquant une personne mineure. Entend les causes d'adoption.",
-    "descEn": "Court of Justice of the Quebec judicial system. Hears all cases involving a minor. Hears the causes of adoption.",
-    "tags": [
-      "cour",
-      "chambre",
-      "jeunesse",
-      "laval",
-      "droits",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-3004",
-    "nameFr": "Cour du Québec - Division des petites créances - Laval",
-    "nameEn": "Cour du Québec - Division des petites créances - Laval",
-    "categoryIds": [
-      "LEGAL"
-    ],
-    "region": "13 - LAVAL",
-    "phone": null,
-    "website": "https://www.justice.gouv.qc.ca/nous-joindre/trouver-un-palais-de-justice/palais-de-justice-de-laval",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Tribunal qui entend les causes dont la somme d'argent en litige est de 15 000$ ou moins et où les gens se représentent eux-mêmes, sans avocat. Service de médiation gratuit aux parties souhaitant régler leur litige par une entente avant l'audition de leur cause par le ou la juge. (Clientèle : personne physique ou morale et société ayant employé au plus 10 personnes au cours des 12 mois précédant la date de la réclamation)",
-    "descEn": "Court that hears cases where the amount of money in dispute is $15,000 or less and where people represent themselves, without a lawyer. Free mediation service for parties wishing to resolve their dispute through an agreement before their case is heard by the judge. (Customer: natural or legal person and company having employed at most 10 people during the 12 months preceding the date of the complaint)",
-    "tags": [
-      "cour",
-      "division",
-      "petites",
-      "creances",
-      "laval",
-      "droits",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-3015",
-    "nameFr": "Cour supérieure - Laval",
-    "nameEn": "Cour supérieure - Laval",
-    "categoryIds": [
-      "LEGAL"
-    ],
-    "region": "13 - LAVAL",
-    "phone": null,
-    "website": "https://www.justice.gouv.qc.ca/nous-joindre/trouver-un-palais-de-justice/palais-de-justice-de-laval",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Cour de justice de l'appareil judiciaire du Québec. Entend les causes dont la somme en litige est de 75 000$ et plus et les litiges administratif, familial et de faillite. Entend les procès devant jury en matière pénale et les appels en matière de poursuites sommaires.",
-    "descEn": "Court of Justice of the Quebec judicial system. Hears cases where the amount in dispute is $75,000 or more and administrative, family and bankruptcy disputes. Hears criminal jury trials and summary conviction appeals.",
-    "tags": [
-      "cour",
-      "superieure",
-      "laval",
-      "droits",
-      "quebec"
-    ]
-  },
-  {
     "id": "QC-3117",
     "nameFr": "DIRA-Laval",
     "nameEn": "DIRA-Laval",
@@ -1543,79 +915,6 @@
       "violence",
       "laval",
       "quebec"
-    ]
-  },
-  {
-    "id": "QC-3124",
-    "nameFr": "Direction de la santé publique de Laval",
-    "nameEn": "Direction de la santé publique de Laval",
-    "categoryIds": [
-      "HEALTH",
-      "STUDENT"
-    ],
-    "region": "13 - LAVAL",
-    "phone": null,
-    "website": "https://www.lavalensante.com/employes-et-medecins/direction-de-sante-publique",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Information, prévention, promotion et protection de l'état de santé général des personnes. Vigie et surveillance de ce qui peut améliorer ou constituer une menace à l'état de santé actuel. Promotion d'orientations et de solutions. Services-conseils au réseau de la santé.",
-    "descEn": "Information, prevention, promotion and protection of the general state of health of people. Monitoring and surveillance of what can improve or pose a threat to the current state of health. Promotion of orientations and solutions. Advisory services to the health network.",
-    "tags": [
-      "direction",
-      "sante",
-      "publique",
-      "laval",
-      "education",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-3128",
-    "nameFr": "Direction des services professionnels correctionnels - Laval-Lanaudière",
-    "nameEn": "Direction des services professionnels correctionnels - Laval-Lanaudière",
-    "categoryIds": [
-      "LEGAL"
-    ],
-    "region": "13 - LAVAL",
-    "phone": null,
-    "website": "https://www.quebec.ca/securite-situations-urgence/services-correctionnels",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Instance responsable des activités relatives à l'évaluation et au suivi des personnes contrevenantes. Évaluation des personnes contrevenantes, Élaboration des plans d'intervention correctionnels. Administration des sentences dans la communauté. (Clientèle : personnes contrevenantes condamnées à des peines inférieures à 2 ans, personnes prévenues)",
-    "descEn": "Body responsible for activities relating to the evaluation and monitoring of offenders. Assessment of offenders, Development of correctional intervention plans. Administration of sentences in the community. (Customer: offenders sentenced to sentences of less than 2 years, defendants)",
-    "tags": [
-      "direction",
-      "professionnels",
-      "correctionnels",
-      "laval-lanaudiere",
-      "droits",
-      "laval",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-3144",
-    "nameFr": "Division urgence sociale du Service de police de Laval",
-    "nameEn": "Division urgence sociale du Service de police de Laval",
-    "categoryIds": [
-      "SENIORS",
-      "FOOD",
-      "HOUSING",
-      "HEALTH"
-    ],
-    "region": "13 - LAVAL",
-    "phone": null,
-    "website": "https://www.laval.ca/police",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Intervention psychosociale d'urgence et de première ligne. Sinistre: soutien psychosocial, hébergement temporaire et distribution de biens de première nécessité. Décès traumatique (accident, suicide, homicide): intervention conjointe avec le corps policier, soutien psychosocial, accompagnement et référence. Problématique de santé mentale: intervention à domicile, évaluation de la dangerosité, soutien, accompagnement de la... (Clientèle : citoyens de 18 ans et plus vivant une situation de crise)",
-    "descEn": "Emergency and first-line psychosocial intervention. Disaster: psychosocial support, temporary accommodation and distribution of essential goods. Traumatic death (accident, suicide, homicide): joint intervention with the police force, psychosocial support, support and referral. Mental health issues: intervention at home, assessment of dangerousness, support, support for... (Client: citizens aged 18 and over living in a crisis situation)",
-    "tags": [
-      "division",
-      "urgence",
-      "sociale",
-      "police",
-      "laval",
-      "aines",
-      "alimentaire",
-      "logement"
     ]
   },
   {
@@ -1740,31 +1039,6 @@
     ]
   },
   {
-    "id": "QC-3671",
-    "nameFr": "Guichet d'accès à la première ligne - Laval",
-    "nameEn": "Guichet d'accès à la première ligne - Laval",
-    "categoryIds": [
-      "HEALTH",
-      "YOUTH"
-    ],
-    "region": "13 - LAVAL",
-    "phone": null,
-    "website": "https://www.quebec.ca/sante/trouver-une-ressource/guichet-acces-premiere-ligne",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Guichet d'accès permettant l'orientation vers un service professionnel ou médical. Évaluation du besoin de santé. Orientation vers les services pertinents. Prise de rendez-vous si requis. (Clientèle : personnes sans médecin de famille)",
-    "descEn": "Access counter allowing referral to a professional or medical service. Health need assessment. Referral to relevant services. Make an appointment if required. (Client: people without a family doctor)",
-    "tags": [
-      "guichet",
-      "d'acces",
-      "premiere",
-      "ligne",
-      "laval",
-      "sante",
-      "jeunesse",
-      "quebec"
-    ]
-  },
-  {
     "id": "QC-3705",
     "nameFr": "Habitations du Réseau de l'Académie (Les) - Phase 5 - Laval",
     "nameEn": "Habitations du Réseau de l'Académie (Les) - Phase 5 - Laval",
@@ -1839,31 +1113,6 @@
     ]
   },
   {
-    "id": "QC-3883",
-    "nameFr": "Info-Social 8-1-1 - Laval",
-    "nameEn": "Info-Social 8-1-1 - Laval",
-    "categoryIds": [
-      "HEALTH",
-      "VIOLENCE",
-      "STUDENT"
-    ],
-    "region": "13 - LAVAL",
-    "phone": null,
-    "website": "https://www.quebec.ca/sante/trouver-une-ressource/info-social-811",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Consultation psychosociale gratuite et confidentielle par téléphone. Information et référence vers les ressources d'aide.",
-    "descEn": "Free and confidential psychosocial consultation by telephone. Information and referral to help resources.",
-    "tags": [
-      "info-social",
-      "8-1-1",
-      "laval",
-      "sante",
-      "violence",
-      "education",
-      "quebec"
-    ]
-  },
-  {
     "id": "QC-3907",
     "nameFr": "Institut des troubles d'apprentissage - Section Laval",
     "nameEn": "Institut des troubles d'apprentissage - Section Laval",
@@ -1886,27 +1135,6 @@
       "sante",
       "jeunesse",
       "education",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-4024",
-    "nameFr": "Laval - Cour municipale",
-    "nameEn": "Laval - Cour municipale",
-    "categoryIds": [
-      "LEGAL"
-    ],
-    "region": "13 - LAVAL",
-    "phone": null,
-    "website": "https://www.laval.ca/Pages/Fr/A-propos/cour-municipale.aspx",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Cour de justice de première instance où sont entendus les litiges en matière de règlements municipaux ou d'infractions au Code de la sécurité routière. Paiement ou contestation de contraventions. Recouvrement de sommes dues.",
-    "descEn": "Court of first instance where disputes regarding municipal regulations or violations of the Highway Safety Code are heard. Payment or contestation of fines. Recovery of amounts owed.",
-    "tags": [
-      "laval",
-      "cour",
-      "municipale",
-      "droits",
       "quebec"
     ]
   },
@@ -2010,30 +1238,6 @@
       "vimont",
       "education",
       "jeunesse",
-      "sante",
-      "laval",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-4221",
-    "nameFr": "Maison des aînés de Chomedey",
-    "nameEn": "Maison des aînés de Chomedey",
-    "categoryIds": [
-      "SENIORS",
-      "HOUSING",
-      "HEALTH"
-    ],
-    "region": "13 - LAVAL",
-    "phone": null,
-    "website": "https://www.lavalensante.com/coordonnees/trouver-un-point-de-service",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Centre d'hébergement public pour personnes aînées et personnes en perte d'autonomie. Hébergement et soins de longue durée. (Clientèle : personnes aînées, personnes en perte d'autonomie)",
-    "descEn": "Public accommodation center for seniors and people losing their autonomy. Accommodation and long-term care. (Customer: elderly people, people losing their autonomy)",
-    "tags": [
-      "aines",
-      "chomedey",
-      "logement",
       "sante",
       "laval",
       "quebec"
@@ -2286,29 +1490,6 @@
     ]
   },
   {
-    "id": "QC-4882",
-    "nameFr": "Palais de justice de Laval",
-    "nameEn": "Palais de justice de Laval",
-    "categoryIds": [
-      "LEGAL",
-      "FOOD"
-    ],
-    "region": "13 - LAVAL",
-    "phone": null,
-    "website": "https://www.justice.gouv.qc.ca/nous-joindre/trouver-un-palais-de-justice/palais-de-justice-de-laval",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Administration des services judiciaires de Laval. Soutien aux différentes cours de justice constituant l'appareil judiciaire du Québec ainsi qu'à certains tribunaux spécialisés. Services judiciaires: curatelle, tutelle ou testament, mariage ou union civile, archives des divorces, médiation familiale, pension alimentaire.",
-    "descEn": "Laval Judicial Services Administration. Support for the various courts of justice constituting the Quebec judicial system as well as certain specialized courts. Judicial services: curatorship, guardianship or will, marriage or civil union, divorce archives, family mediation, alimony.",
-    "tags": [
-      "palais",
-      "justice",
-      "laval",
-      "droits",
-      "alimentaire",
-      "quebec"
-    ]
-  },
-  {
     "id": "QC-4900",
     "nameFr": "Parentèle de Laval (La)",
     "nameEn": "Parentèle de Laval (La)",
@@ -2356,33 +1537,6 @@
       "aines",
       "sante",
       "jeunesse",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-5130",
-    "nameFr": "Programme transport-hébergement de Laval",
-    "nameEn": "Programme transport-hébergement de Laval",
-    "categoryIds": [
-      "EMPLOYMENT",
-      "LGBTQ",
-      "HOUSING",
-      "HEALTH"
-    ],
-    "region": "13 - LAVAL",
-    "phone": null,
-    "website": "https://www.lavalensante.com/soins-et-services/liste-des-soins-et-services/deficience-intellectuelle-di-trouble-du-spectre-de-lautisme-tsa-deficience-physique-dp/programmes-daide-aux-personnes-handicapees-et-a-leur-famille/programme-transport-hebergement",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Aide financière pour les déplacements vers l'établissement le plus rapproché du réseau du ministère de la Santé et des Services sociaux. (Clientèle : personnes présentant une déficience intellectuelle, psychique, organique ou physique)",
-    "descEn": "Financial assistance for travel to the closest establishment in the Ministry of Health and Social Services network. (Client: people with intellectual, psychological, organic or physical disabilities)",
-    "tags": [
-      "programme",
-      "transport-hebergement",
-      "laval",
-      "emploi",
-      "lgbtq",
-      "logement",
-      "sante",
       "quebec"
     ]
   },
@@ -2488,31 +1642,6 @@
     ]
   },
   {
-    "id": "QC-5375",
-    "nameFr": "Réseau des Bibliothèques de Laval",
-    "nameEn": "Réseau des Bibliothèques de Laval",
-    "categoryIds": [
-      "SENIORS",
-      "STUDENT",
-      "YOUTH"
-    ],
-    "region": "13 - LAVAL",
-    "phone": null,
-    "website": "https://biblio.laval.ca/accueil",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Réseau régional de bibliothèques municipales publiques. Répertoire des bibliothèques des laurentides: www.biblio.laval.ca/horaires-et-coordonnees Répertoire des activités des bibliothèques: www.biblio.laval.ca/programmation-et-animations Prêts et réservations de livres imprimés, livres numériques, collections spéciales, films et séries télé, jeux vidéo et de société, musique. Grainothèque de la bibliothèque Sylvain-Garneau. Prêt entre bibliothèque (PEB). Prêt à domicile... (Clientèle : grand public)",
-    "descEn": "Regional network of public municipal libraries. Directory of libraries in the Laurentians: www.biblio.laval.ca/agences-et-coordonnees Directory of library activities: www.biblio.laval.ca/programmation-et-animations Loans and reservations of printed books, digital books, special collections, films and TV series, video and board games, music. Grainothèque of the Sylvain-Garneau library. Interlibrary loan (ILL). Home loan... (Customer: general public)",
-    "tags": [
-      "reseau",
-      "bibliotheques",
-      "laval",
-      "aines",
-      "education",
-      "jeunesse",
-      "quebec"
-    ]
-  },
-  {
     "id": "QC-5381",
     "nameFr": "Réseau des organismes en itinérance de Laval",
     "nameEn": "Réseau des organismes en itinérance de Laval",
@@ -2537,32 +1666,6 @@
       "logement",
       "droits",
       "education"
-    ]
-  },
-  {
-    "id": "QC-5468",
-    "nameFr": "Revenu Québec - Laval",
-    "nameEn": "Revenu Québec - Laval",
-    "categoryIds": [
-      "EMPLOYMENT",
-      "LEGAL",
-      "FOOD",
-      "HOUSING"
-    ],
-    "region": "13 - LAVAL",
-    "phone": null,
-    "website": "https://www.revenuquebec.ca",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Administration du régime fiscal québécois par la perception des impôts et des taxes. Administration de programmes et services relatifs au revenu: crédits d'impôt, allocation-logement, prime au travail, pensions alimentaires, administration provisoire des biens non réclamés, registraire des entreprises.",
-    "descEn": "Administration of the Quebec tax system through the collection of taxes. Administration of programs and services relating to income: tax credits, housing allowance, work bonus, alimony, provisional administration of unclaimed property, business registrar.",
-    "tags": [
-      "revenu",
-      "laval",
-      "emploi",
-      "droits",
-      "alimentaire",
-      "logement",
-      "quebec"
     ]
   },
   {
@@ -2615,33 +1718,6 @@
       "lgbtq",
       "sante",
       "laval"
-    ]
-  },
-  {
-    "id": "QC-5805",
-    "nameFr": "Services correctionnels du Québec - Établissement de détention de Laval (Leclerc)",
-    "nameEn": "Services correctionnels du Québec - Établissement de détention de Laval (Leclerc)",
-    "categoryIds": [
-      "LEGAL",
-      "LGBTQ",
-      "HOUSING",
-      "HEALTH"
-    ],
-    "region": "13 - LAVAL",
-    "phone": null,
-    "website": "https://www.quebec.ca/securite-situations-urgence/services-correctionnels",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Instance responsable des activités relatives à la détention des personnes contrevenantes. Évaluations et suivi des personnes contrevenantes. Gestion des programmes de garde, d'hébergement, d'encadrement et d'accompagnement. Transport, escortes et encadrement pour les comparutions à la cour et transferts vers d'autres établissements carcéraux et hospitaliers. (Clientèle : personnes contrevenantes condamnées à des peines inférieures à 2 ans, personnes prévenues)",
-    "descEn": "Body responsible for activities relating to the detention of offenders. Assessments and monitoring of offenders. Management of childcare, accommodation, supervision and support programs. Transportation, escorts and supervision for court appearances and transfers to other prison and hospital facilities. (Customer: offenders sentenced to sentences of less than 2 years, defendants)",
-    "tags": [
-      "correctionnels",
-      "etablissement",
-      "detention",
-      "laval",
-      "leclerc",
-      "droits",
-      "lgbtq",
-      "logement"
     ]
   },
   {
@@ -2722,31 +1798,6 @@
     ]
   },
   {
-    "id": "QC-6009",
-    "nameFr": "Société de transport de Laval",
-    "nameEn": "Société de transport de Laval",
-    "categoryIds": [
-      "EMPLOYMENT",
-      "LGBTQ",
-      "HEALTH"
-    ],
-    "region": "13 - LAVAL",
-    "phone": null,
-    "website": "https://stlaval.ca",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Service de transport collectif de Laval.",
-    "descEn": "Laval public transportation service.",
-    "tags": [
-      "societe",
-      "transport",
-      "laval",
-      "emploi",
-      "lgbtq",
-      "sante",
-      "quebec"
-    ]
-  },
-  {
     "id": "QC-6010",
     "nameFr": "Société de transport de Laval - Service du transport adapté",
     "nameEn": "Société de transport de Laval - Service du transport adapté",
@@ -2767,55 +1818,6 @@
       "adapte",
       "sante",
       "lgbtq",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-6239",
-    "nameFr": "Tribunal administratif du logement - Laval",
-    "nameEn": "Tribunal administratif du logement - Laval",
-    "categoryIds": [
-      "LEGAL",
-      "HOUSING",
-      "STUDENT"
-    ],
-    "region": "13 - LAVAL",
-    "phone": null,
-    "website": "https://www.tal.gouv.qc.ca",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Tribunal spécialisé en matière de bail résidentiel. Information sur les droits et obligations découlant du bail. Conciliation des relations entre propriétaires et locataires. Protection des droits des locataires. Aide pour remplir les formulaires de demande au tribunal. Demande en ligne: cliquer ici Outil en ligne pour le calcul de la... (Clientèle : locataires, propriétaires)",
-    "descEn": "Court specializing in residential lease matters. Information on the rights and obligations arising from the lease. Reconciliation of relations between owners and tenants. Protection of tenants' rights. Assistance in completing court application forms. Online request: click here Online tool for calculating the... (Customer: tenants, owners)",
-    "tags": [
-      "tribunal",
-      "administratif",
-      "logement",
-      "laval",
-      "droits",
-      "education",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-6294",
-    "nameFr": "Université du troisième âge - Laval",
-    "nameEn": "Université du troisième âge - Laval",
-    "categoryIds": [
-      "SENIORS",
-      "STUDENT"
-    ],
-    "region": "13 - LAVAL",
-    "phone": null,
-    "website": "https://uta.ulaval.ca",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Programmation pédagogique répartie en 30 antennes universitaires pour personnes de 50 ans et plus. Activités éducatives de type auditeur·trice libre sans travaux ni examens, non créditées. Différentes formules pédagogiques: cours, séminaires, causeries, ateliers, etc. Associations étudiantes favorisant l'intégration à la vie culturelle et sociale. Activités en personne. Activités en ligne:... (Clientèle : personnes de 50 ans et plus, aucun diplôme préalable n'est exigé)",
-    "descEn": "Educational programming distributed across 30 university branches for people aged 50 and over. Free auditor type educational activities without work or exams, not credited. Different educational formats: courses, seminars, talks, workshops, etc. Student associations promoting integration into cultural and social life. In-person activities. Online activities:... (Customer: people aged 50 and over, no prior diploma is required)",
-    "tags": [
-      "universite",
-      "troisieme",
-      "age",
-      "laval",
-      "aines",
-      "education",
       "quebec"
     ]
   },
@@ -2903,30 +1905,6 @@
       "saj",
       "jeunes",
       "jeunesse",
-      "provincial",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-5874",
-    "nameFr": "Services en prévention des dépendances - Laval",
-    "nameEn": "Services en prévention des dépendances - Laval",
-    "categoryIds": [
-      "HEALTH",
-      "ADDICTION"
-    ],
-    "region": "13 - LAVAL",
-    "phone": null,
-    "website": "https://www.lavalensante.com",
-    "address": "Laval, QC, Canada",
-    "descFr": "Services de première ligne en dépendance. Programme Mes choix alcool/cannabis/toutes substances/jeu de hasard et d'argent. Prévention de la rechute. Rencontre exploratoire et de réflexion sur les motivations au changement. Suivi court terme psychosociale. Soutien à l'entourage. Soutien aux intervenants (orientations, discussions cliniques). (Clientèle : personnes se questionnant sur les habitudes de consommation d'alcool, de drogues, de jeux de hasard et d'argent ou d'utilisation d'Internet, personnes sur le programme de substitution)",
-    "descEn": "Front-line addiction services. Program My choices alcohol/cannabis/all substances/gambling. Relapse prevention. Exploratory and reflection meeting on the motivations for change. Short-term psychosocial follow-up. Support for those around you. Support for stakeholders (orientations, clinical discussions). (Customer: people wondering about their habits of consumption of alcohol, drugs, gambling or Internet use, people on the substitution program)",
-    "tags": [
-      "prevention",
-      "dependances",
-      "laval",
-      "sante",
-      "dependance",
       "provincial",
       "quebec"
     ]

@@ -92,29 +92,6 @@
     ]
   },
   {
-    "id": "QC-258",
-    "nameFr": "SERVICES AUX ÉTUDIANTS DE L’UQO (GATINEAU)",
-    "nameEn": "UQO STUDENT SERVICES (GATINEAU)",
-    "categoryIds": [
-      "STUDENT",
-      "HEALTH"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": "819-595-3900",
-    "website": "https://uqo.ca",
-    "address": "283, boulevard Alexandre-Taché, Gatineau, QC",
-    "descFr": "Services gratuits de soutien psychologique, d’aide financière d’urgence et d’accompagnement scolaire pour les étudiants de l’UQO en Outaouais.",
-    "descEn": "Free psychological support, emergency financial aid, and academic counseling services for UQO students in Outaouais.",
-    "tags": [
-      "etudiant",
-      "uqo",
-      "gatineau",
-      "outaouais",
-      "universite",
-      "sante mentale"
-    ]
-  },
-  {
     "id": "QC-306",
     "nameFr": "Académie des retraités de l'Outaouais",
     "nameEn": "Académie des retraités de l'Outaouais",
@@ -188,32 +165,6 @@
       "droits",
       "logement",
       "education",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-444",
-    "nameFr": "Aire ouverte de l'Outaouais",
-    "nameEn": "Aire ouverte de l'Outaouais",
-    "categoryIds": [
-      "YOUTH",
-      "HEALTH",
-      "VIOLENCE"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": null,
-    "website": "https://cisss-outaouais.gouv.qc.ca/aire-ouverte",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Services confidentiels variés, avec ou sans rendez-vous, pour les jeunes de 12 à 25 ans. Rencontre avec des personnes intervenantes en santé mentale, santé physique et santé sexuelle. Intervenant·e·s et infirmier·ère·s sur place. (Clientèle : jeunes de 12 à 25 ans et leur entourage)",
-    "descEn": "Various confidential services, with or without appointment, for young people aged 12 to 25. Meeting with people involved in mental health, physical health and sexual health. Workers and nurses on site. (Customer: young people aged 12 to 25 and their entourage)",
-    "tags": [
-      "aire",
-      "ouverte",
-      "l'outaouais",
-      "jeunesse",
-      "sante",
-      "violence",
-      "outaouais",
       "quebec"
     ]
   },
@@ -660,29 +611,6 @@
     ]
   },
   {
-    "id": "QC-1189",
-    "nameFr": "Bureau de passeport Canada Gatineau",
-    "nameEn": "Bureau de passeport Canada Gatineau",
-    "categoryIds": [
-      "LEGAL",
-      "YOUTH"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": null,
-    "website": "https://www.canada.ca/fr/immigration-refugies-citoyennete/services/passeports-canadiens.html",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Délivrance de passeports canadiens et autres documents de voyage. Trouver un point de service: www.ircc.canada.ca/francais/passeport/map/carte.asp Renouveler un passeport. Présenter une nouvelle demande de passeport pour adulte ou enfant. Passeport perdu, volé, inaccessible, endommagé ou trouvé. Retrait urgent: obtenir un passeport avant la fin du prochain jour ouvrable. (Clientèle : grand public)",
-    "descEn": "Issuance of Canadian passports and other travel documents. Find a service point: www.ircc.canada.ca/english/passeport/map/carte.asp Renew a passport. Submit a new passport application for adults or children. Lost, stolen, inaccessible, damaged or found passport. Urgent withdrawal: obtain a passport before the end of the next business day. (Customer: general public)",
-    "tags": [
-      "passeport",
-      "gatineau",
-      "droits",
-      "jeunesse",
-      "outaouais",
-      "quebec"
-    ]
-  },
-  {
     "id": "QC-1202",
     "nameFr": "Bureau régional d'action SIDA de l'Outaouais",
     "nameEn": "Bureau régional d'action SIDA de l'Outaouais",
@@ -1043,87 +971,6 @@
     ]
   },
   {
-    "id": "QC-1623",
-    "nameFr": "Centre d'aide aux victimes d'actes criminels de l'Outaouais - Palais de justice de Campbells Bay",
-    "nameEn": "Centre d'aide aux victimes d'actes criminels de l'Outaouais - Palais de justice de Campbells Bay",
-    "categoryIds": [
-      "VIOLENCE",
-      "STUDENT",
-      "LEGAL",
-      "HEALTH"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": null,
-    "website": "https://cavac.qc.ca/contact/joindre-un-cavac/#outaouais",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Services confidentiels de première ligne adaptés à chacune des étapes du processus judiciaire. Évaluation des besoins. Soutien et accompagnement dans les démarches. Information sur le processus judiciaire, les droits et les recours des victimes. Référence vers des services spécialisés, tels que les ressources juridiques, médicales, sociales et communautaires. Assistance et... (Clientèle : personnes victimes d'actes criminels, leurs proches)",
-    "descEn": "Confidential front-line services adapted to each stage of the legal process. Needs assessment. Support and assistance in the process. Information on the legal process, victims' rights and remedies. Referral to specialized services, such as legal, medical, social and community resources. Assistance and... (Customer: victims of criminal acts, their loved ones)",
-    "tags": [
-      "d'aide",
-      "victimes",
-      "d'actes",
-      "criminels",
-      "l'outaouais",
-      "violence",
-      "education",
-      "droits"
-    ]
-  },
-  {
-    "id": "QC-1624",
-    "nameFr": "Centre d'aide aux victimes d'actes criminels de l'Outaouais - Palais de justice de Gatineau",
-    "nameEn": "Centre d'aide aux victimes d'actes criminels de l'Outaouais - Palais de justice de Gatineau",
-    "categoryIds": [
-      "VIOLENCE",
-      "STUDENT",
-      "LEGAL",
-      "HEALTH"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": null,
-    "website": "https://cavac.qc.ca/contact/joindre-un-cavac/#outaouais",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Services confidentiels de première ligne adaptés à chacune des étapes du processus judiciaire. Évaluation des besoins. Soutien et accompagnement dans les démarches. Information sur le processus judiciaire, les droits et les recours des victimes. Référence vers des services spécialisés, tels que les ressources juridiques, médicales, sociales et communautaires. Assistance et... (Clientèle : personnes victimes d'actes criminels, leurs proches)",
-    "descEn": "Confidential front-line services adapted to each stage of the legal process. Needs assessment. Support and assistance in the process. Information on the legal process, victims' rights and remedies. Referral to specialized services, such as legal, medical, social and community resources. Assistance and... (Customer: victims of criminal acts, their loved ones)",
-    "tags": [
-      "d'aide",
-      "victimes",
-      "d'actes",
-      "criminels",
-      "l'outaouais",
-      "violence",
-      "education",
-      "droits"
-    ]
-  },
-  {
-    "id": "QC-1625",
-    "nameFr": "Centre d'aide aux victimes d'actes criminels de l'Outaouais - Palais de justice du Maniwaki",
-    "nameEn": "Centre d'aide aux victimes d'actes criminels de l'Outaouais - Palais de justice du Maniwaki",
-    "categoryIds": [
-      "VIOLENCE",
-      "STUDENT",
-      "LEGAL",
-      "HEALTH"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": null,
-    "website": "https://cavac.qc.ca/contact/joindre-un-cavac/#outaouais",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Services confidentiels de première ligne adaptés à chacune des étapes du processus judiciaire. Évaluation des besoins. Soutien et accompagnement dans les démarches. Information sur le processus judiciaire, les droits et les recours des victimes. Référence vers des services spécialisés, tels que les ressources juridiques, médicales, sociales et communautaires. Assistance et... (Clientèle : personnes victimes d'actes criminels, leurs proches)",
-    "descEn": "Confidential front-line services adapted to each stage of the legal process. Needs assessment. Support and assistance in the process. Information on the legal process, victims' rights and remedies. Referral to specialized services, such as legal, medical, social and community resources. Assistance and... (Customer: victims of criminal acts, their loved ones)",
-    "tags": [
-      "d'aide",
-      "victimes",
-      "d'actes",
-      "criminels",
-      "l'outaouais",
-      "violence",
-      "education",
-      "droits"
-    ]
-  },
-  {
     "id": "QC-1636",
     "nameFr": "Centre d'aide et de lutte contre les agressions sexuelles - Maniwaki",
     "nameEn": "Centre d'aide et de lutte contre les agressions sexuelles - Maniwaki",
@@ -1259,106 +1106,6 @@
     ]
   },
   {
-    "id": "QC-1729",
-    "nameFr": "Centre de formation professionnelle innovation Outaouais - Pavillon Gatineau",
-    "nameEn": "Centre de formation professionnelle innovation Outaouais - Pavillon Gatineau",
-    "categoryIds": [
-      "STUDENT"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": null,
-    "website": "https://www.innovation-outaouais.com",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "École de formation professionnelle menant à l'obtention d'un diplôme d'études professionnelles (DEP) ou d'une attestation de spécialisation professionnelle (ASP). Élève d'un jour: participez à une journée découverte d'un métier. Formations: mécanique automobile, ébénisterie, cuisine, comptabilité, pâtisserie, boucherie de détail, secrétariat, mécanique industrielle de construction et d'entretien, horticulture et jardinerie, réalisation... (Clientèle : personnes de 16 ans et plus)",
-    "descEn": "Vocational training school leading to a professional studies diploma (DEP) or a professional specialization certificate (ASP). Student for a day: take part in a career discovery day. Training: automobile mechanics, cabinetmaking, cooking, accounting, pastry making, retail butchery, secretarial work, industrial construction and maintenance mechanics, horticulture and gardening, production, etc. (Customer: people aged 16 and over)",
-    "tags": [
-      "formation",
-      "professionnelle",
-      "innovation",
-      "outaouais",
-      "pavillon",
-      "education",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-1730",
-    "nameFr": "Centre de formation professionnelle innovation Outaouais - Pavillon Papineauville",
-    "nameEn": "Centre de formation professionnelle innovation Outaouais - Pavillon Papineauville",
-    "categoryIds": [
-      "STUDENT"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": null,
-    "website": "https://www.innovation-outaouais.com",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "École de formation professionnelle menant à l'obtention d'un diplôme d'études professionnelles (DEP) ou d'une attestation de spécialisation professionnelle (ASP). Élève d'un jour: participez à une journée découverte d'un métier. Formations: mécanique automobile, ébénisterie, cuisine, comptabilité, pâtisserie, boucherie de détail, secrétariat, mécanique industrielle de construction et d'entretien, horticulture et jardinerie, réalisation... (Clientèle : personnes de 16 ans et plus)",
-    "descEn": "Vocational training school leading to a professional studies diploma (DEP) or a professional specialization certificate (ASP). Student for a day: take part in a career discovery day. Training: automobile mechanics, cabinetmaking, cooking, accounting, pastry making, retail butchery, secretarial work, industrial construction and maintenance mechanics, horticulture and gardening, production, etc. (Customer: people aged 16 and over)",
-    "tags": [
-      "formation",
-      "professionnelle",
-      "innovation",
-      "outaouais",
-      "pavillon",
-      "education",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-1810",
-    "nameFr": "Centre de réadaptation en dépendance - Aylmer",
-    "nameEn": "Centre de réadaptation en dépendance - Aylmer",
-    "categoryIds": [
-      "HOUSING",
-      "HEALTH",
-      "ADDICTION",
-      "SENIORS"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": null,
-    "website": "https://cisss-outaouais.gouv.qc.ca",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Services de deuxième ligne en dépendance. * Réadaptation interne et externe à durée variable. * Réadaptation interne pour les adultes au siège social (offert en français seulement). * Réadaptation interne long terme (20 semaines) et court terme (30 jours) pour les adultes en collaboration avec Domaine Perce-Neige et Portage. *... (Clientèle : personnes de 18 ans et plus ayant une problématique de dépendance (alcool, drogue, jeu, utilisation problématique d'Internet, médicament), leurs proches, personnes sur le programme de substitution)",
-    "descEn": "Second-line dependency services. * Internal and external rehabilitation of variable duration. * Internal rehabilitation for adults at head office (offered in French only). * Long-term (20 weeks) and short-term (30 days) internal rehabilitation for adults in collaboration with Domaine Perce-Neige and Portage. *... (Client: people aged 18 and over with addiction problems (alcohol, drugs, gambling, problematic Internet use, medication), their loved ones, people on the substitution program)",
-    "tags": [
-      "readaptation",
-      "dependance",
-      "aylmer",
-      "logement",
-      "sante",
-      "aines",
-      "outaouais",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-1858",
-    "nameFr": "Centre de réadaptation en dépendance Saint-René (Gatineau)",
-    "nameEn": "Centre de réadaptation en dépendance Saint-René (Gatineau)",
-    "categoryIds": [
-      "HOUSING",
-      "HEALTH",
-      "ADDICTION",
-      "SENIORS"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": null,
-    "website": "https://cisss-outaouais.gouv.qc.ca",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Services de deuxième ligne en dépendance. * Réadaptation interne et externe à durée variable. * Réadaptation interne pour les adultes au siège social (offert en français seulement). * Réadaptation interne long terme (20 semaines) et court terme (30 jours) pour les adultes en collaboration avec Domaine Perce-Neige et Portage. *... (Clientèle : personnes de 18 ans et plus ayant une problématique de dépendance (alcool, drogue, jeu, utilisation problématique d'Internet, médicament), leurs proches, personnes sur le programme de substitution)",
-    "descEn": "Second-line dependency services. * Internal and external rehabilitation of variable duration. * Internal rehabilitation for adults at head office (offered in French only). * Long-term (20 weeks) and short-term (30 days) internal rehabilitation for adults in collaboration with Domaine Perce-Neige and Portage. *... (Client: people aged 18 and over with addiction problems (alcohol, drugs, gambling, problematic Internet use, medication), their loved ones, people on the substitution program)",
-    "tags": [
-      "readaptation",
-      "dependance",
-      "saint-rene",
-      "gatineau",
-      "logement",
-      "sante",
-      "aines",
-      "outaouais"
-    ]
-  },
-  {
     "id": "QC-2129",
     "nameFr": "Centre Elizabeth Fry de l'Outaouais",
     "nameEn": "Centre Elizabeth Fry de l'Outaouais",
@@ -1408,33 +1155,6 @@
     ]
   },
   {
-    "id": "QC-2180",
-    "nameFr": "Centre intégré de santé et des services sociaux de l'Outaouais",
-    "nameEn": "Centre intégré de santé et des services sociaux de l'Outaouais",
-    "categoryIds": [
-      "EMPLOYMENT",
-      "LEGAL",
-      "HEALTH",
-      "HOUSING"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": null,
-    "website": "https://cisss-outaouais.gouv.qc.ca",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Planification, coordination et organisation de l'offre de services sociaux et de santé. Prise en charge de l'ensemble de la population du territoire, notamment des clientèles plus vulnérables. Gestion de l'accès simplifié aux services. Administration de partenariats avec les ressources intermédiaires en hébergement. Traitement des plaintes en matière d'insatisfaction et de...",
-    "descEn": "Planning, coordination and organization of the provision of social and health services. Support for the entire population of the territory, particularly the most vulnerable clienteles. Management of simplified access to services. Administration of partnerships with intermediate accommodation resources. Handling complaints regarding dissatisfaction and...",
-    "tags": [
-      "integre",
-      "sante",
-      "sociaux",
-      "l'outaouais",
-      "emploi",
-      "droits",
-      "logement",
-      "outaouais"
-    ]
-  },
-  {
     "id": "QC-2195",
     "nameFr": "Centre Jean Bosco de Maniwaki",
     "nameEn": "Centre Jean Bosco de Maniwaki",
@@ -1455,107 +1175,6 @@
       "maniwaki",
       "emploi",
       "alimentaire",
-      "sante",
-      "outaouais",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-2262",
-    "nameFr": "Centre Service Canada - Maniwaki",
-    "nameEn": "Centre Service Canada - Maniwaki",
-    "categoryIds": [
-      "STUDENT",
-      "EMPLOYMENT",
-      "LEGAL",
-      "HEALTH"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": null,
-    "website": "https://www.canada.ca",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Porte d'entrée des services gouvernementaux au niveau fédéral. Canadien·n·e·s Trouver un bureau de Service Canada: https://bureaux.service.canada.ca/fr Prestations: www.canada.ca/fr/services/prestations/chercheur.html Babillard d'offres d'emplois: www.guichetemplois.gc.ca/jobsearch/rechercheemplois Demande de numéro d'assurance emploi (NAS). Demande de passeport. Bureau des plaintes. Prévention et signalement de la fraude. Travailleur·euse·s et entreprises Assurance-emploi et prestations régulières. Prestations spéciales d'assurance-emploi... (Clientèle : grand public)",
-    "descEn": "Gateway to government services at the federal level. Canadian Find a Service Canada office: https://bureaux.service.canada.ca/fr Services: www.canada.ca/fr/services/prestations/chercheur.html Job offer board: www.guichetemplois.gc.ca/jobsearch/rechercheemplois Request for employment insurance number (SIN). Passport application. Complaints Office. Fraud prevention and reporting. Workers and businesses Employment insurance and regular benefits. Special employment insurance benefits... (Client: general public)",
-    "tags": [
-      "maniwaki",
-      "education",
-      "emploi",
-      "droits",
-      "sante",
-      "outaouais",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-2349",
-    "nameFr": "CHSLD de Papineau",
-    "nameEn": "CHSLD de Papineau",
-    "categoryIds": [
-      "SENIORS",
-      "HOUSING",
-      "HEALTH"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": null,
-    "website": "https://cisss-outaouais.gouv.qc.ca/hopitaux/papineau",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Centre d'hébergement public pour personnes aînées et personnes en perte d'autonomie. Hébergement et soins de longue durée. (Clientèle : personnes aînées, personnes en perte d'autonomie, personnes vivant avec une déficience intellectuelle ou physique)",
-    "descEn": "Public accommodation center for seniors and people losing their autonomy. Accommodation and long-term care. (Customer: seniors, people losing their autonomy, people living with an intellectual or physical disability)",
-    "tags": [
-      "chsld",
-      "papineau",
-      "aines",
-      "logement",
-      "sante",
-      "outaouais",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-2354",
-    "nameFr": "CHSLD de Wakefield",
-    "nameEn": "CHSLD de Wakefield",
-    "categoryIds": [
-      "SENIORS",
-      "HOUSING",
-      "HEALTH"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": null,
-    "website": "https://cisss-outaouais.gouv.qc.ca/chsld/wakefield",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Centre d'hébergement public pour personnes aînées et personnes en perte d'autonomie. Hébergement et soins de longue durée. (Clientèle : personnes aînées, personnes en perte d'autonomie, personnes vivant avec une déficience intellectuelle ou physique)",
-    "descEn": "Public accommodation center for seniors and people losing their autonomy. Accommodation and long-term care. (Customer: seniors, people losing their autonomy, people living with an intellectual or physical disability)",
-    "tags": [
-      "chsld",
-      "wakefield",
-      "aines",
-      "logement",
-      "sante",
-      "outaouais",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-2355",
-    "nameFr": "CHSLD du Pontiac",
-    "nameEn": "CHSLD du Pontiac",
-    "categoryIds": [
-      "SENIORS",
-      "HOUSING",
-      "HEALTH"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": null,
-    "website": "https://cisss-outaouais.gouv.qc.ca/chsld/pontiac",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Centre d'hébergement public pour personnes aînées et personnes en perte d'autonomie. Hébergement et soins de longue durée. (Clientèle : personnes aînées, personnes en perte d'autonomie, personnes vivant avec une déficience intellectuelle ou physique)",
-    "descEn": "Public accommodation center for seniors and people losing their autonomy. Accommodation and long-term care. (Customer: seniors, people losing their autonomy, people living with an intellectual or physical disability)",
-    "tags": [
-      "chsld",
-      "pontiac",
-      "aines",
-      "logement",
       "sante",
       "outaouais",
       "quebec"
@@ -1586,114 +1205,6 @@
       "lgbtq",
       "jeunesse",
       "outaouais"
-    ]
-  },
-  {
-    "id": "QC-2442",
-    "nameFr": "CLSC de Cantley",
-    "nameEn": "CLSC de Cantley",
-    "categoryIds": [
-      "SENIORS",
-      "YOUTH",
-      "HEALTH",
-      "CRISIS"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": null,
-    "website": "https://sante.gouv.qc.ca/repertoire-ressources/ressource/?nofiche=876",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Services de première ligne en matière de santé et de services sociaux.* Aide aux personnes aînées victimes d'abus Authentification de la carte d'assurance maladie. Location de cannes. Changement et suivi de pansement. Contraception. Contraception orale d'urgence. Cours prénataux en ligne. Dépistage. Distribution de matériel d'injection neuf aux personnes qui consomment...",
-    "descEn": "Front-line health and social services.* Help for elderly victims of abuse Authentication of the health insurance card. Rod rental. Dressing change and monitoring. Contraception. Emergency oral contraception. Online prenatal classes. Screening. Distribution of new injection equipment to people who consume...",
-    "tags": [
-      "clsc",
-      "cantley",
-      "aines",
-      "jeunesse",
-      "sante",
-      "crise",
-      "outaouais",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-2458",
-    "nameFr": "CLSC de Gracefield",
-    "nameEn": "CLSC de Gracefield",
-    "categoryIds": [
-      "HEALTH",
-      "CRISIS",
-      "VIOLENCE",
-      "SENIORS"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": null,
-    "website": "https://sante.gouv.qc.ca/repertoire-ressources/ressource/?nofiche=1559",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Services de première ligne en matière de santé et de services sociaux. Aide aux personnes aînées victimes d'abus. Authentification de la carte d'assurance maladie. Location de canne, fauteuil roulant et marchette/déambulateur. Changement et suivi de pansement. Consultations médicales le jour même ou le lendemain. Contraception régulière et contraception orale d'urgence....",
-    "descEn": "Front-line health and social services. Help for elderly victims of abuse. Authentication of the health insurance card. Cane, wheelchair and walker/rollator rental. Dressing change and monitoring. Same day or next day medical consultations. Regular contraception and emergency oral contraception....",
-    "tags": [
-      "clsc",
-      "gracefield",
-      "sante",
-      "crise",
-      "violence",
-      "aines",
-      "outaouais",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-2522",
-    "nameFr": "CLSC de Val-des-Monts",
-    "nameEn": "CLSC de Val-des-Monts",
-    "categoryIds": [
-      "SENIORS",
-      "YOUTH",
-      "HEALTH",
-      "ADDICTION"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": null,
-    "website": "https://sante.gouv.qc.ca/repertoire-ressources/ressource/?nofiche=877",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Services de première ligne en matière de santé et de services sociaux. * Aide aux personnes aînées victimes d'abus. Authentification de la carte d'assurance maladie. Consultation d'une infirmière. Cours prénataux. Distribution de matériel d'injection neuf aux personnes qui consomment des drogues (service gratuit). Récupération des seringues et des aiguilles usagées....",
-    "descEn": "Front-line health and social services. * Help for elderly victims of abuse. Authentication of the health insurance card. Consultation with a nurse. Prenatal classes. Distribution of new injection equipment to people who use drugs (free service). Recovery of used syringes and needles....",
-    "tags": [
-      "clsc",
-      "val-des-monts",
-      "aines",
-      "jeunesse",
-      "sante",
-      "dependance",
-      "outaouais",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-2545",
-    "nameFr": "CLSC du Ruisseau-Papineau - Rue du Couvent",
-    "nameEn": "CLSC du Ruisseau-Papineau - Rue du Couvent",
-    "categoryIds": [
-      "HEALTH",
-      "LEGAL",
-      "VIOLENCE",
-      "FOOD"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": null,
-    "website": "https://sante.gouv.qc.ca/repertoire-ressources/ressource/?nofiche=840",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Services de première ligne en matière de santé et de services sociaux.Services sociaux Aide alimentaire. Aide au ménage. Aide matérielle. Salle d'allaitement. Services psychosociaux comprenant l'accueil, l'analyse, l'orientation et la référence. Aide aux victimes d'actes criminels et aux aînés victimes d'abus. Accompagnement dans les démarches pour porter plainte. Soutien civique....",
-    "descEn": "Front-line health and social services. Social services Food assistance. Housekeeping help. Material assistance. Breastfeeding room. Psychosocial services including reception, analysis, orientation and referral. Help for victims of crime and elders who are victims of abuse. Support in the process of filing a complaint. Civic support....",
-    "tags": [
-      "clsc",
-      "ruisseau-papineau",
-      "rue",
-      "couvent",
-      "sante",
-      "droits",
-      "violence",
-      "alimentaire"
     ]
   },
   {
@@ -1846,85 +1357,6 @@
       "sante",
       "education",
       "quebec"
-    ]
-  },
-  {
-    "id": "QC-3121",
-    "nameFr": "Direction de la protection de la jeunesse - Outaouais",
-    "nameEn": "Direction de la protection de la jeunesse - Outaouais",
-    "categoryIds": [
-      "YOUTH",
-      "HEALTH",
-      "LEGAL",
-      "CRISIS"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": null,
-    "website": "https://cisss-outaouais.gouv.qc.ca/obtenir-un-service/obtenir-des-services-pour-les-jeunes-et-leur-famille/faire-un-signalement-a-la-direction-de-la-protection-de-la-jeunesse-dpj/",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Administration des centres jeunesse. Réception et évaluation des signalements d'actes de négligence, de violence ou d'abus en vertu de la Loi sur la protection de la jeunesse. Adaptation, réadaptation et intégration sociale en internat ou en foyer de groupe. Intervention de milieu, soutien éducatif aux familles et intervention de crise.... (Clientèle : jeunes en difficulté de 0 à 17 ans, jeunes contrevenant·e·s, parents, tuteur·rice·s, intervenant·e·s)",
-    "descEn": "Administration of youth centers. Reception and evaluation of reports of acts of neglect, violence or abuse under the Youth Protection Act. Adaptation, rehabilitation and social integration in a boarding school or group home. Community intervention, educational support for families and crisis intervention.... (Client: young people in difficulty from 0 to 17 years old, young offenders, parents, guardians, workers)",
-    "tags": [
-      "direction",
-      "protection",
-      "jeunesse",
-      "outaouais",
-      "sante",
-      "droits",
-      "crise",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-3125",
-    "nameFr": "Direction de la santé publique de l'Outaouais",
-    "nameEn": "Direction de la santé publique de l'Outaouais",
-    "categoryIds": [
-      "EMPLOYMENT",
-      "HEALTH",
-      "CRISIS",
-      "STUDENT"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": null,
-    "website": "https://www.sante.gouv.qc.ca/repertoire-ressources/ressource/?nofiche=36274",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Surveillance continue de la santé publique. Information sur les problèmes de santé prioritaires, les groupes vulnérables et les facteurs de risque. Identification des situations susceptibles de porter atteinte à la santé et des interventions nécessaires. Prévention et promotion de la santé: prévention du suicide, cessation du tabagisme, etc. Distribution de...",
-    "descEn": "Ongoing public health surveillance. Information on priority health problems, vulnerable groups and risk factors. Identification of situations likely to harm health and necessary interventions. Prevention and health promotion: suicide prevention, smoking cessation, etc. Distribution of...",
-    "tags": [
-      "direction",
-      "sante",
-      "publique",
-      "l'outaouais",
-      "emploi",
-      "crise",
-      "education",
-      "outaouais"
-    ]
-  },
-  {
-    "id": "QC-3140",
-    "nameFr": "Direction régionale de la sécurité civile et de la sécurité incendie - Outaouais",
-    "nameEn": "Direction régionale de la sécurité civile et de la sécurité incendie - Outaouais",
-    "categoryIds": [
-      "HOUSING",
-      "LEGAL"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": null,
-    "website": "https://www.quebec.ca/securite-situations-urgence/securite-civile/soutien-municipalites/coordonnees-bureaux-sc#c180949",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Soutien des municipalités locales et régionales dans l'application de la Loi sur la sécurité civile et de la Loi sur la sécurité incendie. Accompagnement des municipalités dans l'établissement et la mise en oeuvre de plans d'intervention. Intervention en cas de sinistre. Mise en oeuvre régionale et locale de programmes de... (Clientèle : municipalité, entreprise ou organisme)",
-    "descEn": "Support for local and regional municipalities in the application of the Civil Security Act and the Fire Safety Act. Support for municipalities in establishing and implementing intervention plans. Intervention in the event of a disaster. Regional and local implementation of... (Client: municipality, business or organization)",
-    "tags": [
-      "direction",
-      "regionale",
-      "securite",
-      "civile",
-      "incendie",
-      "logement",
-      "droits",
-      "outaouais"
     ]
   },
   {
@@ -2431,106 +1863,6 @@
     ]
   },
   {
-    "id": "QC-3778",
-    "nameFr": "Hôpital de Gatineau",
-    "nameEn": "Hôpital de Gatineau",
-    "categoryIds": [
-      "HEALTH",
-      "CRISIS",
-      "ADDICTION"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": null,
-    "website": "https://cisss-outaouais.gouv.qc.ca/hopitaux/gatineau",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Centre hospitalier de soins généraux et spécialisés. Urgences. Soins en santé physique et mentale. Chirurgie. Cliniques ambulatoires et cliniques spécialisées. Néonatologie. Imagerie médicale et prélèvements. Désintoxication.",
-    "descEn": "General and specialized care hospital center. EMERGENCIES. Physical and mental health care. Surgery. Outpatient clinics and specialized clinics. Neonatology. Medical imaging and samples. Detoxification.",
-    "tags": [
-      "hopital",
-      "gatineau",
-      "sante",
-      "crise",
-      "dependance",
-      "outaouais",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-3783",
-    "nameFr": "Hôpital de Maniwaki",
-    "nameEn": "Hôpital de Maniwaki",
-    "categoryIds": [
-      "HEALTH",
-      "CRISIS",
-      "ADDICTION"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": null,
-    "website": "https://www.cisss-outaouais.gouv.qc.ca/hopitaux/maniwaki",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Centre hospitalier de soins généraux et spécialisés. Urgences. Soins intensifs. Imagerie médicale. Chirurgie. Cliniques ambulatoires spécialisées. Désintoxication.",
-    "descEn": "General and specialized care hospital center. EMERGENCIES. Intensive care. Medical imaging. Surgery. Specialized outpatient clinics. Detoxification.",
-    "tags": [
-      "hopital",
-      "maniwaki",
-      "sante",
-      "crise",
-      "dependance",
-      "outaouais",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-3787",
-    "nameFr": "Hôpital de Papineau",
-    "nameEn": "Hôpital de Papineau",
-    "categoryIds": [
-      "HEALTH",
-      "CRISIS",
-      "ADDICTION"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": null,
-    "website": "https://cisss-outaouais.gouv.qc.ca/hopitaux/papineau",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Centre hospitalier de soins généraux et spécialisés. Urgences. Soins en santé physique et mentale. Chirurgie. Cliniques ambulatoires et cliniques spécialisées. Centre d'oncologie. Imagerie médicale et prélèvements. Désintoxication.",
-    "descEn": "General and specialized care hospital center. EMERGENCIES. Physical and mental health care. Surgery. Outpatient clinics and specialized clinics. Oncology center. Medical imaging and samples. Detoxification.",
-    "tags": [
-      "hopital",
-      "papineau",
-      "sante",
-      "crise",
-      "dependance",
-      "outaouais",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-3792",
-    "nameFr": "Hôpital du Pontiac",
-    "nameEn": "Hôpital du Pontiac",
-    "categoryIds": [
-      "HEALTH",
-      "CRISIS",
-      "ADDICTION"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": null,
-    "website": "https://cisss-outaouais.gouv.qc.ca/hopitaux/pontiac",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Centre hospitalier de soins généraux et spécialisés. Urgences. Soins en santé physique et mentale. Chirurgie. Cliniques ambulatoires et cliniques spécialisées. Centre d'oncologie. Imagerie médicale et prélèvements. Désintoxication.",
-    "descEn": "General and specialized care hospital center. EMERGENCIES. Physical and mental health care. Surgery. Outpatient clinics and specialized clinics. Oncology center. Medical imaging and samples. Detoxification.",
-    "tags": [
-      "hopital",
-      "pontiac",
-      "sante",
-      "crise",
-      "dependance",
-      "outaouais",
-      "quebec"
-    ]
-  },
-  {
     "id": "QC-3869",
     "nameFr": "Info Justice Outaouais",
     "nameEn": "Info Justice Outaouais",
@@ -2549,31 +1881,6 @@
       "justice",
       "outaouais",
       "droits",
-      "education",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-3886",
-    "nameFr": "Info-Social 8-1-1 - Outaouais",
-    "nameEn": "Info-Social 8-1-1 - Outaouais",
-    "categoryIds": [
-      "HEALTH",
-      "VIOLENCE",
-      "STUDENT"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": null,
-    "website": "https://cisss-outaouais.gouv.qc.ca/obtenir-un-service/obtenir-des-soins-dans-ma-communaute/811-besoin-aide/",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Consultation psychosociale par téléphone. Information et référence vers les ressources d'aide.",
-    "descEn": "Psychosocial consultation by telephone. Information and referral to help resources.",
-    "tags": [
-      "info-social",
-      "8-1-1",
-      "outaouais",
-      "sante",
-      "violence",
       "education",
       "quebec"
     ]
@@ -3001,33 +2308,6 @@
     ]
   },
   {
-    "id": "QC-5467",
-    "nameFr": "Revenu Québec - Gatineau",
-    "nameEn": "Revenu Québec - Gatineau",
-    "categoryIds": [
-      "EMPLOYMENT",
-      "LEGAL",
-      "FOOD",
-      "HOUSING"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": null,
-    "website": "https://www.revenuquebec.ca",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Administration du régime fiscal québécois par la perception des impôts et des taxes. Administration de programmes et services relatifs au revenu: crédits d'impôt, allocation-logement, prime au travail, pensions alimentaires, administration provisoire des biens non réclamés, Registraire des entreprises.",
-    "descEn": "Administration of the Quebec tax system through the collection of taxes. Administration of income-related programs and services: tax credits, housing allowance, work bonus, alimony, provisional administration of unclaimed property, Business Registrar.",
-    "tags": [
-      "revenu",
-      "gatineau",
-      "emploi",
-      "droits",
-      "alimentaire",
-      "logement",
-      "outaouais",
-      "quebec"
-    ]
-  },
-  {
     "id": "QC-5536",
     "nameFr": "Sainte-Thérèse-de-la-Gatineau - Municipalité",
     "nameEn": "Sainte-Thérèse-de-la-Gatineau - Municipalité",
@@ -3052,56 +2332,6 @@
       "education",
       "outaouais",
       "quebec"
-    ]
-  },
-  {
-    "id": "QC-5696",
-    "nameFr": "Service de police de la Ville de Gatineau - secteur Buckingham",
-    "nameEn": "Service de police de la Ville de Gatineau - secteur Buckingham",
-    "categoryIds": [
-      "LEGAL",
-      "HEALTH"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": null,
-    "website": "https://www.gatineau.ca/portail/default.aspx?p=trouver_un_lieu/details&id=1991584847&ref=police",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Application du respect des lois et règlements en vigueur. * Répondre aux besoins des citoyen·ne·s en matière de sécurité. * Protection de la vie et des biens des citoyen·ne·s. * Maintien de la paix et de la sécurité publique. * Prévention et lutte contre le crime. * Équipes et unités... (Clientèle : grand public)",
-    "descEn": "Enforcement of compliance with laws and regulations in force. * Meet the security needs of citizens. * Protection of the lives and property of citizens. * Maintaining peace and public security. * Prevention and fight against crime. * Teams and units... (Customer: general public)",
-    "tags": [
-      "police",
-      "ville",
-      "gatineau",
-      "secteur",
-      "buckingham",
-      "droits",
-      "sante",
-      "outaouais"
-    ]
-  },
-  {
-    "id": "QC-5697",
-    "nameFr": "Service de police de la Ville de Gatineau - secteur d'Aylmer",
-    "nameEn": "Service de police de la Ville de Gatineau - secteur d'Aylmer",
-    "categoryIds": [
-      "LEGAL",
-      "HEALTH"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": null,
-    "website": "https://www.gatineau.ca/portail/default.aspx?p=trouver_un_lieu/details&id=1267772486&ref=police",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Application du respect des lois et règlements en vigueur. * Répondre aux besoins des citoyen·ne·s en matière de sécurité. * Protection de la vie et des biens des citoyen·ne·s. * Maintien de la paix et de la sécurité publique. * Prévention et lutte contre le crime. * Équipes et unités... (Clientèle : grand public)",
-    "descEn": "Enforcement of compliance with laws and regulations in force. * Meet the security needs of citizens. * Protection of the lives and property of citizens. * Maintaining peace and public security. * Prevention and fight against crime. * Teams and units... (Customer: general public)",
-    "tags": [
-      "police",
-      "ville",
-      "gatineau",
-      "secteur",
-      "d'aylmer",
-      "droits",
-      "sante",
-      "outaouais"
     ]
   },
   {
@@ -3259,29 +2489,6 @@
     ]
   },
   {
-    "id": "QC-6106",
-    "nameFr": "Sûreté du Québec - Poste MRC de Pontiac",
-    "nameEn": "Sûreté du Québec - Poste MRC de Pontiac",
-    "categoryIds": [
-      "LEGAL"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": null,
-    "website": "https://www.sq.gouv.qc.ca",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Patrouille. Réponse aux demandes d'aide des citoyens. Surveillance et contrôle de la circulation routière. Application des lois et des règlements. Prévention du crime. Activités de relations communautaires.",
-    "descEn": "Patrol. Response to citizens' requests for help. Road traffic monitoring and control. Enforcement of laws and regulations. Crime prevention. Community relations activities.",
-    "tags": [
-      "surete",
-      "poste",
-      "mrc",
-      "pontiac",
-      "droits",
-      "outaouais",
-      "quebec"
-    ]
-  },
-  {
     "id": "QC-6138",
     "nameFr": "Table de développement social Vallée-la-Gatineau",
     "nameEn": "Table de développement social Vallée-la-Gatineau",
@@ -3423,60 +2630,6 @@
       "droits",
       "lgbtq",
       "quebec"
-    ]
-  },
-  {
-    "id": "QC-6289",
-    "nameFr": "Université du Québec en Outaouais - Clinique de services psychologiques",
-    "nameEn": "Université du Québec en Outaouais - Clinique de services psychologiques",
-    "categoryIds": [
-      "STUDENT",
-      "YOUTH",
-      "HEALTH",
-      "VIOLENCE"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": null,
-    "website": "https://uqo.ca/cspuqo",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Centre de formation à la pratique de doctorant·e·s en psychologie et étroitement supervisé·e·s par des psychologues professionnel·l·es qualifié·e·s et membres de l'Ordre des psychologues du Québec. Psychothérapie individuelle ou de couple court terme (20 rencontres maximum). Évaluation neuropsychologique à partir de 6 ans. Évaluation psychologique: diagnostic psychologique, évaluation intellectuelle, profil... (Clientèle : population générale)",
-    "descEn": "Training center for the practice of doctoral students in psychology and closely supervised by qualified professional psychologists and members of the Order of Psychologists of Quebec. Short-term individual or couple psychotherapy (20 meetings maximum). Neuropsychological assessment from 6 years old. Psychological evaluation: psychological diagnosis, intellectual evaluation, profile... (Client: general population)",
-    "tags": [
-      "universite",
-      "outaouais",
-      "clinique",
-      "psychologiques",
-      "education",
-      "jeunesse",
-      "sante",
-      "violence"
-    ]
-  },
-  {
-    "id": "QC-6290",
-    "nameFr": "Université du Québec en Outaouais - La Fabrique Juridique",
-    "nameEn": "Université du Québec en Outaouais - La Fabrique Juridique",
-    "categoryIds": [
-      "HOUSING",
-      "LEGAL",
-      "STUDENT",
-      "HEALTH"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": null,
-    "website": "https://uqo.ca/cliniquejuridique",
-    "address": "Service en ligne / Partout au Québec",
-    "descFr": "Clinique juridique universitaire. * Services offerts par les personnes étudiantes en droit. Service-conseil en droit du logement: conseils juridiques et stratégiques, accompagnement dans les démarches, soutien psychosocial. Assermentation. (Clientèle : population générale)",
-    "descEn": "University legal clinic. * Services offered by law students. Housing law advisory service: legal and strategic advice, support in procedures, psychosocial support. Swearing. (Customer: general population)",
-    "tags": [
-      "universite",
-      "outaouais",
-      "fabrique",
-      "juridique",
-      "logement",
-      "droits",
-      "education",
-      "sante"
     ]
   },
   {
@@ -4072,54 +3225,6 @@
     ]
   },
   {
-    "id": "QC-1399",
-    "nameFr": "Cégep de l'Outaouais",
-    "nameEn": "Cégep de l'Outaouais",
-    "categoryIds": [
-      "STUDENT",
-      "HOUSING"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": "1-866-770-4012",
-    "website": "https://cegepoutaouais.qc.ca",
-    "address": "333, boulevard de la Cité-des-Jeunes, GATINEAU, QC, Canada, J8Y 6M4",
-    "descFr": "Établissement public d'enseignement de niveau collégial. Programmes préuniversitaires et techniques (DEC), attestation d'études collégiales (AEC). Formation continue. Informations d'aide au logement pour personnes étudiantes. Journées portes ouvertes. Locaux à louer. Clinique-école en hygiène dentaire. (Clientèle : grand public)",
-    "descEn": "Public college-level educational establishment. Pre-university and technical programs (DEC), attestation of college studies (AEC). Continuing education. Information on housing assistance for students. Open days. Premises for rent. Dental hygiene school clinic. (Customer: general public)",
-    "tags": [
-      "cegep",
-      "l'outaouais",
-      "education",
-      "logement",
-      "provincial",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-1400",
-    "nameFr": "Cégep de l'Outaouais - Clinique d'hygiène dentaire",
-    "nameEn": "Cégep de l'Outaouais - Clinique d'hygiène dentaire",
-    "categoryIds": [
-      "HEALTH",
-      "STUDENT"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": "819-770-4012",
-    "website": "https://cegepoutaouais.qc.ca/grand-public/clinique-hygiene-dentaire-dentisterie-generale",
-    "address": "333, boulevard de la Cité-des-Jeunes, GATINEAU, QC, Canada, J8Y 6M4",
-    "descFr": "Soins offerts par les étudiantes en hygiène dentaire et supervisées par des enseignantes hygiénistes dentaires. * Soins d'hygiène dentaire: dépistage bucco-dentaire, radiographies dentaires, plan de soins et instructions d'hygiène personnalisés, détartrage et soins des gencives (débridement parodontal), polissage des dents, applications topiques de fluorure, scellements de puits et fissures, etc. (Clientèle : personnes 5 ans et plus)",
-    "descEn": "Care offered by dental hygiene students and supervised by dental hygienist teachers. * Dental hygiene care: oral screening, dental x-rays, personalized care plan and hygiene instructions, scaling and gum care (periodontal debridement), tooth polishing, topical fluoride applications, pit and fissure sealants, etc. (Customer: people aged 5 and over)",
-    "tags": [
-      "cegep",
-      "l'outaouais",
-      "clinique",
-      "d'hygiene",
-      "dentaire",
-      "sante",
-      "education",
-      "provincial"
-    ]
-  },
-  {
     "id": "QC-1447",
     "nameFr": "Centre Action générations des aînés de la Vallée-de-la-Lièvre",
     "nameEn": "Centre Action générations des aînés de la Vallée-de-la-Lièvre",
@@ -4253,32 +3358,6 @@
     ]
   },
   {
-    "id": "QC-1530",
-    "nameFr": "Centre d'abandon du tabagisme de l'Outaouais",
-    "nameEn": "Centre d'abandon du tabagisme de l'Outaouais",
-    "categoryIds": [
-      "HEALTH",
-      "ADDICTION",
-      "STUDENT"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": "819-966-6696",
-    "website": "https://sante.gouv.qc.ca/repertoire-ressources/ressource/?nofiche=1165296",
-    "address": "85, rue St-Rédempteur, GATINEAU, QC, Canada, J8X 4E6",
-    "descFr": "Services d'accompagnement et de soutien pour les personnes souhaitant changer leurs habitudes tabagiques ou de vapotage. Rencontres individuelles sur place ou ou par téléphone, sur rendez-vous. Évaluation du niveau de dépendance. Informations sur les produits et médicaments disponibles pour arrêter de fumer ou de vapoter. Conseils. Plan d'action personnalisé selon... (Clientèle : personnes de 14 ans et plus)",
-    "descEn": "Support and support services for people wishing to change their smoking or vaping habits. Individual meetings on site or by telephone, by appointment. Assessment of the level of dependence. Information on products and medications available to quit smoking or vaping. Advice. Personalized action plan according to... (Client: people aged 14 and over)",
-    "tags": [
-      "d'abandon",
-      "tabagisme",
-      "l'outaouais",
-      "sante",
-      "dependance",
-      "education",
-      "provincial",
-      "quebec"
-    ]
-  },
-  {
     "id": "QC-1545",
     "nameFr": "Centre d'action bénévole Accès - Clinique d'impôts",
     "nameEn": "Centre d'action bénévole Accès - Clinique d'impôts",
@@ -4407,77 +3486,6 @@
     ]
   },
   {
-    "id": "QC-1726",
-    "nameFr": "Centre de formation professionnelle Asticou",
-    "nameEn": "Centre de formation professionnelle Asticou",
-    "categoryIds": [
-      "STUDENT",
-      "HEALTH"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": "819-771-0863",
-    "website": "https://cfppo.csspo.gouv.qc.ca",
-    "address": "249, boulevard de la Cité-des-Jeunes, GATINEAU, QC, Canada, J8Y 6L2",
-    "descFr": "École de formation professionnelle menant à l'obtention d'un diplôme d'études professionnelles (DEP) ou d'une attestation de spécialisation professionnelle (ASP). * Formation en personne et à distance. Élève d'un jour: participez à une journée découverte d'un métier. * Formations: comptabilité, mécanique des systèmes automatisés, plomberie et chauffage, secrétariat, soins infirmiers, soudage-montage,... (Clientèle : personnes de 16 ans et plus)",
-    "descEn": "Vocational training school leading to a professional studies diploma (DEP) or a professional specialization certificate (ASP). * In-person and remote training. Student for a day: take part in a career discovery day. * Training: accounting, mechanics of automated systems, plumbing and heating, secretarial work, nursing, welding-assembly, etc. (Customer: people aged 16 and over)",
-    "tags": [
-      "formation",
-      "professionnelle",
-      "asticou",
-      "education",
-      "sante",
-      "provincial",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-1727",
-    "nameFr": "Centre de formation professionnelle Compétences Outaouais",
-    "nameEn": "Centre de formation professionnelle Compétences Outaouais",
-    "categoryIds": [
-      "STUDENT"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": "819-643-2000",
-    "website": "https://cco.cssd.gouv.qc.ca",
-    "address": "183, rue Broadway Ouest, GATINEAU, QC, Canada, J8P 3T6",
-    "descFr": "École de formation professionnelle menant à l'obtention d'un diplôme d'études professionnelles (DEP) ou d'une attestation de spécialisation professionnelle (ASP). * Formation en personne et à distance. Élève d'un jour: participez à une journée découverte d'un métier. * Formations: assistance technique en pharmacie, coiffure, dessin de bâtiment, comptabilité, infographie, adjoint administratif,... (Clientèle : personnes de 16 ans et plus)",
-    "descEn": "Vocational training school leading to a professional studies diploma (DEP) or a professional specialization certificate (ASP). * In-person and remote training. Student for a day: take part in a career discovery day. * Training: technical assistance in pharmacy, hairdressing, building design, accounting, computer graphics, administrative assistant, etc. (Customer: people aged 16 and over)",
-    "tags": [
-      "formation",
-      "professionnelle",
-      "competences",
-      "outaouais",
-      "education",
-      "provincial",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-1731",
-    "nameFr": "Centre de formation professionnelle Vemon",
-    "nameEn": "Centre de formation professionnelle Vemon",
-    "categoryIds": [
-      "STUDENT",
-      "HEALTH"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": "819-771-0863",
-    "website": "https://cfppo.csspo.gouv.qc.ca",
-    "address": "695, rue de Vernon, GATINEAU, QC, Canada, J9J 3K4",
-    "descFr": "École de formation professionnelle menant à l'obtention d'un diplôme d'études professionnelles (DEP) ou d'une attestation de spécialisation professionnelle (ASP). Formation en personne et à distance. Élève d'un jour: participez à une journée découverte d'un métier. Formations: comptabilité, mécanique des systèmes automatisés, plomberie et chauffage, secrétariat, soins infirmiers, soudage-montage, etc. (Clientèle : personnes de 16 ans et plus)",
-    "descEn": "Vocational training school leading to a professional studies diploma (DEP) or a professional specialization certificate (ASP). In-person and remote training. Student for a day: take part in a career discovery day. Training: accounting, mechanics of automated systems, plumbing and heating, secretarial work, nursing, welding-assembly, etc. (Customer: people aged 16 and over)",
-    "tags": [
-      "formation",
-      "professionnelle",
-      "vemon",
-      "education",
-      "sante",
-      "provincial",
-      "quebec"
-    ]
-  },
-  {
     "id": "QC-1757",
     "nameFr": "Centre de pédiatrie sociale de Gatineau",
     "nameEn": "Centre de pédiatrie sociale de Gatineau",
@@ -4528,114 +3536,6 @@
     ]
   },
   {
-    "id": "QC-1817",
-    "nameFr": "Centre de réadaptation en dépendance - Hull",
-    "nameEn": "Centre de réadaptation en dépendance - Hull",
-    "categoryIds": [
-      "HOUSING",
-      "HEALTH",
-      "ADDICTION",
-      "SENIORS"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": "819-966-6510",
-    "website": "https://cisss-outaouais.gouv.qc.ca",
-    "address": "85, rue Saint-Rédempteur, Gatineau, QC, Canada, J8X 4E6",
-    "descFr": "Services de deuxième ligne en dépendance. * Réadaptation interne et externe à durée variable. * Réadaptation interne pour les adultes au siège social (offert en français seulement). * Réadaptation interne long terme (20 semaines) et court terme (30 jours) pour les adultes en collaboration avec Domaine Perce-Neige et Portage. *... (Clientèle : personnes de 18 ans et plus ayant une problématique de dépendance (alcool, drogue, jeu, utilisation problématique d'Internet, médicament), leurs proches, personnes sur le programme de substitution)",
-    "descEn": "Second-line dependency services. * Internal and external rehabilitation of variable duration. * Internal rehabilitation for adults at head office (offered in French only). * Long-term (20 weeks) and short-term (30 days) internal rehabilitation for adults in collaboration with Domaine Perce-Neige and Portage. *... (Client: people aged 18 and over with addiction problems (alcohol, drugs, gambling, problematic Internet use, medication), their loved ones, people on the substitution program)",
-    "tags": [
-      "readaptation",
-      "dependance",
-      "hull",
-      "logement",
-      "sante",
-      "aines",
-      "provincial",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-1832",
-    "nameFr": "Centre de réadaptation en dépendance - Vallée de la Gatineau",
-    "nameEn": "Centre de réadaptation en dépendance - Vallée de la Gatineau",
-    "categoryIds": [
-      "HOUSING",
-      "HEALTH",
-      "ADDICTION",
-      "SENIORS"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": "819-449-2513",
-    "website": "https://cisss-outaouais.gouv.qc.ca",
-    "address": "149, rue Principale Nord, Maniwaki, QC, Canada, J9E 2B7",
-    "descFr": "Services de deuxième ligne en dépendance. * Réadaptation interne et externe à durée variable. * Réadaptation interne pour les adultes au siège social (offert en français seulement). * Réadaptation interne long terme (20 semaines) et court terme (30 jours) pour les adultes en collaboration avec Domaine Perce-Neige et Portage. *... (Clientèle : personnes de 18 ans et plus ayant une problématique de dépendance (alcool, drogue, jeu, utilisation problématique d'Internet, médicament), leurs proches, personnes sur le programme de substitution)",
-    "descEn": "Second-line dependency services. * Internal and external rehabilitation of variable duration. * Internal rehabilitation for adults at head office (offered in French only). * Long-term (20 weeks) and short-term (30 days) internal rehabilitation for adults in collaboration with Domaine Perce-Neige and Portage. *... (Client: people aged 18 and over with addiction problems (alcohol, drugs, gambling, problematic Internet use, medication), their loved ones, people on the substitution program)",
-    "tags": [
-      "readaptation",
-      "dependance",
-      "vallee",
-      "gatineau",
-      "logement",
-      "sante",
-      "aines",
-      "provincial"
-    ]
-  },
-  {
-    "id": "QC-1833",
-    "nameFr": "Centre de réadaptation en dépendance - Vallée de la Lièvre",
-    "nameEn": "Centre de réadaptation en dépendance - Vallée de la Lièvre",
-    "categoryIds": [
-      "HOUSING",
-      "HEALTH",
-      "ADDICTION",
-      "SENIORS"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": "819-986-3359",
-    "website": "https://cisss-outaouais.gouv.qc.ca",
-    "address": "578, rue Maclaren Est, Gatineau, QC, Canada, J8L 2V9",
-    "descFr": "Services de deuxième ligne en dépendance. * Réadaptation interne et externe à durée variable. * Réadaptation interne pour les adultes au siège social (offert en français seulement). * Réadaptation interne long terme (20 semaines) et court terme (30 jours) pour les adultes en collaboration avec Domaine Perce-Neige et Portage. *... (Clientèle : personnes de 18 ans et plus ayant une problématique de dépendance (alcool, drogue, jeu, utilisation problématique d'Internet, médicament), leurs proches, personnes sur le programme de substitution)",
-    "descEn": "Second-line dependency services. * Internal and external rehabilitation of variable duration. * Internal rehabilitation for adults at head office (offered in French only). * Long-term (20 weeks) and short-term (30 days) internal rehabilitation for adults in collaboration with Domaine Perce-Neige and Portage. *... (Client: people aged 18 and over with addiction problems (alcohol, drugs, gambling, problematic Internet use, medication), their loved ones, people on the substitution program)",
-    "tags": [
-      "readaptation",
-      "dependance",
-      "vallee",
-      "lievre",
-      "logement",
-      "sante",
-      "aines",
-      "provincial"
-    ]
-  },
-  {
-    "id": "QC-1841",
-    "nameFr": "Centre de réadaptation en dépendance de l'Outaouais - Siège social",
-    "nameEn": "Centre de réadaptation en dépendance de l'Outaouais - Siège social",
-    "categoryIds": [
-      "HOUSING",
-      "HEALTH",
-      "CRISIS",
-      "ADDICTION"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": "819-776-5584",
-    "website": "https://cisss-outaouais.gouv.qc.ca",
-    "address": "25, rue Saint-François, Gatineau, QC, Canada, J9A 1B1",
-    "descFr": "Services de deuxième ligne en dépendance Réadaptation interne et externe à durée variable. Réadaptation interne pour les adultes au siège social (offert en français seulement). Réadaptation interne long terme (20 semaines) et court terme (30 jours) pour les adultes en collaboration avec Domaine Perce-Neige et Portage. Réadaptation externe. Centre de... (Clientèle : personnes de 18 ans et plus ayant une problématique de dépendance (alcool, drogue, jeu, utilisation problématique d'Internet, médicament), leurs proches, personnes sur le programme de substitution, urgence-dépendance: adultes en situation de crise aigüe en lien avec la consommation de substances psychoactives, les jeux de hasard...",
-    "descEn": "Second-line dependency services Internal and external rehabilitation of variable duration. Internal rehabilitation for adults at head office (offered in French only). Long-term (20 weeks) and short-term (30 days) internal rehabilitation for adults in collaboration with Domaine Perce-Neige and Portage. External rehabilitation. Center for... (Client: people aged 18 and over with an addiction problem (alcohol, drugs, gambling, problematic use of the Internet, medication), their loved ones, people on the substitution program, emergency dependency: adults in an acute crisis situation linked to the consumption of psychoactive substances, games of chance, etc.",
-    "tags": [
-      "readaptation",
-      "dependance",
-      "l'outaouais",
-      "siege",
-      "social",
-      "logement",
-      "sante",
-      "crise"
-    ]
-  },
-  {
     "id": "QC-1873",
     "nameFr": "Centre de ressourcement pour la famille de l'Outaouais",
     "nameEn": "Centre de ressourcement pour la famille de l'Outaouais",
@@ -4662,81 +3562,6 @@
     ]
   },
   {
-    "id": "QC-1925",
-    "nameFr": "Centre de services scolaire des Draveurs",
-    "nameEn": "Centre de services scolaire des Draveurs",
-    "categoryIds": [
-      "STUDENT",
-      "YOUTH",
-      "HEALTH"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": "819-663-9221",
-    "website": "https://www.cssd.gouv.qc.ca",
-    "address": "200, boulevard Maloney Est, GATINEAU, QC, Canada, J8P 1K3",
-    "descFr": "Services éducatifs répondant aux besoins de formation des jeunes, adultes ainsi que des entreprises et des organismes de son territoire. * Liste des établissements: www.cssd.gouv.qc.ca/etablissements/liste-complete-des-etablissements * Calendrier scolaire: www.cssd.gouv.qc.ca/parents-eleves/calendriers-scolaires * SARCA: soutien dans la démarche de réalisation d'un projet professionnel ou de formation. * Organisation de l'enseignement préscolaire, primaire, secondaire,... (Clientèle : SARCA: personnes 16 ans et plus)",
-    "descEn": "Educational services meeting the training needs of young people, adults as well as businesses and organizations in its territory. * List of establishments: www.cssd.gouv.qc.ca/etablissements/liste-complete-des-etablissements * School calendar: www.cssd.gouv.qc.ca/parents-eleves/calendriers-scolaires * SARCA: support in the process of carrying out a professional or training project. * Organization of preschool, primary, secondary education, etc. (Customer: SARCA: people aged 16 and over)",
-    "tags": [
-      "scolaire",
-      "draveurs",
-      "education",
-      "jeunesse",
-      "sante",
-      "provincial",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-1928",
-    "nameFr": "Centre de services scolaire des Hauts-Bois-de-l'Outaouais",
-    "nameEn": "Centre de services scolaire des Hauts-Bois-de-l'Outaouais",
-    "categoryIds": [
-      "STUDENT",
-      "YOUTH",
-      "HEALTH"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": "1-888-831-9606",
-    "website": "https://www.csshbo.gouv.qc.ca",
-    "address": "331, rue du Couvent, MANIWAKI, QC, Canada, J9E 1H5",
-    "descFr": "Services éducatifs répondant aux besoins de formation des jeunes, adultes ainsi que des entreprises et des organismes de son territoire. * Trouver une école ou un centre: www.webhbo.appgrics.ca/Geobus/Pages/Anonyme/Parents/Page.fr.aspx * Calendrier scolaire: www.csshbo.gouv.qc.ca/fr/parents-eleves-et-communaute/parents/outils-parents/calendriers-scolaires * SARCA: soutien dans la démarche de réalisation d'un projet professionnel ou de formation. Centre d'éducation des adultes... (Clientèle : SARCA: personnes 16 ans et plus)",
-    "descEn": "Educational services meeting the training needs of young people, adults as well as businesses and organizations in its territory. * Find a school or center: www.webhbo.appgrics.ca/Geobus/Pages/Anonyme/Parents/Page.fr.aspx * School calendar: www.csshbo.gouv.qc.ca/fr/parents-eleves-et-communaute/parents/outil-parents/calendriers-scolaires * SARCA: support in the process of carrying out a professional or training project. Adult education center... (Customer: SARCA: people aged 16 and over)",
-    "tags": [
-      "scolaire",
-      "hauts-bois-de-l'outaouais",
-      "education",
-      "jeunesse",
-      "sante",
-      "provincial",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-1931",
-    "nameFr": "Centre de services scolaire des Portages-de-l'Outaouais",
-    "nameEn": "Centre de services scolaire des Portages-de-l'Outaouais",
-    "categoryIds": [
-      "STUDENT",
-      "YOUTH",
-      "HEALTH"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": "819-771-4548",
-    "website": "https://www.csspo.gouv.qc.ca",
-    "address": "225, rue Saint-Rédempteur, GATINEAU, QC, Canada, J8X 2T3",
-    "descFr": "Services éducatifs répondant aux besoins de formation des jeunes, adultes ainsi que des entreprises et des organismes de son territoire. Trouver une école ou un centre: www.csspo.gouv.qc.ca/etablissements * Calendrier scolaire: www.csspo.gouv.qc.ca/services-aux-eleves/calendriers-scolaires * SARCA: soutien dans la démarche de réalisation d'un projet professionnel ou de formation. * Organisation de l'enseignement préscolaire,... (Clientèle : SARCA: personnes 16 ans et plus)",
-    "descEn": "Educational services meeting the training needs of young people, adults as well as businesses and organizations in its territory. Find a school or center: www.csspo.gouv.qc.ca/etablissements * School calendar: www.csspo.gouv.qc.ca/services-aux-eleves/calendriers-scolaires * SARCA: support in the process of carrying out a professional or training project. * Organization of preschool education,... (Customer: SARCA: people aged 16 and over)",
-    "tags": [
-      "scolaire",
-      "portages-de-l'outaouais",
-      "education",
-      "jeunesse",
-      "sante",
-      "provincial",
-      "quebec"
-    ]
-  },
-  {
     "id": "QC-1943",
     "nameFr": "Centre de travail LARO Inc.",
     "nameEn": "Centre de travail LARO Inc.",
@@ -4756,120 +3581,6 @@
       "inc",
       "emploi",
       "sante",
-      "provincial",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-1955",
-    "nameFr": "Centre d'éducation aux adultes La Cité",
-    "nameEn": "Centre d'éducation aux adultes La Cité",
-    "categoryIds": [
-      "STUDENT",
-      "HEALTH"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": "1-800-958-9966",
-    "website": "https://la-cite.csscv.gouv.qc.ca",
-    "address": "50, rue des Servantes, GATINEAU, QC, Canada, J8M 1C2",
-    "descFr": "Établissement d'enseignement offrant des programmes de formation destinés aux adultes. Obtention d'un diplôme d'étude secondaire (DES), de préalable pour le cégep ou de préalables pour la formation professionnelle. Test de reconnaissance des acquis. Services d'orientation, d'orthopédagogie, d'animateur à la vie étudiante, de psychoéducation et d'éducation spécialisée. (Clientèle : personnes de 16 ans et plus)",
-    "descEn": "Educational establishment offering training programs for adults. Obtaining a secondary school diploma (DES), prerequisites for CEGEP or prerequisites for professional training. Recognition of prior learning test. Orientation, remedial education, student life facilitator, psychoeducation and specialized education services. (Customer: people aged 16 and over)",
-    "tags": [
-      "d'education",
-      "adultes",
-      "cite",
-      "education",
-      "sante",
-      "provincial",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-1960",
-    "nameFr": "Centre d'éducation des adultes la Génération",
-    "nameEn": "Centre d'éducation des adultes la Génération",
-    "categoryIds": [
-      "STUDENT"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": "819-771-2503",
-    "website": "https://ceapo.csspo.gouv.qc.ca",
-    "address": "35, rue Davies, GATINEAU, QC, Canada, J8Y 4S8",
-    "descFr": "Établissement d'enseignement offrant des programmes de formation destinés aux adultes. * Obtention d'un diplôme d'étude secondaire (DES), de préalable pour le cégep ou de préalables pour la formation professionnelle. (Clientèle : personnes de 16 ans et plus)",
-    "descEn": "Educational establishment offering training programs for adults. * Obtaining a secondary school diploma (DES), prerequisites for CEGEP or prerequisites for professional training. (Customer: people aged 16 and over)",
-    "tags": [
-      "d'education",
-      "adultes",
-      "generation",
-      "education",
-      "provincial",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-1962",
-    "nameFr": "Centre d'éducation des adultes L'Arrimage",
-    "nameEn": "Centre d'éducation des adultes L'Arrimage",
-    "categoryIds": [
-      "STUDENT"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": "819-771-2503",
-    "website": "https://ceapo.csspo.gouv.qc.ca",
-    "address": "450, rue Leguerrier, GATINEAU, QC, Canada, J9H 7J1",
-    "descFr": "Établissement d'enseignement offrant des programmes de formation destinés aux adultes. * Obtention d'un diplôme d'étude secondaire (DES), de préalable pour le cégep ou de préalables pour la formation professionnelle. (Clientèle : personnes de 16 ans et plus)",
-    "descEn": "Educational establishment offering training programs for adults. * Obtaining a secondary school diploma (DES), prerequisites for CEGEP or prerequisites for professional training. (Customer: people aged 16 and over)",
-    "tags": [
-      "d'education",
-      "adultes",
-      "l'arrimage",
-      "education",
-      "provincial",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-1963",
-    "nameFr": "Centre d'éducation des adultes Lucien-Brault",
-    "nameEn": "Centre d'éducation des adultes Lucien-Brault",
-    "categoryIds": [
-      "STUDENT"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": "819-771-2503",
-    "website": "https://ceapo.csspo.gouv.qc.ca",
-    "address": "101, rue Saint-Jean-Bosco, GATINEAU, QC, Canada, J8Y 3G5",
-    "descFr": "Établissement d'enseignement offrant des programmes de formation destinés aux adultes. Obtention d'un diplôme d'étude secondaire (DES), de préalable pour le cégep ou de préalables pour la formation professionnelle. (Clientèle : personnes de 16 ans et plus avant le 1er juillet de l'année courante)",
-    "descEn": "Educational establishment offering training programs for adults. Obtaining a secondary school diploma (DES), prerequisites for CEGEP or prerequisites for professional training. (Customer: people aged 16 and over before July 1 of the current year)",
-    "tags": [
-      "d'education",
-      "adultes",
-      "lucien-brault",
-      "education",
-      "provincial",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-1964",
-    "nameFr": "Centre d'éducation des adultes Nouvel-Horizon",
-    "nameEn": "Centre d'éducation des adultes Nouvel-Horizon",
-    "categoryIds": [
-      "STUDENT",
-      "LEGAL"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": "819-561-9395",
-    "website": "https://cead.cssd.gouv.qc.ca",
-    "address": "100, rue de la Baie, GATINEAU, QC, Canada, J8T 3H7",
-    "descFr": "Établissement d'enseignement offrant des programmes de formation destinés aux adultes. * Obtention d'un diplôme d'étude secondaire (DES), de préalable pour le cégep ou de préalables pour la formation professionnelle. * Test d'équivalence. * Services d'orientation, d'orthopédagogie, de conseil pédagogique, de psychoéducation et d'éducation spécialisée. Programmes: apprendre le français, alphabétisation, formation... (Clientèle : personnes de 16 ans et plus)",
-    "descEn": "Educational establishment offering training programs for adults. * Obtaining a secondary school diploma (DES), prerequisites for CEGEP or prerequisites for professional training. * Equivalence test. * Guidance, remedial education, educational counseling, psychoeducation and specialized education services. Programs: learning French, literacy, training... (Customer: people aged 16 and over)",
-    "tags": [
-      "d'education",
-      "adultes",
-      "nouvel-horizon",
-      "education",
-      "droits",
       "provincial",
       "quebec"
     ]
@@ -4952,29 +3663,6 @@
     ]
   },
   {
-    "id": "QC-2181",
-    "nameFr": "Centre intégré de santé et des services sociaux de l'Outaouais - Clinique PEP",
-    "nameEn": "Centre intégré de santé et des services sociaux de l'Outaouais - Clinique PEP",
-    "categoryIds": [
-      "HEALTH"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": "819-966-6640",
-    "website": null,
-    "address": "207, boulevard Mont-Bleu, bureau 202, Gatineau, QC, Canada, J8Z 2M3",
-    "descFr": "Clinique spécialisée pour les personnes vivant un premier épisode psychotique non traité. Accueil et évaluation. Traitement et réadaptation. (Clientèle : personnes présentant des symptômes d'un trouble psychotique et qui n'ont jamais été traitées pour une psychose ou qui ont été traitées pour une ou des périodes totalisant moins de 12 mois de suivi)",
-    "descEn": "Specialized clinic for people experiencing a first untreated psychotic episode. Reception and evaluation. Treatment and rehabilitation. (Customer: people presenting symptoms of a psychotic disorder and who have never been treated for psychosis or who have been treated for one or more periods totaling less than 12 months of follow-up)",
-    "tags": [
-      "integre",
-      "sante",
-      "sociaux",
-      "l'outaouais",
-      "clinique",
-      "provincial",
-      "quebec"
-    ]
-  },
-  {
     "id": "QC-2194",
     "nameFr": "Centre Inter-Section",
     "nameEn": "Centre Inter-Section",
@@ -4996,112 +3684,6 @@
       "sante",
       "violence",
       "crise",
-      "provincial",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-2220",
-    "nameFr": "Centre multiservices de santé et de services sociaux de Gatineau",
-    "nameEn": "Centre multiservices de santé et de services sociaux de Gatineau",
-    "categoryIds": [
-      "SENIORS",
-      "YOUTH",
-      "HEALTH",
-      "VIOLENCE"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": "819-966-6550",
-    "website": "https://cisss-outaouais.gouv.qc.ca/clsc/gatineau",
-    "address": "777, boulevard de La Gappe, Gatineau, QC, Canada, J8T 8R2",
-    "descFr": "Services de première ligne en matière de santé et de services sociaux. Matériel d'injection et bac pour récupérer les seringues, aiguilles et lancettes utilisées. Vaccination pour bébés et enfants. Services de santé courant. Maladies chroniques et nutrition. Aide pour arrêter de fumer. Services de santé sexuelle pour les 12 à...",
-    "descEn": "Front-line health and social services. Injection equipment and bin to collect used syringes, needles and lancets. Vaccination for babies and children. Routine health services. Chronic diseases and nutrition. Help to quit smoking. Sexual health services for ages 12 to...",
-    "tags": [
-      "multiservices",
-      "sante",
-      "sociaux",
-      "gatineau",
-      "aines",
-      "jeunesse",
-      "violence",
-      "provincial"
-    ]
-  },
-  {
-    "id": "QC-2255",
-    "nameFr": "Centre Service Canada - Campbell's Bay",
-    "nameEn": "Centre Service Canada - Campbell's Bay",
-    "categoryIds": [
-      "STUDENT",
-      "EMPLOYMENT",
-      "LEGAL",
-      "HEALTH"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": "1-800-622-6232",
-    "website": "https://bureaux.service.canada.ca/fr/Bureau/2449",
-    "address": "2, rue John, CAMPBELL'S BAY, QC, Canada, J0X 1K0",
-    "descFr": "Porte d'entrée des services gouvernementaux au niveau fédéral. Tous les canadiens Trouver un bureau de Service Canada: www.servicecanada.gc.ca/tbsc-fsco/sc-hme.jsp?lang=fra Chercheur de prestations: www.canada.ca/fr/services/prestations/chercheur.html Babillard d'offres d'emplois: www.guichetemplois.gc.ca/jobsearch/rechercheemplois Demande de numéro d'assurance emploi (NAS). Demande de passeport. Bureau des plaintes. Prévention et signalement de la fraude. Travailleur·euse·s et entreprises Assurance-emploi et prestations... (Clientèle : grand public)",
-    "descEn": "Gateway to government services at the federal level. All Canadians Find a Service Canada office: www.servicecanada.gc.ca/tbsc-fsco/sc-hme.jsp?lang=fra Benefits seeker: www.canada.ca/fr/services/prestations/chercheur.html Job offer board: www.guichetemplois.gc.ca/jobsearch/rechercheemplois Request for employment insurance number (SIN). Passport application. Complaints Office. Fraud prevention and reporting. Workers and businesses Employment insurance and benefits... (Customer: general public)",
-    "tags": [
-      "campbell's",
-      "bay",
-      "education",
-      "emploi",
-      "droits",
-      "sante",
-      "provincial",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-2258",
-    "nameFr": "Centre Service Canada - Gatineau-Est",
-    "nameEn": "Centre Service Canada - Gatineau-Est",
-    "categoryIds": [
-      "STUDENT",
-      "EMPLOYMENT",
-      "LEGAL",
-      "HEALTH"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": "1-800-622-6232",
-    "website": "https://offices.service.canada.ca/fr/Bureau/2430",
-    "address": "455, boulevard de l'Hôpital, Gatineau, QC, Canada, J8T 7X7",
-    "descFr": "Porte d'entrée des services gouvernementaux au niveau fédéral. Tous les canadiens Trouver un bureau de Service Canada: www.servicecanada.gc.ca/tbsc-fsco/sc-hme.jsp?lang=fra Chercheur de prestations: www.canada.ca/fr/services/prestations/chercheur.html Babillard d'offres d'emplois: www.guichetemplois.gc.ca/jobsearch/rechercheemplois Demande de numéro d'assurance emploi (NAS). Demande de passeport. Bureau des plaintes. Prévention et signalement de la fraude. Travailleur·euse·s et entreprises Assurance-emploi et prestations... (Clientèle : grand public)",
-    "descEn": "Gateway to government services at the federal level. All Canadians Find a Service Canada office: www.servicecanada.gc.ca/tbsc-fsco/sc-hme.jsp?lang=fra Benefits seeker: www.canada.ca/fr/services/prestations/chercheur.html Job offer board: www.guichetemplois.gc.ca/jobsearch/rechercheemplois Request for employment insurance number (SIN). Passport application. Complaints Office. Fraud prevention and reporting. Workers and businesses Employment insurance and benefits... (Customer: general public)",
-    "tags": [
-      "gatineau-est",
-      "education",
-      "emploi",
-      "droits",
-      "sante",
-      "provincial",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-2259",
-    "nameFr": "Centre Service Canada - Gatineau-Hull",
-    "nameEn": "Centre Service Canada - Gatineau-Hull",
-    "categoryIds": [
-      "STUDENT",
-      "EMPLOYMENT",
-      "LEGAL",
-      "HEALTH"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": "1-800-622-6232",
-    "website": "https://bureaux.service.canada.ca/fr/Bureau/2005",
-    "address": "210, rue Champlain, Gatineau, QC, Canada, J8X 3R5",
-    "descFr": "Porte d'entrée des services gouvernementaux au niveau fédéral. Tous les canadiens Trouver un bureau de Service Canada: www.servicecanada.gc.ca/tbsc-fsco/sc-hme.jsp?lang=fra Chercheur de prestations: www.canada.ca/fr/services/prestations/chercheur.html Babillard d'offres d'emplois: www.guichetemplois.gc.ca/jobsearch/rechercheemplois Demande de numéro d'assurance emploi (NAS). Demande de passeport. Bureau des plaintes. Prévention et signalement de la fraude. Travailleur·euse·s et entreprises Assurance-emploi et prestations... (Clientèle : grand public)",
-    "descEn": "Gateway to government services at the federal level. All Canadians Find a Service Canada office: www.servicecanada.gc.ca/tbsc-fsco/sc-hme.jsp?lang=fra Benefits seeker: www.canada.ca/fr/services/prestations/chercheur.html Job offer board: www.guichetemplois.gc.ca/jobsearch/rechercheemplois Request for employment insurance number (SIN). Passport application. Complaints Office. Fraud prevention and reporting. Workers and businesses Employment insurance and benefits... (Customer: general public)",
-    "tags": [
-      "gatineau-hull",
-      "education",
-      "emploi",
-      "droits",
-      "sante",
       "provincial",
       "quebec"
     ]
@@ -5202,141 +3784,6 @@
       "l'outaouais",
       "droits",
       "education",
-      "provincial",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-2448",
-    "nameFr": "CLSC de Chelsea",
-    "nameEn": "CLSC de Chelsea",
-    "categoryIds": [
-      "SENIORS",
-      "HEALTH",
-      "VIOLENCE",
-      "EMPLOYMENT"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": "1-877-459-1112",
-    "website": "https://sante.gouv.qc.ca/repertoire-ressources/ressource/?nofiche=54515",
-    "address": "490, Route 105, bureau 201, Chelsea, QC, Canada, J9B 1L2",
-    "descFr": "Services de première ligne en matière de santé et de services sociaux. * Aide aux personnes aînées victimes d'abus. Consultation d'une infirmière. Lavage d'oreilles. Requête nécessaire pour certains services. Prélèvements. Réinsertion sociale. Services cliniques ITSS. Soins à domicile. Soutien à domicile. Distribution de matériel d'injection neuf aux personnes qui consomment...",
-    "descEn": "Front-line health and social services. * Help for elderly victims of abuse. Consultation with a nurse. Ear washing. Request required for certain services. Collections. Social reintegration. STBBI clinical services. Home care. Home support. Distribution of new injection equipment to people who consume...",
-    "tags": [
-      "clsc",
-      "chelsea",
-      "aines",
-      "sante",
-      "violence",
-      "emploi",
-      "provincial",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-2478",
-    "nameFr": "CLSC de Maniwaki",
-    "nameEn": "CLSC de Maniwaki",
-    "categoryIds": [
-      "SENIORS",
-      "HEALTH",
-      "ADDICTION",
-      "VIOLENCE"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": "819-449-2513",
-    "website": "https://sante.gouv.qc.ca/repertoire-ressources/ressource/?nofiche=280516",
-    "address": "149, rue Principale Nord, MANIWAKI, QC, Canada, J9E 2B7",
-    "descFr": "Services de première ligne en matière de santé et de services sociaux. Authentification de la carte d'assurance maladie. Distribution de matériel d'injection neuf aux personnes qui consomment des drogues. Médecine familiale. * Aide aux personnes aînées victimes d'abus. Service de désintox externe associé au CLSC. Lavage d'oreilles. Soins et soutien...",
-    "descEn": "Front-line health and social services. Authentication of the health insurance card. Distribution of new injection equipment to people who use drugs. Family medicine. * Help for elderly victims of abuse. External detox service associated with the CLSC. Ear washing. Care and support...",
-    "tags": [
-      "clsc",
-      "maniwaki",
-      "aines",
-      "sante",
-      "dependance",
-      "violence",
-      "provincial",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-2523",
-    "nameFr": "CLSC de Vallée-de-la-Lièvre",
-    "nameEn": "CLSC de Vallée-de-la-Lièvre",
-    "categoryIds": [
-      "YOUTH",
-      "HEALTH",
-      "CRISIS",
-      "ADDICTION"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": "819-986-3359",
-    "website": "https://sante.gouv.qc.ca/repertoire-ressources/ressource/?nofiche=1066581",
-    "address": "578, rue Maclaren Est, GATINEAU, QC, Canada, J8L 2W1",
-    "descFr": "Services de première ligne en matière de santé et de services sociaux. Authentification de la carte d'assurance maladie. Cours prénataux. Salle d'allaitement. Pesée des nouveau-nés. Vaccination. Vaccination jeunesse. Prévention et traitement lié à la toxicomanie (alcool, drogues, médicaments). Urgence sociale.",
-    "descEn": "Front-line health and social services. Authentication of the health insurance card. Prenatal classes. Breastfeeding room. Weighing of newborns. Vaccination. Youth vaccination. Prevention and treatment related to drug addiction (alcohol, drugs, medication). Social emergency.",
-    "tags": [
-      "clsc",
-      "vallee-de-la-lievre",
-      "jeunesse",
-      "sante",
-      "crise",
-      "dependance",
-      "provincial",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-2557",
-    "nameFr": "CLSC LeGuerrier",
-    "nameEn": "CLSC LeGuerrier",
-    "categoryIds": [
-      "HEALTH",
-      "CRISIS",
-      "ADDICTION",
-      "YOUTH"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": "819-966-6540",
-    "website": "https://cisss-outaouais.gouv.qc.ca/clsc/leguerrier",
-    "address": "425, rue LeGuerrier, GATINEAU, QC, Canada, J9H 6N8",
-    "descFr": "Services de première ligne en matière de santé et de services sociaux. Authentification de la carte d'assurance maladie. Contraception. Clinique jeunesse de 12 ans 24 ans. Contraception orale d'urgence. Cours prénataux. Distribution de matériel d'injection neuf aux personnes qui consomment des drogues (service gratuit). Récupération des seringues et des aiguilles...",
-    "descEn": "Front-line health and social services. Authentication of the health insurance card. Contraception. Youth clinic from 12 years to 24 years. Emergency oral contraception. Prenatal classes. Distribution of new injection equipment to people who use drugs (free service). Collection of syringes and needles...",
-    "tags": [
-      "clsc",
-      "leguerrier",
-      "sante",
-      "crise",
-      "dependance",
-      "jeunesse",
-      "provincial",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-2570",
-    "nameFr": "CLSC Saint-Rédempteur",
-    "nameEn": "CLSC Saint-Rédempteur",
-    "categoryIds": [
-      "SENIORS",
-      "LEGAL",
-      "HEALTH",
-      "VIOLENCE"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": "819-966-6510",
-    "website": "https://cisss-outaouais.gouv.qc.ca/clsc/saint-redempteur",
-    "address": "85, rue Saint-Rédempteur, GATINEAU, QC, Canada, J8X 4E6",
-    "descFr": "Services de première ligne en matière de santé et de services sociaux. Aide aux aîné·e·s victimes d'abus. Authentification de la carte d'assurance maladie. Contraception. Clinique Jeunesse. Contraception orale d'urgence. Cours prénataux. Dépistage. Distribution de matériel d'injection neuf aux personnes qui consomment des drogues (service gratuit). Récupération des seringues et des...",
-    "descEn": "Front-line health and social services. Help for elderly victims of abuse. Authentication of the health insurance card. Contraception. Youth Clinic. Emergency oral contraception. Prenatal classes. Screening. Distribution of new injection equipment to people who use drugs (free service). Recovery of syringes and...",
-    "tags": [
-      "clsc",
-      "saint-redempteur",
-      "aines",
-      "droits",
-      "sante",
-      "violence",
       "provincial",
       "quebec"
     ]
@@ -5576,31 +4023,6 @@
     ]
   },
   {
-    "id": "QC-3373",
-    "nameFr": "FADOQ - Région Outaouais",
-    "nameEn": "FADOQ - Région Outaouais",
-    "categoryIds": [
-      "SENIORS",
-      "LEGAL",
-      "HEALTH"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": "1-800-544-9058",
-    "website": "https://www.fadoq.ca/outaouais",
-    "address": "811, boulevard Saint-René Ouest, bureau D, GATINEAU, QC, Canada, J8T 8M3",
-    "descFr": "Défense des personnes de 50 ans et plus auprès des instances politiques. Activités récréatives et sportives. Conférences. Voyages.",
-    "descEn": "Defense of people aged 50 and over with political authorities. Recreational and sporting activities. Conferences. Travel.",
-    "tags": [
-      "fadoq",
-      "outaouais",
-      "aines",
-      "droits",
-      "sante",
-      "provincial",
-      "quebec"
-    ]
-  },
-  {
     "id": "QC-3386",
     "nameFr": "Familles d'abord",
     "nameEn": "Familles d'abord",
@@ -5730,32 +4152,6 @@
     ]
   },
   {
-    "id": "QC-3631",
-    "nameFr": "Groupe de médecine familiale de Gatineau (GMF-U)",
-    "nameEn": "Groupe de médecine familiale de Gatineau (GMF-U)",
-    "categoryIds": [
-      "HEALTH",
-      "CRISIS",
-      "YOUTH"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": "819-966-6380",
-    "website": "https://cisss-outaouais.gouv.qc.ca/gmf",
-    "address": "909, boulevard de la Vérendrye Ouest, bureau 525, GATINEAU, QC, Canada, J8P 7H2",
-    "descFr": "Services de santé réalisés par des médecins résidents dans le cadre d'un stage et sous la supervision d'un médecin de famille. (Clientèle : personnes ayant un médecin de famille au GMF-U, personnes sans médecin de famille et personnes référées par le GAP ou les urgences de la région)",
-    "descEn": "Health services provided by resident doctors as part of an internship and under the supervision of a family doctor. (Customer: people with a family doctor at the GMF-U, people without a family doctor and people referred by the GAP or the region's emergencies)",
-    "tags": [
-      "medecine",
-      "familiale",
-      "gatineau",
-      "gmf-u",
-      "sante",
-      "crise",
-      "jeunesse",
-      "provincial"
-    ]
-  },
-  {
     "id": "QC-3678",
     "nameFr": "Guichet unique des transports collectif et adapté de la Vallée-de-la-Gatineau",
     "nameEn": "Guichet unique des transports collectif et adapté de la Vallée-de-la-Gatineau",
@@ -5801,81 +4197,6 @@
       "l'outaouais",
       "logement",
       "jeunesse",
-      "provincial",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-3779",
-    "nameFr": "Hôpital de Hull",
-    "nameEn": "Hôpital de Hull",
-    "categoryIds": [
-      "HEALTH",
-      "CRISIS",
-      "ADDICTION"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": "819-966-6200",
-    "website": "https://cisss-outaouais.gouv.qc.ca/hopitaux/hull",
-    "address": "116, boulevard Lionel-Émond, Gatineau, QC, Canada, J8Y 1W7",
-    "descFr": "Centre hospitalier de soins généraux et spécialisés. Urgences. Soins en santé physique et mentale. Chirurgie. Cliniques ambulatoires et cliniques spécialisées. Hémodialyse. Imagerie médicale et prélèvements. Désintoxication.",
-    "descEn": "General and specialized care hospital center. EMERGENCIES. Physical and mental health care. Surgery. Outpatient clinics and specialized clinics. Hemodialysis. Medical imaging and samples. Detoxification.",
-    "tags": [
-      "hopital",
-      "hull",
-      "sante",
-      "crise",
-      "dependance",
-      "provincial",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-3796",
-    "nameFr": "Hôpital en santé mentale Pierre-Janet",
-    "nameEn": "Hôpital en santé mentale Pierre-Janet",
-    "categoryIds": [
-      "HEALTH",
-      "HOUSING"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": "819-771-7761",
-    "website": "https://cisss-outaouais.gouv.qc.ca/hopitaux/pierre-janet",
-    "address": "20, rue Pharand, GATINEAU, QC, Canada, J9A 1K7",
-    "descFr": "Centre hospitalier spécialisé en psychiatrie. Services spécialisés en santé mentale. Hospitalisation (traitement et soins actifs). Hospitalisation médico-légale. Hôpital de jour en santé mentale (18 ans et plus) au 30, rue Pharand (Pavillon juvénile). Hébergement en santé mentale.",
-    "descEn": "Hospital center specializing in psychiatry. Specialized mental health services. Hospitalization (treatment and acute care). Forensic hospitalization. Mental health day hospital (18 years and over) at 30, rue Pharand (Juvenile Pavilion). Mental health accommodation.",
-    "tags": [
-      "hopital",
-      "sante",
-      "mentale",
-      "pierre-janet",
-      "logement",
-      "provincial",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-3814",
-    "nameFr": "Hôpital Mémorial de Wakefield",
-    "nameEn": "Hôpital Mémorial de Wakefield",
-    "categoryIds": [
-      "HEALTH",
-      "CRISIS",
-      "ADDICTION"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": "819-459-1112",
-    "website": "https://cisss-outaouais.gouv.qc.ca/hopitaux/wakefield",
-    "address": "101, chemin Burnside, Wakefield, QC, Canada, J0X 3G0",
-    "descFr": "Centre hospitalier de soins généraux et spécialisés. Urgences. Soins généraux et spécialisés en santé physique et mentale. Analyse biomédicale. Soins et services ambulatoires. Radiographie. Désintoxication.",
-    "descEn": "General and specialized care hospital center. EMERGENCIES. General and specialized physical and mental health care. Biomedical analysis. Outpatient care and services. X-ray. Detoxification.",
-    "tags": [
-      "hopital",
-      "memorial",
-      "wakefield",
-      "sante",
-      "crise",
-      "dependance",
       "provincial",
       "quebec"
     ]
@@ -6107,31 +4428,6 @@
       "val-jeunesse",
       "education",
       "jeunesse",
-      "sante",
-      "provincial",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-4199",
-    "nameFr": "Maison de naissance de l'Outaouais",
-    "nameEn": "Maison de naissance de l'Outaouais",
-    "categoryIds": [
-      "YOUTH",
-      "SENIORS",
-      "HEALTH"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": "819-966-6585",
-    "website": "https://cisss-outaouais.gouv.qc.ca/obtenir-un-service/avoir-un-enfant/maison-de-naissance-de-loutaouais",
-    "address": "76, avenue Gatineau, Gatineau, QC, Canada, J8T 4J4",
-    "descFr": "Soins de maternité. Suivi sage-femme durant la grossesse, l'accouchement et la période postpartum de six semaines. Examens cliniques et paracliniques pour la santé de la mère et du bébé. Cours prénataux. (Clientèle : femmes enceintes dont la grossesse est à faible risque obstétrical et néonatal)",
-    "descEn": "Maternity care. Midwife monitoring during pregnancy, childbirth and the six-week postpartum period. Clinical and paraclinical examinations for the health of mother and baby. Prenatal classes. (Client: pregnant women whose pregnancy is at low obstetric and neonatal risk)",
-    "tags": [
-      "naissance",
-      "l'outaouais",
-      "jeunesse",
-      "aines",
       "sante",
       "provincial",
       "quebec"
@@ -6388,55 +4684,6 @@
     ]
   },
   {
-    "id": "QC-4730",
-    "nameFr": "Office de la propriété intellectuelle du Canada",
-    "nameEn": "Office de la propriété intellectuelle du Canada",
-    "categoryIds": [
-      "LEGAL"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": "1-866-997-1936",
-    "website": "https://www.ic.gc.ca/eic/site/cipointernet-internetopic.nsf/fra/accueil",
-    "address": "50, rue Victoria, pièce C-114, GATINEAU, QC, Canada, K1A 0C9",
-    "descFr": "Organisme de service spécial au sein du ministère de l'Innovation, des Sciences et du Développement économique. Administration et traitement des demandes de propriété intellectuelle: marques de commerce, brevets, droit d'auteur, dessins industriels et topographies de circuits intégrés.",
-    "descEn": "Special operating agency within the Ministry of Innovation, Science and Economic Development. Administration and processing of intellectual property applications: trademarks, patents, copyright, industrial designs and topographies of integrated circuits.",
-    "tags": [
-      "office",
-      "propriete",
-      "intellectuelle",
-      "droits",
-      "provincial",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-4734",
-    "nameFr": "Office des transports du Canada",
-    "nameEn": "Office des transports du Canada",
-    "categoryIds": [
-      "LEGAL",
-      "LGBTQ",
-      "SENIORS",
-      "HEALTH"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": "1-888-222-2592",
-    "website": "https://otc-cta.gc.ca/fra",
-    "address": "60, rue Laval, unité 1, GATINEAU, QC, Canada, J8X 3G9",
-    "descFr": "Tribunal quasi judiciaire tranchant de questions relatives aux modes de transport aérien, ferroviaire et maritime. Émission des licences des transporteur·euse·s aérien·ne·s et des certificats d'aptitude des transporteur·euse·s aérien·ne·s, maritimes et ferroviaires. Règlement de certaines plaintes relatives aux tarifications et services dans les transports. Assure l'accessibilité des services de transport pour... (Clientèle : personnes voyageuses et expéditrices, industrie des transports aériens, maritimes et ferroviaires)",
-    "descEn": "Quasi-judicial tribunal adjudicating questions relating to modes of air, rail and maritime transport. Issuance of air carrier licenses and certificates of fitness for air, sea and rail carriers. Resolution of certain complaints relating to transportation pricing and services. Ensures accessibility of transportation services for... (Customer: travelers and shippers, air, maritime and rail transport industry)",
-    "tags": [
-      "office",
-      "transports",
-      "droits",
-      "lgbtq",
-      "aines",
-      "sante",
-      "provincial",
-      "quebec"
-    ]
-  },
-  {
     "id": "QC-4738",
     "nameFr": "Office d'habitation de l'Outaouais - Service d'aide à la recherche de logement",
     "nameEn": "Office d'habitation de l'Outaouais - Service d'aide à la recherche de logement",
@@ -6538,56 +4785,6 @@
     ]
   },
   {
-    "id": "QC-4878",
-    "nameFr": "Palais de justice de Campbell's Bay",
-    "nameEn": "Palais de justice de Campbell's Bay",
-    "categoryIds": [
-      "YOUTH",
-      "LEGAL",
-      "FOOD"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": "1-877-648-5222",
-    "website": "https://www.justice.gouv.qc.ca/nous-joindre/trouver-un-palais-de-justice/palais-de-justice-de-campbells-bay",
-    "address": "30, rue John, CAMPBELL'S BAY, QC, Canada, J0X 1K0",
-    "descFr": "Administration des services judiciaires de Campbell's Bay. Couple et famille Adoption. Curatelle et tutelle. Évaluation psychiatrique et garde en établissement. Mariage et union civile. Médiation familiale. Pension alimentaire. Séparation et divorce. Tribunaux Chambre civile. Chambre criminelle et pénale. Directeur des poursuites criminelles et pénales. Poursuite criminelle. Poursuite pénale. Jeunes Chambre... (Clientèle : grand public)",
-    "descEn": "Campbell's Bay Court Services Administration. Couple and family Adoption. Curatorship and guardianship. Psychiatric evaluation and institutional custody. Marriage and civil union. Family mediation. Alimony. Separation and divorce. Courts Civil Chamber. Criminal and penal chamber. Director of Criminal and Penal Prosecutions. Criminal prosecution. Criminal prosecution. Jeunes Chambre... (Customer: general public)",
-    "tags": [
-      "palais",
-      "justice",
-      "campbell's",
-      "bay",
-      "jeunesse",
-      "droits",
-      "alimentaire",
-      "provincial"
-    ]
-  },
-  {
-    "id": "QC-4880",
-    "nameFr": "Palais de justice de Gatineau",
-    "nameEn": "Palais de justice de Gatineau",
-    "categoryIds": [
-      "YOUTH",
-      "LEGAL"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": "819-776-8110",
-    "website": "https://www.justice.gouv.qc.ca/nous-joindre/trouver-un-palais-de-justice/palais-de-justice-de-gatineau",
-    "address": "17, rue Laurier, GATINEAU, QC, Canada, J8X 4C1",
-    "descFr": "Administration des services judiciaires de Gatineau. Couple et famille * Curatelle et tutelle. Mariage et union civile. Médiation familiale. Séparation et divorce. Tribunaux * Chambre civile. * Chambre criminelle et pénale. Directeur des poursuites criminelles et pénales. Probation. Jeunesse Chambre de la jeunesse. Argent et biens Amende. * Dépôt volontaire.... (Clientèle : grand public)",
-    "descEn": "Gatineau Judicial Services Administration. Couple and family * Curatorship and guardianship. Marriage and civil union. Family mediation. Separation and divorce. Courts * Civil Chamber. * Criminal and penal chamber. Director of Criminal and Penal Prosecutions. Probation. Youth Youth Chamber. Money and goods Fine. * Voluntary deposit.... (Customer: general public)",
-    "tags": [
-      "palais",
-      "justice",
-      "gatineau",
-      "jeunesse",
-      "droits",
-      "provincial",
-      "quebec"
-    ]
-  },
-  {
     "id": "QC-5048",
     "nameFr": "Pointe aux jeunes (La)",
     "nameEn": "Pointe aux jeunes (La)",
@@ -6636,59 +4833,6 @@
       "sante",
       "provincial",
       "quebec"
-    ]
-  },
-  {
-    "id": "QC-5087",
-    "nameFr": "Poste de Transbordement",
-    "nameEn": "Poste de Transbordement",
-    "categoryIds": [
-      "FOOD",
-      "LEGAL",
-      "LGBTQ",
-      "EMPLOYMENT"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": "819-827-0516",
-    "website": "https://mrcdescollinesdeloutaouais.qc.ca/nos-services/environnement/#poste-transbordement",
-    "address": "28, chemin La pêche, VAL-DES-MONTS, QC, Canada, J8N 4A6",
-    "descFr": "Site de réemploi et récupération des matières résiduelles. * Grille tarifaire: www.mrcdescollinesdeloutaouais.qc.ca/nos-services/environnement/#poste-transbordement (Clientèle : grand public)",
-    "descEn": "Residual materials reuse and recovery site. * Price list: www.mrcdescollinesdeloutaouais.qc.ca/nos-services/environnement/#poste-transbordement (Customer: general public)",
-    "tags": [
-      "poste",
-      "transbordement",
-      "alimentaire",
-      "droits",
-      "lgbtq",
-      "emploi",
-      "provincial",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-5242",
-    "nameFr": "Regroupement des clubs d'âge d'or de la Vallée-de-la-Gatineau - Accompagnement-transport",
-    "nameEn": "Regroupement des clubs d'âge d'or de la Vallée-de-la-Gatineau - Accompagnement-transport",
-    "categoryIds": [
-      "SENIORS",
-      "LGBTQ",
-      "HEALTH"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": "1-866-463-1777",
-    "website": "https://sante.gouv.qc.ca/repertoire-ressources/ressource/?nofiche=48840&ch_type=&bt_rechType=&theme=autres-ressources&ch_choixReg=&ch_rayon=0&ch_code=&page=1614",
-    "address": "217, rue Principale Sud, MANIWAKI, QC, Canada, J9E 2A3",
-    "descFr": "Services de maintien à domicile pour personnes aînées ou personnes en perte d'autonomie. Accompagnement-transport par des bénévoles vers les rendez-vous médicaux. Collaboration avec les établissements de santé et les partenaires communautaires. (Clientèle : personnes aînées et personnes en situation de vulnérabilité ne disposant d'aucun moyen de transport pour se rendre à leurs rendez-vous médicaux)",
-    "descEn": "Home support services for seniors or people losing their independence. Accompaniment and transportation by volunteers to medical appointments. Collaboration with health establishments and community partners. (Customer: seniors and people in vulnerable situations who do not have any means of transportation to get to their medical appointments)",
-    "tags": [
-      "regroupement",
-      "clubs",
-      "d'age",
-      "d'or",
-      "vallee-de-la-gatineau",
-      "aines",
-      "lgbtq",
-      "sante"
     ]
   },
   {
@@ -6874,82 +5018,6 @@
     ]
   },
   {
-    "id": "QC-5695",
-    "nameFr": "Service de police de la Ville de Gatineau - Quartier général",
-    "nameEn": "Service de police de la Ville de Gatineau - Quartier général",
-    "categoryIds": [
-      "LEGAL",
-      "HEALTH"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": "819-246-0222",
-    "website": "https://www.gatineau.ca/portail/default.aspx?p=guichet_municipal/police",
-    "address": "590, boulevard Gréber, GATINEAU, QC, Canada, J8T 8B8",
-    "descFr": "Application du respect des lois et règlements en vigueur. * Répondre aux besoins des citoyen·ne·s en matière de sécurité. * Protection de la vie et des biens des citoyen·ne·s. * Maintien de la paix et de la sécurité publique. * Prévention et lutte contre le crime. * Équipes et unités... (Clientèle : grand public)",
-    "descEn": "Enforcement of compliance with laws and regulations in force. * Meet the security needs of citizens. * Protection of the lives and property of citizens. * Maintaining peace and public security. * Prevention and fight against crime. * Teams and units... (Customer: general public)",
-    "tags": [
-      "police",
-      "ville",
-      "gatineau",
-      "quartier",
-      "general",
-      "droits",
-      "sante",
-      "provincial"
-    ]
-  },
-  {
-    "id": "QC-5698",
-    "nameFr": "Service de police de la Ville de Gatineau - secteur de Hull",
-    "nameEn": "Service de police de la Ville de Gatineau - secteur de Hull",
-    "categoryIds": [
-      "LEGAL",
-      "HEALTH"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": "819-246-0222",
-    "website": "https://www.gatineau.ca/portail/default.aspx?p=trouver_un_lieu/details&id=387515769&ref=police",
-    "address": "777, boulevard de la Carrière, GATINEAU, QC, Canada, J8Y 6V1",
-    "descFr": "Application du respect des lois et règlements en vigueur. * Répondre aux besoins des citoyen·ne·s en matière de sécurité. * Protection de la vie et des biens des citoyen·ne·s. * Maintien de la paix et de la sécurité publique. * Prévention et lutte contre le crime. * Équipes et unités... (Clientèle : grand public)",
-    "descEn": "Enforcement of compliance with laws and regulations in force. * Meet the security needs of citizens. * Protection of the lives and property of citizens. * Maintaining peace and public security. * Prevention and fight against crime. * Teams and units... (Customer: general public)",
-    "tags": [
-      "police",
-      "ville",
-      "gatineau",
-      "secteur",
-      "hull",
-      "droits",
-      "sante",
-      "provincial"
-    ]
-  },
-  {
-    "id": "QC-5872",
-    "nameFr": "Services d'intervention précoce en dépendance - Outaouais",
-    "nameEn": "Services d'intervention précoce en dépendance - Outaouais",
-    "categoryIds": [
-      "HEALTH",
-      "ADDICTION",
-      "STUDENT"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": null,
-    "website": "https://cisss-outaouais.gouv.qc.ca",
-    "address": "85, rue St-Rédempteur, Gatineau, QC, Canada, J8X 4E6",
-    "descFr": "Services de première ligne en dépendance. Information et éducation sur la dépendance. Prévention de la dépendance. Mes choix Alcool, Cannabis et Toutes Substances (formule groupe, individuel ou autonome). (Clientèle : personnes se questionnant sur les habitudes de consommation d'alcool, de drogues, personnes sur le programme de substitution)",
-    "descEn": "Front-line addiction services. Information and education on addiction. Addiction prevention. My choices Alcohol, Cannabis and All Substances (group, individual or independent formula). (Client: people wondering about alcohol or drug consumption habits, people on the substitution program)",
-    "tags": [
-      "d'intervention",
-      "precoce",
-      "dependance",
-      "outaouais",
-      "sante",
-      "education",
-      "provincial",
-      "quebec"
-    ]
-  },
-  {
     "id": "QC-5911",
     "nameFr": "Société Alzheimer Outaouais",
     "nameEn": "Société Alzheimer Outaouais",
@@ -7069,32 +5137,6 @@
       "paul",
       "sainte-elizabeth",
       "alimentaire",
-      "provincial",
-      "quebec"
-    ]
-  },
-  {
-    "id": "QC-6011",
-    "nameFr": "Société de transport de l'Outaouais",
-    "nameEn": "Société de transport de l'Outaouais",
-    "categoryIds": [
-      "EMPLOYMENT",
-      "LGBTQ",
-      "HEALTH"
-    ],
-    "region": "07 - OUTAOUAIS",
-    "phone": "819-770-3242",
-    "website": "https://www.sto.ca",
-    "address": "111, rue Jean-Proulx, GATINEAU, QC, Canada, J8Z 1T4",
-    "descFr": "Service de transport collectif. Planifier un déplacement, horaires et carte interactive. Recharger votre carte en ligne. Localisateur de point de vente le plus près de chez vous. Système de notification de l'état du réseau. Application Transit: application cellulaire permettant de suivre un autobus en temps réel. Récupération d'un object perdu. (Clientèle : grand public)",
-    "descEn": "Collective transport service. Plan a trip, timetables and interactive map. Reload your card online. Point of sale locator nearest to you. Network status notification system. Transit application: cellular application allowing you to follow a bus in real time. Recovery of a lost object. (Customer: general public)",
-    "tags": [
-      "societe",
-      "transport",
-      "l'outaouais",
-      "emploi",
-      "lgbtq",
-      "sante",
       "provincial",
       "quebec"
     ]
