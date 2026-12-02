@@ -3157,8 +3157,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
       try {
         final resp = await http.get(
           Uri.parse(_rssJsonUrl),
-          headers: const {'Cache-Control': 'no-cache', 'Pragma': 'no-cache'},
-        ).timeout(const Duration(seconds: 5));
+        ).timeout(const Duration(seconds: 6));
 
         if (resp.statusCode == 200 && resp.body.isNotEmpty) {
           final List decoded = jsonDecode(resp.body);
@@ -3258,7 +3257,6 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
         try {
           resp = await http.get(
             Uri.parse(fetchUrl),
-            headers: const {'Cache-Control': 'no-cache', 'Pragma': 'no-cache'},
           ).timeout(const Duration(seconds: 10));
         } catch (_) {
           if (kIsWeb) {
