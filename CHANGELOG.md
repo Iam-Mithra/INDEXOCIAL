@@ -4,6 +4,24 @@ All notable changes to the Indexocial QC Flutter/Android application are documen
 
 ---
 
+## [2.3.0+9] - 2026-11-30
+
+### 🚀 Major Release — Web App, On-Demand PDF Guides & Bilingual Overhaul (2.3.0)
+
+#### 🌐 Official Web Application Support
+* **Flutter Web Compatibility**: Full cross-browser support (`build/web/`) with PWA settings, dark launch background (`#121419`), and Web-safe storage and PDF viewing.
+* **Mouse Pointer Category Drag Scrolling**: Enabled `PointerDeviceKind.mouse` drag scrolling across category bars and horizontal filter chips (`AppScrollBehavior`).
+
+#### 📄 On-Demand GitHub PDF Guides & 70% AAB Size Reduction
+* **External PDF Guide Fetching**: PDF binaries removed from asset bundle (`pubspec.yaml`), decreasing AAB size from 107.5 MB down to ~20–25 MB.
+* **Unified Bilingual Guide Entries (`assets/guides.json`)**: Consolidated French and English guide pairs into single bilingual entries with 1-tap `FR ↔ EN` language switching in the card header and in-app PDF viewer.
+* **New Indigenous Peoples Justice Guide (`G-13`)**: Added bilingual Indigenous Criminal Legal Process & Rights guide (`guide_processus_judiciaire_autochtone.pdf` & `guide_criminal_legal_process_rights_indigenous.pdf`).
+
+#### 📊 Skimmed Bilingual Regional Datasets
+* **Optimized Regional JSON Files**: Replaced all 17 regional datasets with skimmed bilingual datasets, maintaining 100% offline access.
+
+---
+
 ## [2.2.2+8] - 2026-11-26
 
 ### 🚀 Feature & UX Overhaul Update (2.2.2+8)

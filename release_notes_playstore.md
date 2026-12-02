@@ -1,18 +1,18 @@
 <fr-CA>
-Nouveautés v2.2.2 (Build 8) :
-- Isolation complète des filtres et recherches entre la page Favoris et l'Accueil.
-- Édition directe de vos ressources personnalisées et notes écrites.
-- Aperçu PDF interactif in-app avant d'imprimer ou exporter vos favoris.
-- Téléchargement direct des PDF et des 20 guides sur la mémoire du téléphone.
+Nouveautés v2.3.0 (Build 9) :
+- Application Web officielle en ligne avec support bilingue complet.
+- Guides PDF bilingues unifiés avec basculement de langue en 1 clic (FR ↔ EN).
+- Chargement des PDF 100 % à la demande réduisant la taille de l'app à 20 Mo.
+- Fichiers de données sociales régionaux bilingues entièrement optimisés.
 - Raccourci permanent vers le menu secret des palettes dans l'onglet ...Plus.
-- Cartes de ressources épurées et ultra-compactes.
+- Défilement fluide des catégories à la souris et au toucher.
 </fr-CA>
 <en-CA>
-What's new in v2.2.2 (Build 8):
-- Isolated filters and search queries between Saved Contacts and Home.
-- Direct editing for custom added resources and personal notes.
-- In-app interactive PDF preview for saved contacts before exporting.
-- Save PDFs and all 20 offline guides directly to phone storage.
-- Permanent Secret Palette Menu shortcut in ...More tab (10 logo taps).
-- Sleek and compact resource card layout for smoother scrolling.
+What's new in v2.3.0 (Build 9):
+- Official online Web App with full bilingual support.
+- Unified bilingual PDF guides with 1-tap language switching (FR ↔ EN).
+- 100% on-demand PDF loading reducing app download size to 20 MB.
+- Fully optimized bilingual regional social aid datasets.
+- Permanent Secret Palette Menu shortcut in ...More tab.
+- Smooth mouse drag and touch scrolling across category bars.
 </en-CA>
