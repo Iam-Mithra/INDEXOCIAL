@@ -593,10 +593,10 @@ packages:
     dependency: "direct main"
     description:
       name: record
-      sha256: "4a5cf4d083d1ee49e0878823c4397d073f8eb0a775f31215d388e2bc47a9e867"
+      sha256: "2e3d56d196abcd69f1046339b75e5f3855b2406fc087e5991f6703f188aa03a6"
       url: "https://pub.dev"
     source: hosted
-    version: "5.1.2"
+    version: "5.2.1"
   record_android:
     dependency: transitive
     description:
@@ -622,13 +622,13 @@ packages:
     source: hosted
     version: "0.7.2"
   record_platform_interface:
-    dependency: "direct overridden"
+    dependency: transitive
     description:
       name: record_platform_interface
-      sha256: "11f8b03ea8a0e279b0e306571dbe0db0202c0b8e866495c9fa1ad2281d5e4c15"
+      sha256: "8e56cbe06c6984137fb86132ff03459f29938d927496d9b2d0962e2d6345d488"
       url: "https://pub.dev"
     source: hosted
-    version: "1.1.0"
+    version: "1.6.0"
   record_use:
     dependency: transitive
     description:
@@ -638,7 +638,7 @@ packages:
     source: hosted
     version: "1.1.1"
   record_web:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: record_web
       sha256: "7e9846981c1f2d111d86f0ae3309071f5bba8b624d1c977316706f08fc31d16d"
