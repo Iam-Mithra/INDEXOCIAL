@@ -6,6 +6,7 @@ import 'dart:math';
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:geolocator/geolocator.dart';
@@ -21,6 +22,16 @@ import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:xml/xml.dart';
+
+class AppScrollBehavior extends MaterialScrollBehavior {
+  @override
+  Set<PointerDeviceKind> get dragDevices => {
+    PointerDeviceKind.touch,
+    PointerDeviceKind.mouse,
+    PointerDeviceKind.trackpad,
+    PointerDeviceKind.stylus,
+  };
+}
 
 void main() => runApp(const IndexocialApp());
 
@@ -334,6 +345,7 @@ class _IndexocialAppState extends State<IndexocialApp> with WidgetsBindingObserv
 
     return MaterialApp(
       title: 'INDEXOCIAL // QC',
+      scrollBehavior: AppScrollBehavior(),
       debugShowCheckedModeBanner: false,
       themeMode: _themeMode,
       theme: _buildTheme(false),
@@ -471,6 +483,9 @@ List<SocialResource> parseSocialResourcesJson(String jsonStr) {
 }
 
 Future<List<SocialResource>> computeParseSocialResources(String jsonStr) {
+  if (kIsWeb) {
+    return Future.value(parseSocialResourcesJson(jsonStr));
+  }
   return Isolate.run(() => parseSocialResourcesJson(jsonStr));
 }
 
@@ -5948,6 +5963,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     return SizedBox(
       height: 40,
       child: ListView.builder(
+        physics: const AlwaysScrollableScrollPhysics(),
         scrollDirection: Axis.horizontal,
         itemCount: kCategories.length,
         itemBuilder: (context, idx) {
