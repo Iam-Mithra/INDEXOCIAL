@@ -3249,10 +3249,25 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
         final ts = DateTime.now().millisecondsSinceEpoch;
         final feedUri = feedUrl.contains('?') ? '$feedUrl&t=$ts' : '$feedUrl?t=$ts';
 
-        final resp = await http.get(
-          Uri.parse(feedUri),
-          headers: const {'Cache-Control': 'no-cache', 'Pragma': 'no-cache'},
-        ).timeout(const Duration(seconds: 5));
+        String fetchUrl = feedUri;
+        if (kIsWeb) {
+          fetchUrl = 'https://api.allorigins.win/raw?url=${Uri.encodeComponent(feedUri)}';
+        }
+
+        http.Response resp;
+        try {
+          resp = await http.get(
+            Uri.parse(fetchUrl),
+            headers: const {'Cache-Control': 'no-cache', 'Pragma': 'no-cache'},
+          ).timeout(const Duration(seconds: 10));
+        } catch (_) {
+          if (kIsWeb) {
+            fetchUrl = 'https://corsproxy.io/?${Uri.encodeComponent(feedUri)}';
+            resp = await http.get(Uri.parse(fetchUrl)).timeout(const Duration(seconds: 10));
+          } else {
+            rethrow;
+          }
+        }
 
         if (resp.statusCode == 200 && resp.bodyBytes.isNotEmpty) {
           final rawXml = utf8.decode(resp.bodyBytes, allowMalformed: true);
@@ -6966,40 +6981,85 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
       throw Exception('PDF filename missing');
     }
 
-    Directory docDir;
-    try {
-      docDir = await getApplicationDocumentsDirectory();
-    } catch (_) {
-      docDir = Directory.systemTemp;
-    }
-    final localGuideFile = File('${docDir.path}/guides/$fileName');
-
-    if (await localGuideFile.exists()) {
-      final bytes = await localGuideFile.readAsBytes();
-      if (bytes.isNotEmpty) return bytes;
-    }
-
-    final branch = _selectedJsonBranch;
-    final urlUpper =
-        'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/$branch/assets/Guides/$fileName';
-    final urlLower =
-        'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/$branch/assets/guides/$fileName';
-
-    http.Response resp = await http.get(Uri.parse(urlUpper)).timeout(const Duration(seconds: 25));
-    if (resp.statusCode != 200 || resp.bodyBytes.isEmpty) {
-      resp = await http.get(Uri.parse(urlLower)).timeout(const Duration(seconds: 25));
-    }
-
-    if (resp.statusCode == 200 && resp.bodyBytes.isNotEmpty) {
-      final pdfBytes = resp.bodyBytes;
+    if (!kIsWeb) {
       try {
-        await localGuideFile.parent.create(recursive: true);
-        await localGuideFile.writeAsBytes(pdfBytes, flush: true);
+        Directory docDir;
+        try {
+          docDir = await getApplicationDocumentsDirectory();
+        } catch (_) {
+          docDir = Directory.systemTemp;
+        }
+        final localGuideFile = File('${docDir.path}/guides/$fileName');
+
+        if (await localGuideFile.exists()) {
+          final bytes = await localGuideFile.readAsBytes();
+          if (bytes.isNotEmpty) return bytes;
+        }
       } catch (_) {}
-      return pdfBytes;
     }
 
-    throw Exception('HTTP ${resp.statusCode}');
+    try {
+      final assetData = await rootBundle.load('assets/Guides/$fileName');
+      final bytes = assetData.buffer.asUint8List();
+      if (bytes.isNotEmpty) return bytes;
+    } catch (_) {}
+
+    try {
+      final assetData = await rootBundle.load('assets/guides/$fileName');
+      final bytes = assetData.buffer.asUint8List();
+      if (bytes.isNotEmpty) return bytes;
+    } catch (_) {}
+
+    final branches = [_selectedJsonBranch, 'feature/external-pdf-guides', 'main'];
+    Uint8List? fetchedBytes;
+
+    for (final branch in branches) {
+      final urls = [
+        'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/$branch/assets/Guides/$fileName',
+        'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/$branch/assets/guides/$fileName',
+      ];
+
+      for (final rawUrl in urls) {
+        try {
+          String fetchUrl = rawUrl;
+          if (kIsWeb) {
+            fetchUrl = 'https://api.allorigins.win/raw?url=${Uri.encodeComponent(rawUrl)}';
+          }
+
+          http.Response resp = await http.get(Uri.parse(fetchUrl)).timeout(const Duration(seconds: 15));
+          if (resp.statusCode != 200 || resp.bodyBytes.isEmpty) {
+            resp = await http.get(Uri.parse(rawUrl)).timeout(const Duration(seconds: 15));
+          }
+
+          if (resp.statusCode == 200 && resp.bodyBytes.isNotEmpty) {
+            fetchedBytes = resp.bodyBytes;
+            break;
+          }
+        } catch (e) {
+          debugPrint('PDF fetch notice ($rawUrl): $e');
+        }
+      }
+      if (fetchedBytes != null) break;
+    }
+
+    if (fetchedBytes != null && fetchedBytes.isNotEmpty) {
+      if (!kIsWeb) {
+        try {
+          Directory docDir;
+          try {
+            docDir = await getApplicationDocumentsDirectory();
+          } catch (_) {
+            docDir = Directory.systemTemp;
+          }
+          final localGuideFile = File('${docDir.path}/guides/$fileName');
+          await localGuideFile.parent.create(recursive: true);
+          await localGuideFile.writeAsBytes(fetchedBytes, flush: true);
+        } catch (_) {}
+      }
+      return fetchedBytes;
+    }
+
+    throw Exception('Failed to load PDF file: $fileName');
   }
 
   void _showInAppPdfViewer(
