@@ -61,3 +61,6 @@ flutter:
   assets:
     - assets/
     - assets/guides.json
+
+dependency_overrides:
+  record_linux: 0.7.0

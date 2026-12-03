@@ -1,0 +1,35 @@
+# INDEXOCIAL // QC — Netlify Deployment Configuration
+
+[build]
+  publish = "build/web"
+  command = "flutter build web --release"
+
+# Fallback SPA routing for Flutter Web
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Security Headers for all responses
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Prevent caching of entrypoint & PWA service worker so users always get the latest deploy
+[[headers]]
+  for = "/flutter_service_worker.js"
+  [headers.values]
+    Cache-Control = "max-age=0, must-revalidate, no-cache, no-store"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "max-age=0, must-revalidate, no-cache, no-store"
+
+[[headers]]
+  for = "/manifest.json"
+  [headers.values]
+    Cache-Control = "max-age=0, must-revalidate, no-cache, no-store"
