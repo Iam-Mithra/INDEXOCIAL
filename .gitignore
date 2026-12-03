@@ -53,3 +53,6 @@ key.properties
 local.properties
 .env
 .artifacts/
+
+# Local Netlify folder
+.netlify
