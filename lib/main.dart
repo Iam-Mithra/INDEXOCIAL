@@ -471,6 +471,9 @@ List<SocialResource> parseSocialResourcesJson(String jsonStr) {
 }
 
 Future<List<SocialResource>> computeParseSocialResources(String jsonStr) {
+  if (kIsWeb) {
+    return Future.value(parseSocialResourcesJson(jsonStr));
+  }
   return Isolate.run(() => parseSocialResourcesJson(jsonStr));
 }
 
@@ -3253,6 +3256,21 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   }
 
   Future<List<RssSource>> _getOrFetchRssSources({bool force = false}) async {
+    if (_rssSources.isEmpty) {
+      try {
+        final assetJson = await rootBundle.loadString('assets/Rssfeed.json');
+        if (assetJson.isNotEmpty) {
+          final List decoded = jsonDecode(assetJson);
+          final sources = decoded.map((e) => RssSource.fromJson(e)).where((s) => s.urlFr.isNotEmpty || s.urlEn.isNotEmpty).toList();
+          if (sources.isNotEmpty) {
+            _rssSources = sources;
+          }
+        }
+      } catch (e) {
+        debugPrint('LOCAL RSSFEED.JSON LOAD NOTICE: $e');
+      }
+    }
+
     if (!_simulatedOfflineMode) {
       try {
         final resp = await http.get(
@@ -3348,10 +3366,22 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
         final ts = DateTime.now().millisecondsSinceEpoch;
         final feedUri = feedUrl.contains('?') ? '$feedUrl&t=$ts' : '$feedUrl?t=$ts';
 
-        final resp = await http.get(
-          Uri.parse(feedUri),
-          headers: const {'Cache-Control': 'no-cache', 'Pragma': 'no-cache'},
-        ).timeout(const Duration(seconds: 5));
+        String fetchUrl = feedUri;
+        if (kIsWeb) {
+          fetchUrl = 'https://api.allorigins.win/raw?url=${Uri.encodeComponent(feedUri)}';
+        }
+
+        http.Response resp;
+        try {
+          resp = await http.get(Uri.parse(fetchUrl)).timeout(const Duration(seconds: 8));
+        } catch (_) {
+          if (kIsWeb) {
+            fetchUrl = 'https://corsproxy.io/?${Uri.encodeComponent(feedUri)}';
+            resp = await http.get(Uri.parse(fetchUrl)).timeout(const Duration(seconds: 8));
+          } else {
+            rethrow;
+          }
+        }
 
         if (resp.statusCode == 200 && resp.bodyBytes.isNotEmpty) {
           final rawXml = utf8.decode(resp.bodyBytes, allowMalformed: true);
