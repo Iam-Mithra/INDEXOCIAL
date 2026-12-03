@@ -5,6 +5,7 @@ import 'dart:isolate';
 import 'dart:math';
 
 import 'package:audioplayers/audioplayers.dart';
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:geolocator/geolocator.dart';
@@ -7137,17 +7138,24 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     try {
       Uint8List? bytes;
 
-      try {
-        final assetData = await rootBundle.load('assets/Guides/${guide.fileName}');
-        bytes = assetData.buffer.asUint8List();
-      } catch (_) {}
+      if (!kIsWeb) {
+        try {
+          final assetData = await rootBundle.load('assets/Guides/${guide.fileName}');
+          bytes = assetData.buffer.asUint8List();
+        } catch (_) {}
+      }
 
       if (bytes == null || bytes.isEmpty) {
-        final branch = _selectedJsonBranch;
-        final url = 'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/$branch/assets/Guides/${guide.fileName}';
-        final resp = await http.get(Uri.parse(url)).timeout(const Duration(seconds: 15));
-        if (resp.statusCode == 200 && resp.bodyBytes.isNotEmpty) {
-          bytes = resp.bodyBytes;
+        final branches = [_selectedJsonBranch, 'release/2.3.0', 'feature/external-pdf-guides', 'main'];
+        for (final branch in branches) {
+          final url = 'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/$branch/assets/Guides/${guide.fileName}';
+          try {
+            final resp = await http.get(Uri.parse(url)).timeout(const Duration(seconds: 15));
+            if (resp.statusCode == 200 && resp.bodyBytes.isNotEmpty) {
+              bytes = resp.bodyBytes;
+              break;
+            }
+          } catch (_) {}
         }
       }
 
@@ -7183,28 +7191,32 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
 
   Future<void> _openOfflineGuidePdf(OfflineGuideItem guide, {bool shareDirectly = false}) async {
     try {
-      Directory docDir;
-      try {
-        docDir = await getApplicationDocumentsDirectory();
-      } catch (_) {
-        docDir = Directory.systemTemp;
-      }
-      final localGuideFile = File('${docDir.path}/guides/${guide.fileName}');
-
       Uint8List? pdfBytes;
 
-      if (await localGuideFile.exists()) {
-        pdfBytes = await localGuideFile.readAsBytes();
+      if (!kIsWeb) {
+        try {
+          Directory docDir;
+          try {
+            docDir = await getApplicationDocumentsDirectory();
+          } catch (_) {
+            docDir = Directory.systemTemp;
+          }
+          final localGuideFile = File('${docDir.path}/guides/${guide.fileName}');
+
+          if (await localGuideFile.exists()) {
+            pdfBytes = await localGuideFile.readAsBytes();
+          }
+        } catch (_) {}
       }
 
-      if (pdfBytes == null) {
+      if (pdfBytes == null && !kIsWeb) {
         try {
           final assetData = await rootBundle.load('assets/Guides/${guide.fileName}');
           pdfBytes = assetData.buffer.asUint8List();
         } catch (_) {}
       }
 
-      if (pdfBytes == null) {
+      if (pdfBytes == null && !kIsWeb) {
         try {
           final assetData = await rootBundle.load('assets/guides/${guide.fileName}');
           pdfBytes = assetData.buffer.asUint8List();
@@ -7215,29 +7227,47 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
         if (_downloadingGuideIds.contains(guide.id)) return;
         setState(() => _downloadingGuideIds.add(guide.id));
 
-        final branch = _selectedJsonBranch;
-        final fileUrlUpper =
-            'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/$branch/assets/Guides/${guide.fileName}';
-        final fileUrlLower =
-            'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/$branch/assets/guides/${guide.fileName}';
+        final branches = [_selectedJsonBranch, 'release/2.3.0', 'feature/external-pdf-guides', 'main'];
+        for (final branch in branches) {
+          final fileUrlUpper =
+              'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/$branch/assets/Guides/${guide.fileName}';
+          final fileUrlLower =
+              'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/$branch/assets/guides/${guide.fileName}';
 
-        http.Response resp = await http.get(Uri.parse(fileUrlUpper)).timeout(const Duration(seconds: 20));
-        if (resp.statusCode != 200 || resp.bodyBytes.isEmpty) {
-          resp = await http.get(Uri.parse(fileUrlLower)).timeout(const Duration(seconds: 20));
+          try {
+            http.Response resp = await http.get(Uri.parse(fileUrlUpper)).timeout(const Duration(seconds: 15));
+            if (resp.statusCode != 200 || resp.bodyBytes.isEmpty) {
+              resp = await http.get(Uri.parse(fileUrlLower)).timeout(const Duration(seconds: 15));
+            }
+
+            if (resp.statusCode == 200 && resp.bodyBytes.isNotEmpty) {
+              pdfBytes = resp.bodyBytes;
+              if (!kIsWeb) {
+                try {
+                  Directory docDir;
+                  try {
+                    docDir = await getApplicationDocumentsDirectory();
+                  } catch (_) {
+                    docDir = Directory.systemTemp;
+                  }
+                  final localGuideFile = File('${docDir.path}/guides/${guide.fileName}');
+                  await localGuideFile.parent.create(recursive: true);
+                  await localGuideFile.writeAsBytes(pdfBytes, flush: true);
+                } catch (_) {}
+              }
+              break;
+            }
+          } catch (e) {
+            debugPrint('PDF fetch notice ($branch): $e');
+          }
         }
 
-        if (resp.statusCode == 200 && resp.bodyBytes.isNotEmpty) {
-          pdfBytes = resp.bodyBytes;
-          try {
-            await localGuideFile.parent.create(recursive: true);
-            await localGuideFile.writeAsBytes(pdfBytes, flush: true);
-          } catch (_) {}
+        if (mounted) {
+          setState(() => _downloadingGuideIds.remove(guide.id));
+        }
 
-          if (mounted) {
-            setState(() => _downloadingGuideIds.remove(guide.id));
-          }
-        } else {
-          throw Exception('HTTP ${resp.statusCode}');
+        if (pdfBytes == null || pdfBytes.isEmpty) {
+          throw Exception('HTTP 404 - Failed to download PDF');
         }
       }
 
