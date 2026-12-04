@@ -2175,16 +2175,20 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                 const SizedBox(width: 6),
               ],
             ),
-            body: PdfPreview(
-              build: (format) => bytes,
-              allowPrinting: true,
-              allowSharing: true,
-              canChangePageFormat: false,
-              canChangeOrientation: false,
-              canDebug: false,
-              pdfFileName: filename,
-              loadingWidget: Center(
-                child: CircularProgressIndicator(color: _accentText),
+            body: InteractiveViewer(
+              minScale: 0.8,
+              maxScale: 5.0,
+              child: PdfPreview(
+                build: (format) => bytes,
+                allowPrinting: true,
+                allowSharing: true,
+                canChangePageFormat: false,
+                canChangeOrientation: false,
+                canDebug: false,
+                pdfFileName: filename,
+                loadingWidget: Center(
+                  child: CircularProgressIndicator(color: _accentText),
+                ),
               ),
             ),
           ),
@@ -7215,16 +7219,20 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                 const SizedBox(width: 6),
               ],
             ),
-            body: PdfPreview(
-              build: (format) => bytes,
-              allowPrinting: true,
-              allowSharing: true,
-              canChangePageFormat: false,
-              canChangeOrientation: false,
-              canDebug: false,
-              pdfFileName: guide.fileName,
-              loadingWidget: Center(
-                child: CircularProgressIndicator(color: _accentText),
+            body: InteractiveViewer(
+              minScale: 0.8,
+              maxScale: 5.0,
+              child: PdfPreview(
+                build: (format) => bytes,
+                allowPrinting: true,
+                allowSharing: true,
+                canChangePageFormat: false,
+                canChangeOrientation: false,
+                canDebug: false,
+                pdfFileName: guide.fileName,
+                loadingWidget: Center(
+                  child: CircularProgressIndicator(color: _accentText),
+                ),
               ),
             ),
           ),
@@ -7233,63 +7241,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     );
   }
 
-  Future<void> _downloadGuidePdfToDevice(OfflineGuideItem guide) async {
-    if (_downloadingGuideIds.contains(guide.id)) return;
-    setState(() => _downloadingGuideIds.add(guide.id));
 
-    try {
-      Uint8List? bytes;
-
-      if (!kIsWeb) {
-        try {
-          final assetData = await rootBundle.load('assets/Guides/${guide.fileName}');
-          bytes = assetData.buffer.asUint8List();
-        } catch (_) {}
-      }
-
-      if (bytes == null || bytes.isEmpty) {
-        final branches = [_selectedJsonBranch, 'release/2.3.0', 'feature/external-pdf-guides', 'main'];
-        for (final branch in branches) {
-          final url = 'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/$branch/assets/Guides/${guide.fileName}';
-          try {
-            final resp = await http.get(Uri.parse(url)).timeout(const Duration(seconds: 15));
-            if (resp.statusCode == 200 && resp.bodyBytes.isNotEmpty) {
-              bytes = resp.bodyBytes;
-              break;
-            }
-          } catch (_) {}
-        }
-      }
-
-      if (mounted) {
-        setState(() => _downloadingGuideIds.remove(guide.id));
-      }
-
-      if (bytes != null && bytes.isNotEmpty) {
-        await _savePdfFileToPhoneDevice(bytes, guide.fileName);
-      } else {
-        throw Exception(_isFr ? 'Impossible de récupérer le fichier PDF.' : 'Unable to retrieve PDF file.');
-      }
-    } catch (e) {
-      debugPrint('DOWNLOAD GUIDE ERROR (${guide.fileName}): $e');
-      if (mounted) {
-        setState(() => _downloadingGuideIds.remove(guide.id));
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            backgroundColor: CivicPalette.vermilion,
-            behavior: SnackBarBehavior.floating,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-            content: Text(
-              _isFr
-                  ? 'Erreur lors du téléchargement du guide sur le téléphone.'
-                  : 'Error downloading guide to device.',
-              style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
-            ),
-          ),
-        );
-      }
-    }
-  }
 
   Future<void> _openOfflineGuidePdf(OfflineGuideItem guide, {bool shareDirectly = false}) async {
     try {
@@ -7640,7 +7592,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                             style: ElevatedButton.styleFrom(
                               backgroundColor: _accentText,
                               foregroundColor: _onAccent,
-                              minimumSize: const Size(0, 42),
+                              minimumSize: const Size(0, 44),
                               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
                             ),
                             onPressed: isDownloading ? null : () => _openOfflineGuidePdf(guide, shareDirectly: false),
@@ -7650,12 +7602,12 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                                     height: 16,
                                     child: CircularProgressIndicator(strokeWidth: 2, color: _onAccent),
                                   )
-                                : const Icon(Icons.picture_as_pdf_rounded, size: 16),
+                                : const Icon(Icons.picture_as_pdf_rounded, size: 18),
                             label: Text(
                               isDownloading
-                                  ? (_isFr ? 'Téléchargement...' : 'Downloading...')
-                                  : (_isFr ? 'LIRE LE PDF (IN-APP)' : 'READ PDF (IN-APP)'),
-                              style: TextStyle(fontWeight: FontWeight.w900, fontSize: 11.5, fontFamily: _fontCondensed),
+                                  ? (_isFr ? 'Chargement du guide...' : 'Loading guide...')
+                                  : (_isFr ? 'LIRE LE GUIDE (PDF)' : 'READ GUIDE (PDF)'),
+                              style: TextStyle(fontWeight: FontWeight.w900, fontSize: 12, fontFamily: _fontCondensed),
                             ),
                           ),
                         ),
@@ -7664,24 +7616,12 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                           style: IconButton.styleFrom(
                             backgroundColor: _accentText.withValues(alpha: 0.15),
                             foregroundColor: _accentText,
-                            minimumSize: const Size(42, 42),
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                          ),
-                          onPressed: isDownloading ? null : () => _downloadGuidePdfToDevice(guide),
-                          icon: const Icon(Icons.download_rounded, size: 18),
-                          tooltip: _isFr ? 'Enregistrer sur le téléphone' : 'Save on phone',
-                        ),
-                        const SizedBox(width: 6),
-                        IconButton.filledTonal(
-                          style: IconButton.styleFrom(
-                            backgroundColor: _accentText.withValues(alpha: 0.15),
-                            foregroundColor: _accentText,
-                            minimumSize: const Size(42, 42),
+                            minimumSize: const Size(44, 44),
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                           ),
                           onPressed: isDownloading ? null : () => _openOfflineGuidePdf(guide, shareDirectly: true),
                           icon: const Icon(Icons.share_rounded, size: 18),
-                          tooltip: _isFr ? 'Partager / Exporter' : 'Share / Export',
+                          tooltip: _isFr ? 'Partager (SMS, Messenger, etc.)' : 'Share (SMS, Messenger, etc.)',
                         ),
                       ],
                     ),
