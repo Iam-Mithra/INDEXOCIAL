@@ -7151,6 +7151,123 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     );
   }
 
+  void _openGuideShareSheet(OfflineGuideItem guide, Uint8List? pdfBytes) {
+    final title = guide.title(_isFr);
+    final category = guide.category(_isFr);
+    final branch = _selectedJsonBranch;
+    final directPdfUrl = 'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/$branch/assets/Guides/${guide.fileName}';
+    final shareText = _isFr
+        ? '📄 $title ($category)\n\nConsultez ce guide juridique et pratique au Québec :\n$directPdfUrl\n\nPartagé via INDEXOCIAL QC'
+        : '📄 $title ($category)\n\nCheck out this Quebec guide & factsheet:\n$directPdfUrl\n\nShared via INDEXOCIAL QC';
+
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: _cardBg,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (ctx) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Center(
+              child: Container(
+                width: 40,
+                height: 4,
+                margin: const EdgeInsets.only(bottom: 16),
+                decoration: BoxDecoration(
+                  color: _textMuted.withValues(alpha: 0.3),
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+            ),
+            Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: _accentText.withValues(alpha: 0.15),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Icon(Icons.share_rounded, color: _accentText, size: 22),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        _isFr ? 'FEUILLE DE PARTAGE' : 'SHARE SHEET',
+                        style: TextStyle(fontSize: 11, fontWeight: FontWeight.w900, color: _accentText, fontFamily: _fontCondensed),
+                      ),
+                      Text(
+                        title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(fontSize: 14, fontWeight: FontWeight.w900, color: _textPrimary, fontFamily: _fontRoboto),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            ListTile(
+              leading: Icon(Icons.ios_share_rounded, color: _accentText),
+              title: Text(_isFr ? 'Partage système natif (Toutes les apps)' : 'Native System Share (All Apps)', style: TextStyle(color: _textPrimary, fontWeight: FontWeight.w800, fontSize: 13.5)),
+              subtitle: Text(_isFr ? 'Messenger, SMS, WhatsApp, Mail, AirDrop...' : 'Messenger, SMS, WhatsApp, Mail, AirDrop...', style: TextStyle(color: _textMuted, fontSize: 11)),
+              onTap: () async {
+                Navigator.pop(ctx);
+                if (pdfBytes != null && pdfBytes.isNotEmpty) {
+                  await Printing.sharePdf(bytes: pdfBytes, filename: guide.fileName);
+                } else {
+                  await SharePlus.instance.share(ShareParams(text: shareText, subject: title));
+                }
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.sms_rounded, color: Colors.green),
+              title: Text(_isFr ? 'Envoyer par SMS / Texto' : 'Send via SMS Text', style: TextStyle(color: _textPrimary, fontWeight: FontWeight.w800, fontSize: 13.5)),
+              onTap: () {
+                Navigator.pop(ctx);
+                _launchUri('sms:?body=${Uri.encodeComponent(shareText)}');
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.mail_rounded, color: Colors.amber),
+              title: Text(_isFr ? 'Envoyer par Courriel' : 'Send via Email', style: TextStyle(color: _textPrimary, fontWeight: FontWeight.w800, fontSize: 13.5)),
+              onTap: () {
+                Navigator.pop(ctx);
+                _launchUri('mailto:?subject=${Uri.encodeComponent(title)}&body=${Uri.encodeComponent(shareText)}');
+              },
+            ),
+            ListTile(
+              leading: Icon(Icons.link_rounded, color: _accentText),
+              title: Text(_isFr ? 'Copier le lien du guide PDF' : 'Copy direct PDF link', style: TextStyle(color: _textPrimary, fontWeight: FontWeight.w800, fontSize: 13.5)),
+              onTap: () {
+                Navigator.pop(ctx);
+                Clipboard.setData(ClipboardData(text: directPdfUrl));
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    backgroundColor: _accentText,
+                    behavior: SnackBarBehavior.floating,
+                    content: Text(
+                      _isFr ? '📋 Lien du PDF copié dans le presse-papier !' : '📋 PDF link copied to clipboard!',
+                      style: TextStyle(fontWeight: FontWeight.bold, color: _onAccent),
+                    ),
+                  ),
+                );
+              },
+            ),
+            const SizedBox(height: 12),
+          ],
+        ),
+      ),
+    );
+  }
+
   void _showInAppPdfViewer(OfflineGuideItem guide, Uint8List bytes) {
     showModalBottomSheet(
       context: context,
@@ -7214,7 +7331,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                 IconButton(
                   icon: Icon(Icons.share_rounded, color: _accentText),
                   tooltip: _isFr ? 'Partager / Exporter' : 'Share / Export',
-                  onPressed: () => Printing.sharePdf(bytes: bytes, filename: guide.fileName),
+                  onPressed: () => _openGuideShareSheet(guide, bytes),
                 ),
                 const SizedBox(width: 6),
               ],
@@ -7240,8 +7357,6 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
       },
     );
   }
-
-
 
   Future<void> _openOfflineGuidePdf(OfflineGuideItem guide, {bool shareDirectly = false}) async {
     try {
@@ -7326,7 +7441,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
       }
 
       if (shareDirectly) {
-        await Printing.sharePdf(bytes: pdfBytes, filename: guide.fileName);
+        if (mounted) _openGuideShareSheet(guide, pdfBytes);
       } else if (mounted) {
         _showInAppPdfViewer(guide, pdfBytes);
       }
