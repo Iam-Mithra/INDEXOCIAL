@@ -60,6 +60,7 @@ flutter:
   assets:
     - assets/
     - assets/guides.json
+    - assets/Guides/
 
 
 

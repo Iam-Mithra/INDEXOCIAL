@@ -7384,6 +7384,14 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     );
   }
 
+  bool _isPdfHeader(Uint8List bytes) {
+    return bytes.length >= 4 &&
+        bytes[0] == 0x25 &&
+        bytes[1] == 0x50 &&
+        bytes[2] == 0x44 &&
+        bytes[3] == 0x46;
+  }
+
   Future<void> _openOfflineGuidePdf(OfflineGuideItem guide, {bool shareDirectly = false}) async {
     try {
       Uint8List? pdfBytes;
@@ -7399,7 +7407,8 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
           final localGuideFile = File('${docDir.path}/guides/${guide.fileName}');
 
           if (await localGuideFile.exists()) {
-            pdfBytes = await localGuideFile.readAsBytes();
+            final b = await localGuideFile.readAsBytes();
+            if (_isPdfHeader(b)) pdfBytes = b;
           }
         } catch (_) {}
       }
@@ -7407,14 +7416,16 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
       if (pdfBytes == null) {
         try {
           final assetData = await rootBundle.load('assets/Guides/${guide.fileName}');
-          pdfBytes = assetData.buffer.asUint8List(assetData.offsetInBytes, assetData.lengthInBytes);
+          final b = assetData.buffer.asUint8List(assetData.offsetInBytes, assetData.lengthInBytes);
+          if (_isPdfHeader(b)) pdfBytes = b;
         } catch (_) {}
       }
 
       if (pdfBytes == null) {
         try {
           final assetData = await rootBundle.load('assets/guides/${guide.fileName}');
-          pdfBytes = assetData.buffer.asUint8List(assetData.offsetInBytes, assetData.lengthInBytes);
+          final b = assetData.buffer.asUint8List(assetData.offsetInBytes, assetData.lengthInBytes);
+          if (_isPdfHeader(b)) pdfBytes = b;
         } catch (_) {}
       }
 
@@ -7431,11 +7442,11 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
 
           try {
             http.Response resp = await http.get(Uri.parse(fileUrlUpper)).timeout(const Duration(seconds: 15));
-            if (resp.statusCode != 200 || resp.bodyBytes.isEmpty) {
+            if (resp.statusCode != 200 || !_isPdfHeader(resp.bodyBytes)) {
               resp = await http.get(Uri.parse(fileUrlLower)).timeout(const Duration(seconds: 15));
             }
 
-            if (resp.statusCode == 200 && resp.bodyBytes.isNotEmpty) {
+            if (resp.statusCode == 200 && _isPdfHeader(resp.bodyBytes)) {
               pdfBytes = resp.bodyBytes;
               if (!kIsWeb) {
                 try {
@@ -7461,8 +7472,8 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
           setState(() => _downloadingGuideIds.remove(guide.id));
         }
 
-        if (pdfBytes == null || pdfBytes.isEmpty) {
-          throw Exception('HTTP 404 - Failed to download PDF');
+        if (pdfBytes == null || !_isPdfHeader(pdfBytes)) {
+          throw Exception('HTTP 404 - Invalid or missing PDF file');
         }
       }
 
