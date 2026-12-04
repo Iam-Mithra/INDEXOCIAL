@@ -7404,14 +7404,14 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
         } catch (_) {}
       }
 
-      if (pdfBytes == null && !kIsWeb) {
+      if (pdfBytes == null) {
         try {
           final assetData = await rootBundle.load('assets/Guides/${guide.fileName}');
           pdfBytes = assetData.buffer.asUint8List();
         } catch (_) {}
       }
 
-      if (pdfBytes == null && !kIsWeb) {
+      if (pdfBytes == null) {
         try {
           final assetData = await rootBundle.load('assets/guides/${guide.fileName}');
           pdfBytes = assetData.buffer.asUint8List();
@@ -7760,7 +7760,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                             minimumSize: const Size(44, 44),
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                           ),
-                          onPressed: isDownloading ? null : () => _openOfflineGuidePdf(guide, shareDirectly: true),
+                          onPressed: () => _openGuideShareSheet(guide, null),
                           icon: const Icon(Icons.share_rounded, size: 18),
                           tooltip: _isFr ? 'Partager (SMS, Messenger, etc.)' : 'Share (SMS, Messenger, etc.)',
                         ),
