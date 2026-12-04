@@ -6,6 +6,7 @@ import 'dart:math';
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:geolocator/geolocator.dart';
@@ -335,6 +336,7 @@ class _IndexocialAppState extends State<IndexocialApp> with WidgetsBindingObserv
     return MaterialApp(
       title: 'INDEXOCIAL // QC',
       debugShowCheckedModeBanner: false,
+      scrollBehavior: AppScrollBehavior(),
       themeMode: _themeMode,
       theme: _buildTheme(false),
       darkTheme: _buildTheme(true),
@@ -350,6 +352,17 @@ class _IndexocialAppState extends State<IndexocialApp> with WidgetsBindingObserv
       ),
     );
   }
+}
+
+class AppScrollBehavior extends MaterialScrollBehavior {
+  @override
+  Set<PointerDeviceKind> get dragDevices => {
+        PointerDeviceKind.touch,
+        PointerDeviceKind.mouse,
+        PointerDeviceKind.trackpad,
+        PointerDeviceKind.stylus,
+        PointerDeviceKind.unknown,
+      };
 }
 
 // ============================================================================
@@ -1296,6 +1309,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   final _noteBodyController = TextEditingController();
   final _searchController = TextEditingController();
   final ScrollController _mainScrollController = ScrollController();
+  final ScrollController _categoryScrollController = ScrollController();
   bool _showScrollToTop = false;
 
   // --- ÉTAT GUIDES HORS LIGNE ---
@@ -3742,6 +3756,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     _noteTitleController.dispose();
     _noteBodyController.dispose();
     _guideSearchController.dispose();
+    _categoryScrollController.dispose();
     super.dispose();
   }
 
@@ -6078,14 +6093,27 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     );
   }
 
+  void _scrollCategories(bool right) {
+    if (!_categoryScrollController.hasClients) return;
+    final target = _categoryScrollController.offset + (right ? 220 : -220);
+    final maxScroll = _categoryScrollController.position.maxScrollExtent;
+    _categoryScrollController.animateTo(
+      target.clamp(0.0, maxScroll),
+      duration: const Duration(milliseconds: 250),
+      curve: Curves.easeOutCubic,
+    );
+  }
+
   Widget _buildHorizontalCategorySelector() {
     final isSavedTab = _activeTab == NavTab.saved;
     final selectedCat = isSavedTab ? _savedSelectedCategory : _selectedCategory;
 
-    return SizedBox(
+    Widget listView = SizedBox(
       height: 40,
       child: ListView.builder(
+        controller: _categoryScrollController,
         scrollDirection: Axis.horizontal,
+        physics: const BouncingScrollPhysics(),
         itemCount: kCategories.length,
         itemBuilder: (context, idx) {
           final cat = kCategories[idx];
@@ -6137,6 +6165,30 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
         },
       ),
     );
+
+    if (kIsWeb) {
+      return Row(
+        children: [
+          IconButton(
+            icon: Icon(Icons.arrow_back_ios_new_rounded, color: _accentText, size: 16),
+            padding: EdgeInsets.zero,
+            constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
+            onPressed: () => _scrollCategories(false),
+            tooltip: _isFr ? 'Défiler vers la gauche' : 'Scroll left',
+          ),
+          Expanded(child: listView),
+          IconButton(
+            icon: Icon(Icons.arrow_forward_ios_rounded, color: _accentText, size: 16),
+            padding: EdgeInsets.zero,
+            constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
+            onPressed: () => _scrollCategories(true),
+            tooltip: _isFr ? 'Défiler vers la droite' : 'Scroll right',
+          ),
+        ],
+      );
+    }
+
+    return listView;
   }
 
   // ==========================================================================
