@@ -1777,7 +1777,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
 
     if (_weatherAlerts.isEmpty) {
       return Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
           color: _cardBg,
           borderRadius: BorderRadius.circular(20),
@@ -5566,53 +5566,58 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
           children: [
             _buildTopNavBar(showSubtitle: true),
             Expanded(
-              child: RefreshIndicator(
-                color: _onAccent,
-                backgroundColor: _accentText,
-                onRefresh: () async {
-                  await _loadCachedAndRemoteData();
-                },
-                child: CustomScrollView(
-                  controller: _mainScrollController,
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  slivers: [
-                    SliverPadding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                      sliver: SliverToBoxAdapter(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            _buildHeroWelcomeBanner(),
-                            const SizedBox(height: 16),
-                            _buildQuickEmergencyGrid(),
-                            if (_activeTab == NavTab.directory) ...[
-                              const SizedBox(height: 14),
-                              _buildWeatherAlertsSection(),
-                            ],
-                            const SizedBox(height: 18),
-                            if (_activeTab == NavTab.directory || _activeTab == NavTab.saved) ...[
-                              _buildSearchBar(),
-                              const SizedBox(height: 14),
-                              _buildHorizontalCategorySelector(),
-                              const SizedBox(height: 16),
-                            ],
-                          ],
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 800),
+                  child: RefreshIndicator(
+                    color: _onAccent,
+                    backgroundColor: _accentText,
+                    onRefresh: () async {
+                      await _loadCachedAndRemoteData();
+                    },
+                    child: CustomScrollView(
+                      controller: _mainScrollController,
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      slivers: [
+                        SliverPadding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                          sliver: SliverToBoxAdapter(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                _buildHeroWelcomeBanner(),
+                                const SizedBox(height: 16),
+                                _buildQuickEmergencyGrid(),
+                                if (_activeTab == NavTab.directory) ...[
+                                  const SizedBox(height: 14),
+                                  _buildWeatherAlertsSection(),
+                                ],
+                                const SizedBox(height: 18),
+                                if (_activeTab == NavTab.directory || _activeTab == NavTab.saved) ...[
+                                  _buildSearchBar(),
+                                  const SizedBox(height: 14),
+                                  _buildHorizontalCategorySelector(),
+                                  const SizedBox(height: 16),
+                                ],
+                              ],
+                            ),
+                          ),
                         ),
-                      ),
-                    ),
-                    if (_activeTab == NavTab.directory || _activeTab == NavTab.saved)
-                      ..._buildDirectorySlivers(isDesktop)
-                    else
-                      SliverPadding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        sliver: SliverToBoxAdapter(
-                          child: _buildActiveTabContent(isDesktop),
+                        if (_activeTab == NavTab.directory || _activeTab == NavTab.saved)
+                          ..._buildDirectorySlivers(isDesktop)
+                        else
+                          SliverPadding(
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            sliver: SliverToBoxAdapter(
+                              child: _buildActiveTabContent(isDesktop),
+                            ),
+                          ),
+                        const SliverToBoxAdapter(
+                          child: SizedBox(height: 80),
                         ),
-                      ),
-                    const SliverToBoxAdapter(
-                      child: SizedBox(height: 80),
+                      ],
                     ),
-                  ],
+                  ),
                 ),
               ),
             ),
@@ -8574,11 +8579,11 @@ class _ExpandableWeatherAlertCardState extends State<_ExpandableWeatherAlertCard
     }
 
     return Container(
-      margin: const EdgeInsets.only(bottom: 8),
-      padding: const EdgeInsets.all(12),
+      margin: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: widget.cardBg,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(20),
         border: Border.all(color: levelColor, width: widget.highContrast ? 2.4 : 1.6),
         boxShadow: [
           BoxShadow(
