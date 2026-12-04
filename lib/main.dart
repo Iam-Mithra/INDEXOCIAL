@@ -6452,123 +6452,138 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
 
     return [
       if (_activeTab == NavTab.saved)
-        SliverToBoxAdapter(
-          child: _buildSavedGroupControlSection(),
+        SliverPadding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          sliver: SliverToBoxAdapter(
+            child: _buildSavedGroupControlSection(),
+          ),
         ),
       if (_activeTab == NavTab.directory)
-        SliverToBoxAdapter(
-          child: Padding(
-            padding: const EdgeInsets.only(bottom: 16),
-            child: _buildHomeFilterSection(),
-          ),
-        ),
-      SliverToBoxAdapter(
-        child: Padding(
-          padding: const EdgeInsets.only(bottom: 12),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                _activeTab == NavTab.saved
-                    ? (_isFr ? 'CONTACTS SAUVEGARDÉS (${items.length})' : 'SAVED CONTACTS (${items.length})')
-                    : (_isFr ? 'RÉPERTOIRE (${items.length})' : 'DIRECTORY (${items.length})'),
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w900,
-                  color: _textPrimary,
-                  letterSpacing: 0.5,
-                  fontFamily: 'sans-serif-condensed',
-                ),
-              ),
-              if (_activeTab == NavTab.saved)
-                ElevatedButton.icon(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: _accentText,
-                    foregroundColor: _onAccent,
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                    minimumSize: const Size(0, 32),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                  ),
-                  onPressed: _openAddResourceSheet,
-                  icon: const Icon(Icons.add_rounded, size: 16),
-                  label: Text(
-                    _isFr ? 'AJOUTER RESSOURCE' : 'ADD RESOURCE',
-                    style: const TextStyle(
-                      fontSize: 10.5,
-                      fontWeight: FontWeight.w900,
-                      fontFamily: 'sans-serif-condensed',
-                    ),
-                  ),
-                ),
-            ],
-          ),
-        ),
-      ),
-      if (items.isEmpty)
-        SliverToBoxAdapter(
-          child: Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(28),
-            decoration: BoxDecoration(
-              color: _cardBg,
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: _cardBorder, width: _cardBorderWidth),
+        SliverPadding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          sliver: SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 16),
+              child: _buildHomeFilterSection(),
             ),
-            child: Column(
+          ),
+        ),
+      SliverPadding(
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        sliver: SliverToBoxAdapter(
+          child: Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Icon(
-                  _activeTab == NavTab.saved && !hasActiveFilter
-                      ? Icons.bookmark_border_rounded
-                      : Icons.search_off_rounded,
-                  size: 40,
-                  color: _textMuted,
-                ),
-                const SizedBox(height: 10),
                 Text(
-                  _activeTab == NavTab.saved && !hasActiveFilter
-                      ? (_isFr ? 'Vos favoris seront visibles ici.' : 'Your favorites will be visible here.')
-                      : (_isFr ? 'Aucune ressource trouvée.' : 'No resource found.'),
-                  textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: _textPrimary, fontFamily: 'Roboto'),
+                  _activeTab == NavTab.saved
+                      ? (_isFr ? 'CONTACTS SAUVEGARDÉS (${items.length})' : 'SAVED CONTACTS (${items.length})')
+                      : (_isFr ? 'RÉPERTOIRE (${items.length})' : 'DIRECTORY (${items.length})'),
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w900,
+                    color: _textPrimary,
+                    letterSpacing: 0.5,
+                    fontFamily: 'sans-serif-condensed',
+                  ),
                 ),
-                if (_activeTab == NavTab.saved && !hasActiveFilter) ...[
-                  const SizedBox(height: 14),
+                if (_activeTab == NavTab.saved)
                   ElevatedButton.icon(
                     style: ElevatedButton.styleFrom(
                       backgroundColor: _accentText,
                       foregroundColor: _onAccent,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                      minimumSize: const Size(0, 32),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                     ),
                     onPressed: _openAddResourceSheet,
-                    icon: const Icon(Icons.add_location_alt_rounded, size: 18),
+                    icon: const Icon(Icons.add_rounded, size: 16),
                     label: Text(
-                      _isFr ? 'Ajouter une ressource locale' : 'Add local resource',
-                      style: const TextStyle(fontWeight: FontWeight.w900, fontFamily: 'sans-serif-condensed'),
+                      _isFr ? 'AJOUTER RESSOURCE' : 'ADD RESOURCE',
+                      style: const TextStyle(
+                        fontSize: 10.5,
+                        fontWeight: FontWeight.w900,
+                        fontFamily: 'sans-serif-condensed',
+                      ),
                     ),
                   ),
-                ],
-                if (hasActiveFilter) ...[
-                  const SizedBox(height: 12),
-                  ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: _accentText,
-                      foregroundColor: CivicPalette.darkBg,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-                    ),
-                    onPressed: _resetFilters,
-                    child: Text(_isFr ? 'Réinitialiser les filtres' : 'Reset filters', style: const TextStyle(fontWeight: FontWeight.w900)),
-                  ),
-                ],
               ],
+            ),
+          ),
+        ),
+      ),
+      if (items.isEmpty)
+        SliverPadding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          sliver: SliverToBoxAdapter(
+            child: Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(28),
+              decoration: BoxDecoration(
+                color: _cardBg,
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: _cardBorder, width: _cardBorderWidth),
+              ),
+              child: Column(
+                children: [
+                  Icon(
+                    _activeTab == NavTab.saved && !hasActiveFilter
+                        ? Icons.bookmark_border_rounded
+                        : Icons.search_off_rounded,
+                    size: 40,
+                    color: _textMuted,
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
+                    _activeTab == NavTab.saved && !hasActiveFilter
+                        ? (_isFr ? 'Vos favoris seront visibles ici.' : 'Your favorites will be visible here.')
+                        : (_isFr ? 'Aucune ressource trouvée.' : 'No resource found.'),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: _textPrimary, fontFamily: 'Roboto'),
+                  ),
+                  if (_activeTab == NavTab.saved && !hasActiveFilter) ...[
+                    const SizedBox(height: 14),
+                    ElevatedButton.icon(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: _accentText,
+                        foregroundColor: _onAccent,
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                      ),
+                      onPressed: _openAddResourceSheet,
+                      icon: const Icon(Icons.add_location_alt_rounded, size: 18),
+                      label: Text(
+                        _isFr ? 'Ajouter une ressource locale' : 'Add local resource',
+                        style: const TextStyle(fontWeight: FontWeight.w900, fontFamily: 'sans-serif-condensed'),
+                      ),
+                    ),
+                  ],
+                  if (hasActiveFilter) ...[
+                    const SizedBox(height: 12),
+                    ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: _accentText,
+                        foregroundColor: CivicPalette.darkBg,
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+                      ),
+                      onPressed: _resetFilters,
+                      child: Text(_isFr ? 'Réinitialiser les filtres' : 'Reset filters', style: const TextStyle(fontWeight: FontWeight.w900)),
+                    ),
+                  ],
+                ],
+              ),
             ),
           ),
         )
       else
-        SliverList.builder(
-          itemCount: items.length,
-          itemBuilder: (context, idx) => RepaintBoundary(
-            child: _buildResourceCard(items[idx]),
+        SliverPadding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          sliver: SliverList.builder(
+            itemCount: items.length,
+            itemBuilder: (context, idx) => RepaintBoundary(
+              child: _buildResourceCard(items[idx]),
+            ),
           ),
         ),
     ];
@@ -6583,11 +6598,11 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     final cleanPhone = hasValidPhone ? item.phone.replaceAll(_nonPhoneDigitRegExp, '') : '';
 
     return Container(
-      margin: const EdgeInsets.only(bottom: 8),
-      padding: const EdgeInsets.all(12),
+      margin: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: _cardBg,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(20),
         border: Border.all(color: _cardBorder, width: _cardBorderWidth),
         boxShadow: [
           BoxShadow(color: Colors.black.withValues(alpha: 0.06), blurRadius: 6, offset: const Offset(0, 2)),
