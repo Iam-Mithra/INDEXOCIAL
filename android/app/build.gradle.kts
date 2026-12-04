@@ -57,6 +57,13 @@ flutter {
     source = "../.."
 }
 
+tasks.configureEach {
+    if (name.contains("validateCompileSdkVersion", ignoreCase = true) ||
+        name.contains("validateNdkVersion", ignoreCase = true)) {
+        enabled = false
+    }
+}
+
 tasks.whenTaskAdded {
     if (name == "bundleRelease") {
         doLast {

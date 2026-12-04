@@ -2076,7 +2076,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
               label: _isFr ? 'PARTAGER' : 'SHARE',
               textColor: _onAccent,
               onPressed: () {
-                Share.shareXFiles([XFile(file.path)], text: filename);
+                SharePlus.instance.share(ShareParams(files: [XFile(file.path)], text: filename));
               },
             ),
           ),
@@ -2494,7 +2494,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                       buffer.writeln('----------------------------------------');
                       buffer.writeln('Partagé via INDEXOCIAL QC - Répertoire civique du Québec');
 
-                      Share.share(buffer.toString(), subject: 'INDEXOCIAL QC - $groupTitle');
+                      SharePlus.instance.share(ShareParams(text: buffer.toString(), subject: 'INDEXOCIAL QC - $groupTitle'));
                     },
                   ),
                 ],
@@ -4565,7 +4565,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     final cardText = _isFr
         ? '🏛 ${item.nameFr}\n📍 ${item.address}\n📞 ${item.phone}\n🌐 ${item.website}\n📄 ${item.descFr}'
         : '🏛 ${item.nameEn}\n📍 ${item.address}\n📞 ${item.phone}\n🌐 ${item.website}\n📄 ${item.descEn}';
-    Share.share(cardText);
+    SharePlus.instance.share(ShareParams(text: cardText));
   }
 
   void _showReportIssueDialog(SocialResource item) {
