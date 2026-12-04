@@ -8255,7 +8255,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
         const SizedBox(height: 24),
         Center(
           child: Text(
-            'INDEXOCIAL QC v2.2.2',
+            'INDEXOCIAL QC v2.3.0',
             style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w900,

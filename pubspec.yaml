@@ -39,10 +39,10 @@ dependencies:
   # Capteurs, localisation et partage QR Code
   geolocator: ^13.0.2
   qr_flutter: ^4.1.0
-  sensors_plus: ^6.0.1
+  sensors_plus: ^7.1.1
 
   # Partage et export PDF
-  share_plus: ^10.1.0
+  share_plus: ^10.1.4
   pdf: ^3.11.1
   printing: ^5.13.2
   archive: ^4.7.1
