@@ -7270,6 +7270,16 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                 );
               },
             ),
+            ListTile(
+              leading: Icon(Icons.download_rounded, color: _accentText),
+              title: Text(_isFr ? 'Télécharger le fichier PDF' : 'Download PDF file', style: TextStyle(color: _textPrimary, fontWeight: FontWeight.w800, fontSize: 13.5)),
+              onTap: () async {
+                Navigator.pop(ctx);
+                if (pdfBytes != null && pdfBytes.isNotEmpty) {
+                  await Printing.sharePdf(bytes: pdfBytes, filename: guide.fileName);
+                }
+              },
+            ),
             const SizedBox(height: 12),
           ],
         ),
@@ -7334,8 +7344,14 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
               actions: [
                 IconButton(
                   icon: Icon(Icons.download_rounded, color: _accentText),
-                  tooltip: _isFr ? 'Enregistrer sur le téléphone' : 'Save on phone',
-                  onPressed: () => _savePdfFileToPhoneDevice(bytes, guide.fileName),
+                  tooltip: _isFr ? 'Télécharger / Partager le PDF' : 'Download / Share PDF',
+                  onPressed: () {
+                    if (kIsWeb) {
+                      _openGuideShareSheet(guide, bytes);
+                    } else {
+                      _savePdfFileToPhoneDevice(bytes, guide.fileName);
+                    }
+                  },
                 ),
                 IconButton(
                   icon: Icon(Icons.share_rounded, color: _accentText),
