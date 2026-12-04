@@ -1109,6 +1109,10 @@ const List<CategoryItem> kCategories = [
   CategoryItem('OTHER', 'AUTRES & SERVICES DIVERS', 'OTHER & MISCELLANEOUS', Icons.more_horiz_rounded),
 ];
 
+final Map<String, CategoryItem> kCategoryMap = {
+  for (final c in kCategories) c.id: c
+};
+
 const List<String> kQuebecRegions = [
   'PROVINCIAL (TOUT LE QUÉBEC)',
   '01 - BAS-SAINT-LAURENT',
@@ -3064,17 +3068,23 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   ];
 
   Future<List<SocialResource>> _loadAllRegionAssets() async {
-    final List<SocialResource> allLoaded = [];
-    for (final fileName in kRegionJsonFiles) {
-      try {
-        final jsonStr = await rootBundle.loadString('assets/$fileName');
-        if (jsonStr.isNotEmpty) {
-          final parsed = await computeParseSocialResources(jsonStr);
-          allLoaded.addAll(parsed);
+    final results = await Future.wait(
+      kRegionJsonFiles.map((fileName) async {
+        try {
+          final jsonStr = await rootBundle.loadString('assets/$fileName');
+          if (jsonStr.isNotEmpty) {
+            return await computeParseSocialResources(jsonStr);
+          }
+        } catch (e) {
+          debugPrint('Region asset load notice ($fileName): $e');
         }
-      } catch (e) {
-        debugPrint('Region asset load notice ($fileName): $e');
-      }
+        return <SocialResource>[];
+      }),
+    );
+
+    final List<SocialResource> allLoaded = [];
+    for (final list in results) {
+      allLoaded.addAll(list);
     }
     return allLoaded;
   }
@@ -3209,6 +3219,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   final String _selectedJsonBranch = 'main';
   static const String _fontRoboto = 'Roboto';
   static const String _fontCondensed = 'sans-serif-condensed';
+  static final RegExp _nonPhoneDigitRegExp = RegExp(r'[^0-9+]');
 
   Future<void> _writeTempCacheFile(String key, String content) async {
     try {
@@ -3765,6 +3776,8 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
 
   void _recomputeSavedResources() {
     final qSaved = stripDiacritics(_savedSearchQuery.trim());
+    const knownCatIds = {'CRISIS', 'HEALTH', 'FOOD', 'HOUSING', 'STUDENT', 'VIOLENCE', 'EMPLOYMENT', 'INDIGENOUS', 'YOUTH', 'ADDICTION', 'LGBTQ', 'SENIORS', 'LEGAL'};
+
     final list = _resources.where((item) {
       if (!_savedIds.contains(item.id)) return false;
 
@@ -3776,7 +3789,6 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
       }
 
       if (_savedSelectedCategory == 'OTHER') {
-        const knownCatIds = {'CRISIS', 'HEALTH', 'FOOD', 'HOUSING', 'STUDENT', 'VIOLENCE', 'EMPLOYMENT', 'INDIGENOUS', 'YOUTH', 'ADDICTION', 'LGBTQ', 'SENIORS', 'LEGAL'};
         final matchesOther = item.categoryIds.contains('OTHER') || item.categoryIds.contains('AUTRES') || !item.categoryIds.any((c) => knownCatIds.contains(c));
         if (!matchesOther) return false;
       } else if (_savedSelectedCategory != 'ALL' && !item.categoryIds.contains(_savedSelectedCategory)) {
@@ -3796,9 +3808,14 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
 
   void _recomputeDirectoryResources() {
     final qDir = stripDiacritics(_searchQuery.trim());
+    const knownCatIds = {'CRISIS', 'HEALTH', 'FOOD', 'HOUSING', 'STUDENT', 'VIOLENCE', 'EMPLOYMENT', 'INDIGENOUS', 'YOUTH', 'ADDICTION', 'LGBTQ', 'SENIORS', 'LEGAL'};
+    final filterAllRegions = _wizardRegions.isEmpty || _wizardRegions.contains(kQuebecRegions.first);
+    final userRegionCodes = filterAllRegions
+        ? <String>{}
+        : _wizardRegions.map((r) => r.split(' ').first).where((c) => c.length == 2).toSet();
+
     final list = _resources.where((item) {
       if (_selectedCategory == 'OTHER') {
-        const knownCatIds = {'CRISIS', 'HEALTH', 'FOOD', 'HOUSING', 'STUDENT', 'VIOLENCE', 'EMPLOYMENT', 'INDIGENOUS', 'YOUTH', 'ADDICTION', 'LGBTQ', 'SENIORS', 'LEGAL'};
         final matchesOther = item.categoryIds.contains('OTHER') || item.categoryIds.contains('AUTRES') || !item.categoryIds.any((c) => knownCatIds.contains(c));
         if (!matchesOther) return false;
       } else if (_selectedCategory != 'ALL' && !item.categoryIds.contains(_selectedCategory)) {
@@ -3809,16 +3826,13 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
         return false;
       }
 
-      if (_wizardRegions.isNotEmpty && !_wizardRegions.contains(kQuebecRegions.first)) {
-        final matchesRegion = _wizardRegions.any((userReg) {
-          if (userReg == kQuebecRegions.first || item.region == kQuebecRegions.first) return true;
-          if (item.region == userReg) return true;
-          final userCode = userReg.split(' ').first;
-          final itemCode = item.region.split(' ').first;
-          if (userCode.length == 2 && itemCode.length == 2 && userCode == itemCode) return true;
-          return false;
-        });
-        if (!matchesRegion) return false;
+      if (!filterAllRegions) {
+        if (item.region != kQuebecRegions.first) {
+          if (!_wizardRegions.contains(item.region)) {
+            final itemCode = item.region.split(' ').first;
+            if (!userRegionCodes.contains(itemCode)) return false;
+          }
+        }
       }
 
       if (qDir.isNotEmpty && !item.searchIndex.contains(qDir)) {
@@ -4836,7 +4850,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     if (shouldSendOnline) {
       final subject = Uri.encodeComponent('INDEXOCIAL - Nouvelle proposition de ressource: $nameInput');
       final catLabels = created.categoryIds.map((cId) {
-        final cat = kCategories.firstWhere((c) => c.id == cId, orElse: () => kCategories.first);
+        final cat = kCategoryMap[cId] ?? kCategories.first;
         return cat.labelFr;
       }).join(', ');
 
@@ -6546,7 +6560,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
         item.phone.toLowerCase() != 'n/a' &&
         item.phone.toLowerCase() != 'null' &&
         item.phone.trim() != '-';
-    final cleanPhone = hasValidPhone ? item.phone.replaceAll(RegExp(r'[^0-9+]'), '') : '';
+    final cleanPhone = hasValidPhone ? item.phone.replaceAll(_nonPhoneDigitRegExp, '') : '';
 
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
@@ -6571,7 +6585,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                   runSpacing: 4,
                   children: [
                     ...item.categoryIds.map((cId) {
-                      final catObj = kCategories.firstWhere((c) => c.id == cId, orElse: () => kCategories.first);
+                      final catObj = kCategoryMap[cId] ?? kCategories.first;
                       if (catObj.id == 'ALL') return const SizedBox.shrink();
                       return Container(
                         padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2.5),
