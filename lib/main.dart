@@ -2052,6 +2052,11 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
 
   Future<void> _savePdfFileToPhoneDevice(Uint8List bytes, String filename) async {
     try {
+      if (kIsWeb) {
+        await Printing.sharePdf(bytes: bytes, filename: filename);
+        return;
+      }
+
       Directory? targetDir;
       try {
         targetDir = await getDownloadsDirectory();
@@ -3865,14 +3870,16 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   Future<void> _startVoiceRecording() async {
     try {
       if (await _audioRecorder.hasPermission()) {
-        String dirPath;
-        try {
-          final dir = await getApplicationDocumentsDirectory();
-          dirPath = dir.path;
-        } catch (_) {
-          dirPath = Directory.systemTemp.path;
+        String dirPath = '';
+        if (!kIsWeb) {
+          try {
+            final dir = await getApplicationDocumentsDirectory();
+            dirPath = dir.path;
+          } catch (_) {
+            dirPath = Directory.systemTemp.path;
+          }
         }
-        final path = '$dirPath/memo_${DateTime.now().millisecondsSinceEpoch}.m4a';
+        final path = kIsWeb ? '' : '$dirPath/memo_${DateTime.now().millisecondsSinceEpoch}.m4a';
 
         await _audioRecorder.start(const RecordConfig(encoder: AudioEncoder.aacLc), path: path);
         setState(() {
