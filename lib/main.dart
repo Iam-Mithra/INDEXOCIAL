@@ -7407,14 +7407,14 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
       if (pdfBytes == null) {
         try {
           final assetData = await rootBundle.load('assets/Guides/${guide.fileName}');
-          pdfBytes = assetData.buffer.asUint8List();
+          pdfBytes = assetData.buffer.asUint8List(assetData.offsetInBytes, assetData.lengthInBytes);
         } catch (_) {}
       }
 
       if (pdfBytes == null) {
         try {
           final assetData = await rootBundle.load('assets/guides/${guide.fileName}');
-          pdfBytes = assetData.buffer.asUint8List();
+          pdfBytes = assetData.buffer.asUint8List(assetData.offsetInBytes, assetData.lengthInBytes);
         } catch (_) {}
       }
 
