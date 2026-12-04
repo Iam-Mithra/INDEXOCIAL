@@ -23,7 +23,7 @@ Répertoire civique, d'aide sociale et de ressources d'urgence hors-ligne pour
 le Québec contenant plus de 6 000+ organismes et services communautaires vérifiés,
 structurés à travers les 17 régions administratives du Québec.
 
-Site Web & PWA : https://indexocial.netlify.app
+Site Web & PWA : https://indexocial.pages.dev
 
 Principes Fondamentaux d'Architecture :
 - Offline-First & Multiplateforme : L'intégralité des ressources est stockée localement sur
@@ -194,7 +194,7 @@ Goal:
 An offline-first civic, social aid, and emergency resource directory for Quebec
 containing 6,000+ verified community resources across 17 administrative regions.
 
-Web App & PWA: https://indexocial.netlify.app
+Web App & PWA: https://indexocial.pages.dev
 
 Core Architectural Principles:
 - Offline-First: All 6,000+ resources are stored locally on the device using

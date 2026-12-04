@@ -54,5 +54,6 @@ local.properties
 .env
 .artifacts/
 
-# Local Netlify folder
+# Local Netlify & Cloudflare Wrangler folders
 .netlify
+.wrangler

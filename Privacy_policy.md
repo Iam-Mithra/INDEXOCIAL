@@ -103,4 +103,4 @@ For questions regarding your privacy or to exercise your rights:
 * **Data Protection Officer:** Publisher of Indexocial
 * **Email:** IamMithra@proton.me
 * **GitHub Repository:** `https://github.com/Iam-Mithra/INDEXOCIAL`
-* **Web PWA Application:** `https://indexocial.netlify.app`
+* **Web PWA Application:** `https://indexocial.pages.dev`

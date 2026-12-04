@@ -2,7 +2,7 @@
 
 INDEXOCIAL QC est une application mobile et PWA multiplateforme bilingue (Français / Anglais) d'orientation sociale et d'assistance d'urgence au Québec. Conçue avec une approche **100 % hors-ligne (Offline-First)** et axée sur la confidentialité, l'application permet de trouver instantanément plus de **6 000+ ressources communautaires**, refuges, lignes d'urgence, soutien psychosocial et fiches juridiques/médicales réparties sur les 17 régions administratives du Québec.
 
-🌐 **Application Web & PWA en direct** : [https://indexocial.netlify.app](https://indexocial.netlify.app)
+🌐 **Application Web & PWA en direct** : [https://indexocial.pages.dev](https://indexocial.pages.dev)
 
 ---
 
@@ -128,4 +128,4 @@ Les ressources de l'application sont réparties sur 18 fichiers JSON sous `asset
 
 - **Courriel de l'équipe** : `IamMithra@proton.me`
 - **Dépôt GitHub** : `https://github.com/Iam-Mithra/INDEXOCIAL`
-- **Site Web PWA** : `https://indexocial.netlify.app`
+- **Site Web PWA** : `https://indexocial.pages.dev`
