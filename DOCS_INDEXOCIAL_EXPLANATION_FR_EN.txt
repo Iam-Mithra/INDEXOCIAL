@@ -1,5 +1,5 @@
 ================================================================================
-  INDEXOCIAL QC (v2.2.2+8) - MANUEL D'ARCHITECTURE ET DÉCORTIQUE COMPLET DU CODE
+  INDEXOCIAL QC (v2.3.0+9) - MANUEL D'ARCHITECTURE ET DÉCORTIQUE COMPLET DU CODE
   COMPLETE CODE DISSECTION, ARCHITECTURE & SCRIPT DOCUMENTATION
 ================================================================================
 
@@ -15,22 +15,29 @@
 ================================================================================
 Nom de l'application : INDEXOCIAL QC
 Package Android       : com.iammithra.indexocial
-Version               : 2.2.2+8 (versionName: 2.2.2, versionCode: 8)
-Plateforme            : Flutter (Dart 3) / Android SDK 36
+Version               : 2.3.0+9 (versionName: 2.3.0, versionCode: 9)
+Plateforme            : Flutter (Dart 3) / Android SDK 36 / Web PWA Netlify
 
 Objectif :
 Répertoire civique, d'aide sociale et de ressources d'urgence hors-ligne pour
-le Québec contenant 9 222 organismes et services communautaires vérifiés,
+le Québec contenant plus de 6 000+ organismes et services communautaires vérifiés,
 structurés à travers les 17 régions administratives du Québec.
 
+Site Web & PWA : https://indexocial.netlify.app
+
 Principes Fondamentaux d'Architecture :
-- Offline-First : L'intégralité des 9 004 ressources est stockée localement sur
-  l'appareil via des fichiers JSON d'assets divisés par région.
-- Performances 60 FPS : Décodage JSON délégué hors du thread principal de l'UI
-  grâce aux Isolats Dart (Isolate.run).
-- Indexation Pré-calculée : Recherche instantanée sans réallocation mémoire.
-- Accessibilité et Sécurité : Thèmes à haut contraste, facteur d'échelle de
-  texte, sortie d'urgence rapide par secousse (Shake detector) et bouton d'action.
+- Offline-First & Multiplateforme : L'intégralité des ressources est stockée localement sur
+  l'appareil via 18 fichiers JSON d'assets sous assets/.
+- Performances 60 FPS & Multiplateforme Web-Safe : Décodage JSON adapté pour le Web
+  (Future.value) et délégué aux Isolats Dart (Isolate.run) sur Android/iOS.
+- Chargement Parallèle (`Future.wait`) : Chargement simultané des 18 fichiers d'assets
+  pour un démarrage ultra-rapide.
+- Recherche & Cartographie $O(1)$ : Dictionnaire de catégories (`kCategoryMap`)
+  et indexation pré-calculée sans réallocation mémoire durant le défilement.
+- Lecteur PDF Intégré avec Zoom Tactile (`InteractiveViewer`) : Pincer pour zoomer
+  (Pinch-to-Zoom de 0.8x à 5.0x) et défilement fluide des 20 guides juridiques et pratiques.
+- Feuille de Partage Dediée (Share Sheet) : Panneau modal bilingue pour partager les guides
+  via Messenger, SMS/Texto, Courriel, Partage Natif ou Copie du lien PDF direct.
 
 
 ================================================================================
@@ -42,8 +49,6 @@ Principes Fondamentaux d'Architecture :
 --------------------------------------------------------------------------------
 L'application intègre un moteur de thèmes dynamiques. L'utilisateur peut déverrouiller
 un menu secret (Easter Egg) en tapant 10 fois sur le logo principal.
-
-Extrait de code — Définition des Palettes (`CivicThemePalette`) :
 
 ```dart
 class CivicThemePalette {
@@ -73,65 +78,11 @@ class CivicThemePalette {
     required this.icon,
   });
 }
-
-const List<CivicThemePalette> kColorPalettes = [
-  CivicThemePalette(
-    id: 'ORIGINAL',
-    nameFr: 'Civique Original (Jaune Signal)',
-    nameEn: 'Original Civic (Signal Yellow)',
-    primaryAccent: Color(0xFFFFE600),
-    darkBg: Color(0xFF121418),
-    darkCard: Color(0xFF1A1D24),
-    darkCardBorder: Color(0xFF282C36),
-    lightBg: Color(0xFFF0F2F6),
-    lightCard: Color(0xFFFFFFFF),
-    lightCardBorder: Color(0xFFD1D5DB),
-    icon: Icons.brightness_auto_rounded,
-  ),
-  CivicThemePalette(
-    id: 'QUEBEC',
-    nameFr: 'Québec Fleurdelisé (Bleu & Blanc)',
-    nameEn: 'Quebec Flag (Blue & White)',
-    primaryAccent: Color(0xFF2B6CB0), // Bleu Fleurdelisé Québec
-    darkBg: Color(0xFF0F172A),
-    darkCard: Color(0xFF1E293B),
-    darkCardBorder: Color(0xFF334155),
-    lightBg: Color(0xFFEFF6FF),
-    lightCard: Color(0xFFFFFFFF),
-    lightCardBorder: Color(0xFFBFDBFE),
-    icon: Icons.flag_rounded,
-  ),
-  // Autres thèmes : MONTRÉAL NÉON, AURORE BORÉALE, FORÊT LAURENTIENNE, CYBERPUNK QUÉBEC
-];
 ```
 
-Fonctionnement du Compteur de Taps Logo (`_onLogoTapped`) :
-```dart
-  void _onLogoTapped() {
-    _logoTapTimer?.cancel();
-    setState(() => _logoTapCount++);
-
-    if (_logoTapCount >= 10) {
-      _logoTapCount = 0;
-      HapticFeedback.heavyImpact();
-      _openSecretPaletteSheet();
-    } else {
-      _logoTapTimer = Timer(const Duration(seconds: 3), () {
-        if (mounted) setState(() => _logoTapCount = 0);
-      });
-    }
-  }
-```
-
-
 --------------------------------------------------------------------------------
-2.2. DÉCODAGE HORS-THREAD AVEC ISOLATS DART (ISOLATE.RUN)
+2.2. DÉCODAGE HORS-THREAD & COMPATIBILITÉ WEB-SAFE (`kIsWeb`)
 --------------------------------------------------------------------------------
-Pour éviter tout gel de l'interface lors de la lecture des 9 004 ressources JSON,
-le décodage est exécuté sur une fonction top-level pure sans capture d'état.
-
-Extrait de code — Fonction Isolat Top-Level (`computeParseSocialResources`) :
-
 ```dart
 List<SocialResource> parseSocialResourcesJson(String jsonStr) {
   try {
@@ -155,191 +106,46 @@ List<SocialResource> parseSocialResourcesJson(String jsonStr) {
 }
 
 Future<List<SocialResource>> computeParseSocialResources(String jsonStr) {
+  if (kIsWeb) {
+    return Future.value(parseSocialResourcesJson(jsonStr));
+  }
   return Isolate.run(() => parseSocialResourcesJson(jsonStr));
 }
 ```
 
-
 --------------------------------------------------------------------------------
-2.3. ALGORITHME DE TRI ALPHABÉTIQUE PERSONNALISÉ (LETTRES -> CHIFFRES -> SYMBOLES)
+2.3. LECTEUR PDF AVEC ZOOM TACTILE (`InteractiveViewer`) ET FEUILLE DE PARTAGE
 --------------------------------------------------------------------------------
-Le tri du répertoire et des favoris respecte la priorité spécifique demandée :
-1. Lettres (`A-Z` et caractères accentués français `à`, `é`, `è`, `ê`, `ô`, `ç`, etc.) = Priorité 0.
-2. Chiffres (`0-9`) = Priorité 1.
-3. Symboles et caractères spéciaux (`#`, `@`, `-`, `(`, etc.) = Priorité 2.
-
-Extrait de code — Comparateur Personnalisé (`_compareCustomAlphabetical`) :
-
 ```dart
-int _getCharCategoryPriority(int codeUnit, String char) {
-  // Lettres (A-Z, a-z, Accents français, œ, æ) : Priorité 0
-  if ((codeUnit >= 65 && codeUnit <= 90) ||
-      (codeUnit >= 97 && codeUnit <= 122) ||
-      (codeUnit >= 192 && codeUnit <= 255) ||
-      char == 'œ' || char == 'Œ' || char == 'æ' || char == 'Æ') {
-    return 0; // LETTRES EN PREMIER
-  }
-  // Chiffres (0-9) : Priorité 1
-  if (codeUnit >= 48 && codeUnit <= 57) {
-    return 1; // CHIFFRES EN SECOND
-  }
-  // Symboles & Caractères spéciaux : Priorité 2
-  return 2; // SYMBOLES EN DERNIER
-}
-
-int _compareCustomAlphabetical(String strA, String strB) {
-  final normA = strA.trim().toLowerCase();
-  final normB = strB.trim().toLowerCase();
-
-  if (normA.isEmpty && normB.isEmpty) return 0;
-  if (normA.isEmpty) return 1;
-  if (normB.isEmpty) return -1;
-
-  final minLen = min(normA.length, normB.length);
-  for (int i = 0; i < minLen; i++) {
-    final charA = normA[i];
-    final charB = normB[i];
-    if (charA != charB) {
-      final prioA = _getCharCategoryPriority(normA.codeUnitAt(i), charA);
-      final prioB = _getCharCategoryPriority(normB.codeUnitAt(i), charB);
-
-      if (prioA != prioB) {
-        return prioA.compareTo(prioB);
-      }
-      return charA.compareTo(charB);
-    }
-  }
-
-  return normA.length.compareTo(normB.length);
-}
-```
-
-
---------------------------------------------------------------------------------
-2.4. GÉOLOCALISATION GPS ET DÉTECTION DU SECTEUR QUÉBEC
---------------------------------------------------------------------------------
-Le bouton `MON SECTEUR (GPS)` utilise les coordonnées GPS brutes (Latitude / Longitude)
-pour faire correspondre la position de l'utilisateur à l'une des 17 régions
-administratives du Québec.
-
-Extrait de code — Résolution des Régions Administratives (`_resolveQuebecRegionFromCoordinates`) :
-
-```dart
-String _resolveQuebecRegionFromCoordinates(double lat, double lon) {
-  if (lat >= 49.0 && lon <= -70.0) return '10 - NORD-DU-QUÉBEC';
-  if (lat >= 48.5 && lon > -70.0) return '09 - CÔTE-NORD';
-  if ((lat >= 47.0 && lat <= 48.0 && lon >= -62.5 && lon <= -61.0) ||
-      (lat >= 47.8 && lat <= 49.3 && lon >= -67.2 && lon <= -64.0)) {
-    return '11 - GASPÉSIE–ÎLES-DE-LA-MADELEINE';
-  }
-  if (lat >= 47.3 && lat < 48.9 && lon >= -70.0 && lon < -67.2) return '01 - BAS-SAINT-LAURENT';
-  if (lat >= 48.0 && lat < 50.5 && lon >= -73.5 && lon <= -70.0) return '02 - SAGUENAY–LAC-SAINT-JEAN';
-  if (lat >= 46.2 && lat < 49.0 && lon <= -76.5) return '08 - ABITIBI-TÉMISCAMINGUE';
-  if (lat >= 45.3 && lat < 47.8 && lon >= -77.5 && lon <= -74.7) return '07 - OUTAOUAIS';
-  if (lat >= 45.40 && lat <= 45.71 && lon >= -73.99 && lon <= -73.47) return '06 - MONTRÉAL';
-  if (lat > 45.51 && lat <= 45.71 && lon >= -73.89 && lon <= -73.51) return '13 - LAVAL';
-  if (lat >= 45.65 && lat < 47.5 && lon >= -75.8 && lon <= -73.85) return '15 - LAURENTIDES';
-  if (lat >= 45.68 && lat < 47.8 && lon > -74.2 && lon <= -73.15) return '14 - LANAUDIÈRE';
-  if (lat >= 46.2 && lat < 48.5 && lon > -73.5 && lon <= -72.0) return '04 - MAURICIE';
-  if (lat >= 46.65 && lat < 48.2 && lon > -72.4 && lon <= -69.7) return '03 - CAPITALE-NATIONALE';
-  if (lat >= 45.8 && lat < 47.35 && lon >= -71.6 && lon <= -69.6) return '12 - CHAUDIÈRE-APPALACHES';
-  if (lat >= 45.8 && lat < 46.65 && lon >= -72.9 && lon < -71.5) return '17 - CENTRE-DU-QUÉBEC';
-  if (lat >= 45.0 && lat < 45.85 && lon >= -72.45 && lon <= -70.7) return '05 - ESTRIE';
-  if (lat >= 45.0 && lat < 46.05 && lon >= -74.5 && lon < -72.45) return '16 - MONTÉRÉGIE (INCL. SUROÎT)';
-
-  return kQuebecRegions.first;
-}
-```
-
-
---------------------------------------------------------------------------------
-2.5. GÉNÉRATION ET EXPORTATION DE DOCUMENTS PDF (`pdf` & `printing`)
---------------------------------------------------------------------------------
-Les dossiers de favoris ou listes de contacts sont exportés sous forme de documents
-PDF imprimables via la bibliothèque `pdf` et partagés avec `Printing.sharePdf`.
-
-Extrait de code — Générateur de PDF (`_exportFavoriteGroupPdf`) :
-
-```dart
-Future<void> _exportFavoriteGroupPdf({required String title, required List<SocialResource> resources}) async {
-  final pdf = pw.Document();
-
-  pdf.addPage(
-    pw.MultiPage(
-      pageFormat: PdfPageFormat.a4,
-      margin: const pw.EdgeInsets.all(32),
-      header: (context) => pw.Column(
-        crossAxisAlignment: pw.CrossAxisAlignment.start,
-        children: [
-          pw.Row(
-            mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
-            children: [
-              pw.Text('INDEXOCIAL QC', style: pw.TextStyle(fontSize: 18, fontWeight: pw.FontWeight.bold, color: PdfColors.amber900)),
-              pw.Text('Répertoire Civique du Québec', style: const pw.TextStyle(fontSize: 10, color: PdfColors.grey700)),
-            ],
-          ),
-          pw.Divider(thickness: 1.5, color: PdfColors.amber700),
-        ],
-      ),
-      build: (context) => [
-        pw.Text(title.toUpperCase(), style: pw.TextStyle(fontSize: 15, fontWeight: pw.FontWeight.bold)),
-        pw.SizedBox(height: 14),
-        ...resources.map((r) {
-          return pw.Container(
-            margin: const pw.EdgeInsets.only(bottom: 10),
-            padding: const pw.EdgeInsets.all(10),
-            decoration: pw.BoxDecoration(
-              border: pw.Border.all(color: PdfColors.grey400, width: 0.8),
-              borderRadius: const pw.BorderRadius.all(pw.Radius.circular(6)),
-            ),
-            child: pw.Column(
-              crossAxisAlignment: pw.CrossAxisAlignment.start,
-              children: [
-                pw.Text(r.name(_isFr), style: pw.TextStyle(fontSize: 12, fontWeight: pw.FontWeight.bold)),
-                if (r.phone.isNotEmpty) pw.Text('Téléphone : ${r.phone}', style: const pw.TextStyle(fontSize: 9.5)),
-                if (r.website.isNotEmpty) pw.Text('Site Web : ${r.website}', style: const pw.TextStyle(fontSize: 9.5)),
-                if (r.region.isNotEmpty) pw.Text('Région : ${r.region}', style: const pw.TextStyle(fontSize: 9.5)),
-              ],
-            ),
-          );
-        }),
-      ],
-    ),
-  );
-
-  final bytes = await pdf.save();
-  await Printing.sharePdf(bytes: bytes, filename: 'indexocial_favoris.pdf');
-}
+InteractiveViewer(
+  minScale: 0.8,
+  maxScale: 5.0,
+  child: PdfPreview(
+    build: (format) => bytes,
+    allowPrinting: true,
+    allowSharing: true,
+    canChangePageFormat: false,
+    canChangeOrientation: false,
+    canDebug: false,
+    pdfFileName: guide.fileName,
+    onShared: (context) => _openGuideShareSheet(guide, bytes),
+  ),
+)
 ```
 
 
 ================================================================================
-3. SCRIPTS ET CONFIGURATION BUILD GRADLE (android/app/build.gradle.kts)
+3. CONFIGURATION NETLIFY & BUILD SYSTEM (netlify.toml)
 ================================================================================
-Pour automatiser le renommage du bundle de release Android (`.aab`) sans intervention
-manuelle, une tâche Gradle `doLast` est configurée sur le projet.
+```toml
+[build]
+  publish = "build/web"
+  command = "flutter build web --release"
 
-Extrait de code — `android/app/build.gradle.kts` :
-
-```kotlin
-flutter {
-    source = "../.."
-}
-
-tasks.whenTaskAdded {
-    if (name == "bundleRelease") {
-        doLast {
-            val outputDir = file("${layout.buildDirectory.get()}/outputs/bundle/release")
-            val defaultAab = file("${outputDir}/app-release.aab")
-            val customAab = file("${outputDir}/com.iammithra.indexocial.aab")
-            val projectRootAab = rootProject.file("../com.iammithra.indexocial.aab")
-            if (defaultAab.exists()) {
-                defaultAab.copyTo(customAab, overwrite = true)
-                defaultAab.copyTo(projectRootAab, overwrite = true)
-            }
-        }
-    }
-}
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
 ```
 
 
@@ -348,17 +154,21 @@ tasks.whenTaskAdded {
 ================================================================================
 INDEXOCIAL/
 ├── android/
-│   ├── app/build.gradle.kts         # Signature release et tâche de copie .aab
+│   ├── app/build.gradle.kts         # Signature release, task copy .aab, compileSdk = 36
 │   └── key.properties               # Clés de signature keystore (indexocial-upload.jks)
 ├── assets/
-│   ├── resources.json               # Dataset complet (9 003 ressources)
-│   ├── added_resources.json         # Fichier d'ajouts secondaires (QC-9012 Ebyôn)
-│   └── regions/                     # 17 fichiers JSON minifiés par région
+│   ├── Rssfeed.json                 # Sources RSS/Atom officielles
+│   ├── guides.json                  # Métadonnées des 20 guides PDF
+│   ├── logo.png                     # Logo officiel HD d'Indexocial
+│   └── 18 fichiers JSON régionaux   # Base de données complète du Québec
+├── web/
+│   ├── index.html                   # HTML PWA avec splash screen animé du logo
+│   ├── manifest.json                # PWA manifest
+│   └── icons/                       # Icônes PWA 192x192 et 512x512
 ├── lib/
 │   └── main.dart                    # Code source principal complet
-├── com.iammithra.indexocial.aab     # Bundle de release signé prêt pour le Play Store
-├── pubspec.yaml                     # Configuration des dépendances (v2.1.0+5)
-├── CHANGELOG.md                     # Historique des versions
+├── netlify.toml                     # Configuration d'hébergement Netlify PWA
+├── pubspec.yaml                     # Configuration des dépendances (v2.3.0+9)
 ├── release_notes_playstore.md       # Notes de publication Play Store FR/EN
 └── DOCS_INDEXOCIAL_EXPLANATION_FR_EN.txt # Manuel complet de documentation
 
@@ -377,21 +187,28 @@ INDEXOCIAL/
 ================================================================================
 Application Name : INDEXOCIAL QC
 Android Package  : com.iammithra.indexocial
-Version          : 2.2.2+7 (versionName: 2.2.2, versionCode: 7)
-Platform         : Flutter (Dart 3) / Android SDK 36
+Version          : 2.3.0+9 (versionName: 2.3.0, versionCode: 9)
+Platform         : Flutter (Dart 3) / Android SDK 36 / Web PWA Netlify
 
 Goal:
 An offline-first civic, social aid, and emergency resource directory for Quebec
-containing 9,222 verified community resources across 17 administrative regions.
+containing 6,000+ verified community resources across 17 administrative regions.
+
+Web App & PWA: https://indexocial.netlify.app
 
 Core Architectural Principles:
-- Offline-First: All 9,004 resources are stored locally on the device using
-  split regional JSON assets.
-- 60 FPS Performance: JSON decoding is offloaded from the main UI thread using
-  Dart Isolates (Isolate.run).
-- Pre-Computed Search Indexing: Instantaneous search without runtime string allocations.
-- Accessibility & Safety: High-contrast themes, font scaling factor, shake-to-hide
-  panic redirect (Google.ca), and emergency 1-tap call buttons.
+- Offline-First: All 6,000+ resources are stored locally on the device using
+  split regional JSON assets under assets/.
+- Web-Safe 60 FPS Performance: Non-blocking JSON decoding using `Future.value`
+  on Web and Dart Isolates (`Isolate.run`) on Android/iOS.
+- Parallel Asset Loading (`Future.wait`): Simultaneous loading of all 18 JSON
+  region files for instant startup.
+- $O(1)$ Category Map & Search Indexing: Pre-computed search keys and map lookups
+  without memory allocations during scrolling.
+- In-App Interactive PDF Viewer with Touch Zoom (`InteractiveViewer`): Pinch-to-zoom
+  (0.8x to 5.0x) and panning across all 20 legal & housing guides.
+- Dedicated Share Sheet: Bottom modal sheet allowing users to share guides via
+  Messenger, SMS, Email, Native Share, or Copy Direct PDF Link.
 
 
 ================================================================================
@@ -399,308 +216,29 @@ Core Architectural Principles:
 ================================================================================
 
 --------------------------------------------------------------------------------
-2.1. DESIGN SYSTEM & DYNAMIC SECRET THEME ENGINE (EASTER EGG)
+2.1. WEB-SAFE PARALLEL DATA LOADING (`computeParseSocialResources`)
 --------------------------------------------------------------------------------
-The application features a secret theme selector unlocked by tapping 10 times
-on the top-left Indexocial logo.
-
-Code Snippet — Theme Palettes Definition (`CivicThemePalette`):
-
 ```dart
-class CivicThemePalette {
-  final String id;
-  final String nameFr;
-  final String nameEn;
-  final Color primaryAccent;
-  final Color darkBg;
-  final Color darkCard;
-  final Color darkCardBorder;
-  final Color lightBg;
-  final Color lightCard;
-  final Color lightCardBorder;
-  final IconData icon;
-
-  const CivicThemePalette({
-    required this.id,
-    required this.nameFr,
-    required this.nameEn,
-    required this.primaryAccent,
-    required this.darkBg,
-    required this.darkCard,
-    required this.darkCardBorder,
-    required this.lightBg,
-    required this.lightCard,
-    required this.lightCardBorder,
-    required this.icon,
-  });
-}
-
-const List<CivicThemePalette> kColorPalettes = [
-  CivicThemePalette(
-    id: 'ORIGINAL',
-    nameFr: 'Civique Original (Jaune Signal)',
-    nameEn: 'Original Civic (Signal Yellow)',
-    primaryAccent: Color(0xFFFFE600),
-    darkBg: Color(0xFF121418),
-    darkCard: Color(0xFF1A1D24),
-    darkCardBorder: Color(0xFF282C36),
-    lightBg: Color(0xFFF0F2F6),
-    lightCard: Color(0xFFFFFFFF),
-    lightCardBorder: Color(0xFFD1D5DB),
-    icon: Icons.brightness_auto_rounded,
-  ),
-  CivicThemePalette(
-    id: 'QUEBEC',
-    nameFr: 'Québec Fleurdelisé (Bleu & Blanc)',
-    nameEn: 'Quebec Flag (Blue & White)',
-    primaryAccent: Color(0xFF2B6CB0), // Quebec Flag Fleurdelisé Blue
-    darkBg: Color(0xFF0F172A),
-    darkCard: Color(0xFF1E293B),
-    darkCardBorder: Color(0xFF334155),
-    lightBg: Color(0xFFEFF6FF),
-    lightCard: Color(0xFFFFFFFF),
-    lightCardBorder: Color(0xFFBFDBFE),
-    icon: Icons.flag_rounded,
-  ),
-  // Additional themes: MONTREAL NEON, NORTHERN LIGHTS, LAURENTIAN FOREST, CYBERPUNK QUEBEC
-];
-```
-
-
---------------------------------------------------------------------------------
-2.2. OFF-THREAD ISOLATE DECODING (ISOLATE.RUN)
---------------------------------------------------------------------------------
-To prevent UI thread freezing when loading 9,004 JSON objects, decoding is
-executed inside a top-level pure function with zero closure state captures.
-
-Code Snippet — Top-Level Isolate Function (`computeParseSocialResources`):
-
-```dart
-List<SocialResource> parseSocialResourcesJson(String jsonStr) {
-  try {
-    if (jsonStr.trim().isEmpty) return [];
-    final dynamic decoded = jsonDecode(jsonStr);
-    if (decoded is! List) return [];
-    final List<SocialResource> list = [];
-    for (final item in decoded) {
-      if (item is Map) {
-        try {
-          final map = Map<String, dynamic>.from(item);
-          list.add(SocialResource.fromJson(map));
-        } catch (_) {}
-      }
-    }
-    return list;
-  } catch (e) {
-    debugPrint('PARSE ERROR: $e');
-    return [];
-  }
-}
-
 Future<List<SocialResource>> computeParseSocialResources(String jsonStr) {
+  if (kIsWeb) {
+    return Future.value(parseSocialResourcesJson(jsonStr));
+  }
   return Isolate.run(() => parseSocialResourcesJson(jsonStr));
 }
 ```
 
 
---------------------------------------------------------------------------------
-2.3. CUSTOM ALPHABETICAL SORTING ALGORITHM (LETTERS -> NUMBERS -> SYMBOLS)
---------------------------------------------------------------------------------
-Directory and favorites sorting follows strict category priority:
-1. Letters (`A-Z` and accented French characters `à`, `é`, `è`, `ê`, `ô`, `ç`, etc.) = Priority 0.
-2. Digits (`0-9`) = Priority 1.
-3. Symbols and Special Characters (`#`, `@`, `-`, `(`, etc.) = Priority 2.
-
-Code Snippet — Custom Alphabetical Comparator (`_compareCustomAlphabetical`):
-
-```dart
-int _getCharCategoryPriority(int codeUnit, String char) {
-  // Letters (A-Z, a-z, Accented French Latin, œ, æ): Priority 0
-  if ((codeUnit >= 65 && codeUnit <= 90) ||
-      (codeUnit >= 97 && codeUnit <= 122) ||
-      (codeUnit >= 192 && codeUnit <= 255) ||
-      char == 'œ' || char == 'Œ' || char == 'æ' || char == 'Æ') {
-    return 0; // LETTERS FIRST
-  }
-  // Digits (0-9): Priority 1
-  if (codeUnit >= 48 && codeUnit <= 57) {
-    return 1; // NUMBERS SECOND
-  }
-  // Symbols & Special Characters: Priority 2
-  return 2; // SYMBOLS LAST
-}
-
-int _compareCustomAlphabetical(String strA, String strB) {
-  final normA = strA.trim().toLowerCase();
-  final normB = strB.trim().toLowerCase();
-
-  if (normA.isEmpty && normB.isEmpty) return 0;
-  if (normA.isEmpty) return 1;
-  if (normB.isEmpty) return -1;
-
-  final minLen = min(normA.length, normB.length);
-  for (int i = 0; i < minLen; i++) {
-    final charA = normA[i];
-    final charB = normB[i];
-    if (charA != charB) {
-      final prioA = _getCharCategoryPriority(normA.codeUnitAt(i), charA);
-      final prioB = _getCharCategoryPriority(normB.codeUnitAt(i), charB);
-
-      if (prioA != prioB) {
-        return prioA.compareTo(prioB);
-      }
-      return charA.compareTo(charB);
-    }
-  }
-
-  return normA.length.compareTo(normB.length);
-}
-```
-
-
---------------------------------------------------------------------------------
-2.4. GPS GEOLOCATION & QUEBEC SECTOR RESOLUTION
---------------------------------------------------------------------------------
-The `MY SECTOR (GPS)` button uses raw GPS coordinates (Latitude / Longitude)
-to match the user's position to one of Quebec's 17 administrative regions.
-
-Code Snippet — Administrative Region Resolution (`_resolveQuebecRegionFromCoordinates`):
-
-```dart
-String _resolveQuebecRegionFromCoordinates(double lat, double lon) {
-  if (lat >= 49.0 && lon <= -70.0) return '10 - NORD-DU-QUÉBEC';
-  if (lat >= 48.5 && lon > -70.0) return '09 - CÔTE-NORD';
-  if ((lat >= 47.0 && lat <= 48.0 && lon >= -62.5 && lon <= -61.0) ||
-      (lat >= 47.8 && lat <= 49.3 && lon >= -67.2 && lon <= -64.0)) {
-    return '11 - GASPÉSIE–ÎLES-DE-LA-MADELEINE';
-  }
-  if (lat >= 47.3 && lat < 48.9 && lon >= -70.0 && lon < -67.2) return '01 - BAS-SAINT-LAURENT';
-  if (lat >= 48.0 && lat < 50.5 && lon >= -73.5 && lon <= -70.0) return '02 - SAGUENAY–LAC-SAINT-JEAN';
-  if (lat >= 46.2 && lat < 49.0 && lon <= -76.5) return '08 - ABITIBI-TÉMISCAMINGUE';
-  if (lat >= 45.3 && lat < 47.8 && lon >= -77.5 && lon <= -74.7) return '07 - OUTAOUAIS';
-  if (lat >= 45.40 && lat <= 45.71 && lon >= -73.99 && lon <= -73.47) return '06 - MONTRÉAL';
-  if (lat > 45.51 && lat <= 45.71 && lon >= -73.89 && lon <= -73.51) return '13 - LAVAL';
-  if (lat >= 45.65 && lat < 47.5 && lon >= -75.8 && lon <= -73.85) return '15 - LAURENTIDES';
-  if (lat >= 45.68 && lat < 47.8 && lon > -74.2 && lon <= -73.15) return '14 - LANAUDIÈRE';
-  if (lat >= 46.2 && lat < 48.5 && lon > -73.5 && lon <= -72.0) return '04 - MAURICIE';
-  if (lat >= 46.65 && lat < 48.2 && lon > -72.4 && lon <= -69.7) return '03 - CAPITALE-NATIONALE';
-  if (lat >= 45.8 && lat < 47.35 && lon >= -71.6 && lon <= -69.6) return '12 - CHAUDIÈRE-APPALACHES';
-  if (lat >= 45.8 && lat < 46.65 && lon >= -72.9 && lon < -71.5) return '17 - CENTRE-DU-QUÉBEC';
-  if (lat >= 45.0 && lat < 45.85 && lon >= -72.45 && lon <= -70.7) return '05 - ESTRIE';
-  if (lat >= 45.0 && lat < 46.05 && lon >= -74.5 && lon < -72.45) return '16 - MONTÉRÉGIE (INCL. SUROÎT)';
-
-  return kQuebecRegions.first;
-}
-```
-
-
---------------------------------------------------------------------------------
-2.5. PDF DOCUMENT GENERATION & EXPORT (`pdf` & `printing`)
---------------------------------------------------------------------------------
-Favorite groups and contact lists are exported into printable PDF sheets via
-the `pdf` library and shared using `Printing.sharePdf`.
-
-Code Snippet — PDF Generator (`_exportFavoriteGroupPdf`):
-
-```dart
-Future<void> _exportFavoriteGroupPdf({required String title, required List<SocialResource> resources}) async {
-  final pdf = pw.Document();
-
-  pdf.addPage(
-    pw.MultiPage(
-      pageFormat: PdfPageFormat.a4,
-      margin: const pw.EdgeInsets.all(32),
-      header: (context) => pw.Column(
-        crossAxisAlignment: pw.CrossAxisAlignment.start,
-        children: [
-          pw.Row(
-            mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
-            children: [
-              pw.Text('INDEXOCIAL QC', style: pw.TextStyle(fontSize: 18, fontWeight: pw.FontWeight.bold, color: PdfColors.amber900)),
-              pw.Text('Quebec Civic Directory', style: const pw.TextStyle(fontSize: 10, color: PdfColors.grey700)),
-            ],
-          ),
-          pw.Divider(thickness: 1.5, color: PdfColors.amber700),
-        ],
-      ),
-      build: (context) => [
-        pw.Text(title.toUpperCase(), style: pw.TextStyle(fontSize: 15, fontWeight: pw.FontWeight.bold)),
-        pw.SizedBox(height: 14),
-        ...resources.map((r) {
-          return pw.Container(
-            margin: const pw.EdgeInsets.only(bottom: 10),
-            padding: const pw.EdgeInsets.all(10),
-            decoration: pw.BoxDecoration(
-              border: pw.Border.all(color: PdfColors.grey400, width: 0.8),
-              borderRadius: const pw.BorderRadius.all(pw.Radius.circular(6)),
-            ),
-            child: pw.Column(
-              crossAxisAlignment: pw.CrossAxisAlignment.start,
-              children: [
-                pw.Text(r.name(_isFr), style: pw.TextStyle(fontSize: 12, fontWeight: pw.FontWeight.bold)),
-                if (r.phone.isNotEmpty) pw.Text('Phone: ${r.phone}', style: const pw.TextStyle(fontSize: 9.5)),
-                if (r.website.isNotEmpty) pw.Text('Website: ${r.website}', style: const pw.TextStyle(fontSize: 9.5)),
-                if (r.region.isNotEmpty) pw.Text('Region: ${r.region}', style: const pw.TextStyle(fontSize: 9.5)),
-              ],
-            ),
-          );
-        }),
-      ],
-    ),
-  );
-
-  final bytes = await pdf.save();
-  await Printing.sharePdf(bytes: bytes, filename: 'indexocial_favorites.pdf');
-}
-```
-
-
 ================================================================================
-3. GRADLE BUILD SCRIPTS & ANDROID SIGNING (android/app/build.gradle.kts)
+3. NETLIFY PWA HOSTING CONFIGURATION (netlify.toml)
 ================================================================================
-To automate renaming the Android release App Bundle (`.aab`) during compilation,
-a custom Gradle `doLast` task is appended to `bundleRelease`.
+```toml
+[build]
+  publish = "build/web"
+  command = "flutter build web --release"
 
-Code Snippet — `android/app/build.gradle.kts`:
-
-```kotlin
-flutter {
-    source = "../.."
-}
-
-tasks.whenTaskAdded {
-    if (name == "bundleRelease") {
-        doLast {
-            val outputDir = file("${layout.buildDirectory.get()}/outputs/bundle/release")
-            val defaultAab = file("${outputDir}/app-release.aab")
-            val customAab = file("${outputDir}/com.iammithra.indexocial.aab")
-            val projectRootAab = rootProject.file("../com.iammithra.indexocial.aab")
-            if (defaultAab.exists()) {
-                defaultAab.copyTo(customAab, overwrite = true)
-                defaultAab.copyTo(projectRootAab, overwrite = true)
-            }
-        }
-    }
-}
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
 ```
-
-
-================================================================================
-4. DETAILED PROJECT DIRECTORY MAP
-================================================================================
-INDEXOCIAL/
-├── android/
-│   ├── app/build.gradle.kts         # Android signing and .aab copy task
-│   └── key.properties               # Keystore signing credentials (indexocial-upload.jks)
-├── assets/
-│   ├── resources.json               # Primary dataset (9,003 items)
-│   ├── added_resources.json         # Secondary custom asset file (QC-9012 Ebyôn)
-│   └── regions/                     # 17 minified per-region JSON files
-├── lib/
-│   └── main.dart                    # Primary application source code
-├── com.iammithra.indexocial.aab     # Signed App Bundle ready for Play Store
-├── pubspec.yaml                     # Project version & dependencies (v2.1.0+5)
-├── CHANGELOG.md                     # Version changelog history
-├── release_notes_playstore.md       # Play Store release notes (FR/EN)
-└── DOCS_INDEXOCIAL_EXPLANATION_FR_EN.txt # Full documentation file
 ================================================================================

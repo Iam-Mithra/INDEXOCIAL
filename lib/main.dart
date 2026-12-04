@@ -3262,10 +3262,10 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
             final sourceName = (entry['source'] ?? '').toString();
             final rawXml = (entry['xml'] ?? '').toString();
             if (rawXml.isNotEmpty) {
-              cachedArticles.addAll(_parseRssXml(rawXml, sourceName));
+              cachedArticles.addAll(_parseRssXml(rawXml, sourceName).take(3));
             }
           } else if (entry is String && entry.isNotEmpty) {
-            cachedArticles.addAll(_parseRssXml(entry, 'GENERAL'));
+            cachedArticles.addAll(_parseRssXml(entry, 'GENERAL').take(3));
           }
         });
 
@@ -3424,7 +3424,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
             'xml': rawXml,
           };
           final parsed = _parseRssXml(rawXml, sourceKey);
-          allFetchedArticles.addAll(parsed);
+          allFetchedArticles.addAll(parsed.take(3));
         }
       } catch (e) {
         debugPrint('RSS FETCH ERROR ($sourceKey): $e');
@@ -3570,7 +3570,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
       final items = document.findAllElements('item');
 
       if (items.isNotEmpty) {
-        for (final node in items.take(8)) {
+        for (final node in items.take(3)) {
           var title = node.findElements('title').firstOrNull?.innerText.trim() ?? '';
           title = _decodeHtmlEntities(title);
 
@@ -3601,7 +3601,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
         }
       } else {
         final entries = document.findAllElements('entry');
-        for (final node in entries.take(8)) {
+        for (final node in entries.take(3)) {
           var title = node.findElements('title').firstOrNull?.innerText.trim() ?? '';
           title = _decodeHtmlEntities(title);
 
@@ -5642,7 +5642,16 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
               onTap: _onLogoTapped,
               child: Row(
                 children: [
-                  GlobeWireframeIcon(size: 28, color: _accentText),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(7),
+                    child: Image.asset(
+                      'assets/logo.png',
+                      width: 28,
+                      height: 28,
+                      fit: BoxFit.cover,
+                      errorBuilder: (ctx, err, stack) => GlobeWireframeIcon(size: 28, color: _accentText),
+                    ),
+                  ),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Column(
@@ -7347,6 +7356,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                 canChangeOrientation: false,
                 canDebug: false,
                 pdfFileName: guide.fileName,
+                onShared: (context) => _openGuideShareSheet(guide, bytes),
                 loadingWidget: Center(
                   child: CircularProgressIndicator(color: _accentText),
                 ),

@@ -1,13 +1,15 @@
-# ⚜️ INDEXOCIAL QC — Répertoire d'Aide Sociale & d'Urgence du Québec (v2.2.2+8)
+# ⚜️ INDEXOCIAL QC — Répertoire d'Aide Sociale & d'Urgence du Québec (v2.3.0+9)
 
-INDEXOCIAL QC est une application mobile et multiplateforme bilingue (Français / Anglais) d'orientation sociale et d'assistance d'urgence au Québec. Conçue avec une approche **100 % hors-ligne (Offline-First)** et axée sur la confidentialité, l'application permet de trouver instantanément plus de **9 222 ressources communautaires**, refuges, lignes d'urgence, soutien psychosocial et fiches juridiques/médicales réparties sur les 17 régions administratives du Québec.
+INDEXOCIAL QC est une application mobile et PWA multiplateforme bilingue (Français / Anglais) d'orientation sociale et d'assistance d'urgence au Québec. Conçue avec une approche **100 % hors-ligne (Offline-First)** et axée sur la confidentialité, l'application permet de trouver instantanément plus de **6 000+ ressources communautaires**, refuges, lignes d'urgence, soutien psychosocial et fiches juridiques/médicales réparties sur les 17 régions administratives du Québec.
+
+🌐 **Application Web & PWA en direct** : [https://indexocial.netlify.app](https://indexocial.netlify.app)
 
 ---
 
 ## 📱 Aperçu des Fonctionnalités Principales
 
 ### 🏠 1. Répertoire d'Aide & Assistant d'Orientation Intégré
-- **9 222 Ressources Communautaires** : Répertoire complet pré-chargé hors-ligne via 17 jeux de données régionaux sous `assets/`.
+- **6 000+ Ressources Communautaires** : Répertoire complet pré-chargé hors-ligne via 18 jeux de données régionaux sous `assets/` chargés en parallèle (`Future.wait`).
 - **Filtre GPS « MON SECTEUR »** : Détection automatique de la région administrative du Québec par coordonnées GPS (`geolocator`), évaluant Laval avant Montréal pour éviter tout chevauchement.
 - **Recherche Intelligente & Tri Alphabétique** : Recherche instantanée sans lag (clés de tri pré-calculées $O(1)$) ordonnée par Lettres (`A-Z`), Chiffres (`0-9`), puis Symboles (`#`).
 - **Glisser-pour-rafraîchir (Pull-to-Refresh)** : Mettre à jour les bases de données distantes en parallèle (`Future.wait`) depuis GitHub sans bloquer l'interface.
@@ -26,9 +28,11 @@ INDEXOCIAL QC est une application mobile et multiplateforme bilingue (Français 
 - **Notes Écrites & Édition** : Prise de notes (rendez-vous, numéros de dossier) avec possibilité de modifier le titre et les détails à tout moment.
 - **Exportation Presse-Papier** : Copie intégrale de toutes les notes en un seul clic.
 
-### 📚 5. Guides, Fiches Pratiques & Flux RSS/Atom XML en Direct
-- **Guides Juridiques et Logement** : Fiches pratiques synthétiques pour Éducaloi, le Tribunal administratif du logement (TAL), le Protecteur du citoyen, etc.
-- **Flux RSS / Atom XML en Direct avec Cache Hors-Ligne** : Analyseur XML client léger (`xml`) téléchargeant en parallèle et mettant en cache les chaînes XML brutes dans `SharedPreferences` pour les sources clés (Éducaloi, Québec.ca, Protecteur du citoyen, INSPQ).
+### 📚 5. Guides, Fiches Pratiques & Feuille de Partage Dediée
+- **20 Guides Juridiques et Logement** : Fiches pratiques synthétiques pour Éducaloi, le Tribunal administratif du logement (TAL), le Protecteur du citoyen, les normes du travail, etc.
+- **Lecteur PDF Intégré avec Zoom Tactile (`InteractiveViewer`)** : Zoom fluide par pincement (Pinch-to-Zoom de 0.8x à 5.0x) et défilement panoramique sur mobile et web.
+- **Feuille de Partage Dediée (Share Sheet)** : Bouton de partage ouvrant un panneau modal avec options pour Messenger, SMS/Texto, Courriel, Partage Système Natif et Copie du lien PDF direct.
+- **Flux RSS / Atom XML en Direct** : Analyseur XML client léger (`xml`) mettant en cache les 3 articles les plus récents par source avec proxy CORS automatique sur le Web (`api.allorigins.win`).
 
 ### 🌤️ 6. Alertes Météorologiques Extrêmes ECCC
 - **Intégration GeoMet d'Environnement Canada** : Détection et affichage bilingue (FR/EN) en temps réel des avertissements météo graves (froid extrême, vagues de chaleur, tempêtes, verglas) filtrés selon la position GPS de l'utilisateur.
@@ -42,19 +46,20 @@ INDEXOCIAL QC est une application mobile et multiplateforme bilingue (Français 
 
 | Composant | Technologie / Paquet | Rôle / Description |
 | :--- | :--- | :--- |
-| **Framework** | Flutter 3.x / Dart 3.14+ | Développement UI multiplateforme réactif |
+| **Framework** | Flutter 3.x / Dart 3.14+ | Développement UI multiplateforme réactif (Android & Web PWA) |
 | **Design System** | Material 3 (`material_ui`) | Palette civique (Jaune Signal `#FFE600`, Vermillon `#FF3B30`, Sombre/Clair, 6 Thèmes) |
+| **Hébergement Web** | Netlify (`netlify.toml`) | Déploiement PWA automatique avec routage SPA et cache |
 | **Persistance Locale** | `shared_preferences` | Stockage hors-ligne des favoris, notes, réglages et cache JSON/XML |
 | **Réseau & XML** | `http`, `xml` | Synchro GitHub parallèle, alertes ECCC et analyse RSS/Atom XML |
-| **Audio & Dictaphone** | `record`, `audioplayers` | Enregistrement et lecture de mémos vocaux confidentiels |
-| **Capteurs & GPS** | `geolocator`, `sensors_plus` | Géolocalisation pour le triage/météo et détection de secousse (Quick Hide) |
-| **Exportation & Partage** | `pdf`, `printing`, `qr_flutter`, `share_plus` | Export PDF A4, codes QR vCard et partage système |
+| **Audio & Dictaphone** | `record` (v7.2.0), `audioplayers` | Enregistrement et lecture de mémos vocaux confidentiels |
+| **Capteurs & GPS** | `geolocator`, `sensors_plus` (v7.1.1) | Géolocalisation pour le triage/météo et détection de secousse (Quick Hide) |
+| **Exportation & Partage** | `pdf`, `printing`, `qr_flutter`, `share_plus` (v13.3.1) | Export PDF A4 avec zoom, codes QR vCard et Share Sheet |
 
 ---
 
 ## 📄 Structure des Données Régionales
 
-Les ressources de l'application sont réparties sur 17 fichiers JSON sous `assets/resources_par_region/`. Voici la structure d'une ressource :
+Les ressources de l'application sont réparties sur 18 fichiers JSON sous `assets/`. Voici la structure d'une ressource :
 
 ```json
 {
@@ -100,9 +105,14 @@ Les ressources de l'application sont réparties sur 17 fichiers JSON sous `asset
    flutter analyze
    ```
 
-4. **Générer le bundle de release signé** :
+4. **Générer le bundle de release signé (Android)** :
    ```bash
    flutter build appbundle --release
+   ```
+
+5. **Générer le build Web Release (PWA)** :
+   ```bash
+   flutter build web --release
    ```
 
 ---
@@ -110,7 +120,7 @@ Les ressources de l'application sont réparties sur 17 fichiers JSON sous `asset
 ## 🔒 Confidentialité & Indépendance
 
 - **Initiative Indépendante** : INDEXOCIAL est un outil d'orientation citoyen indépendant et non gouvernemental. Il n'est affilié à aucun ministère ni gouvernement (Québec ou Canada).
-- **Respect Absolu de la Vie Privée** : Aucun suivi, aucun cookie de pistage, aucune collecte de données analytiques. Toutes les notes, favoris et enregistrements vocaux restent strictement confinés sur la mémoire locale de l'appareil de l'utilisateur.
+- **Respect Absolu de la Vie Privée** : Aucun suivi, aucun cookie de pistage, aucune collecte de données analytiques. Toutes les notes, favoris et enregistrements vocaux restent strictly confinés sur la mémoire locale de l'appareil de l'utilisateur.
 
 ---
 
@@ -118,3 +128,4 @@ Les ressources de l'application sont réparties sur 17 fichiers JSON sous `asset
 
 - **Courriel de l'équipe** : `IamMithra@proton.me`
 - **Dépôt GitHub** : `https://github.com/Iam-Mithra/INDEXOCIAL`
+- **Site Web PWA** : `https://indexocial.netlify.app`

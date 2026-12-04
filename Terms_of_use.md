@@ -119,3 +119,4 @@ These Terms of Use shall be governed by and construed in accordance with the law
 For questions regarding these Terms of Use:
 * **Email:** IamMithra@proton.me
 * **GitHub Repository:** `https://github.com/Iam-Mithra/INDEXOCIAL`
+* **Web PWA Application:** `https://indexocial.netlify.app`
