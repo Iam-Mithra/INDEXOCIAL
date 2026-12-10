@@ -7,11 +7,11 @@
     "urlEn": "https://educaloi.qc.ca/en/feed/"
   },
   {
-    "source": "INSPQ",
-    "nameFr": "INSPQ — Santé publique",
-    "nameEn": "INSPQ — Public Health",
-    "urlFr": "https://www.inspq.qc.ca/nos-productions/publications/rss.xml",
-    "urlEn": "https://www.inspq.qc.ca/nos-productions/publications/rss.xml"
+    "source": "ASPC",
+    "nameFr": "Agence de la santé publique du Canada",
+    "nameEn": "Public Health Agency of Canada",
+    "urlFr": "https://api.io.canada.ca/io-server/gc/news/fr/v2?dept=publichealthagencyofcanada&type=newsreleases&sort=publishedDate&orderBy=desc&pick=30&format=atom",
+    "urlEn": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=publichealthagencyofcanada&type=newsreleases&sort=publishedDate&orderBy=desc&pick=30&format=atom"
   },
   {
     "source": "Banques alimentaires QC",
@@ -28,18 +28,18 @@
     "urlEn": "https://www.opc.gouv.qc.ca/actualite/toutes-les-actualites/rss.xml"
   },
   {
-    "source": "Mouvement Santé mentale QC",
-    "nameFr": "Mouvement Santé mentale QC",
-    "nameEn": "Mouvement Santé mentale QC",
-    "urlFr": "https://mouvementsmq.ca/feed/",
-    "urlEn": "https://mouvementsmq.ca/feed/"
+    "source": "ACSM Montréal",
+    "nameFr": "ACSM Montréal — Santé mentale",
+    "nameEn": "CMHA Montreal — Mental Health",
+    "urlFr": "https://acsmmontreal.qc.ca/feed/",
+    "urlEn": "https://acsmmontreal.qc.ca/en/feed/"
   },
   {
-    "source": "Union des consommateurs",
-    "nameFr": "Union des consommateurs",
-    "nameEn": "Union des consommateurs",
-    "urlFr": "https://uniondesconsommateurs.ca/feed/",
-    "urlEn": "https://uniondesconsommateurs.ca/en/feed/"
+    "source": "Bureau de la concurrence",
+    "nameFr": "Bureau de la concurrence — Pratiques trompeuses",
+    "nameEn": "Competition Bureau — Deceptive Practices",
+    "urlFr": "https://api.io.canada.ca/io-server/gc/news/fr/v2?dept=competitionbureau&sort=publishedDate&orderBy=desc&pick=30&format=atom",
+    "urlEn": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=competitionbureau&sort=publishedDate&orderBy=desc&pick=30&format=atom"
   },
   {
     "source": "Gazette du Canada",
@@ -84,18 +84,18 @@
     "urlEn": "https://www.centraide-mtl.org/en/feed/"
   },
   {
-    "source": "L'Appui",
-    "nameFr": "L'Appui — Proches aidants",
-    "nameEn": "L'Appui — Caregivers",
-    "urlFr": "https://www.lappui.org/fr/feed/",
-    "urlEn": "https://www.lappui.org/en/feed/"
+    "source": "Proche aidance Québec",
+    "nameFr": "Proche aidance Québec — Proches aidants",
+    "nameEn": "Proche aidance Québec — Caregivers",
+    "urlFr": "https://procheaidance.quebec/feed/",
+    "urlEn": "https://procheaidance.quebec/feed/"
   },
   {
     "source": "FADOQ",
     "nameFr": "Réseau FADOQ — Aînés",
     "nameEn": "Réseau FADOQ — Seniors",
-    "urlFr": "https://www.fadoq.ca/feed/",
-    "urlEn": "https://www.fadoq.ca/feed/"
+    "urlFr": "https://www.fadoq.ca/reseau/?feed=rss2",
+    "urlEn": "https://www.fadoq.ca/reseau/?feed=rss2"
   },
   {
     "source": "OPQ",
@@ -105,11 +105,11 @@
     "urlEn": "https://www.opq.org/feed/"
   },
   {
-    "source": "Option consommateurs",
-    "nameFr": "Option consommateurs — Budget & Droits",
-    "nameEn": "Option consommateurs — Budget & Rights",
-    "urlFr": "https://option-consommateurs.org/feed/",
-    "urlEn": "https://option-consommateurs.org/en/feed/"
+    "source": "ACFC",
+    "nameFr": "ACFC — Budget & Droits financiers",
+    "nameEn": "FCAC — Budget & Financial Rights",
+    "urlFr": "https://api.io.canada.ca/io-server/gc/news/fr/v2?dept=financialconsumeragency&sort=publishedDate&orderBy=desc&pick=30&format=atom",
+    "urlEn": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=financialconsumeragency&sort=publishedDate&orderBy=desc&pick=30&format=atom"
   },
   {
     "source": "Au bas de l'échelle",
@@ -129,15 +129,15 @@
     "source": "FMHF",
     "nameFr": "Fédération des maisons d'hébergement pour femmes",
     "nameEn": "Fédération des maisons d'hébergement pour femmes",
-    "urlFr": "https://fede.qc.ca/feed/",
-    "urlEn": "https://fede.qc.ca/feed/"
+    "urlFr": "https://fmhf.ca/feed/",
+    "urlEn": "https://fmhf.ca/feed/"
   },
   {
     "source": "RCAAQ",
     "nameFr": "Centres d'amitié autochtones du Québec",
     "nameEn": "Quebec Native Friendship Centres",
-    "urlFr": "https://www.rcaaq.info/feed/",
-    "urlEn": "https://www.rcaaq.info/en/feed/"
+    "urlFr": "https://www.rcaaq.ca/feed/",
+    "urlEn": "https://www.rcaaq.ca/en/feed/"
   },
   {
     "source": "AQDR",
@@ -161,11 +161,11 @@
     "urlEn": "https://cophan.org/feed/"
   },
   {
-    "source": "AIDQ",
-    "nameFr": "AIDQ — Dépendances et réduction des méfaits",
-    "nameEn": "AIDQ — Addictions & Harm Reduction",
-    "urlFr": "https://aidq.org/feed/",
-    "urlEn": "https://aidq.org/feed/"
+    "source": "AQPSUD",
+    "nameFr": "AQPSUD — Réduction des méfaits",
+    "nameEn": "AQPSUD — Harm Reduction",
+    "urlFr": "https://aqpsud.org/feed/",
+    "urlEn": "https://aqpsud.org/feed/"
   },
   {
     "source": "Ligue des droits",

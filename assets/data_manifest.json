@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-10T04:10:23.667519Z",
+  "generatedAt": "2026-12-10T04:45:42.903383Z",
   "files": {
     "01_bas_saint_laurent.json": {
       "sha256": "5cb204e30d94f85083c46fb81c362bf3b2cac121bb375a4b6acb6e22a3c1733b",
@@ -75,8 +75,8 @@
       "size": 1173
     },
     "Rssfeed.json": {
-      "sha256": "7630b59c1c81097e8d8fb4153354bba30c3b03242b1d023a0911e97157be2a3d",
-      "size": 6360
+      "sha256": "7562fa0cf2da1de1e23908ce3462a7a80d5a54fe013f9b8f19d8ee660c080480",
+      "size": 6976
     },
     "Privacy_policy.md": {
       "sha256": "aafc31a9c9813c236dc88aaa3937ed4b32e4d9f666db7dda8f4f0b51029c0e2f",

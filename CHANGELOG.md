@@ -14,6 +14,7 @@ All notable changes to the Indexocial QC Flutter/Android & Web PWA application a
 * **Hybrid Cloudflare R2 Sync**: Added smart SHA-256 delta sync (`data_manifest.json`) from Cloudflare R2 with automatic GitHub Raw fallback while keeping regional JSONs bundled in Android builds for zero-signal emergency launch.
 * **On-Demand Cached PDF Guides**: Moved the 20 PDF guides to download-and-cache locally on first tap (reducing APK/AAB and Web bundle size) with `%PDF-` header & size validation.
 * **First-Party Web RSS Endpoint**: Replaced third-party Web CORS proxies with a first-party allowlisted Cloudflare Pages Function (`/api/rss`).
+* **News Feed Refresh**: Replaced 6 discontinued feeds (INSPQ, Mouvement Santé mentale QC, Union des consommateurs, L'Appui, Option consommateurs, AIDQ) with working sources (Agence de la santé publique du Canada, ACSM Montréal, Bureau de la concurrence, Proche aidance Québec, ACFC, AQPSUD), updated moved FMHF, RCAAQ and FADOQ feed URLs, and raised the RSS proxy size cap to 5 MB.
 
 ### 🛡️ Security, Accessibility & Build Polish
 * **PWA & Android Hardening**: Added CSP, HSTS, and Permissions-Policy headers; removed unconditional SW reload; enabled Android R8 minification & resource shrinking; removed over-privileged `ACCESS_FINE_LOCATION` and `MODIFY_AUDIO_SETTINGS`.
