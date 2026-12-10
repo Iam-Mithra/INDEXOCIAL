@@ -1,5 +1,7 @@
 gradle-wrapper.jar
 /.gradle
+/build/
+/.kotlin/
 /captures/
 /gradlew
 /gradlew.bat
@@ -12,3 +14,7 @@ GeneratedPluginRegistrant.java
 key.properties
 **/*.keystore
 **/*.jks
+**/*.pem
+**/*.p12
+**/*.pfx
+google-services.json

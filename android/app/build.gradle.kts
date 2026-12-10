@@ -31,18 +31,35 @@ android {
         versionName = flutter.versionName
     }
 
+    val hasReleaseSigning = keystorePropertiesFile.exists() &&
+        !keystoreProperties.getProperty("storeFile").isNullOrBlank() &&
+        !keystoreProperties.getProperty("keyAlias").isNullOrBlank()
+
     signingConfigs {
-        create("release") {
-            keyAlias = keystoreProperties.getProperty("keyAlias")
-            keyPassword = keystoreProperties.getProperty("keyPassword")
-            storeFile = keystoreProperties.getProperty("storeFile")?.let { file(it) }
-            storePassword = keystoreProperties.getProperty("storePassword")
+        if (hasReleaseSigning) {
+            create("release") {
+                keyAlias = keystoreProperties.getProperty("keyAlias")
+                keyPassword = keystoreProperties.getProperty("keyPassword")
+                storeFile = file(keystoreProperties.getProperty("storeFile"))
+                storePassword = keystoreProperties.getProperty("storePassword")
+            }
         }
     }
 
     buildTypes {
         release {
-            signingConfig = signingConfigs.getByName("release")
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+            signingConfig = if (hasReleaseSigning) {
+                signingConfigs.getByName("release")
+            } else {
+                logger.warn("android/key.properties not found; using debug signingConfig for release build.")
+                signingConfigs.getByName("debug")
+            }
         }
     }
 }
@@ -62,15 +79,12 @@ tasks.configureEach {
         name.contains("validateNdkVersion", ignoreCase = true)) {
         enabled = false
     }
-}
-
-tasks.whenTaskAdded {
     if (name == "bundleRelease") {
+        val outputDir = layout.buildDirectory.dir("outputs/bundle/release")
+        val projectRootAab = rootProject.file("../com.iammithra.indexocial.aab")
         doLast {
-            val outputDir = file("${layout.buildDirectory.get()}/outputs/bundle/release")
-            val defaultAab = file("${outputDir}/app-release.aab")
-            val customAab = file("${outputDir}/com.iammithra.indexocial.aab")
-            val projectRootAab = rootProject.file("../com.iammithra.indexocial.aab")
+            val defaultAab = outputDir.get().file("app-release.aab").asFile
+            val customAab = outputDir.get().file("com.iammithra.indexocial.aab").asFile
             if (defaultAab.exists()) {
                 defaultAab.copyTo(customAab, overwrite = true)
                 defaultAab.copyTo(projectRootAab, overwrite = true)

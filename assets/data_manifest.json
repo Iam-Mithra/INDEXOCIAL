@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-10T04:10:23.667519Z",
+  "files": {
+    "01_bas_saint_laurent.json": {
+      "sha256": "5cb204e30d94f85083c46fb81c362bf3b2cac121bb375a4b6acb6e22a3c1733b",
+      "size": 15049
+    },
+    "02_saguenaylac_saint_jean.json": {
+      "sha256": "d2986ef1c78c6b3a9b6239a8c0d8a6b4bc3bbce24cdd0d181b5c125a764dbc02",
+      "size": 7681
+    },
+    "03_capitale_nationale.json": {
+      "sha256": "eaf8320ae4d8e47856d8d8894d47938461f3c07ee4861b4ba5036bfa8a64637d",
+      "size": 1586166
+    },
+    "04_mauricie_et_centre_du_quebec.json": {
+      "sha256": "7fb002f9d4e7601eea8f6e2f9fae0fb6b5f81a56ab7c40b29fdb352494aba9e7",
+      "size": 12921
+    },
+    "05_estrie.json": {
+      "sha256": "16aacacaa35d52584e698975874afb820cbbdb27ce6f21ba5504bd6517de3e10",
+      "size": 282513
+    },
+    "06_montreal.json": {
+      "sha256": "14693d8abc27a1e7ff2e17b39d52cd0e33c18fea5c945f514b43b211d27b48c1",
+      "size": 1381688
+    },
+    "07_outaouais.json": {
+      "sha256": "7bb8850308f8becc3e8aa0ec75148c7b20a87e1f30763d2052662910105ffd0f",
+      "size": 283623
+    },
+    "08_abitibi_temiscamingue.json": {
+      "sha256": "99261f1b426771920618d9e2827a29bb39478ea458ebd132c955ade777922d1a",
+      "size": 3865
+    },
+    "09_cote_nord.json": {
+      "sha256": "7a33567983e870af851dd6df0e119f8334ea9dfccda3930a4dce8df1a233d6fd",
+      "size": 382900
+    },
+    "10_nord_du_quebec.json": {
+      "sha256": "00d7cdaaaa9cdd6c50882410a16fd5fd04544e030fb927c0056ef5a2c59b4b17",
+      "size": 3698
+    },
+    "11_gaspesieiles_de_la_madeleine.json": {
+      "sha256": "f8c31d5bf2b6fe9423da9f5b72664581db7b57a72c08ac28f6b8d76a5a61aa26",
+      "size": 4026
+    },
+    "12_chaudiere_appalaches.json": {
+      "sha256": "db18dc5fe55431baade0b1b2356abf9e770e702289913a10f1312745a3222b7d",
+      "size": 785612
+    },
+    "13_laval.json": {
+      "sha256": "a83d5364e39cc68bdff0a5eff43e52d97549314e563e8afbed9dea846de89a0d",
+      "size": 98941
+    },
+    "14_lanaudiere.json": {
+      "sha256": "9e53362ff7f322505dc9ca74882a792220b4ad86463d5dc31858cc4f3c3b773e",
+      "size": 222152
+    },
+    "15_laurentides.json": {
+      "sha256": "990f5430b5aa131dfd184ef5e3418b86afb95318fa6398268fcde45586c811a9",
+      "size": 215445
+    },
+    "16_monteregie_incl_suroit.json": {
+      "sha256": "dfea20ba542ee15b65f863f6fefb47c1a2fb7b9edb686adcfc58c732ea225443",
+      "size": 644189
+    },
+    "provincial_tout_le_quebec.json": {
+      "sha256": "ea84e2c1d52f2ed184974871428f38f0525b472980dd315529491623d8d35d21",
+      "size": 2943387
+    },
+    "added_resources.json": {
+      "sha256": "c150c9cac8b5c9e090ad3d58df42f13cafcedf195158db0f4c19ccc5b5faef5a",
+      "size": 1173
+    },
+    "Rssfeed.json": {
+      "sha256": "7630b59c1c81097e8d8fb4153354bba30c3b03242b1d023a0911e97157be2a3d",
+      "size": 6360
+    },
+    "Privacy_policy.md": {
+      "sha256": "aafc31a9c9813c236dc88aaa3937ed4b32e4d9f666db7dda8f4f0b51029c0e2f",
+      "size": 13220
+    }
+  }
+}

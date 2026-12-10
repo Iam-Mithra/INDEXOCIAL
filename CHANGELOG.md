@@ -1,6 +1,24 @@
 # Indexocial QC — Changelog & Release Notes
 
-All notable changes to the Indexocial QC Flutter/Android application are documented in this file.
+All notable changes to the Indexocial QC Flutter/Android & Web PWA application are documented in this file.
+
+---
+
+## [2.3.0+9] - 2026-12-09
+
+### 🔐 Optional Per-Note 4-Digit PIN Encryption & Vault Hardening
+* **Per-Note Local Encryption**: Added optional per-note encryption for written notes and voice memos (`.m4a` ↔ `.m4a.enc`) using **AES-256-GCM** + **Argon2id** (mobile) / **PBKDF2-HMAC-SHA256** (Web), keeping note titles visible with a padlock icon.
+* **Safety & Recovery Controls**: Added a 5-second left-to-right hold pre-encryption warning, confirmation dialog before deleting notes, **Change PIN**, **Remove All Encryption**, and **Destructive Vault Reset** (with atomic crash-safe persistence).
+
+### ☁️ Cloudflare R2 Hybrid Sync & First-Party PWA RSS Function
+* **Hybrid Cloudflare R2 Sync**: Added smart SHA-256 delta sync (`data_manifest.json`) from Cloudflare R2 with automatic GitHub Raw fallback while keeping regional JSONs bundled in Android builds for zero-signal emergency launch.
+* **On-Demand Cached PDF Guides**: Moved the 20 PDF guides to download-and-cache locally on first tap (reducing APK/AAB and Web bundle size) with `%PDF-` header & size validation.
+* **First-Party Web RSS Endpoint**: Replaced third-party Web CORS proxies with a first-party allowlisted Cloudflare Pages Function (`/api/rss`).
+
+### 🛡️ Security, Accessibility & Build Polish
+* **PWA & Android Hardening**: Added CSP, HSTS, and Permissions-Policy headers; removed unconditional SW reload; enabled Android R8 minification & resource shrinking; removed over-privileged `ACCESS_FINE_LOCATION` and `MODIFY_AUDIO_SETTINGS`.
+* **Accessibility**: Composed OS system font scaling with the in-app text scaler, enlarged compact icon button touch targets, and added `Semantics` labels to key interactive controls.
+* **Web & CI**: Fixed Web voice memo playback (`UrlSource`), added bilingual PWA update banner, enabled stricter Dart lints, and added GitHub Actions CI.
 
 ---
 

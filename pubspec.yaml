@@ -20,10 +20,9 @@ dependencies:
     sdk: flutter
 
   # Interface, icônes et design
-  cupertino_icons: ^1.0.8
   material_ui: ^1.1.0
 
-  # Internet et liens externes (synchronisation GitHub, ouverture de sites/appels)
+  # Internet et liens externes (synchronisation Cloudflare R2 / GitHub, ouverture de sites/appels)
   http: ^1.2.2
   url_launcher: ^6.3.0
   xml: ^7.1.0
@@ -45,7 +44,9 @@ dependencies:
   share_plus: ^13.3.1
   pdf: ^3.11.1
   printing: ^5.13.2
-  archive: ^4.7.1
+
+  # Chiffrement local optionnel des notes et mémos vocaux (AES-256-GCM + Argon2id/PBKDF2)
+  cryptography: ^2.7.0
 
 # Outils utilisés uniquement pendant le développement (tests et vérification du code)
 dev_dependencies:
@@ -59,8 +60,6 @@ flutter:
   uses-material-design: true
   assets:
     - assets/
-    - assets/guides.json
-    - assets/Guides/
 
 
 

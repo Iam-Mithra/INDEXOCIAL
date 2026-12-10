@@ -23,10 +23,11 @@ INDEXOCIAL QC est une application mobile et PWA multiplateforme bilingue (Franç
 - **Exportation PDF Multi-Pages** : Génération d'un document PDF formaté A4 (`pdf` & `printing`) prêt à être imprimé ou partagé hors-ligne.
 - **Génération de Code QR vCard** : Génération hors-ligne d'un code QR vCard (`qr_flutter`) scannable avec l'appareil photo d'un téléphone pour enregistrer une ressource directement dans ses contacts système.
 
-### 🎙️ 4. Carnet de Notes & Dictaphone Privé
-- **Mémos Vocaux Confidentiels** : Enregistreur vocal intégré (`record` & `audioplayers`) stockant les fichiers audio localement sur l'appareil. Supprimer une note supprime définitivement le fichier `.m4a` du disque.
+### 🎙️ 4. Carnet de Notes, Dictaphone Privé & Chiffrement Optionnel par NIP
+- **Mémos Vocaux Confidentiels** : Enregistreur vocal intégré (`record` & `audioplayers`) stockant les fichiers audio localement sur l'appareil. La suppression d'une note demande confirmation et efface définitivement le fichier `.m4a` (ou `.m4a.enc`) du disque.
+- **Chiffrement Individuel Optionnel (NIP 4 chiffres, AES-256-GCM)** : Notes non chiffrées par défaut ; chaque note ou mémo vocal peut être chiffré ou déchiffré individuellement avec un NIP unique à 4 chiffres (PBKDF2-HMAC-SHA256, 100 % hors ligne, titre visible avec cadenas, avertissement avec barre de confirmation à maintenir 5 secondes de gauche à droite). Inclut le changement de NIP, le retrait complet du chiffrement (déchiffre tout sans perte) et la réinitialisation destructive en cas d'oubli du NIP.
 - **Notes Écrites & Édition** : Prise de notes (rendez-vous, numéros de dossier) avec possibilité de modifier le titre et les détails à tout moment.
-- **Exportation Presse-Papier** : Copie intégrale de toutes les notes en un seul clic.
+- **Exportation Presse-Papier** : Copie intégrale des notes non chiffrées en un seul clic (les notes verrouillées sont automatiquement exclues).
 
 ### 📚 5. Guides, Fiches Pratiques & Feuille de Partage Dediée
 - **20 Guides Juridiques et Logement** : Fiches pratiques synthétiques pour Éducaloi, le Tribunal administratif du logement (TAL), le Protecteur du citoyen, les normes du travail, etc.
@@ -48,8 +49,9 @@ INDEXOCIAL QC est une application mobile et PWA multiplateforme bilingue (Franç
 | :--- | :--- | :--- |
 | **Framework** | Flutter 3.x / Dart 3.14+ | Développement UI multiplateforme réactif (Android & Web PWA) |
 | **Design System** | Material 3 (`material_ui`) | Palette civique (Jaune Signal `#FFE600`, Vermillon `#FF3B30`, Sombre/Clair, 6 Thèmes) |
-| **Hébergement Web** | Netlify (`netlify.toml`) | Déploiement PWA automatique avec routage SPA et cache |
-| **Persistance Locale** | `shared_preferences` | Stockage hors-ligne des favoris, notes, réglages et cache JSON/XML |
+| **Hébergement Web** | Cloudflare Pages (`indexocial.pages.dev`) | Déploiement PWA avec en-têtes sécurité (`web/_headers`) et routage SPA (`web/_redirects`) |
+| **Persistance Locale** | `shared_preferences`, `path_provider` | Stockage hors-ligne des favoris, notes, réglages et cache JSON/XML |
+| **Chiffrement Local** | `cryptography` (AES-256-GCM, PBKDF2) | Chiffrement optionnel 100 % hors-ligne des notes et mémos vocaux par NIP à 4 chiffres |
 | **Réseau & XML** | `http`, `xml` | Synchro GitHub parallèle, alertes ECCC et analyse RSS/Atom XML |
 | **Audio & Dictaphone** | `record` (v7.2.0), `audioplayers` | Enregistrement et lecture de mémos vocaux confidentiels |
 | **Capteurs & GPS** | `geolocator`, `sensors_plus` (v7.1.1) | Géolocalisation pour le triage/météo et détection de secousse (Quick Hide) |

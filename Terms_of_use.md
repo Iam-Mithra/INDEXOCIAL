@@ -1,6 +1,6 @@
 # Conditions d'utilisation / Terms of Use — Indexocial
 
-**Date d'entrée en vigueur / Effective Date :** 29 novembre 2026 / November 29, 2026
+**Date d'entrée en vigueur / Effective Date :** 9 décembre 2026 / December 9, 2026
 
 ---
 
@@ -22,8 +22,12 @@ L'Application propose des guides juridiques, fiches de sensibilisation (réducti
 * **Absence de conseil professionnel :** Ces documents et fiches pratiques sont fournis à titre strictement informatif et éducatif. Ils ne constituent en aucun cas des conseils juridiques, médicaux, psychiatriques, sociaux ou financiers professionnels et ne remplacent pas la consultation d'un avocat, d'un médecin, d'un travailleur social ou d'un organisme spécialisé.
 * **Vérification requise :** Bien que nous nous efforcions de maintenir les répertoires et guides à jour, les lois, règlements et disponibilités des services communautaires évoluent rapidement. L'utilisateur est invité à vérifier l'exactitude des renseignements auprès des organismes et autorités compétentes avant d'entreprendre toute démarche.
 
-### 5. Discrétion et fonctionnalité d'urgence (Masquer Rapide / Secousse)
-L'Application intègre une fonctionnalité d'urgence permettant de masquer ou fermer rapidement l'écran d'affichage (bouton « X HIDE » et détection de secousse). Cette fonction est offerte comme outil de commodité locale et de discrétion personnelle. Nous ne garantissons pas que cette fonction empêchera la découverte de l'utilisation de l'appareil par des tiers ou des systèmes de surveillance matériels ou logiciels externes.
+### 5. Discrétion, chiffrement local par NIP et fonctionnalité d'urgence (Masquer Rapide / Secousse)
+L'Application intègre une fonctionnalité d'urgence permettant de masquer ou fermer rapidement l'écran d'affichage (bouton « X HIDE » et détection de secousse), ainsi qu'une option de chiffrement local individuel par NIP unique à 4 chiffres (AES-256-GCM) pour vos notes écrites et mémos vocaux :
+* **Optionnel et individuel :** Les notes et mémos ne sont pas chiffrés par défaut ; vous choisissez librement chaque élément à chiffrer ou déchiffrer (le titre reste visible avec un cadenas, sans verrouillage automatique).
+* **Retrait du chiffrement :** Vous pouvez à tout moment changer votre NIP ou retirer tout le chiffrement (après vérification de votre NIP) pour restaurer toutes vos notes en clair sans perte de données.
+* **Absence de récupération (100 % hors ligne) :** En cas d'oubli de votre NIP à 4 chiffres, aucune récupération n'est possible. La réinitialisation du coffre supprime définitivement les notes et mémos chiffrés tout en conservant vos notes non chiffrées, favoris et guides.
+* **Limites de discrétion :** Ces outils sont fournis à titre de commodité locale et de discrétion personnelle ; nous ne garantissons pas qu'ils empêcheront la découverte de l'utilisation de l'appareil par des tiers ou des systèmes de surveillance externes.
 
 ### 6. Responsabilités de l'utilisateur
 Vous vous engagez à ne pas :
@@ -81,8 +85,12 @@ The App offers offline legal guides, harm reduction factsheets, tenant rights, l
 * **No Professional Advice:** All guides, factsheets, and directory information are provided strictly for educational and informational purposes. They do not constitute professional legal, medical, psychiatric, social work, or financial advice and cannot replace consultation with a qualified lawyer, physician, social worker, or accredited organization.
 * **User Verification:** Laws, regulations, and community service availability change rapidly. Users must verify critical information directly with the respective organization or authority before taking action.
 
-### 5. Emergency Discretion Feature (Quick Hide / Shake-to-Hide)
-The App includes an emergency feature designed to quickly hide or clear the screen (the "X HIDE" button and shake gesture detection). This feature is provided solely as a local convenience and personal discretion tool. We do not guarantee that this feature will prevent third parties, device monitoring software, or hardware tracking from detecting App usage.
+### 5. Emergency Discretion Feature (Quick Hide / Shake-to-Hide) & Local PIN Encryption
+The App includes an emergency feature designed to quickly hide or clear the screen (the "X HIDE" button and shake gesture detection), as well as optional per-note local encryption (AES-256-GCM) using a single 4-digit PIN for personal written notes and voice recordings:
+* **Optional & Per-Note:** Notes and recordings are unencrypted by default; you choose individually which items to encrypt or decrypt (the note title stays visible with a padlock icon, with no automatic re-locking).
+* **Remove All Encryption:** You may change your PIN or remove all encryption at any time (with your 4-digit PIN) to decrypt all notes and recordings back to plaintext with zero data loss.
+* **No Recovery (100% Offline):** If you forget your 4-digit PIN, recovery is impossible. Performing a destructive vault reset permanently deletes encrypted notes and recordings while preserving unencrypted notes, favorites, and guides.
+* **Discretion Limits:** These tools are provided solely as local convenience and personal discretion aids; we do not guarantee they will prevent third parties, device monitoring software, or hardware tracking from detecting App usage.
 
 ### 6. User Responsibilities
 You agree not to:

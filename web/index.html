@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
   <base href="$FLUTTER_BASE_HREF">
 
@@ -38,6 +38,7 @@
       justify-content: center;
       align-items: center;
       height: 100vh;
+      height: 100dvh;
       overflow: hidden;
     }
     #loading-splash {
@@ -58,6 +59,34 @@
       50% { transform: scale(1.04); opacity: 1; }
       100% { transform: scale(0.96); opacity: 0.85; }
     }
+    #pwa-update-banner {
+      display: none;
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 99999;
+      background: #FFE600;
+      color: #121419;
+      padding: 10px 18px;
+      border-radius: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      font-family: sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      align-items: center;
+      gap: 12px;
+    }
+    #pwa-update-btn {
+      background: #121419;
+      color: #FFE600;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 900;
+      font-size: 12px;
+    }
   </style>
 </head>
 <body>
@@ -65,35 +94,13 @@
     <img src="icons/Icon-192.png" alt="INDEXOCIAL QC Logo">
   </div>
 
-  <!-- PWA Automatic Update Banner -->
-  <div id="pwa-update-banner" style="display:none; position:fixed; bottom:24px; left:50%; transform:translateX(-50%); z-index:99999; background:#FFE600; color:#121419; padding:10px 18px; border-radius:30px; box-shadow:0 10px 30px rgba(0,0,0,0.6); font-family:sans-serif; font-weight:800; font-size:13px; align-items:center; gap:12px;">
-    <span>⚡ Nouvelle version disponible !</span>
-    <button onclick="window.location.reload()" style="background:#121419; color:#FFE600; border:none; padding:6px 14px; border-radius:20px; cursor:pointer; font-weight:900; font-size:12px;">ACTUALISER</button>
+  <!-- PWA Update Banner (controlled by pwa_update.js — no auto-reload mid-session) -->
+  <div id="pwa-update-banner" role="status" aria-live="polite">
+    <span id="pwa-update-text">⚡ Nouvelle version disponible !</span>
+    <button id="pwa-update-btn" type="button">ACTUALISER</button>
   </div>
 
-  <script>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.addEventListener('controllerchange', function() {
-        window.location.reload();
-      });
-      window.addEventListener('load', function() {
-        navigator.serviceWorker.getRegistration().then(function(reg) {
-          if (!reg) return;
-          reg.addEventListener('updatefound', function() {
-            var newWorker = reg.installing;
-            if (!newWorker) return;
-            newWorker.addEventListener('statechange', function() {
-              if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-                var banner = document.getElementById('pwa-update-banner');
-                if (banner) banner.style.display = 'flex';
-              }
-            });
-          });
-        });
-      });
-    }
-  </script>
-
+  <script src="pwa_update.js" defer></script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

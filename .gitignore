@@ -42,17 +42,45 @@ app.*.map.json
 # Widget Preview related
 .widget_preview/
 
-# Sensitive info, keys, local properties, and local cheat sheet
+# Sensitive info, keys, certificates, credentials, local properties, and local cheat sheet
 CHEAT_SHEET_INDEXOCIAL_QC.md
 CHEAT_SHEET_INDEXOCIAL_QC.txt
 *.aab
 *.apk
 *.jks
 *.keystore
+*.pem
+*.p12
+*.pfx
+*.cer
+*.crt
+*.der
+*.key
+*.pk8
+*.p8
+*.mobileprovision
 key.properties
 local.properties
 .env
+.env.*
+*.env
+.dev.vars
+*.secret
+*.secrets
+secrets.json
+credentials.json
+*service-account*.json
+*service_account*.json
+google-services.json
+GoogleService-Info.plist
+firebase_options.dart
+.firebaserc
 .artifacts/
+
+# Android Gradle/Kotlin build & cache artifacts
+/android/build/
+/android/.kotlin/
+/android/.gradle/
 
 # Local Netlify & Cloudflare Wrangler folders
 .netlify

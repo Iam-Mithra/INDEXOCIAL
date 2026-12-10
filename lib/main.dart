@@ -5,6 +5,7 @@ import 'dart:isolate';
 import 'dart:math';
 
 import 'package:audioplayers/audioplayers.dart';
+import 'package:cryptography/cryptography.dart' as crypto;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
@@ -24,6 +25,38 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:xml/xml.dart';
 
 void main() => runApp(const IndexocialApp());
+
+void _logDebug(String message) {
+  if (kDebugMode) {
+    debugPrint(message);
+  }
+}
+
+Map<String, String> parseDataManifestHashes(String rawJson) {
+  if (rawJson.trim().isEmpty) return {};
+  try {
+    final decoded = jsonDecode(rawJson);
+    if (decoded is! Map) return {};
+    final files = decoded['files'];
+    if (files is! Map) return {};
+    final hashes = <String, String>{};
+    for (final entry in files.entries) {
+      final key = entry.key.toString().trim();
+      final val = entry.value;
+      if (key.isEmpty) continue;
+      if (val is Map) {
+        final sha = (val['sha256'] ?? '').toString().trim();
+        if (sha.isNotEmpty) hashes[key] = sha;
+      } else if (val is String && val.trim().isNotEmpty) {
+        hashes[key] = val.trim();
+      }
+    }
+    return hashes;
+  } catch (e) {
+    _logDebug('MANIFEST PARSE ERROR: $e');
+    return {};
+  }
+}
 
 // ============================================================================
 // DESIGN TOKENS
@@ -49,6 +82,12 @@ class CivicPalette {
 
   // Status
   static const Color vermilion = Color(0xFFFF3B30);
+
+  static Color onAccentColor(Color accent) {
+    return ThemeData.estimateBrightnessForColor(accent) == Brightness.dark
+        ? Colors.white
+        : darkBg;
+  }
 }
 
 class CivicThemePalette {
@@ -293,7 +332,7 @@ class _IndexocialAppState extends State<IndexocialApp> with WidgetsBindingObserv
       primaryColor: CivicPalette.signalYellow,
       fontFamily: 'sans-serif-condensed',
       dividerColor: border,
-      splashFactory: InkSparkle.splashFactory,
+      splashFactory: InkRipple.splashFactory,
       colorScheme: ColorScheme(
         brightness: dark ? Brightness.dark : Brightness.light,
         primary: CivicPalette.signalYellow,
@@ -369,8 +408,6 @@ class AppScrollBehavior extends MaterialScrollBehavior {
 // DATA MODELS & CONSTANTS
 // ============================================================================
 enum NavTab { directory, saved, notes, docs, more }
-
-enum DisplayMode { ledger, grid }
 
 class EcccWeatherAlert {
   final String alertNameFr;
@@ -473,12 +510,14 @@ List<SocialResource> parseSocialResourcesJson(String jsonStr) {
         try {
           final map = Map<String, dynamic>.from(item);
           list.add(SocialResource.fromJson(map));
-        } catch (_) {}
+        } catch (e) {
+          _logDebug('SKIPPED MALFORMED RESOURCE ITEM: $e');
+        }
       }
     }
     return list;
   } catch (e) {
-    debugPrint('PARSE ERROR: $e');
+    _logDebug('PARSE ERROR: $e');
     return [];
   }
 }
@@ -490,28 +529,107 @@ Future<List<SocialResource>> computeParseSocialResources(String jsonStr) {
   return Isolate.run(() => parseSocialResourcesJson(jsonStr));
 }
 
+Future<List<SocialResource>> computeParseMultipleSocialResources(List<String> jsonStrings) {
+  List<SocialResource> parseAll(List<String> list) {
+    final result = <SocialResource>[];
+    for (final s in list) {
+      if (s.isNotEmpty) {
+        result.addAll(parseSocialResourcesJson(s));
+      }
+    }
+    return result;
+  }
+
+  if (kIsWeb) {
+    return Future.value(parseAll(jsonStrings));
+  }
+  return Isolate.run(() => parseAll(jsonStrings));
+}
+
+final RegExp _nonAsciiRegExp = RegExp(r'[^\x00-\x7F]');
+final RegExp _diacriticA = RegExp(r'[àáâãäå]');
+final RegExp _diacriticAe = RegExp(r'[æ]');
+final RegExp _diacriticC = RegExp(r'[ç]');
+final RegExp _diacriticE = RegExp(r'[èéêë]');
+final RegExp _diacriticI = RegExp(r'[ìíîï]');
+final RegExp _diacriticN = RegExp(r'[ñ]');
+final RegExp _diacriticO = RegExp(r'[òóôõö]');
+final RegExp _diacriticOe = RegExp(r'[œ]');
+final RegExp _diacriticU = RegExp(r'[ùúûü]');
+final RegExp _diacriticY = RegExp(r'[ýÿ]');
+final RegExp _nonAlnumRegExp = RegExp(r'[^a-z0-9]');
+final RegExp _nonPhoneDigitRegExp = RegExp(r'[^0-9+]');
+final RegExp _controlCharsRegExp = RegExp(r'[\x00-\x1F\x7F]');
+final RegExp _newlinesRegExp = RegExp(r'[\r\n]+');
+final RegExp _vcardSpecialRegExp = RegExp(r'[\\;,]');
+const Set<String> _allowedLaunchSchemes = {'https', 'http', 'tel', 'mailto', 'sms'};
+
+Uri? sanitizeLaunchUri(String rawUri) {
+  final trimmed = rawUri.trim();
+  if (trimmed.isEmpty || _controlCharsRegExp.hasMatch(trimmed)) return null;
+
+  final lower = trimmed.toLowerCase();
+  if (lower.startsWith('tel:')) {
+    final rawNumber = trimmed.substring(4).replaceAll(_nonPhoneDigitRegExp, '');
+    final hasLeadingPlus = rawNumber.startsWith('+');
+    final digitsOnly = rawNumber.replaceAll('+', '');
+    if (digitsOnly.isEmpty) return null;
+    return Uri(scheme: 'tel', path: hasLeadingPlus ? '+$digitsOnly' : digitsOnly);
+  }
+
+  final candidate = lower.startsWith('www.') ? 'https://$trimmed' : trimmed;
+  final parsed = Uri.tryParse(candidate);
+  if (parsed == null) return null;
+
+  final scheme = parsed.scheme.toLowerCase();
+  if (!_allowedLaunchSchemes.contains(scheme)) return null;
+
+  if (scheme == 'http' || scheme == 'https') {
+    return parsed.host.trim().isNotEmpty ? parsed : null;
+  }
+  if (scheme == 'mailto' || scheme == 'sms') {
+    return (parsed.path.trim().isNotEmpty || parsed.hasQuery) ? parsed : null;
+  }
+  return null;
+}
+
+String sanitizeHttpUrl(String rawUrl) {
+  final uri = sanitizeLaunchUri(rawUrl);
+  if (uri == null || (uri.scheme != 'http' && uri.scheme != 'https')) return '';
+  return uri.toString();
+}
+
+String _escapeVCardValue(String raw) {
+  final singleLine = raw
+      .replaceAll(_newlinesRegExp, ' ')
+      .replaceAll(_controlCharsRegExp, '')
+      .trim();
+  return singleLine.replaceAllMapped(_vcardSpecialRegExp, (m) => '\\${m[0]}');
+}
+
 String stripDiacritics(String str) {
-  var result = str.toLowerCase();
-  result = result.replaceAll(RegExp(r'[àáâãäå]'), 'a');
-  result = result.replaceAll(RegExp(r'[æ]'), 'ae');
-  result = result.replaceAll(RegExp(r'[ç]'), 'c');
-  result = result.replaceAll(RegExp(r'[èéêë]'), 'e');
-  result = result.replaceAll(RegExp(r'[ìíîï]'), 'i');
-  result = result.replaceAll(RegExp(r'[ñ]'), 'n');
-  result = result.replaceAll(RegExp(r'[òóôõö]'), 'o');
-  result = result.replaceAll(RegExp(r'[œ]'), 'oe');
-  result = result.replaceAll(RegExp(r'[ùúûü]'), 'u');
-  result = result.replaceAll(RegExp(r'[ýÿ]'), 'y');
+  final lower = str.toLowerCase();
+  if (!_nonAsciiRegExp.hasMatch(lower)) return lower;
+  var result = lower;
+  result = result.replaceAll(_diacriticA, 'a');
+  result = result.replaceAll(_diacriticAe, 'ae');
+  result = result.replaceAll(_diacriticC, 'c');
+  result = result.replaceAll(_diacriticE, 'e');
+  result = result.replaceAll(_diacriticI, 'i');
+  result = result.replaceAll(_diacriticN, 'n');
+  result = result.replaceAll(_diacriticO, 'o');
+  result = result.replaceAll(_diacriticOe, 'oe');
+  result = result.replaceAll(_diacriticU, 'u');
+  result = result.replaceAll(_diacriticY, 'y');
   return result;
 }
 
 String _computeSortKey(String name) {
-  var s = stripDiacritics(name.trim());
+  final s = stripDiacritics(name.trim());
   if (s.isEmpty) return '2_';
 
-  final clean = s.replaceAll(RegExp(r'[^a-z0-9]'), '');
-  final firstChar = s.trim()[0];
-  final codeUnit = firstChar.codeUnitAt(0);
+  final clean = s.replaceAll(_nonAlnumRegExp, '');
+  final codeUnit = s.codeUnitAt(0);
 
   if ((codeUnit >= 97 && codeUnit <= 122) || (codeUnit >= 65 && codeUnit <= 90)) {
     return '0_$clean';
@@ -543,6 +661,13 @@ String _mapToStandardCategoryId(String raw) {
   return 'OTHER';
 }
 
+bool _computeHasValidPhone(String phone) {
+  final trimmed = phone.trim();
+  if (trimmed.isEmpty || trimmed == '-') return false;
+  final lower = trimmed.toLowerCase();
+  return lower != 'n/a' && lower != 'null';
+}
+
 class SocialResource {
   final String id;
   final String nameFr;
@@ -550,6 +675,8 @@ class SocialResource {
   final List<String> categoryIds;
   final String region;
   final String phone;
+  final bool hasValidPhone;
+  final String cleanPhone;
   final String website;
   final String address;
   final String descFr;
@@ -576,7 +703,9 @@ class SocialResource {
     String? searchIndex,
     String? sortKeyFr,
     String? sortKeyEn,
-  })  : sortKeyFr = sortKeyFr ?? _computeSortKey(nameFr),
+  })  : hasValidPhone = _computeHasValidPhone(phone),
+        cleanPhone = _computeHasValidPhone(phone) ? phone.replaceAll(_nonPhoneDigitRegExp, '') : '',
+        sortKeyFr = sortKeyFr ?? _computeSortKey(nameFr),
         sortKeyEn = sortKeyEn ?? _computeSortKey(nameEn.isNotEmpty ? nameEn : nameFr),
         searchIndex = searchIndex ??
             stripDiacritics([
@@ -597,10 +726,10 @@ class SocialResource {
   String sortKey(bool fr) => fr ? sortKeyFr : sortKeyEn;
 
   String toVCard(bool fr) {
-    final cleanName = name(fr).replaceAll(RegExp(r'[\r\n]+'), ' ').trim();
-    final cleanPhone = phone.replaceAll(RegExp(r'[^0-9+]'), '');
-    final cleanAddress = address.replaceAll(RegExp(r'[\r\n]+'), ' ').trim();
-    final cleanWeb = website.trim();
+    final cleanName = _escapeVCardValue(name(fr));
+    final cleanPhone = phone.replaceAll(_nonPhoneDigitRegExp, '');
+    final cleanAddress = _escapeVCardValue(address);
+    final safeWeb = sanitizeHttpUrl(website);
 
     return [
       'BEGIN:VCARD',
@@ -608,9 +737,9 @@ class SocialResource {
       'N:;$cleanName;;;',
       'FN:$cleanName',
       'ORG:$cleanName',
-      'TEL;TYPE=CELL,VOICE:$cleanPhone',
+      if (cleanPhone.isNotEmpty) 'TEL;TYPE=CELL,VOICE:$cleanPhone',
       if (cleanAddress.isNotEmpty) 'ADR;TYPE=WORK:;;$cleanAddress;;;;',
-      if (cleanWeb.isNotEmpty) 'URL:$cleanWeb',
+      if (safeWeb.isNotEmpty) 'URL:$safeWeb',
       'END:VCARD',
     ].join('\r\n');
   }
@@ -692,6 +821,8 @@ class PersonalNote {
   final String content;
   final String dateStr;
   final String? audioPath;
+  final bool isEncrypted;
+  final String? encryptedContent;
 
   const PersonalNote({
     required this.id,
@@ -699,6 +830,8 @@ class PersonalNote {
     required this.content,
     required this.dateStr,
     this.audioPath,
+    this.isEncrypted = false,
+    this.encryptedContent,
   });
 
   Map<String, dynamic> toJson() => {
@@ -707,15 +840,301 @@ class PersonalNote {
     'content': content,
     'dateStr': dateStr,
     'audioPath': audioPath,
+    'isEncrypted': isEncrypted,
+    'encryptedContent': encryptedContent,
   };
 
   factory PersonalNote.fromJson(Map<String, dynamic> json) => PersonalNote(
-    id: json['id'] ?? '',
-    title: json['title'] ?? '',
-    content: json['content'] ?? '',
-    dateStr: json['dateStr'] ?? '',
-    audioPath: json['audioPath'],
+    id: (json['id'] ?? '').toString(),
+    title: (json['title'] ?? '').toString(),
+    content: (json['content'] ?? '').toString(),
+    dateStr: (json['dateStr'] ?? '').toString(),
+    audioPath: json['audioPath']?.toString(),
+    isEncrypted: json['isEncrypted'] == true,
+    encryptedContent: json['encryptedContent']?.toString(),
   );
+}
+
+class NoteVaultCrypto {
+  static const int pbkdf2Iterations = 100000;
+  static const int webPbkdf2Iterations = 600000;
+  static const int _minAllowedIterations = 10000;
+  static const int argon2MemoryKiB = 16384; // 16 MiB — memory-hard & responsive on mobile
+  static const int argon2Iterations = 3;
+  static const int argon2Parallelism = 1;
+  static const int _minAllowedArgon2MemoryKiB = 4096;
+  static const int _saltByteLength = 16;
+  static const int _keyByteLength = 32;
+  static const int _nonceByteLength = 12;
+  static const int _macByteLength = 16;
+  static final RegExp _pinRegExp = RegExp(r'^\d{4}$');
+
+  static bool isValidPin(String pin) => _pinRegExp.hasMatch(pin);
+
+  static Uint8List _randomBytes(int length) {
+    final rng = Random.secure();
+    return Uint8List.fromList(List<int>.generate(length, (_) => rng.nextInt(256)));
+  }
+
+  static void zeroize(Uint8List? bytes) {
+    if (bytes == null) return;
+    bytes.fillRange(0, bytes.length, 0);
+  }
+
+  static Future<Uint8List> _deriveKekPbkdf2(String pin, Uint8List salt, int iterations) async {
+    Future<Uint8List> runPbkdf2() async {
+      final pbkdf2 = crypto.Pbkdf2(
+        macAlgorithm: crypto.Hmac.sha256(),
+        iterations: iterations,
+        bits: _keyByteLength * 8,
+      );
+      final secretKey = await pbkdf2.deriveKeyFromPassword(
+        password: pin,
+        nonce: salt,
+      );
+      final raw = await secretKey.extractBytes();
+      return Uint8List.fromList(raw);
+    }
+
+    if (kIsWeb) return runPbkdf2();
+    return Isolate.run(runPbkdf2);
+  }
+
+  static Future<Uint8List> _deriveKekArgon2id(
+    String pin,
+    Uint8List salt, {
+    required int memoryKiB,
+    required int iterations,
+    required int parallelism,
+  }) async {
+    Future<Uint8List> runArgon2() async {
+      final argon2 = crypto.Argon2id(
+        parallelism: parallelism,
+        memory: memoryKiB,
+        iterations: iterations,
+        hashLength: _keyByteLength,
+      );
+      final secretKey = await argon2.deriveKeyFromPassword(
+        password: pin,
+        nonce: salt,
+      );
+      final raw = await secretKey.extractBytes();
+      return Uint8List.fromList(raw);
+    }
+
+    if (kIsWeb) return runArgon2();
+    return Isolate.run(runArgon2);
+  }
+
+  static Future<Uint8List> _encryptRaw(Uint8List plainBytes, Uint8List keyBytes) async {
+    final nonce = _randomBytes(_nonceByteLength);
+    final aesGcm = crypto.AesGcm.with256bits();
+    final box = await aesGcm.encrypt(
+      plainBytes,
+      secretKey: crypto.SecretKey(keyBytes),
+      nonce: nonce,
+    );
+    final packed = Uint8List(_nonceByteLength + box.cipherText.length + _macByteLength);
+    packed.setRange(0, _nonceByteLength, box.nonce);
+    packed.setRange(_nonceByteLength, _nonceByteLength + box.cipherText.length, box.cipherText);
+    packed.setRange(_nonceByteLength + box.cipherText.length, packed.length, box.mac.bytes);
+    return packed;
+  }
+
+  static Future<Uint8List?> _decryptRaw(Uint8List packed, Uint8List keyBytes) async {
+    if (packed.length < _nonceByteLength + _macByteLength) return null;
+    try {
+      final nonce = packed.sublist(0, _nonceByteLength);
+      final cipherEnd = packed.length - _macByteLength;
+      final cipherText = packed.sublist(_nonceByteLength, cipherEnd);
+      final macBytes = packed.sublist(cipherEnd);
+      final aesGcm = crypto.AesGcm.with256bits();
+      final box = crypto.SecretBox(cipherText, nonce: nonce, mac: crypto.Mac(macBytes));
+      final plain = await aesGcm.decrypt(box, secretKey: crypto.SecretKey(keyBytes));
+      return Uint8List.fromList(plain);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  static Future<Map<String, dynamic>> createVaultMeta(
+    String pin, {
+    int? iterations,
+    bool? useArgon2id,
+    int memoryKiB = argon2MemoryKiB,
+    int argon2Passes = argon2Iterations,
+    int parallelism = argon2Parallelism,
+  }) async {
+    if (!isValidPin(pin)) {
+      throw ArgumentError('PIN must be exactly 4 digits');
+    }
+    final shouldUseArgon2 = useArgon2id ?? (iterations == null && !kIsWeb);
+    final salt = _randomBytes(_saltByteLength);
+    final dek = _randomBytes(_keyByteLength);
+    Uint8List? kek;
+    try {
+      if (shouldUseArgon2) {
+        kek = await _deriveKekArgon2id(
+          pin,
+          salt,
+          memoryKiB: memoryKiB,
+          iterations: argon2Passes,
+          parallelism: parallelism,
+        );
+        final wrapped = await _encryptRaw(dek, kek);
+        return {
+          'v': 2,
+          'kdf': 'argon2id',
+          'salt': base64Encode(salt),
+          'memoryKiB': memoryKiB,
+          'iterations': argon2Passes,
+          'parallelism': parallelism,
+          'wrappedKey': base64Encode(wrapped),
+        };
+      } else {
+        final pbkdf2Iter = iterations ?? (kIsWeb ? webPbkdf2Iterations : pbkdf2Iterations);
+        kek = await _deriveKekPbkdf2(pin, salt, pbkdf2Iter);
+        final wrapped = await _encryptRaw(dek, kek);
+        return {
+          'v': 1,
+          'kdf': 'pbkdf2',
+          'salt': base64Encode(salt),
+          'iterations': pbkdf2Iter,
+          'wrappedKey': base64Encode(wrapped),
+        };
+      }
+    } finally {
+      zeroize(dek);
+      zeroize(kek);
+    }
+  }
+
+  static Future<Uint8List?> unwrapVaultKey(String pin, Map<String, dynamic> meta) async {
+    if (!isValidPin(pin)) return null;
+    Uint8List? kek;
+    try {
+      final saltB64 = (meta['salt'] ?? '').toString();
+      final wrappedB64 = (meta['wrappedKey'] ?? '').toString();
+      if (saltB64.isEmpty || wrappedB64.isEmpty) return null;
+      final salt = Uint8List.fromList(base64Decode(saltB64));
+      final wrapped = Uint8List.fromList(base64Decode(wrappedB64));
+      if (salt.length < 8) return null;
+
+      final kdf = (meta['kdf'] ?? 'pbkdf2').toString().toLowerCase();
+      if (kdf == 'argon2id') {
+        final rawMem = meta['memoryKiB'];
+        final rawIter = meta['iterations'];
+        final rawPar = meta['parallelism'];
+        final memoryKiB = rawMem is int ? rawMem : int.tryParse('$rawMem') ?? 0;
+        final iterations = rawIter is int ? rawIter : int.tryParse('$rawIter') ?? 0;
+        final parallelism = rawPar is int ? rawPar : int.tryParse('$rawPar') ?? 1;
+        if (memoryKiB < _minAllowedArgon2MemoryKiB || iterations < 1 || parallelism < 1) {
+          return null;
+        }
+        kek = await _deriveKekArgon2id(
+          pin,
+          salt,
+          memoryKiB: memoryKiB,
+          iterations: iterations,
+          parallelism: parallelism,
+        );
+      } else {
+        final rawIter = meta['iterations'];
+        final iterations = rawIter is int ? rawIter : int.tryParse('$rawIter') ?? 0;
+        if (iterations < _minAllowedIterations) {
+          return null;
+        }
+        kek = await _deriveKekPbkdf2(pin, salt, iterations);
+      }
+
+      final dek = await _decryptRaw(wrapped, kek);
+      if (dek == null || dek.length != _keyByteLength) {
+        zeroize(dek);
+        return null;
+      }
+      return dek;
+    } catch (_) {
+      return null;
+    } finally {
+      zeroize(kek);
+    }
+  }
+
+  static Future<Map<String, dynamic>?> rewrapVaultMeta({
+    required String oldPin,
+    required String newPin,
+    required Map<String, dynamic> currentMeta,
+    int? iterations,
+    bool? useArgon2id,
+    int memoryKiB = argon2MemoryKiB,
+    int argon2Passes = argon2Iterations,
+    int parallelism = argon2Parallelism,
+  }) async {
+    if (!isValidPin(oldPin) || !isValidPin(newPin)) return null;
+    final dek = await unwrapVaultKey(oldPin, currentMeta);
+    if (dek == null) return null;
+    Uint8List? newKek;
+    try {
+      final shouldUseArgon2 = useArgon2id ?? (iterations == null && !kIsWeb);
+      final newSalt = _randomBytes(_saltByteLength);
+      if (shouldUseArgon2) {
+        newKek = await _deriveKekArgon2id(
+          newPin,
+          newSalt,
+          memoryKiB: memoryKiB,
+          iterations: argon2Passes,
+          parallelism: parallelism,
+        );
+        final newWrapped = await _encryptRaw(dek, newKek);
+        return {
+          'v': 2,
+          'kdf': 'argon2id',
+          'salt': base64Encode(newSalt),
+          'memoryKiB': memoryKiB,
+          'iterations': argon2Passes,
+          'parallelism': parallelism,
+          'wrappedKey': base64Encode(newWrapped),
+        };
+      } else {
+        final pbkdf2Iter = iterations ?? (kIsWeb ? webPbkdf2Iterations : pbkdf2Iterations);
+        newKek = await _deriveKekPbkdf2(newPin, newSalt, pbkdf2Iter);
+        final newWrapped = await _encryptRaw(dek, newKek);
+        return {
+          'v': 1,
+          'kdf': 'pbkdf2',
+          'salt': base64Encode(newSalt),
+          'iterations': pbkdf2Iter,
+          'wrappedKey': base64Encode(newWrapped),
+        };
+      }
+    } finally {
+      zeroize(dek);
+      zeroize(newKek);
+    }
+  }
+
+  static Future<String> encryptText(String plaintext, Uint8List dek) async {
+    final bytes = Uint8List.fromList(utf8.encode(plaintext));
+    final packed = await _encryptRaw(bytes, dek);
+    return base64Encode(packed);
+  }
+
+  static Future<String?> decryptText(String encoded, Uint8List dek) async {
+    try {
+      final packed = Uint8List.fromList(base64Decode(encoded));
+      final plainBytes = await _decryptRaw(packed, dek);
+      if (plainBytes == null) return null;
+      return utf8.decode(plainBytes);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  static Future<Uint8List> encryptBytes(Uint8List plainBytes, Uint8List dek) =>
+      _encryptRaw(plainBytes, dek);
+
+  static Future<Uint8List?> decryptBytes(Uint8List encryptedBytes, Uint8List dek) =>
+      _decryptRaw(encryptedBytes, dek);
 }
 
 class RssArticle {
@@ -795,8 +1214,10 @@ class RssSource {
     final rawSource = (json['source'] ?? json['id'] ?? '').toString().trim();
     final nameFr = (json['nameFr'] ?? json['name'] ?? json['title'] ?? rawSource).toString().trim();
     final nameEn = (json['nameEn'] ?? json['name'] ?? json['title'] ?? nameFr).toString().trim();
-    final urlFr = (json['urlFr'] ?? json['url'] ?? json['feed'] ?? '').toString().trim();
-    final urlEn = (json['urlEn'] ?? json['url'] ?? json['feed'] ?? urlFr).toString().trim();
+    final rawUrlFr = (json['urlFr'] ?? json['url'] ?? json['feed'] ?? '').toString().trim();
+    final rawUrlEn = (json['urlEn'] ?? json['url'] ?? json['feed'] ?? rawUrlFr).toString().trim();
+    final urlFr = sanitizeHttpUrl(rawUrlFr);
+    final urlEn = sanitizeHttpUrl(rawUrlEn);
 
     return RssSource(
       source: rawSource.isNotEmpty ? rawSource : nameFr,
@@ -805,6 +1226,26 @@ class RssSource {
       urlFr: urlFr,
       urlEn: urlEn,
     );
+  }
+}
+
+List<RssSource> parseRssSourcesJson(String rawJson) {
+  if (rawJson.trim().isEmpty) return [];
+  try {
+    final decoded = jsonDecode(rawJson);
+    if (decoded is! List) return [];
+    final sources = <RssSource>[];
+    for (final item in decoded) {
+      if (item is Map) {
+        final source = RssSource.fromJson(Map<String, dynamic>.from(item));
+        if (source.urlFr.isNotEmpty || source.urlEn.isNotEmpty) {
+          sources.add(source);
+        }
+      }
+    }
+    return sources;
+  } catch (_) {
+    return [];
   }
 }
 
@@ -1155,14 +1596,18 @@ class FavoriteGroup {
       };
 
   factory FavoriteGroup.fromJson(Map<String, dynamic> json) => FavoriteGroup(
-        id: json['id'] as String,
-        name: json['name'] as String,
-        iconName: (json['iconName'] as String?) ?? 'folder',
-        resourceIds: List<String>.from(json['resourceIds'] as List? ?? []),
+        id: (json['id'] ?? '').toString(),
+        name: (json['name'] ?? '').toString(),
+        iconName: (json['iconName'] ?? 'folder').toString(),
+        resourceIds: json['resourceIds'] is List
+            ? (json['resourceIds'] as List)
+                .where((e) => e != null)
+                .map((e) => e.toString())
+                .where((e) => e.isNotEmpty)
+                .toList()
+            : <String>[],
       );
 }
-
-const List<SocialResource> kFallbackResources = [];
 
 // ============================================================================
 // MAIN SCREEN
@@ -1187,8 +1632,12 @@ class CivicLedgerScreen extends StatefulWidget {
 
 class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   static const String _hideRedirectUrl = 'https://www.google.ca';
-  static const String _privacyPolicyRawUrl =
-      'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/main/Privacy_policy.md';
+  static const String _cloudflareR2BaseUrl = String.fromEnvironment(
+    'R2_BASE_URL',
+    defaultValue: 'https://pub-967712ea2d0341e7bace1849e8bc4e40.r2.dev',
+  );
+  static const String _prefDataManifestHashes = 'indexocial_data_manifest_hashes';
+  static const int _maxPdfDownloadBytes = 25 * 1024 * 1024;
   static const String _privacyPolicyWebUrl =
       'https://github.com/Iam-Mithra/INDEXOCIAL/blob/main/Privacy_policy.md';
   static const String _kofiSupportUrl = 'https://ko-fi.com/iam_mithra';
@@ -1200,17 +1649,39 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   static const String _meteoGcUrl = 'https://meteo.gc.ca';
   static const String _twoOneOneQcUrl = 'https://www.211qc.ca';
 
+  static const int _privacyFetchTimeoutMs = 6000;
+  static const int _rssSourceTimeoutMs = 5000;
+  static const int _rssFeedTimeoutMs = 8000;
+  static const int _weatherFetchTimeoutMs = 15000;
+  static const int _gpsTimeoutMs = 12000;
+  static const int _guideFetchTimeoutMs = 15000;
+  static const int _remoteAssetTimeoutMs = 6000;
+
+  final http.Client _httpClient = http.Client();
+
   bool _isFr = true;
   NavTab _activeTab = NavTab.directory;
   bool _directoryFiltersDirty = true;
   bool _savedFiltersDirty = true;
+  bool _isSyncingResources = false;
 
   bool _hasAcceptedDisclaimer = false;
   bool _disclaimerChecked = false;
   bool _hasSeenTour = false;
-  final bool _simulatedOfflineMode = false;
   bool _showFilterOptions = false;
   String _cachedPrivacyPolicyText = '';
+
+  // --- ÉTAT COFFRE CHIFFRÉ DES NOTES (NIP 4 CHIFFRES OPTIONNEL, 100 % LOCAL) ---
+  static const String _prefNoteVaultMeta = 'indexocial_note_vault_meta';
+  static const String _prefNotePinFails = 'indexocial_note_pin_fails';
+  static const String _prefNotePinLockUntilMs = 'indexocial_note_pin_lock_until_ms';
+  Map<String, dynamic>? _noteVaultMeta;
+  int _notePinFailedAttempts = 0;
+  int _notePinLockUntilEpochMs = 0;
+  bool _isVaultBusy = false;
+
+  bool get _hasNoteVaultPin => _noteVaultMeta != null;
+  int get _encryptedNotesCount => _notes.where((n) => n.isEncrypted).length;
 
   // --- ÉTAT ALERTES MÉTÉO ECCC (PAGE PRINCIPALE UNIQUEMENT) ---
   bool _isLoadingWeather = false;
@@ -1260,10 +1731,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
 
   Color get _accentText => _activePalette.primaryAccent;
 
-  Color get _onAccent =>
-      ThemeData.estimateBrightnessForColor(_accentText) == Brightness.dark
-          ? Colors.white
-          : CivicPalette.darkBg;
+  Color get _onAccent => CivicPalette.onAccentColor(_accentText);
 
   String _searchQuery = '';
   Timer? _searchDebounce;
@@ -1293,6 +1761,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   // Audio Memo
   final AudioRecorder _audioRecorder = AudioRecorder();
   final AudioPlayer _audioPlayer = AudioPlayer();
+  StreamSubscription<void>? _audioCompleteSubscription;
   bool _isRecordingAudio = false;
   int _recordSeconds = 0;
   Timer? _recordTimer;
@@ -1314,7 +1783,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   final _searchController = TextEditingController();
   final ScrollController _mainScrollController = ScrollController();
   final ScrollController _categoryScrollController = ScrollController();
-  bool _showScrollToTop = false;
+  final ValueNotifier<bool> _showScrollToTopNotifier = ValueNotifier<bool>(false);
 
   // --- ÉTAT GUIDES HORS LIGNE ---
   String _selectedGuideCategory = 'ALL';
@@ -1330,10 +1799,48 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   String _selectedRssSource = 'ALL';
   int _docsSubTab = 0; // 0 = Guides hors ligne, 1 = Flux RSS en ligne
 
-  String get _rssJsonUrl {
-    final branch = _selectedJsonBranch;
-    final ts = DateTime.now().millisecondsSinceEpoch;
-    return 'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/$branch/assets/Rssfeed.json?t=$ts';
+  String _buildR2Url(String relativePath, {bool bustCache = false}) {
+    final base = _cloudflareR2BaseUrl.trim().replaceAll(RegExp(r'/+$'), '');
+    if (base.isEmpty) return '';
+    final cleanPath = relativePath.replaceFirst(RegExp(r'^/+'), '');
+    final suffix = bustCache ? '?t=${DateTime.now().millisecondsSinceEpoch}' : '';
+    return '$base/$cleanPath$suffix';
+  }
+
+  String _buildGitHubRawUrl(String relativePath, {String? branch, bool bustCache = false}) {
+    final targetBranch = branch ?? _selectedJsonBranch;
+    final cleanPath = relativePath.replaceFirst(RegExp(r'^/+'), '');
+    final suffix = bustCache ? '?t=${DateTime.now().millisecondsSinceEpoch}' : '';
+    return 'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/$targetBranch/$cleanPath$suffix';
+  }
+
+  Future<Uint8List?> _fetchBytesWithR2Fallback(
+    String relativePath, {
+    required Duration timeout,
+    String? branch,
+    bool bustCache = false,
+    bool Function(Uint8List bytes)? validator,
+  }) async {
+    final candidateUrls = <String>[];
+    if ((branch ?? _selectedJsonBranch) == 'main') {
+      final r2 = _buildR2Url(relativePath, bustCache: bustCache);
+      if (r2.isNotEmpty) candidateUrls.add(r2);
+    }
+    candidateUrls.add(_buildGitHubRawUrl(relativePath, branch: branch, bustCache: bustCache));
+
+    for (final url in candidateUrls) {
+      try {
+        final resp = await _httpClient.get(Uri.parse(url)).timeout(timeout);
+        if (resp.statusCode == 200 && resp.bodyBytes.isNotEmpty) {
+          if (validator == null || validator(resp.bodyBytes)) {
+            return resp.bodyBytes;
+          }
+        }
+      } catch (e) {
+        _logDebug('REMOTE FETCH FALLBACK ($url): $e');
+      }
+    }
+    return null;
   }
 
   List<String> get _availableRssSourceNames {
@@ -1354,25 +1861,32 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   @override
   void initState() {
     super.initState();
-    _resources = List<SocialResource>.from(kFallbackResources);
     _mainScrollController.addListener(() {
       final show = _mainScrollController.offset >= 300;
-      if (show != _showScrollToTop && mounted) {
-        setState(() => _showScrollToTop = show);
+      if (show != _showScrollToTopNotifier.value) {
+        _showScrollToTopNotifier.value = show;
       }
     });
-    _loadAccessibilityPrefs();
-    _loadCachedAndRemoteData();
-    _fetchEcccWeatherAlerts();
+    _audioCompleteSubscription = _audioPlayer.onPlayerComplete.listen((_) {
+      if (mounted) setState(() => _playingAudioPath = null);
+    });
+    _initializeApp();
+  }
+
+  Future<void> _initializeApp() async {
+    await _loadAccessibilityPrefs();
+    if (!mounted) return;
     _startShakeDetector();
+    unawaited(_loadCachedAndRemoteData());
+    unawaited(_fetchEcccWeatherAlerts());
   }
 
   // ==========================================================================
   // ECCC GEOMET-OGC WEATHER ALERTS (GEOLOCATOR + BBOX +/- 0.05)
   // ==========================================================================
   Future<void> _fetchEcccWeatherAlerts({bool force = false}) async {
-    if (!mounted) return;
-    if (_lowDataMode && !force && _weatherAlerts.isNotEmpty) return;
+    if (!mounted || _isLoadingWeather) return;
+    if (_lowDataMode && !force) return;
     setState(() {
       _isLoadingWeather = true;
       _weatherError = null;
@@ -1423,8 +1937,8 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
 
       final position = await Geolocator.getCurrentPosition(
         locationSettings: const LocationSettings(
-          accuracy: LocationAccuracy.medium,
-          timeLimit: Duration(seconds: 12),
+          accuracy: LocationAccuracy.low,
+          timeLimit: Duration(milliseconds: _gpsTimeoutMs),
         ),
       );
 
@@ -1443,14 +1957,19 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
         },
       );
 
-      final response = await http.get(uri).timeout(const Duration(seconds: 15));
+      final response = await _httpClient
+          .get(uri)
+          .timeout(const Duration(milliseconds: _weatherFetchTimeoutMs));
       if (response.statusCode != 200) {
         throw Exception('HTTP ${response.statusCode}');
       }
 
-      final decodedBody = utf8.decode(response.bodyBytes);
-      final Map<String, dynamic> geoJson = jsonDecode(decodedBody);
-      final List<dynamic> features = (geoJson['features'] as List<dynamic>?) ?? [];
+      final decodedBody = utf8.decode(response.bodyBytes, allowMalformed: true);
+      final decoded = jsonDecode(decodedBody);
+      if (decoded is! Map) {
+        throw const FormatException('Invalid ECCC GeoJSON payload');
+      }
+      final List<dynamic> features = (decoded['features'] as List<dynamic>?) ?? [];
 
       final parsedAlerts = features
           .whereType<Map>()
@@ -1468,7 +1987,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
         _isLoadingWeather = false;
       });
     } catch (e) {
-      debugPrint('ECCC WEATHER ERROR: $e');
+      _logDebug('ECCC WEATHER ERROR: $e');
       if (!mounted) return;
       setState(() {
         _isLoadingWeather = false;
@@ -1482,62 +2001,8 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   // ==========================================================================
   // DÉTECTION GPS DE LA RÉGION ADMINISTRATIVE DU QUÉBEC (ASSISTANT)
   // ==========================================================================
-  String _resolveQuebecRegionFromCoordinates(double lat, double lon) {
-    if (lat >= 49.0 && lon <= -70.0) {
-      return '10 - NORD-DU-QUÉBEC';
-    }
-    if (lat >= 48.5 && lon > -70.0) {
-      return '09 - CÔTE-NORD';
-    }
-    if ((lat >= 47.0 && lat <= 48.0 && lon >= -62.5 && lon <= -61.0) ||
-        (lat >= 47.8 && lat <= 49.3 && lon >= -67.2 && lon <= -64.0)) {
-      return '11 - GASPÉSIE–ÎLES-DE-LA-MADELEINE';
-    }
-    if (lat >= 47.3 && lat < 48.9 && lon >= -70.0 && lon < -67.2) {
-      return '01 - BAS-SAINT-LAURENT';
-    }
-    if (lat >= 48.0 && lat < 50.5 && lon >= -73.5 && lon <= -70.0) {
-      return '02 - SAGUENAY–LAC-SAINT-JEAN';
-    }
-    if (lat >= 46.2 && lat < 49.0 && lon <= -76.5) {
-      return '08 - ABITIBI-TÉMISCAMINGUE';
-    }
-    if (lat >= 45.3 && lat < 47.8 && lon >= -77.5 && lon <= -74.7) {
-      return '07 - OUTAOUAIS';
-    }
-    if (lat > 45.51 && lat <= 45.71 && lon >= -73.89 && lon <= -73.51) {
-      return '13 - LAVAL';
-    }
-    if (lat >= 45.40 && lat <= 45.71 && lon >= -73.99 && lon <= -73.47) {
-      return '06 - MONTRÉAL';
-    }
-    if (lat >= 45.65 && lat < 47.5 && lon >= -75.8 && lon <= -73.85) {
-      return '15 - LAURENTIDES';
-    }
-    if (lat >= 45.68 && lat < 47.8 && lon > -74.2 && lon <= -73.15) {
-      return '14 - LANAUDIÈRE';
-    }
-    if (lat >= 46.2 && lat < 48.5 && lon > -73.5 && lon <= -72.0) {
-      return '04 - MAURICIE';
-    }
-    if (lat >= 46.65 && lat < 48.2 && lon > -72.4 && lon <= -69.7) {
-      return '03 - CAPITALE-NATIONALE';
-    }
-    if (lat >= 45.8 && lat < 47.35 && lon >= -71.6 && lon <= -69.6) {
-      return '12 - CHAUDIÈRE-APPALACHES';
-    }
-    if (lat >= 45.8 && lat < 46.65 && lon >= -72.9 && lon < -71.5) {
-      return '17 - CENTRE-DU-QUÉBEC';
-    }
-    if (lat >= 45.0 && lat < 45.85 && lon >= -72.45 && lon <= -70.7) {
-      return '05 - ESTRIE';
-    }
-    if (lat >= 45.0 && lat < 46.05 && lon >= -74.5 && lon < -72.45) {
-      return '16 - MONTÉRÉGIE (INCL. SUROÎT)';
-    }
-
-    return kQuebecRegions.first;
-  }
+  String _resolveQuebecRegionFromCoordinates(double lat, double lon) =>
+      resolveQuebecRegionFromCoordinates(lat, lon);
 
   Future<void> _detectUserRegionForWizard() async {
     if (_isLocatingWizardRegion) return;
@@ -1545,6 +2010,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     if (_detectedWizardRegion != null && _wizardRegions.contains(_detectedWizardRegion)) {
       setState(() {
         _wizardRegions.remove(_detectedWizardRegion);
+        _directoryFiltersDirty = true;
       });
       return;
     }
@@ -1596,8 +2062,8 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
 
       final position = await Geolocator.getCurrentPosition(
         locationSettings: const LocationSettings(
-          accuracy: LocationAccuracy.medium,
-          timeLimit: Duration(seconds: 12),
+          accuracy: LocationAccuracy.low,
+          timeLimit: Duration(milliseconds: _gpsTimeoutMs),
         ),
       );
 
@@ -1610,6 +2076,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
       setState(() {
         _detectedWizardRegion = detected;
         _wizardRegions = {detected};
+        _directoryFiltersDirty = true;
       });
 
       ScaffoldMessenger.of(context)
@@ -1630,7 +2097,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
           ),
         );
     } catch (e) {
-      debugPrint('WIZARD GPS REGION ERROR: $e');
+      _logDebug('WIZARD GPS REGION ERROR: $e');
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -1648,6 +2115,8 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     } finally {
       if (mounted) {
         setState(() => _isLocatingWizardRegion = false);
+      } else {
+        _isLocatingWizardRegion = false;
       }
     }
   }
@@ -1761,7 +2230,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                       side: BorderSide(color: _cardBorder, width: _cardBorderWidth),
                     ),
                   ),
-                  onPressed: _fetchEcccWeatherAlerts,
+                  onPressed: () => _fetchEcccWeatherAlerts(force: true),
                   icon: const Icon(Icons.refresh_rounded, size: 16),
                   label: Text(
                     _isFr ? 'RÉESSAYER' : 'RETRY',
@@ -1804,7 +2273,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
             ),
             IconButton(
               icon: Icon(Icons.refresh_rounded, size: 18, color: _textMuted),
-              onPressed: _fetchEcccWeatherAlerts,
+              onPressed: () => _fetchEcccWeatherAlerts(force: true),
               tooltip: _isFr ? 'Actualiser la météo' : 'Refresh weather',
             ),
           ],
@@ -1846,7 +2315,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                         child: CircularProgressIndicator(strokeWidth: 2, color: _accentText),
                       )
                     : Icon(Icons.refresh_rounded, size: 18, color: _textMuted),
-                onPressed: _fetchEcccWeatherAlerts,
+                onPressed: () => _fetchEcccWeatherAlerts(force: true),
                 tooltip: _isFr ? 'Actualiser les alertes météo' : 'Refresh weather alerts',
               ),
             ],
@@ -1965,19 +2434,26 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
 
   void _startShakeDetector() {
     _shakeSubscription?.cancel();
-    if (_lowBatteryMode) return;
-    _shakeSubscription = userAccelerometerEventStream().listen((event) {
-      if (!_enableShakeHide) return;
+    _shakeSubscription = null;
+    if (_lowBatteryMode || !_enableShakeHide) return;
+    _shakeSubscription = userAccelerometerEventStream().listen(
+      (event) {
+        if (!_enableShakeHide) return;
 
-      final acceleration = sqrt(event.x * event.x + event.y * event.y + event.z * event.z);
-      if (acceleration > 15.0) {
-        final now = DateTime.now();
-        if (_lastShakeTime == null || now.difference(_lastShakeTime!) > const Duration(seconds: 2)) {
-          _lastShakeTime = now;
-          _quickHideEmergency();
+        final accelerationSq = event.x * event.x + event.y * event.y + event.z * event.z;
+        if (accelerationSq > 225.0) {
+          final now = DateTime.now();
+          if (_lastShakeTime == null || now.difference(_lastShakeTime!) > const Duration(seconds: 2)) {
+            _lastShakeTime = now;
+            _quickHideEmergency();
+          }
         }
-      }
-    });
+      },
+      onError: (Object e) {
+        _logDebug('ACCELEROMETER NOTICE: $e');
+      },
+      cancelOnError: true,
+    );
   }
 
   Future<void> _loadFavoriteGroups() async {
@@ -1985,15 +2461,25 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     final jsonStr = prefs.getString('indexocial_favorite_groups');
     if (jsonStr != null && jsonStr.isNotEmpty) {
       try {
-        final List<dynamic> decoded = jsonDecode(jsonStr);
-        if (mounted) {
+        final decoded = jsonDecode(jsonStr);
+        if (decoded is List && mounted) {
+          final parsed = <FavoriteGroup>[];
+          for (final item in decoded) {
+            if (item is Map) {
+              final group = FavoriteGroup.fromJson(Map<String, dynamic>.from(item));
+              if (group.id.isNotEmpty && group.name.isNotEmpty) {
+                parsed.add(group);
+              }
+            }
+          }
           setState(() {
-            _favoriteGroups = decoded
-                .map((item) => FavoriteGroup.fromJson(Map<String, dynamic>.from(item)))
-                .toList();
+            _favoriteGroups = parsed;
+            _savedFiltersDirty = true;
           });
         }
-      } catch (_) {}
+      } catch (e) {
+        _logDebug('FAVORITE GROUPS PARSE NOTICE: $e');
+      }
     }
   }
 
@@ -2013,6 +2499,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     setState(() {
       _favoriteGroups.add(newGroup);
       _selectedFavoriteGroupId = newGroup.id;
+      _savedFiltersDirty = true;
     });
     _saveFavoriteGroups();
   }
@@ -2023,6 +2510,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
       if (_selectedFavoriteGroupId == groupId) {
         _selectedFavoriteGroupId = 'ALL';
       }
+      _savedFiltersDirty = true;
     });
     _saveFavoriteGroups();
   }
@@ -2046,6 +2534,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
         iconName: group.iconName,
         resourceIds: updatedIds,
       );
+      _savedFiltersDirty = true;
     });
     _saveFavoriteGroups();
   }
@@ -2060,10 +2549,13 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
       Directory? targetDir;
       try {
         targetDir = await getDownloadsDirectory();
-      } catch (_) {}
+      } catch (e) {
+        _logDebug('DOWNLOADS DIR FALLBACK NOTICE: $e');
+      }
       targetDir ??= await getApplicationDocumentsDirectory();
 
-      final file = File('${targetDir.path}/$filename');
+      final safeFileName = _sanitizeCacheFileName(filename);
+      final file = File('${targetDir.path}/$safeFileName');
       await file.writeAsBytes(bytes, flush: true);
 
       if (!mounted) return;
@@ -2091,7 +2583,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
           ),
         );
     } catch (e) {
-      debugPrint('SAVE TO DEVICE ERROR: $e');
+      _logDebug('SAVE TO DEVICE ERROR: $e');
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -2308,17 +2800,20 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
       );
 
       final bytes = await pdf.save();
-      final filename = 'indexocial_${title.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]'), '_')}.pdf';
+      final slug = stripDiacritics(title).replaceAll(_nonAlnumRegExp, '_');
+      final cleanSlug = slug.replaceAll(RegExp(r'_+'), '_').replaceAll(RegExp(r'^_|_$'), '');
+      final filename = 'indexocial_${cleanSlug.isEmpty ? 'favoris' : cleanSlug}.pdf';
 
       if (saveToPhoneOnly) {
         await _savePdfFileToPhoneDevice(bytes, filename);
       } else if (shareDirectly) {
         await Printing.sharePdf(bytes: bytes, filename: filename);
       } else {
+        if (!mounted) return;
         _showFavoritePdfPreview(title: title, bytes: bytes, filename: filename);
       }
     } catch (e) {
-      debugPrint('PDF EXPORT ERROR: $e');
+      _logDebug('PDF EXPORT ERROR: $e');
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -2520,56 +3015,21 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   }
 
   void _openCreateGroupDialog() {
-    final nameController = TextEditingController();
-    showDialog(
+    showDialog<String>(
       context: context,
-      builder: (context) {
-        return AlertDialog(
-          backgroundColor: _cardBg,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
-          title: Row(
-            children: [
-              Icon(Icons.create_new_folder_rounded, color: _accentText, size: 22),
-              const SizedBox(width: 8),
-              Text(
-                _isFr ? 'Créer un groupe' : 'Create group',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: _textPrimary, fontFamily: 'sans-serif-condensed'),
-              ),
-            ],
-          ),
-          content: TextField(
-            controller: nameController,
-            autofocus: true,
-            style: TextStyle(color: _textPrimary, fontWeight: FontWeight.w800),
-            decoration: InputDecoration(
-              hintText: _isFr ? 'Nom du groupe (ex: Urgence Logement)' : 'Group name (e.g. Housing Aid)',
-              hintStyle: TextStyle(color: _textMuted, fontSize: 13),
-              border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: Text(_isFr ? 'Annuler' : 'Cancel', style: TextStyle(color: _textMuted, fontWeight: FontWeight.w800)),
-            ),
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: _accentText,
-                foregroundColor: _onAccent,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-              ),
-              onPressed: () {
-                if (nameController.text.trim().isNotEmpty) {
-                  _createFavoriteGroup(nameController.text.trim());
-                  Navigator.pop(context);
-                }
-              },
-              child: Text(_isFr ? 'Créer' : 'Create', style: const TextStyle(fontWeight: FontWeight.w900)),
-            ),
-          ],
-        );
-      },
-    );
+      builder: (_) => _CreateGroupDialog(
+        isFr: _isFr,
+        cardBg: _cardBg,
+        textPrimary: _textPrimary,
+        textMuted: _textMuted,
+        accentText: _accentText,
+        onAccent: _onAccent,
+      ),
+    ).then((groupName) {
+      if (groupName != null && groupName.isNotEmpty) {
+        _createFavoriteGroup(groupName);
+      }
+    });
   }
 
   void _openAssignGroupSheet(SocialResource resource) {
@@ -2770,27 +3230,27 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                 ),
               ),
               if (_selectedFavoriteGroupId != 'ALL') ...[
-                const SizedBox(width: 4),
+                const SizedBox(width: 2),
                 IconButton(
                   padding: EdgeInsets.zero,
-                  constraints: const BoxConstraints(minWidth: 26, minHeight: 26),
-                  icon: const Icon(Icons.delete_outline_rounded, color: CivicPalette.vermilion, size: 18),
+                  constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+                  icon: const Icon(Icons.delete_outline_rounded, color: CivicPalette.vermilion, size: 20),
                   onPressed: () => _confirmDeleteFavoriteGroup(currentGroup),
                   tooltip: _isFr ? 'Supprimer ce groupe' : 'Delete this group',
                 ),
               ],
-              const SizedBox(width: 4),
+              const SizedBox(width: 2),
               IconButton(
                 padding: EdgeInsets.zero,
-                constraints: const BoxConstraints(minWidth: 26, minHeight: 26),
+                constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
                 icon: Icon(Icons.add_location_alt_rounded, color: _accentText, size: 20),
                 onPressed: _openAddResourceSheet,
                 tooltip: _isFr ? 'Ajouter une ressource locale' : 'Add local resource',
               ),
-              const SizedBox(width: 4),
+              const SizedBox(width: 2),
               IconButton(
                 padding: EdgeInsets.zero,
-                constraints: const BoxConstraints(minWidth: 26, minHeight: 26),
+                constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
                 icon: Icon(Icons.create_new_folder_rounded, color: _accentText, size: 20),
                 onPressed: _openCreateGroupDialog,
                 tooltip: _isFr ? 'Créer un groupe' : 'Create group',
@@ -2922,7 +3382,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                 _isFr
                     ? '🎯 Encore $remaining clic${remaining > 1 ? "s" : ""} pour le menu secret !'
                     : '🎯 $remaining more tap${remaining > 1 ? "s" : ""} for secret menu!',
-                style: const TextStyle(fontWeight: FontWeight.w900, color: CivicPalette.darkBg),
+                style: TextStyle(fontWeight: FontWeight.w900, color: _onAccent),
               ),
             ),
           );
@@ -3034,7 +3494,10 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                                     content: Text(
                                       _isFr ? '🎨 Palette changée : ${palette.nameFr}' : '🎨 Palette changed: ${palette.nameEn}',
-                                      style: const TextStyle(fontWeight: FontWeight.w900, color: CivicPalette.darkBg),
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.w900,
+                                        color: CivicPalette.onAccentColor(palette.primaryAccent),
+                                      ),
                                     ),
                                   ),
                                 );
@@ -3073,178 +3536,371 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     '15_laurentides.json',
     '16_monteregie_incl_suroit.json',
     'provincial_tout_le_quebec.json',
-    'added_resources.json',
   ];
 
-  Future<List<SocialResource>> _loadAllRegionAssets() async {
-    final results = await Future.wait(
-      kRegionJsonFiles.map((fileName) async {
-        try {
-          final jsonStr = await rootBundle.loadString('assets/$fileName');
-          if (jsonStr.isNotEmpty) {
-            return await computeParseSocialResources(jsonStr);
-          }
-        } catch (e) {
-          debugPrint('Region asset load notice ($fileName): $e');
-        }
-        return <SocialResource>[];
-      }),
-    );
+  static const String _addedResourcesAssetFile = 'added_resources.json';
 
-    final List<SocialResource> allLoaded = [];
-    for (final list in results) {
-      allLoaded.addAll(list);
+  Future<List<SocialResource>> _loadAllRegionAssets() async {
+    final parsedAll = <SocialResource>[];
+    const batchSize = 4;
+    for (int i = 0; i < kRegionJsonFiles.length; i += batchSize) {
+      final end = (i + batchSize < kRegionJsonFiles.length) ? i + batchSize : kRegionJsonFiles.length;
+      final batch = kRegionJsonFiles.sublist(i, end);
+      final rawBatch = await Future.wait(
+        batch.map((fileName) async {
+          try {
+            return await rootBundle.loadString('assets/$fileName');
+          } catch (e) {
+            _logDebug('Region asset load notice ($fileName): $e');
+            return '';
+          }
+        }),
+      );
+      final batchResources = await computeParseMultipleSocialResources(rawBatch);
+      parsedAll.addAll(batchResources);
     }
-    return allLoaded;
+    return parsedAll;
   }
 
-  Future<void> _loadCachedAndRemoteData() async {
-    final prefs = await SharedPreferences.getInstance();
-
-    await _loadFavoriteGroups();
-    await _loadPalettePref();
-
-    final accepted = prefs.getBool('indexocial_disclaimer_accepted') ?? false;
-    final seenTour = prefs.getBool('indexocial_tour_seen') ?? false;
-    final savedList = prefs.getStringList('indexocial_saved_ids');
-    final notesJsonStr = prefs.getString('indexocial_personal_notes');
-    final cachedJsonStr = prefs.getString('indexocial_cached_resources');
-    final customJsonStr = prefs.getString('indexocial_custom_resources');
-    final cachedPrivacy = prefs.getString('indexocial_cached_privacy_policy') ?? '';
-
-    setState(() {
-      _hasAcceptedDisclaimer = accepted;
-      _hasSeenTour = seenTour;
-      _cachedPrivacyPolicyText = cachedPrivacy;
-
-      if (savedList != null) {
-        _savedIds
-          ..clear()
-          ..addAll(savedList);
-      }
-
-      if (notesJsonStr != null) {
-        try {
-          final List<dynamic> decodedNotes = jsonDecode(notesJsonStr);
-          _notes = decodedNotes.map((item) => PersonalNote.fromJson(item)).toList();
-        } catch (_) {}
-      }
-    });
-
-    List<SocialResource> loadedResources = await _loadAllRegionAssets();
-    if (loadedResources.isNotEmpty) {
-      debugPrint('Loaded ${loadedResources.length} resources from assets/resources_par_region');
-    }
-
-    if (cachedJsonStr != null && cachedJsonStr.trim().isNotEmpty) {
+  Future<Map<String, String>> _loadStoredManifestHashes(SharedPreferences prefs) async {
+    final rawStored = prefs.getString(_prefDataManifestHashes);
+    if (rawStored != null && rawStored.isNotEmpty) {
       try {
-        final cached = await computeParseSocialResources(cachedJsonStr);
-        debugPrint('Loaded ${cached.length} resources from SharedPreferences cache');
-        if (cached.length >= loadedResources.length && cached.isNotEmpty) {
-          loadedResources = cached;
+        final decoded = jsonDecode(rawStored);
+        if (decoded is Map) {
+          return decoded.map((k, v) => MapEntry(k.toString(), v.toString()));
         }
       } catch (e) {
-        debugPrint('Cache load error: $e');
+        _logDebug('STORED MANIFEST PARSE NOTICE: $e');
       }
     }
-
-    if (customJsonStr != null && customJsonStr.isNotEmpty) {
-      try {
-        final List<dynamic> decodedCustom = jsonDecode(customJsonStr);
-        final customResources = decodedCustom
-            .map((item) => SocialResource.fromJson(Map<String, dynamic>.from(item)))
-            .toList();
-        loadedResources.insertAll(0, customResources);
-      } catch (_) {}
-    }
-
-    // Load secondary added resources file (assets/added_resources.json)
     try {
-      final addedJson = await rootBundle.loadString('assets/added_resources.json');
-      if (addedJson.trim().isNotEmpty) {
-        final addedList = await computeParseSocialResources(addedJson);
-        if (addedList.isNotEmpty) {
-          _addedAssetIds.clear();
-          for (final r in addedList) {
-            _addedAssetIds.add(r.id);
+      final bundled = await rootBundle.loadString('assets/data_manifest.json');
+      final hashes = parseDataManifestHashes(bundled);
+      if (hashes.isNotEmpty) {
+        await prefs.setString(_prefDataManifestHashes, jsonEncode(hashes));
+      }
+      return hashes;
+    } catch (e) {
+      _logDebug('BUNDLED MANIFEST NOTICE: $e');
+      return {};
+    }
+  }
+
+  Future<void> _loadCachedAndRemoteData({bool forceRemote = false}) async {
+    if (_isSyncingResources) return;
+    _isSyncingResources = true;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+
+      await _loadFavoriteGroups();
+      await _loadPalettePref();
+
+      final accepted = prefs.getBool('indexocial_disclaimer_accepted') ?? false;
+      final seenTour = prefs.getBool('indexocial_tour_seen') ?? false;
+      final savedList = prefs.getStringList('indexocial_saved_ids');
+      final notesJsonStr = prefs.getString('indexocial_personal_notes');
+      final vaultMetaStr = prefs.getString(_prefNoteVaultMeta);
+      final vaultFails = prefs.getInt(_prefNotePinFails) ?? 0;
+      final vaultLockUntil = prefs.getInt(_prefNotePinLockUntilMs) ?? 0;
+      final cachedJsonStr = await _readTempCacheFile('indexocial_cached_resources');
+      final customJsonStr = prefs.getString('indexocial_custom_resources');
+      final cachedPrivacy = prefs.getString('indexocial_cached_privacy_policy') ?? '';
+
+      Map<String, dynamic>? parsedVaultMeta;
+      if (vaultMetaStr != null && vaultMetaStr.isNotEmpty) {
+        try {
+          final decodedMeta = jsonDecode(vaultMetaStr);
+          if (decodedMeta is Map) {
+            parsedVaultMeta = Map<String, dynamic>.from(decodedMeta);
           }
-          loadedResources.removeWhere((r) => _addedAssetIds.contains(r.id));
-          loadedResources.insertAll(0, addedList);
-          debugPrint('Loaded ${addedList.length} added resources from assets/added_resources.json');
+        } catch (e) {
+          _logDebug('VAULT META PARSE NOTICE: $e');
         }
       }
-    } catch (e) {
-      debugPrint('Notice: assets/added_resources.json not loaded: $e');
-    }
 
-    if (mounted && loadedResources.isNotEmpty) {
-      setState(() {
-        _resources = loadedResources;
-        _directoryFiltersDirty = true;
-        _savedFiltersDirty = true;
-      });
-      debugPrint('Set state with ${_resources.length} resources from regional assets');
-    }
+      if (mounted) {
+        setState(() {
+          _hasAcceptedDisclaimer = accepted;
+          _hasSeenTour = seenTour;
+          _cachedPrivacyPolicyText = cachedPrivacy;
+          _noteVaultMeta = parsedVaultMeta;
+          _notePinFailedAttempts = vaultFails;
+          _notePinLockUntilEpochMs = vaultLockUntil;
 
-    try {
-      if (!_simulatedOfflineMode && !_lowDataMode) {
-        final cacheBuster = DateTime.now().millisecondsSinceEpoch;
-        final List<SocialResource> netResources = [];
+          if (savedList != null) {
+            _savedIds
+              ..clear()
+              ..addAll(savedList);
+            _savedFiltersDirty = true;
+          }
 
-        for (final fileName in kRegionJsonFiles) {
-          try {
-            final fileUrl =
-                'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/main/assets/$fileName?t=$cacheBuster';
-            final resp = await http.get(Uri.parse(fileUrl)).timeout(const Duration(seconds: 6));
-            if (resp.statusCode == 200 && resp.body.isNotEmpty) {
-              final decodedBody = const Utf8Decoder(allowMalformed: true).convert(resp.bodyBytes);
-              final parsed = await computeParseSocialResources(decodedBody);
-              netResources.addAll(parsed);
+          if (notesJsonStr != null) {
+            try {
+              final decodedNotes = jsonDecode(notesJsonStr);
+              if (decodedNotes is List) {
+                _notes = decodedNotes
+                    .whereType<Map>()
+                    .map((item) => PersonalNote.fromJson(Map<String, dynamic>.from(item)))
+                    .toList();
+              }
+            } catch (e) {
+              _logDebug('NOTES PARSE NOTICE: $e');
             }
-          } catch (_) {}
-        }
-
-        if (netResources.isNotEmpty) {
-          final customOnly = _resources.where((r) => r.isCustom).toList();
-          if (mounted) {
-            setState(() {
-              _resources = [...customOnly, ...netResources];
-              _directoryFiltersDirty = true;
-              _savedFiltersDirty = true;
-            });
-            debugPrint('Synced ${netResources.length} remote resources from GitHub assets');
           }
+        });
+      }
+
+      // Prefer existing local cache on cold start to avoid double-parsing 17 bundled JSON files.
+      List<SocialResource> baseResources = [];
+      if (cachedJsonStr != null && cachedJsonStr.trim().isNotEmpty) {
+        try {
+          baseResources = await computeParseSocialResources(cachedJsonStr);
+          _logDebug('Loaded ${baseResources.length} resources from local cache');
+        } catch (e) {
+          _logDebug('Cache load error: $e');
         }
       }
-    } catch (e) {
-      debugPrint('FETCH REMOTE REGIONAL ERROR: $e');
-    }
 
-    Future.delayed(const Duration(milliseconds: 600), () {
-      if (mounted) _loadCachedAndRemoteRssFeeds();
-    });
+      if (baseResources.isEmpty) {
+        baseResources = await _loadAllRegionAssets();
+        if (baseResources.isNotEmpty) {
+          _logDebug('Loaded ${baseResources.length} resources from bundled regional assets');
+        }
+      }
+
+      List<SocialResource> customResources = [];
+      if (customJsonStr != null && customJsonStr.isNotEmpty) {
+        try {
+          final decodedCustom = jsonDecode(customJsonStr);
+          if (decodedCustom is List) {
+            customResources = decodedCustom
+                .whereType<Map>()
+                .map((item) => SocialResource.fromJson(Map<String, dynamic>.from(item)))
+                .toList();
+          }
+        } catch (e) {
+          _logDebug('CUSTOM RESOURCES PARSE NOTICE: $e');
+        }
+      }
+
+      // Load secondary added resources file once (assets/added_resources.json)
+      List<SocialResource> addedList = [];
+      try {
+        final addedJson = await rootBundle.loadString('assets/$_addedResourcesAssetFile');
+        if (addedJson.trim().isNotEmpty) {
+          addedList = await computeParseSocialResources(addedJson);
+          if (addedList.isNotEmpty) {
+            _addedAssetIds
+              ..clear()
+              ..addAll(addedList.map((r) => r.id));
+            _logDebug('Loaded ${addedList.length} added resources from assets/$_addedResourcesAssetFile');
+          }
+        }
+      } catch (e) {
+        _logDebug('Notice: assets/$_addedResourcesAssetFile not loaded: $e');
+      }
+
+      final mergedLocal = mergeDeduplicatedResources(
+        customResources: customResources,
+        priorityResources: addedList,
+        baseResources: baseResources,
+      );
+
+      if (mounted && mergedLocal.isNotEmpty) {
+        setState(() {
+          _resources = mergedLocal;
+          _markResourcesChanged();
+        });
+        _logDebug('Set state with ${_resources.length} resources from regional assets');
+      }
+
+      // Let initial UI frames settle smoothly before kicking off background network sync
+      if (!forceRemote) {
+        await Future.delayed(const Duration(seconds: 2));
+        if (!mounted) return;
+      }
+
+      try {
+        if (!_lowDataMode || forceRemote) {
+          final remoteFiles = [...kRegionJsonFiles, _addedResourcesAssetFile];
+          final storedHashes = await _loadStoredManifestHashes(prefs);
+          Map<String, String> remoteHashes = {};
+
+          // Smart Delta Sync (Cloudflare R2 primary -> GitHub Raw fallback)
+          final manifestBytes = await _fetchBytesWithR2Fallback(
+            'assets/data_manifest.json',
+            timeout: const Duration(milliseconds: _remoteAssetTimeoutMs),
+            bustCache: true,
+          );
+          if (manifestBytes != null) {
+            remoteHashes = parseDataManifestHashes(
+              const Utf8Decoder(allowMalformed: true).convert(manifestBytes),
+            );
+          }
+
+          List<String> filesToFetch;
+          bool isDeltaOnly = false;
+          if (remoteHashes.isNotEmpty && !forceRemote && storedHashes.isNotEmpty) {
+            filesToFetch = remoteFiles.where((f) {
+              final remoteHash = remoteHashes[f];
+              if (remoteHash == null || remoteHash.isEmpty) return false;
+              return storedHashes[f] != remoteHash;
+            }).toList();
+            isDeltaOnly = true;
+          } else {
+            filesToFetch = remoteFiles;
+          }
+
+          if (filesToFetch.isEmpty) {
+            _logDebug('Delta sync: all regional datasets up to date (0 downloads needed)');
+          } else {
+            final List<String> fetchedJsonStrings = [];
+            final successfullyFetchedFiles = <String>{};
+            const batchSize = 4;
+
+            for (int i = 0; i < filesToFetch.length; i += batchSize) {
+              final end = (i + batchSize < filesToFetch.length) ? i + batchSize : filesToFetch.length;
+              final batch = filesToFetch.sublist(i, end);
+
+              final batchResults = await Future.wait(
+                batch.map((fileName) async {
+                  final bytes = await _fetchBytesWithR2Fallback(
+                    'assets/$fileName',
+                    timeout: const Duration(milliseconds: _remoteAssetTimeoutMs),
+                    bustCache: true,
+                  );
+                  if (bytes != null && bytes.isNotEmpty) {
+                    return (fileName: fileName, body: const Utf8Decoder(allowMalformed: true).convert(bytes));
+                  }
+                  return (fileName: fileName, body: '');
+                }),
+              );
+
+              for (final res in batchResults) {
+                if (res.body.isNotEmpty) {
+                  fetchedJsonStrings.add(res.body);
+                  successfullyFetchedFiles.add(res.fileName);
+                }
+              }
+            }
+
+            final netResources = fetchedJsonStrings.isEmpty
+                ? <SocialResource>[]
+                : await computeParseMultipleSocialResources(fetchedJsonStrings);
+
+            if (netResources.isNotEmpty) {
+              final customOnly = _resources.where((r) => r.isCustom).toList();
+              final mergedRemote = isDeltaOnly
+                  ? mergeDeduplicatedResources(
+                      customResources: customOnly,
+                      priorityResources: netResources,
+                      baseResources: _resources.where((r) => !r.isCustom).toList(),
+                    )
+                  : mergeDeduplicatedResources(
+                      customResources: customOnly,
+                      baseResources: netResources,
+                    );
+              if (mounted) {
+                setState(() {
+                  _resources = mergedRemote;
+                  _markResourcesChanged();
+                });
+                _logDebug(
+                  'Synced ${netResources.length} remote resources (${successfullyFetchedFiles.length} file(s), delta=$isDeltaOnly)',
+                );
+              }
+              if (remoteHashes.isNotEmpty && successfullyFetchedFiles.isNotEmpty) {
+                final updatedHashes = Map<String, String>.from(storedHashes);
+                for (final f in successfullyFetchedFiles) {
+                  final h = remoteHashes[f];
+                  if (h != null) updatedHashes[f] = h;
+                }
+                await prefs.setString(_prefDataManifestHashes, jsonEncode(updatedHashes));
+              }
+              // Encode & write large cache file completely off the main isolate (native only;
+              // Web localStorage has a 5MB quota and bundled assets already serve offline).
+              if (!kIsWeb) {
+                final remoteOnly = mergedRemote.where((r) => !r.isCustom).map((r) => r.toJson()).toList();
+                await _encodeAndWriteTempCacheFile('indexocial_cached_resources', remoteOnly);
+              }
+            }
+          }
+        }
+      } catch (e) {
+        _logDebug('FETCH REMOTE REGIONAL ERROR: $e');
+      }
+
+      Future.delayed(const Duration(milliseconds: 600), () {
+        if (mounted) unawaited(_loadCachedAndRemoteRssFeeds());
+      });
+    } finally {
+      _isSyncingResources = false;
+    }
   }
 
   final String _selectedJsonBranch = 'main';
   static const String _fontRoboto = 'Roboto';
   static const String _fontCondensed = 'sans-serif-condensed';
-  static final RegExp _nonPhoneDigitRegExp = RegExp(r'[^0-9+]');
+
+  static String _sanitizeCacheFileName(String key) => key
+      .replaceAll(RegExp(r'[^a-zA-Z0-9._-]'), '_')
+      .replaceAll(RegExp(r'\.{2,}'), '_');
+
+  static bool _isLargeWebCacheKey(String key) =>
+      key == 'indexocial_cached_resources' || key == 'indexocial_cached_raw_rss_xml.json';
+
+  Future<void> _encodeAndWriteTempCacheFile(String key, List<Map<String, dynamic>> payload) async {
+    if (kIsWeb) return;
+    try {
+      final dir = await getTemporaryDirectory();
+      final filePath = '${dir.path}/${_sanitizeCacheFileName(key)}';
+      await Isolate.run(() {
+        File(filePath).writeAsStringSync(jsonEncode(payload));
+      });
+    } catch (e) {
+      _logDebug('ENCODE TEMP FILE CACHE NOTICE ($key): $e');
+    }
+  }
 
   Future<void> _writeTempCacheFile(String key, String content) async {
+    if (kIsWeb && _isLargeWebCacheKey(key)) return;
+    if (!kIsWeb) {
+      try {
+        final dir = await getTemporaryDirectory();
+        final file = File('${dir.path}/${_sanitizeCacheFileName(key)}');
+        await file.writeAsString(content, flush: true);
+        return;
+      } catch (e) {
+        _logDebug('WRITE TEMP FILE CACHE NOTICE ($key): $e');
+      }
+    }
     try {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString(key, content);
     } catch (e) {
-      debugPrint('WRITE CACHE PREF ERROR ($key): $e');
+      _logDebug('WRITE CACHE PREF ERROR ($key): $e');
     }
   }
 
   Future<String?> _readTempCacheFile(String key) async {
+    if (kIsWeb && _isLargeWebCacheKey(key)) return null;
+    if (!kIsWeb) {
+      try {
+        final dir = await getTemporaryDirectory();
+        final file = File('${dir.path}/${_sanitizeCacheFileName(key)}');
+        if (await file.exists()) {
+          return await file.readAsString();
+        }
+      } catch (e) {
+        _logDebug('READ TEMP FILE CACHE NOTICE ($key): $e');
+      }
+    }
     try {
       final prefs = await SharedPreferences.getInstance();
       return prefs.getString(key);
     } catch (e) {
-      debugPrint('READ CACHE PREF ERROR ($key): $e');
+      _logDebug('READ CACHE PREF ERROR ($key): $e');
     }
     return null;
   }
@@ -3255,34 +3911,36 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
 
     if (cachedXmlMapStr != null && cachedXmlMapStr.isNotEmpty) {
       try {
-        final Map<String, dynamic> feedCacheMap = jsonDecode(cachedXmlMapStr);
-        final cachedArticles = <RssArticle>[];
-        feedCacheMap.forEach((feedUrl, entry) {
-          if (entry is Map) {
-            final sourceName = (entry['source'] ?? '').toString();
-            final rawXml = (entry['xml'] ?? '').toString();
-            if (rawXml.isNotEmpty) {
-              cachedArticles.addAll(_parseRssXml(rawXml, sourceName).take(3));
+        final decoded = jsonDecode(cachedXmlMapStr);
+        if (decoded is Map) {
+          final cachedArticles = <RssArticle>[];
+          decoded.forEach((feedUrl, entry) {
+            if (entry is Map) {
+              final sourceName = (entry['source'] ?? '').toString();
+              final rawXml = (entry['xml'] ?? '').toString();
+              if (rawXml.isNotEmpty) {
+                cachedArticles.addAll(_parseRssXml(rawXml, sourceName).take(3));
+              }
+            } else if (entry is String && entry.isNotEmpty) {
+              cachedArticles.addAll(_parseRssXml(entry, 'GENERAL').take(3));
             }
-          } else if (entry is String && entry.isNotEmpty) {
-            cachedArticles.addAll(_parseRssXml(entry, 'GENERAL').take(3));
-          }
-        });
-
-        cachedArticles.sort((a, b) {
-          final dtA = a.dateTime ?? DateTime.fromMillisecondsSinceEpoch(0);
-          final dtB = b.dateTime ?? DateTime.fromMillisecondsSinceEpoch(0);
-          return dtB.compareTo(dtA);
-        });
-
-        if (mounted && cachedArticles.isNotEmpty) {
-          setState(() {
-            _rssArticles = cachedArticles;
-            _lastRssTimestamp = cachedTs;
           });
+
+          cachedArticles.sort((a, b) {
+            final dtA = a.dateTime ?? DateTime.fromMillisecondsSinceEpoch(0);
+            final dtB = b.dateTime ?? DateTime.fromMillisecondsSinceEpoch(0);
+            return dtB.compareTo(dtA);
+          });
+
+          if (mounted && cachedArticles.isNotEmpty) {
+            setState(() {
+              _rssArticles = cachedArticles;
+              _lastRssTimestamp = cachedTs;
+            });
+          }
         }
       } catch (e) {
-        debugPrint('CACHE TEMP XML RSS ERROR: $e');
+        _logDebug('CACHE TEMP XML RSS ERROR: $e');
       }
     }
 
@@ -3290,32 +3948,19 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   }
 
   Future<List<RssSource>> _getOrFetchRssSources({bool force = false}) async {
-    if (_rssSources.isEmpty) {
+    if (!_lowDataMode || force) {
       try {
-        final assetJson = await rootBundle.loadString('assets/Rssfeed.json');
-        if (assetJson.isNotEmpty) {
-          final List decoded = jsonDecode(assetJson);
-          final sources = decoded.map((e) => RssSource.fromJson(e)).where((s) => s.urlFr.isNotEmpty || s.urlEn.isNotEmpty).toList();
-          if (sources.isNotEmpty) {
-            _rssSources = sources;
-          }
-        }
-      } catch (e) {
-        debugPrint('LOCAL RSSFEED.JSON LOAD NOTICE: $e');
-      }
-    }
+        final bytes = await _fetchBytesWithR2Fallback(
+          'assets/Rssfeed.json',
+          timeout: const Duration(milliseconds: _rssSourceTimeoutMs),
+          bustCache: true,
+        );
 
-    if (!_simulatedOfflineMode) {
-      try {
-        final resp = await http.get(
-          Uri.parse(_rssJsonUrl),
-        ).timeout(const Duration(seconds: 5));
-
-        if (resp.statusCode == 200 && resp.body.isNotEmpty) {
-          final List decoded = jsonDecode(resp.body);
-          final sources = decoded.map((e) => RssSource.fromJson(e)).where((s) => s.urlFr.isNotEmpty || s.urlEn.isNotEmpty).toList();
+        if (bytes != null && bytes.isNotEmpty) {
+          final body = utf8.decode(bytes, allowMalformed: true);
+          final sources = parseRssSourcesJson(body);
           if (sources.isNotEmpty) {
-            await _writeTempCacheFile('indexocial_cached_rss_sources_json.json', resp.body);
+            await _writeTempCacheFile('indexocial_cached_rss_sources_json.json', body);
             if (mounted) {
               setState(() => _rssSources = sources);
             }
@@ -3323,149 +3968,134 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
           }
         }
       } catch (e) {
-        debugPrint('FETCH RSSFEED.JSON ERROR: $e');
+        _logDebug('FETCH RSSFEED.JSON ERROR: $e');
       }
     }
 
+    if (_rssSources.isNotEmpty) return _rssSources;
+
     final cachedJson = await _readTempCacheFile('indexocial_cached_rss_sources_json.json');
     if (cachedJson != null && cachedJson.isNotEmpty) {
-      try {
-        final List decoded = jsonDecode(cachedJson);
-        final sources = decoded.map((e) => RssSource.fromJson(e)).where((s) => s.urlFr.isNotEmpty || s.urlEn.isNotEmpty).toList();
-        if (sources.isNotEmpty) {
-          if (mounted) {
-            setState(() => _rssSources = sources);
-          }
-          return sources;
+      final sources = parseRssSourcesJson(cachedJson);
+      if (sources.isNotEmpty) {
+        if (mounted) {
+          setState(() => _rssSources = sources);
         }
-      } catch (e) {
-        debugPrint('CACHE TEMP RSSFEED.JSON ERROR: $e');
+        return sources;
       }
     }
 
     try {
       final assetJson = await rootBundle.loadString('assets/Rssfeed.json');
-      if (assetJson.isNotEmpty) {
-        final List decoded = jsonDecode(assetJson);
-        final sources = decoded.map((e) => RssSource.fromJson(e)).where((s) => s.urlFr.isNotEmpty || s.urlEn.isNotEmpty).toList();
-        if (sources.isNotEmpty) {
-          if (mounted) {
-            setState(() => _rssSources = sources);
-          }
-          return sources;
+      final sources = parseRssSourcesJson(assetJson);
+      if (sources.isNotEmpty) {
+        if (mounted) {
+          setState(() => _rssSources = sources);
         }
+        return sources;
       }
     } catch (e) {
-      debugPrint('LOCAL RSSFEED.JSON LOAD NOTICE: $e');
+      _logDebug('LOCAL RSSFEED.JSON LOAD NOTICE: $e');
     }
 
     return _rssSources;
   }
 
   Future<void> _fetchAndCacheRssFeeds({bool showFeedback = false}) async {
-    if (_simulatedOfflineMode || (_lowDataMode && !showFeedback && _rssArticles.isNotEmpty)) {
-      debugPrint('RSS FETCH SKIPPED: Simulated Offline or Low Data Mode');
-      if (showFeedback && mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            backgroundColor: CivicPalette.vermilion,
-            behavior: SnackBarBehavior.floating,
-            content: Text(
-              _isFr
-                  ? 'Mode hors-ligne simulé actif (requêtes réseau bloquées).'
-                  : 'Simulated offline mode active (network requests blocked).',
-              style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
-            ),
-          ),
-        );
-      }
-      return;
-    }
+    if (_isLoadingRss) return;
+    if (_lowDataMode && !showFeedback) return;
 
     if (mounted) {
       setState(() => _isLoadingRss = true);
+    } else {
+      _isLoadingRss = true;
     }
 
-    final sources = await _getOrFetchRssSources(force: showFeedback);
-    final allFetchedArticles = <RssArticle>[];
-    final feedCacheMap = <String, Map<String, dynamic>>{};
+    try {
+      final sources = await _getOrFetchRssSources(force: showFeedback);
+      final allFetchedArticles = <RssArticle>[];
+      final feedCacheMap = <String, Map<String, dynamic>>{};
 
-    for (final feed in sources) {
-      final feedUrl = feed.url(_isFr);
-      final sourceKey = feed.source.isNotEmpty ? feed.source : feed.name(_isFr);
+      const batchSize = 4;
+      for (int i = 0; i < sources.length; i += batchSize) {
+        final end = (i + batchSize < sources.length) ? i + batchSize : sources.length;
+        final batch = sources.sublist(i, end);
 
-      if (feedUrl.isEmpty) continue;
+        final batchResults = await Future.wait(
+          batch.map((feed) async {
+            final feedUrl = feed.url(_isFr);
+            final sourceKey = feed.source.isNotEmpty ? feed.source : feed.name(_isFr);
+            if (feedUrl.isEmpty) return null;
 
-      try {
-        final ts = DateTime.now().millisecondsSinceEpoch;
-        final feedUri = feedUrl.contains('?') ? '$feedUrl&t=$ts' : '$feedUrl?t=$ts';
+            try {
+              final ts = DateTime.now().millisecondsSinceEpoch;
+              final feedUri = feedUrl.contains('?') ? '$feedUrl&t=$ts' : '$feedUrl?t=$ts';
 
-        String fetchUrl = feedUri;
-        if (kIsWeb) {
-          fetchUrl = 'https://api.allorigins.win/raw?url=${Uri.encodeComponent(feedUri)}';
-        }
+              final Uri requestUri = kIsWeb
+                  ? Uri.base.resolve('/api/rss?url=${Uri.encodeComponent(feedUri)}')
+                  : Uri.parse(feedUri);
 
-        http.Response resp;
-        try {
-          resp = await http.get(Uri.parse(fetchUrl)).timeout(const Duration(seconds: 8));
-        } catch (_) {
-          if (kIsWeb) {
-            fetchUrl = 'https://corsproxy.io/?${Uri.encodeComponent(feedUri)}';
-            resp = await http.get(Uri.parse(fetchUrl)).timeout(const Duration(seconds: 8));
-          } else {
-            rethrow;
+              final resp = await _httpClient
+                  .get(requestUri)
+                  .timeout(const Duration(milliseconds: _rssFeedTimeoutMs));
+
+              if (resp.statusCode == 200 && resp.bodyBytes.isNotEmpty) {
+                final rawXml = utf8.decode(resp.bodyBytes, allowMalformed: true);
+                final parsed = _parseRssXml(rawXml, sourceKey);
+                return (feedUrl: feedUrl, sourceKey: sourceKey, rawXml: rawXml, articles: parsed.take(3).toList());
+              }
+            } catch (e) {
+              _logDebug('RSS FETCH ERROR ($sourceKey): $e');
+            }
+            return null;
+          }),
+        );
+
+        for (final res in batchResults) {
+          if (res != null) {
+            feedCacheMap[res.feedUrl] = {
+              'source': res.sourceKey,
+              'xml': res.rawXml,
+            };
+            allFetchedArticles.addAll(res.articles);
           }
         }
-
-        if (resp.statusCode == 200 && resp.bodyBytes.isNotEmpty) {
-          final rawXml = utf8.decode(resp.bodyBytes, allowMalformed: true);
-          feedCacheMap[feedUrl] = {
-            'source': sourceKey,
-            'xml': rawXml,
-          };
-          final parsed = _parseRssXml(rawXml, sourceKey);
-          allFetchedArticles.addAll(parsed.take(3));
-        }
-      } catch (e) {
-        debugPrint('RSS FETCH ERROR ($sourceKey): $e');
       }
-    }
 
-    if (allFetchedArticles.isNotEmpty) {
-      allFetchedArticles.sort((a, b) {
-        final dtA = a.dateTime ?? DateTime.fromMillisecondsSinceEpoch(0);
-        final dtB = b.dateTime ?? DateTime.fromMillisecondsSinceEpoch(0);
-        return dtB.compareTo(dtA);
-      });
-
-      final nowStr = _formatTimestamp(DateTime.now());
-      await _writeTempCacheFile('indexocial_cached_raw_rss_xml.json', jsonEncode(feedCacheMap));
-      await _writeTempCacheFile('indexocial_last_rss_ts.txt', nowStr);
-
-      if (mounted) {
-        setState(() {
-          _rssArticles = allFetchedArticles;
-          _lastRssTimestamp = nowStr;
-          _isLoadingRss = false;
+      if (allFetchedArticles.isNotEmpty) {
+        allFetchedArticles.sort((a, b) {
+          final dtA = a.dateTime ?? DateTime.fromMillisecondsSinceEpoch(0);
+          final dtB = b.dateTime ?? DateTime.fromMillisecondsSinceEpoch(0);
+          return dtB.compareTo(dtA);
         });
 
-        if (showFeedback) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              backgroundColor: _accentText,
-              behavior: SnackBarBehavior.floating,
-              content: Text(
-                _isFr
-                    ? 'Rssfeed.json & flux actualisés (${sources.length} sources, ${allFetchedArticles.length} articles) !'
-                    : 'Rssfeed.json & RSS feeds refreshed (${sources.length} sources, ${allFetchedArticles.length} articles)!',
-                style: TextStyle(fontWeight: FontWeight.bold, color: _onAccent),
+        final nowStr = _formatTimestamp(DateTime.now());
+        await _writeTempCacheFile('indexocial_cached_raw_rss_xml.json', jsonEncode(feedCacheMap));
+        await _writeTempCacheFile('indexocial_last_rss_ts.txt', nowStr);
+
+        if (mounted) {
+          setState(() {
+            _rssArticles = allFetchedArticles;
+            _lastRssTimestamp = nowStr;
+            _isLoadingRss = false;
+          });
+
+          if (showFeedback) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                backgroundColor: _accentText,
+                behavior: SnackBarBehavior.floating,
+                content: Text(
+                  _isFr
+                      ? 'Rssfeed.json & flux actualisés (${sources.length} sources, ${allFetchedArticles.length} articles) !'
+                      : 'Rssfeed.json & RSS feeds refreshed (${sources.length} sources, ${allFetchedArticles.length} articles)!',
+                  style: TextStyle(fontWeight: FontWeight.bold, color: _onAccent),
+                ),
               ),
-            ),
-          );
+            );
+          }
         }
-      }
-    } else {
-      if (mounted) {
+      } else if (mounted) {
         setState(() => _isLoadingRss = false);
         if (showFeedback) {
           ScaffoldMessenger.of(context).showSnackBar(
@@ -3482,181 +4112,30 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
           );
         }
       }
-    }
-  }
-
-  String _decodeHtmlEntities(String input) {
-    if (input.isEmpty) return '';
-
-    var result = input;
-
-    const htmlEntityMap = <String, String>{
-      '&eacute;': 'é', '&Eacute;': 'É',
-      '&egrave;': 'è', '&Egrave;': 'È',
-      '&ecirc;': 'ê', '&Ecirc;': 'Ê',
-      '&euml;': 'ë', '&Euml;': 'Ë',
-      '&agrave;': 'à', '&Agrave;': 'À',
-      '&acirc;': 'â', '&Acirc;': 'Â',
-      '&auml;': 'ä', '&Auml;': 'Ä',
-      '&icirc;': 'î', '&Icirc;': 'Î',
-      '&iuml;': 'ï', '&Iuml;': 'Ï',
-      '&ocirc;': 'ô', '&Ocirc;': 'Ô',
-      '&ouml;': 'ö', '&Ouml;': 'Ö',
-      '&ugrave;': 'ù', '&Ugrave;': 'Ù',
-      '&ucirc;': 'û', '&Ucirc;': 'Û',
-      '&uuml;': 'ü', '&Uuml;': 'Ü',
-      '&yuml;': 'ÿ', '&Yuml;': 'Ÿ',
-      '&ccedil;': 'ç', '&Ccedil;': 'Ç',
-      '&aelig;': 'æ', '&AElig;': 'Æ',
-      '&oelig;': 'œ', '&OElig;': 'Œ',
-      '&amp;': '&',
-      '&quot;': '"',
-      '&apos;': "'",
-      '&nbsp;': ' ',
-      '&lt;': '<',
-      '&gt;': '>',
-      '&laquo;': '«',
-      '&raquo;': '»',
-      '&ndash;': '–',
-      '&mdash;': '—',
-      '&lsquo;': '‘',
-      '&rsquo;': '’',
-      '&ldquo;': '“',
-      '&rdquo;': '”',
-      '&#8217;': "'",
-      '&#8216;': "'",
-      '&#8211;': '–',
-      '&#8212;': '—',
-      '&#8220;': '“',
-      '&#8221;': '”',
-      '&#160;': ' ',
-      '&#39;': "'",
-    };
-
-    htmlEntityMap.forEach((entity, replacement) {
-      result = result.replaceAll(entity, replacement);
-    });
-
-    result = result.replaceAllMapped(RegExp(r'&#(\d+);'), (match) {
-      final code = int.tryParse(match.group(1)!);
-      return code != null ? String.fromCharCode(code) : match.group(0)!;
-    });
-
-    result = result.replaceAllMapped(RegExp(r'&#x([0-9a-fA-F]+);'), (match) {
-      final code = int.tryParse(match.group(1)!, radix: 16);
-      return code != null ? String.fromCharCode(code) : match.group(0)!;
-    });
-
-    return result;
-  }
-
-  DateTime? _parsePubDate(String rawDate) {
-    if (rawDate.isEmpty) return null;
-
-    final parsedIso = DateTime.tryParse(rawDate);
-    if (parsedIso != null) return parsedIso;
-
-    try {
-      return HttpDate.parse(rawDate);
-    } catch (_) {}
-
-    return null;
-  }
-
-  List<RssArticle> _parseRssXml(String xmlStr, String defaultSource) {
-    final articles = <RssArticle>[];
-    try {
-      final document = XmlDocument.parse(xmlStr);
-      final items = document.findAllElements('item');
-
-      if (items.isNotEmpty) {
-        for (final node in items.take(3)) {
-          var title = node.findElements('title').firstOrNull?.innerText.trim() ?? '';
-          title = _decodeHtmlEntities(title);
-
-          final link = node.findElements('link').firstOrNull?.innerText.trim() ?? '';
-          final pubDate = node.findElements('pubDate').firstOrNull?.innerText.trim() ??
-              node.findElements('dc:date').firstOrNull?.innerText.trim() ?? '';
-
-          var desc = node.findElements('description').firstOrNull?.innerText.trim() ??
-              node.findElements('content:encoded').firstOrNull?.innerText.trim() ?? '';
-          desc = desc.replaceAll(RegExp(r'<[^>]*>'), '').replaceAll(RegExp(r'\s+'), ' ').trim();
-          desc = _decodeHtmlEntities(desc);
-          if (desc.length > 200) {
-            desc = '${desc.substring(0, 200)}...';
-          }
-
-          final parsedDt = _parsePubDate(pubDate);
-
-          if (title.isNotEmpty) {
-            articles.add(RssArticle(
-              title: title,
-              link: link,
-              pubDate: pubDate,
-              description: desc,
-              sourceName: defaultSource,
-              dateTime: parsedDt,
-            ));
-          }
-        }
-      } else {
-        final entries = document.findAllElements('entry');
-        for (final node in entries.take(3)) {
-          var title = node.findElements('title').firstOrNull?.innerText.trim() ?? '';
-          title = _decodeHtmlEntities(title);
-
-          var link = '';
-          final linkNodes = node.findElements('link');
-          for (final l in linkNodes) {
-            final href = l.getAttribute('href');
-            if (href != null && href.isNotEmpty) {
-              link = href;
-              break;
-            }
-          }
-          if (link.isEmpty && linkNodes.isNotEmpty) {
-            link = linkNodes.first.innerText.trim();
-          }
-
-          final pubDate = node.findElements('updated').firstOrNull?.innerText.trim() ??
-              node.findElements('published').firstOrNull?.innerText.trim() ?? '';
-
-          var desc = node.findElements('summary').firstOrNull?.innerText.trim() ??
-              node.findElements('content').firstOrNull?.innerText.trim() ?? '';
-          desc = desc.replaceAll(RegExp(r'<[^>]*>'), '').replaceAll(RegExp(r'\s+'), ' ').trim();
-          desc = _decodeHtmlEntities(desc);
-          if (desc.length > 200) {
-            desc = '${desc.substring(0, 200)}...';
-          }
-
-          final parsedDt = _parsePubDate(pubDate);
-
-          if (title.isNotEmpty) {
-            articles.add(RssArticle(
-              title: title,
-              link: link,
-              pubDate: pubDate,
-              description: desc,
-              sourceName: defaultSource,
-              dateTime: parsedDt,
-            ));
-          }
+    } finally {
+      if (_isLoadingRss) {
+        if (mounted) {
+          setState(() => _isLoadingRss = false);
+        } else {
+          _isLoadingRss = false;
         }
       }
-    } catch (e) {
-      debugPrint('XML RSS PARSE ERROR ($defaultSource): $e');
     }
-    return articles;
   }
+
+  List<RssArticle> _parseRssXml(String xmlStr, String defaultSource) =>
+      parseRssXml(xmlStr, defaultSource);
 
   Future<void> _acceptDisclaimer() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool('indexocial_disclaimer_accepted', true);
+    if (!mounted) return;
     setState(() => _hasAcceptedDisclaimer = true);
 
-    if (!_hasSeenTour && mounted) {
+    if (!_hasSeenTour) {
       _hasSeenTour = true;
       await prefs.setBool('indexocial_tour_seen', true);
+      if (!mounted) return;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) _openAppTourSheet();
       });
@@ -3706,13 +4185,131 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     _persistNotes();
   }
 
+  Future<void> _confirmDeletePersonalNote(PersonalNote note) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: _cardBg,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(24),
+          side: BorderSide(color: _cardBorder, width: _cardBorderWidth),
+        ),
+        title: Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: CivicPalette.vermilion.withValues(alpha: 0.15),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: const Icon(Icons.delete_forever_rounded, color: CivicPalette.vermilion, size: 20),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                _isFr ? 'SUPPRIMER LA NOTE' : 'DELETE NOTE',
+                style: TextStyle(fontSize: 15, fontWeight: FontWeight.w900, color: _textPrimary),
+              ),
+            ),
+          ],
+        ),
+        content: Text(
+          note.audioPath != null
+              ? (_isFr
+                  ? 'Voulez-vous vraiment supprimer définitivement « ${note.title} » ainsi que son mémo vocal local ?'
+                  : 'Are you sure you want to permanently delete "${note.title}" and its local voice recording?')
+              : (_isFr
+                  ? 'Voulez-vous vraiment supprimer définitivement la note « ${note.title} » ?'
+                  : 'Are you sure you want to permanently delete the note "${note.title}"?'),
+          style: TextStyle(fontSize: 13, color: _textPrimary, fontFamily: 'Roboto', height: 1.4),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(_isFr ? 'ANNULER' : 'CANCEL', style: TextStyle(color: _textMuted, fontWeight: FontWeight.w800)),
+          ),
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: CivicPalette.vermilion,
+              foregroundColor: Colors.white,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+            ),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(_isFr ? 'SUPPRIMER' : 'DELETE', style: const TextStyle(fontWeight: FontWeight.w900)),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true && mounted) {
+      _deletePersonalNote(note.id);
+    }
+  }
+
+  void _deleteAudioFileWithCompanion(String audioPath) {
+    if (kIsWeb || audioPath.isEmpty) return;
+    final candidates = <String>{audioPath};
+    if (audioPath.endsWith('.enc')) {
+      candidates.add(audioPath.substring(0, audioPath.length - 4));
+    } else {
+      candidates.add('$audioPath.enc');
+    }
+    for (final path in candidates) {
+      final f = File(path);
+      unawaited(
+        f.exists().then((exists) {
+          if (exists) {
+            return f.delete().then<void>((_) {});
+          }
+          return null;
+        }).catchError((Object e) {
+          _logDebug('DELETE AUDIO CLEANUP NOTICE ($path): $e');
+        }),
+      );
+    }
+  }
+
   void _deletePersonalNote(String id) {
+    final removedNotes = _notes.where((n) => n.id == id).toList();
     setState(() => _notes.removeWhere((n) => n.id == id));
-    _persistNotes();
+    unawaited(_persistNotes());
+
+    for (final note in removedNotes) {
+      final audioPath = note.audioPath;
+      if (audioPath != null && audioPath.isNotEmpty) {
+        if (_playingAudioPath == audioPath) {
+          _playingAudioPath = null;
+          unawaited(_audioPlayer.stop().then<void>((_) {}, onError: (_) {}));
+        }
+        _deleteAudioFileWithCompanion(audioPath);
+      }
+    }
   }
 
   void _copyAllNotes() {
     if (_notes.isEmpty) return;
+
+    final plainNotes = _notes.where((n) => !n.isEncrypted).toList();
+    final lockedCount = _notes.length - plainNotes.length;
+
+    if (plainNotes.isEmpty) {
+      ScaffoldMessenger.of(context)
+        ..clearSnackBars()
+        ..showSnackBar(
+          SnackBar(
+            backgroundColor: CivicPalette.vermilion,
+            behavior: SnackBarBehavior.floating,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+            duration: const Duration(seconds: 3),
+            content: Text(
+              _isFr
+                  ? 'Toutes vos notes sont chiffrées. Déverrouillez-les d’abord pour les copier.'
+                  : 'All your notes are encrypted. Decrypt them first to copy.',
+              style: const TextStyle(fontWeight: FontWeight.w900, color: Colors.white),
+            ),
+          ),
+        );
+      return;
+    }
 
     final buffer = StringBuffer();
     buffer.writeln(_isFr
@@ -3721,7 +4318,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     buffer.writeln('${_isFr ? "Exporté le" : "Exported on"} : ${_formatTimestamp(DateTime.now())}');
     buffer.writeln('============================================\n');
 
-    for (final note in _notes) {
+    for (final note in plainNotes) {
       buffer.writeln('• ${note.title} (${note.dateStr})');
       if (note.content.isNotEmpty) {
         buffer.writeln(note.content);
@@ -3736,6 +4333,10 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
 
     Clipboard.setData(ClipboardData(text: buffer.toString().trim()));
 
+    final skippedMsg = lockedCount > 0
+        ? (_isFr ? ' ($lockedCount chiffrée(s) ignorée(s))' : ' ($lockedCount encrypted skipped)')
+        : '';
+
     ScaffoldMessenger.of(context)
       ..clearSnackBars()
       ..showSnackBar(
@@ -3746,8 +4347,8 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
           duration: const Duration(seconds: 3),
           content: Text(
             _isFr
-                ? 'TOUTES VOS NOTES ONT ÉTÉ COPIÉES (${_notes.length}) !'
-                : 'ALL YOUR NOTES HAVE BEEN COPIED (${_notes.length})!',
+                ? 'NOTES COPIÉES (${plainNotes.length})$skippedMsg !'
+                : 'NOTES COPIED (${plainNotes.length})$skippedMsg!',
             style: TextStyle(
               fontWeight: FontWeight.w900,
               color: _onAccent,
@@ -3757,15 +4358,697 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
       );
   }
 
+  Future<void> _persistVaultMeta(Map<String, dynamic>? meta) async {
+    final prefs = await SharedPreferences.getInstance();
+    if (meta == null) {
+      await prefs.remove(_prefNoteVaultMeta);
+    } else {
+      await prefs.setString(_prefNoteVaultMeta, jsonEncode(meta));
+    }
+  }
+
+  Future<void> _recordPinFailure() async {
+    _notePinFailedAttempts++;
+    final nowMs = DateTime.now().millisecondsSinceEpoch;
+    if (_notePinFailedAttempts >= 8) {
+      _notePinLockUntilEpochMs = nowMs + 300000;
+    } else if (_notePinFailedAttempts >= 5) {
+      _notePinLockUntilEpochMs = nowMs + 30000;
+    }
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setInt(_prefNotePinFails, _notePinFailedAttempts);
+    await prefs.setInt(_prefNotePinLockUntilMs, _notePinLockUntilEpochMs);
+  }
+
+  Future<void> _resetPinFailures() async {
+    _notePinFailedAttempts = 0;
+    _notePinLockUntilEpochMs = 0;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(_prefNotePinFails);
+    await prefs.remove(_prefNotePinLockUntilMs);
+  }
+
+  Future<bool> _showPreEncryptHoldWarning({required bool isFirstTimeSetup}) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => PreEncryptHoldDialog(
+        isFr: _isFr,
+        isFirstTimeSetup: isFirstTimeSetup,
+        bg: _bg,
+        cardBg: _cardBg,
+        cardBorder: _cardBorder,
+        cardBorderWidth: _cardBorderWidth,
+        textPrimary: _textPrimary,
+        textMuted: _textMuted,
+        accentText: _accentText,
+        onAccent: _onAccent,
+      ),
+    );
+    return confirmed == true;
+  }
+
+  Future<PinDialogResult?> _showPinDialog({
+    required PinDialogMode mode,
+    required String title,
+    String? subtitle,
+  }) {
+    return showDialog<PinDialogResult>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => FourDigitPinDialog(
+        mode: mode,
+        title: title,
+        subtitle: subtitle,
+        isFr: _isFr,
+        bg: _bg,
+        cardBg: _cardBg,
+        cardBorder: _cardBorder,
+        cardBorderWidth: _cardBorderWidth,
+        textPrimary: _textPrimary,
+        textMuted: _textMuted,
+        accentText: _accentText,
+        onAccent: _onAccent,
+        initialLockUntilEpochMs: _notePinLockUntilEpochMs,
+        onVerifyPin: (pin) async {
+          if (_noteVaultMeta == null) return null;
+          final nowMs = DateTime.now().millisecondsSinceEpoch;
+          if (nowMs < _notePinLockUntilEpochMs) return null;
+          final dek = await NoteVaultCrypto.unwrapVaultKey(pin, _noteVaultMeta!);
+          if (dek == null) {
+            await _recordPinFailure();
+            return null;
+          }
+          await _resetPinFailures();
+          return dek;
+        },
+        getLockUntilEpochMs: () => _notePinLockUntilEpochMs,
+        getFailedAttempts: () => _notePinFailedAttempts,
+      ),
+    );
+  }
+
+  Future<({PersonalNote note, String? oldAudioToDelete, String? writtenAudioPath})> _encryptSingleNote(
+    PersonalNote note,
+    Uint8List dek,
+  ) async {
+    if (note.isEncrypted) {
+      return (note: note, oldAudioToDelete: null, writtenAudioPath: null);
+    }
+
+    String? updatedAudioPath = note.audioPath;
+    String? oldAudioToDelete;
+    String? writtenAudioPath;
+    if (!kIsWeb && updatedAudioPath != null && updatedAudioPath.isNotEmpty) {
+      if (_playingAudioPath == updatedAudioPath) {
+        _playingAudioPath = null;
+        await _audioPlayer.stop().then<void>((_) {}, onError: (_) {});
+      }
+      final plainFile = File(updatedAudioPath);
+      if (await plainFile.exists()) {
+        final plainBytes = await plainFile.readAsBytes();
+        final encBytes = await NoteVaultCrypto.encryptBytes(plainBytes, dek);
+        final encPath = updatedAudioPath.endsWith('.enc') ? updatedAudioPath : '$updatedAudioPath.enc';
+        await File(encPath).writeAsBytes(encBytes, flush: true);
+        if (encPath != updatedAudioPath) {
+          oldAudioToDelete = updatedAudioPath;
+          writtenAudioPath = encPath;
+        }
+        updatedAudioPath = encPath;
+      }
+    }
+
+    final cipherText = await NoteVaultCrypto.encryptText(note.content, dek);
+    return (
+      note: PersonalNote(
+        id: note.id,
+        title: note.title,
+        content: '',
+        dateStr: note.dateStr,
+        audioPath: updatedAudioPath,
+        isEncrypted: true,
+        encryptedContent: cipherText,
+      ),
+      oldAudioToDelete: oldAudioToDelete,
+      writtenAudioPath: writtenAudioPath,
+    );
+  }
+
+  Future<({PersonalNote note, String? oldAudioToDelete, String? writtenAudioPath})?> _decryptSingleNote(
+    PersonalNote note,
+    Uint8List dek,
+  ) async {
+    if (!note.isEncrypted) {
+      return (note: note, oldAudioToDelete: null, writtenAudioPath: null);
+    }
+
+    final encContent = note.encryptedContent;
+    final decryptedContent = (encContent == null || encContent.isEmpty)
+        ? ''
+        : await NoteVaultCrypto.decryptText(encContent, dek);
+    if (decryptedContent == null) return null;
+
+    String? updatedAudioPath = note.audioPath;
+    String? oldAudioToDelete;
+    String? writtenAudioPath;
+    if (!kIsWeb && updatedAudioPath != null && updatedAudioPath.endsWith('.enc')) {
+      final encFile = File(updatedAudioPath);
+      final plainPath = updatedAudioPath.substring(0, updatedAudioPath.length - 4);
+      if (await encFile.exists()) {
+        final encBytes = await encFile.readAsBytes();
+        final plainBytes = await NoteVaultCrypto.decryptBytes(encBytes, dek);
+        if (plainBytes == null) return null;
+        await File(plainPath).writeAsBytes(plainBytes, flush: true);
+        oldAudioToDelete = updatedAudioPath;
+        writtenAudioPath = plainPath;
+      }
+      updatedAudioPath = plainPath;
+    }
+
+    return (
+      note: PersonalNote(
+        id: note.id,
+        title: note.title,
+        content: decryptedContent,
+        dateStr: note.dateStr,
+        audioPath: updatedAudioPath,
+        isEncrypted: false,
+        encryptedContent: null,
+      ),
+      oldAudioToDelete: oldAudioToDelete,
+      writtenAudioPath: writtenAudioPath,
+    );
+  }
+
+  Future<void> _toggleNoteEncryption(PersonalNote note) async {
+    if (_isVaultBusy) return;
+    _isVaultBusy = true;
+    Uint8List? dek;
+    try {
+      if (!note.isEncrypted) {
+        final isFirstTime = !_hasNoteVaultPin;
+        final acknowledged = await _showPreEncryptHoldWarning(isFirstTimeSetup: isFirstTime);
+        if (!acknowledged || !mounted) return;
+
+        if (isFirstTime) {
+          final pinResult = await _showPinDialog(
+            mode: PinDialogMode.create,
+            title: _isFr ? 'CRÉER UN NIP À 4 CHIFFRES' : 'CREATE 4-DIGIT PIN',
+            subtitle: _isFr
+                ? 'Ce NIP unique protégera toutes les notes et mémos que vous choisissez de chiffrer.'
+                : 'This single PIN protects all notes and voice memos you choose to encrypt.',
+          );
+          if (pinResult == null || pinResult.pin == null || !mounted) return;
+
+          final meta = await NoteVaultCrypto.createVaultMeta(pinResult.pin!);
+          dek = await NoteVaultCrypto.unwrapVaultKey(pinResult.pin!, meta);
+          if (dek == null) return;
+
+          await _persistVaultMeta(meta);
+          await _resetPinFailures();
+          if (mounted) {
+            setState(() => _noteVaultMeta = meta);
+          }
+        } else {
+          final pinResult = await _showPinDialog(
+            mode: PinDialogMode.verify,
+            title: _isFr ? 'ENTREZ VOTRE NIP' : 'ENTER YOUR PIN',
+            subtitle: _isFr
+                ? 'Confirmez votre NIP à 4 chiffres pour chiffrer cette note.'
+                : 'Confirm your 4-digit PIN to encrypt this note.',
+          );
+          if (pinResult == null || !mounted) return;
+          if (pinResult.forgotPin) {
+            _isVaultBusy = false;
+            await _confirmAndResetEncryptedVault();
+            return;
+          }
+          dek = pinResult.dek;
+          if (dek == null) return;
+        }
+
+        final encResult = await _encryptSingleNote(note, dek);
+        if (!mounted) return;
+        final idx = _notes.indexWhere((n) => n.id == note.id);
+        if (idx != -1) {
+          setState(() => _notes[idx] = encResult.note);
+          await _persistNotes();
+          // Delete source plaintext audio ONLY AFTER persisted metadata commits.
+          if (encResult.oldAudioToDelete != null && !kIsWeb) {
+            await File(encResult.oldAudioToDelete!).delete().then<void>((_) {}, onError: (Object e) {
+              _logDebug('POST-ENCRYPT CLEANUP NOTICE: $e');
+            });
+          }
+          if (!mounted) return;
+          ScaffoldMessenger.of(context)
+            ..clearSnackBars()
+            ..showSnackBar(
+              SnackBar(
+                backgroundColor: _accentText,
+                behavior: SnackBarBehavior.floating,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                content: Text(
+                  _isFr ? '🔒 Note chiffrée localement.' : '🔒 Note encrypted locally.',
+                  style: TextStyle(fontWeight: FontWeight.w900, color: _onAccent),
+                ),
+              ),
+            );
+        }
+      } else {
+        if (!_hasNoteVaultPin) return;
+        final pinResult = await _showPinDialog(
+          mode: PinDialogMode.verify,
+          title: _isFr ? 'DÉCHIFFRER LA NOTE' : 'DECRYPT NOTE',
+          subtitle: _isFr
+              ? 'Entrez votre NIP à 4 chiffres pour déverrouiller cette note.'
+              : 'Enter your 4-digit PIN to unlock this note.',
+        );
+        if (pinResult == null || !mounted) return;
+        if (pinResult.forgotPin) {
+          _isVaultBusy = false;
+          await _confirmAndResetEncryptedVault();
+          return;
+        }
+        dek = pinResult.dek;
+        if (dek == null) return;
+
+        final decResult = await _decryptSingleNote(note, dek);
+        if (!mounted) return;
+        if (decResult == null) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              backgroundColor: CivicPalette.vermilion,
+              behavior: SnackBarBehavior.floating,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              content: Text(
+                _isFr ? 'Impossible de déchiffrer cette note.' : 'Unable to decrypt this note.',
+                style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+              ),
+            ),
+          );
+          return;
+        }
+
+        final idx = _notes.indexWhere((n) => n.id == note.id);
+        if (idx != -1) {
+          setState(() => _notes[idx] = decResult.note);
+          await _persistNotes();
+          // Delete old .enc audio ONLY AFTER decrypted metadata commits.
+          if (decResult.oldAudioToDelete != null && !kIsWeb) {
+            await File(decResult.oldAudioToDelete!).delete().then<void>((_) {}, onError: (Object e) {
+              _logDebug('POST-DECRYPT CLEANUP NOTICE: $e');
+            });
+          }
+          if (!mounted) return;
+          ScaffoldMessenger.of(context)
+            ..clearSnackBars()
+            ..showSnackBar(
+              SnackBar(
+                backgroundColor: _accentText,
+                behavior: SnackBarBehavior.floating,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                content: Text(
+                  _isFr ? '🔓 Note déchiffrée.' : '🔓 Note decrypted.',
+                  style: TextStyle(fontWeight: FontWeight.w900, color: _onAccent),
+                ),
+              ),
+            );
+        }
+      }
+    } catch (e) {
+      _logDebug('NOTE VAULT ERROR: $e');
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            backgroundColor: CivicPalette.vermilion,
+            behavior: SnackBarBehavior.floating,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+            content: Text(
+              _isFr ? 'Erreur de chiffrement local.' : 'Local encryption error.',
+              style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+            ),
+          ),
+        );
+      }
+    } finally {
+      NoteVaultCrypto.zeroize(dek);
+      _isVaultBusy = false;
+    }
+  }
+
+  Future<void> _changeNoteVaultPin() async {
+    if (_isVaultBusy || !_hasNoteVaultPin) return;
+    _isVaultBusy = true;
+    try {
+      final result = await _showPinDialog(
+        mode: PinDialogMode.change,
+        title: _isFr ? 'CHANGER LE NIP' : 'CHANGE PIN',
+        subtitle: _isFr
+            ? 'Entrez votre NIP actuel, puis choisissez un nouveau NIP à 4 chiffres.'
+            : 'Enter your current PIN, then choose a new 4-digit PIN.',
+      );
+      if (result == null || !mounted) return;
+      if (result.forgotPin) {
+        _isVaultBusy = false;
+        await _confirmAndResetEncryptedVault();
+        return;
+      }
+      if (result.oldPin == null || result.pin == null || _noteVaultMeta == null) return;
+
+      final updatedMeta = await NoteVaultCrypto.rewrapVaultMeta(
+        oldPin: result.oldPin!,
+        newPin: result.pin!,
+        currentMeta: _noteVaultMeta!,
+      );
+      if (updatedMeta == null || !mounted) return;
+
+      await _persistVaultMeta(updatedMeta);
+      await _resetPinFailures();
+      if (!mounted) return;
+      setState(() => _noteVaultMeta = updatedMeta);
+
+      ScaffoldMessenger.of(context)
+        ..clearSnackBars()
+        ..showSnackBar(
+          SnackBar(
+            backgroundColor: _accentText,
+            behavior: SnackBarBehavior.floating,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+            content: Text(
+              _isFr ? 'NIP à 4 chiffres mis à jour.' : '4-digit PIN updated.',
+              style: TextStyle(fontWeight: FontWeight.w900, color: _onAccent),
+            ),
+          ),
+        );
+    } finally {
+      _isVaultBusy = false;
+    }
+  }
+
+  Future<void> _removeAllNoteEncryption() async {
+    if (_isVaultBusy || !_hasNoteVaultPin) return;
+    _isVaultBusy = true;
+    Uint8List? dek;
+    try {
+      final confirmed = await showDialog<bool>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          backgroundColor: _cardBg,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(24),
+            side: BorderSide(color: _cardBorder, width: _cardBorderWidth),
+          ),
+          title: Row(
+            children: [
+              Icon(Icons.lock_open_rounded, color: _accentText, size: 22),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  _isFr ? 'RETIRER TOUT LE CHIFFREMENT' : 'REMOVE ALL ENCRYPTION',
+                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w900, color: _textPrimary),
+                ),
+              ),
+            ],
+          ),
+          content: Text(
+            _isFr
+                ? 'Toutes vos notes et mémos vocaux chiffrés ($_encryptedNotesCount) seront déchiffrés en clair sur cet appareil et votre NIP à 4 chiffres sera supprimé. Aucune note ne sera perdue.'
+                : 'All encrypted notes and voice memos ($_encryptedNotesCount) will be decrypted back to plain local notes and your 4-digit PIN will be removed. No notes will be lost.',
+            style: TextStyle(fontSize: 13, color: _textPrimary, fontFamily: 'Roboto', height: 1.4),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: Text(_isFr ? 'ANNULER' : 'CANCEL', style: TextStyle(color: _textMuted, fontWeight: FontWeight.w800)),
+            ),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: _accentText,
+                foregroundColor: _onAccent,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+              ),
+              onPressed: () => Navigator.pop(ctx, true),
+              child: Text(_isFr ? 'CONTINUER' : 'CONTINUE', style: const TextStyle(fontWeight: FontWeight.w900)),
+            ),
+          ],
+        ),
+      );
+      if (confirmed != true || !mounted) return;
+
+      final pinResult = await _showPinDialog(
+        mode: PinDialogMode.verify,
+        title: _isFr ? 'CONFIRMER AVEC VOTRE NIP' : 'CONFIRM WITH YOUR PIN',
+        subtitle: _isFr
+            ? 'Entrez votre NIP à 4 chiffres pour tout déchiffrer et retirer le NIP.'
+            : 'Enter your 4-digit PIN to decrypt everything and remove the PIN.',
+      );
+      if (pinResult == null || !mounted) return;
+      if (pinResult.forgotPin) {
+        _isVaultBusy = false;
+        await _confirmAndResetEncryptedVault();
+        return;
+      }
+      dek = pinResult.dek;
+      if (dek == null) return;
+
+      final updatedNotes = <PersonalNote>[];
+      final oldEncFilesToDelete = <String>[];
+      final writtenPlainFiles = <String>[];
+      int decryptedCount = 0;
+
+      try {
+        for (final note in _notes) {
+          if (!note.isEncrypted) {
+            updatedNotes.add(note);
+            continue;
+          }
+          final decResult = await _decryptSingleNote(note, dek);
+          if (decResult == null) {
+            throw Exception('Decryption failed for note ${note.id}');
+          }
+          updatedNotes.add(decResult.note);
+          if (decResult.oldAudioToDelete != null) {
+            oldEncFilesToDelete.add(decResult.oldAudioToDelete!);
+          }
+          if (decResult.writtenAudioPath != null) {
+            writtenPlainFiles.add(decResult.writtenAudioPath!);
+          }
+          decryptedCount++;
+        }
+      } catch (e) {
+        // Roll back any newly written plaintext audio files; .enc originals remain intact.
+        if (!kIsWeb) {
+          for (final plainPath in writtenPlainFiles) {
+            await File(plainPath).delete().then<void>((_) {}, onError: (_) {});
+          }
+        }
+        rethrow;
+      }
+
+      // CRITICAL ATOMIC ORDER: Persist decrypted notes FIRST before erasing vault key metadata.
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(
+        'indexocial_personal_notes',
+        jsonEncode(updatedNotes.map((n) => n.toJson()).toList()),
+      );
+      await _persistVaultMeta(null);
+      await _resetPinFailures();
+
+      // Safe to remove old .m4a.enc files now that decrypted notes are durably committed.
+      if (!kIsWeb) {
+        for (final encPath in oldEncFilesToDelete) {
+          await File(encPath).delete().then<void>((_) {}, onError: (Object e) {
+            _logDebug('REMOVE-ALL CLEANUP NOTICE ($encPath): $e');
+          });
+        }
+      }
+
+      if (!mounted) return;
+      setState(() {
+        _notes = updatedNotes;
+        _noteVaultMeta = null;
+      });
+
+      ScaffoldMessenger.of(context)
+        ..clearSnackBars()
+        ..showSnackBar(
+          SnackBar(
+            backgroundColor: _accentText,
+            behavior: SnackBarBehavior.floating,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+            content: Text(
+              _isFr
+                  ? '🔓 Chiffrement retiré ($decryptedCount note(s) déchiffrée(s)) et NIP supprimé.'
+                  : '🔓 Encryption removed ($decryptedCount note(s) decrypted) and PIN cleared.',
+              style: TextStyle(fontWeight: FontWeight.w900, color: _onAccent),
+            ),
+          ),
+        );
+    } catch (e) {
+      _logDebug('REMOVE ALL ENCRYPTION ERROR: $e');
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            backgroundColor: CivicPalette.vermilion,
+            behavior: SnackBarBehavior.floating,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+            content: Text(
+              _isFr ? 'Impossible de retirer tout le chiffrement.' : 'Unable to remove all encryption.',
+              style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+            ),
+          ),
+        );
+      }
+    } finally {
+      NoteVaultCrypto.zeroize(dek);
+      _isVaultBusy = false;
+    }
+  }
+
+  Future<void> _confirmAndResetEncryptedVault() async {
+    if (_isVaultBusy) return;
+    final encryptedCount = _encryptedNotesCount;
+
+    final step1 = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: _cardBg,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(24),
+          side: BorderSide(color: CivicPalette.vermilion, width: 1.5),
+        ),
+        title: Row(
+          children: [
+            const Icon(Icons.warning_amber_rounded, color: CivicPalette.vermilion, size: 24),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                _isFr ? 'NIP OUBLIÉ — RÉINITIALISATION' : 'FORGOT PIN — VAULT RESET',
+                style: TextStyle(fontSize: 15, fontWeight: FontWeight.w900, color: _textPrimary),
+              ),
+            ),
+          ],
+        ),
+        content: Text(
+          _isFr
+              ? 'Indexocial est 100 % hors ligne et ne peut pas récupérer votre NIP.\n\nLa réinitialisation supprimera DÉFINITIVEMENT vos $encryptedCount note(s)/mémo(s) chiffré(s) ainsi que le NIP. Vos notes non chiffrées, favoris et guides resteront intacts.'
+              : 'Indexocial is 100% offline and cannot recover your PIN.\n\nResetting will PERMANENTLY DELETE your $encryptedCount encrypted note(s)/recording(s) and clear the PIN. Your unencrypted notes, favorites, and guides will remain untouched.',
+          style: TextStyle(fontSize: 13, color: _textPrimary, fontFamily: 'Roboto', height: 1.4),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(_isFr ? 'ANNULER' : 'CANCEL', style: TextStyle(color: _textMuted, fontWeight: FontWeight.w800)),
+          ),
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: CivicPalette.vermilion,
+              foregroundColor: Colors.white,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+            ),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(_isFr ? 'CONTINUER' : 'CONTINUE', style: const TextStyle(fontWeight: FontWeight.w900)),
+          ),
+        ],
+      ),
+    );
+    if (step1 != true || !mounted) return;
+
+    final step2 = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: _cardBg,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(24),
+          side: BorderSide(color: CivicPalette.vermilion, width: 2),
+        ),
+        title: Text(
+          _isFr ? 'CONFIRMATION FINALE' : 'FINAL CONFIRMATION',
+          style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w900, color: CivicPalette.vermilion),
+        ),
+        content: Text(
+          _isFr
+              ? 'Cette action est irréversible. Supprimer définitivement les $encryptedCount élément(s) chiffré(s) et réinitialiser le NIP ?'
+              : 'This action cannot be undone. Permanently delete all $encryptedCount encrypted item(s) and reset the PIN?',
+          style: TextStyle(fontSize: 13, color: _textPrimary, fontFamily: 'Roboto', height: 1.4),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(_isFr ? 'NON, RETOUR' : 'NO, GO BACK', style: TextStyle(color: _textMuted, fontWeight: FontWeight.w800)),
+          ),
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: CivicPalette.vermilion,
+              foregroundColor: Colors.white,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+            ),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(_isFr ? 'SUPPRIMER ET RÉINITIALISER' : 'DELETE & RESET', style: const TextStyle(fontWeight: FontWeight.w900)),
+          ),
+        ],
+      ),
+    );
+    if (step2 != true || !mounted) return;
+
+    _isVaultBusy = true;
+    try {
+      final encryptedNotes = _notes.where((n) => n.isEncrypted).toList();
+      for (final note in encryptedNotes) {
+        final audioPath = note.audioPath;
+        if (audioPath != null && audioPath.isNotEmpty) {
+          if (_playingAudioPath == audioPath) {
+            _playingAudioPath = null;
+            unawaited(_audioPlayer.stop().then<void>((_) {}, onError: (_) {}));
+          }
+          if (!kIsWeb) {
+            _deleteAudioFileWithCompanion(audioPath);
+          }
+        }
+      }
+
+      await _persistVaultMeta(null);
+      await _resetPinFailures();
+      if (!mounted) return;
+      setState(() {
+        _notes.removeWhere((n) => n.isEncrypted);
+        _noteVaultMeta = null;
+      });
+      await _persistNotes();
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context)
+        ..clearSnackBars()
+        ..showSnackBar(
+          SnackBar(
+            backgroundColor: CivicPalette.vermilion,
+            behavior: SnackBarBehavior.floating,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+            content: Text(
+              _isFr
+                  ? 'Coffre réinitialisé : ${encryptedNotes.length} élément(s) chiffré(s) supprimé(s).'
+                  : 'Vault reset: ${encryptedNotes.length} encrypted item(s) permanently deleted.',
+              style: const TextStyle(fontWeight: FontWeight.w900, color: Colors.white),
+            ),
+          ),
+        );
+    } finally {
+      _isVaultBusy = false;
+    }
+  }
+
   @override
   void dispose() {
-    _shakeSubscription?.cancel();
+    _httpClient.close();
+    unawaited(_shakeSubscription?.cancel());
+    unawaited(_audioCompleteSubscription?.cancel());
     _recordTimer?.cancel();
     _searchDebounce?.cancel();
     _logoTapTimer?.cancel();
+    _showScrollToTopNotifier.dispose();
     _mainScrollController.dispose();
-    _audioRecorder.dispose();
-    _audioPlayer.dispose();
+    unawaited(_audioRecorder.dispose());
+    unawaited(_audioPlayer.dispose());
     _searchController.dispose();
     _savedSearchController.dispose();
     _nameController.dispose();
@@ -3780,90 +5063,64 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     super.dispose();
   }
 
+  List<SocialResource>? _sortedResourcesFr;
+  List<SocialResource>? _sortedResourcesEn;
   List<SocialResource> _cachedDirectoryResources = [];
   List<SocialResource> _cachedSavedResources = [];
 
+  void _markResourcesChanged() {
+    _sortedResourcesFr = null;
+    _sortedResourcesEn = null;
+    _directoryFiltersDirty = true;
+    _savedFiltersDirty = true;
+  }
+
+  List<SocialResource> _getSortedResources(bool isFr) {
+    if (isFr) {
+      _sortedResourcesFr ??= List<SocialResource>.from(_resources)
+        ..sort((a, b) => a.sortKeyFr.compareTo(b.sortKeyFr));
+      return _sortedResourcesFr!;
+    } else {
+      _sortedResourcesEn ??= List<SocialResource>.from(_resources)
+        ..sort((a, b) => a.sortKeyEn.compareTo(b.sortKeyEn));
+      return _sortedResourcesEn!;
+    }
+  }
+
   void _recomputeSavedResources() {
-    final qSaved = stripDiacritics(_savedSearchQuery.trim());
-    const knownCatIds = {'CRISIS', 'HEALTH', 'FOOD', 'HOUSING', 'STUDENT', 'VIOLENCE', 'EMPLOYMENT', 'INDIGENOUS', 'YOUTH', 'ADDICTION', 'LGBTQ', 'SENIORS', 'LEGAL'};
-
-    final list = _resources.where((item) {
-      if (!_savedIds.contains(item.id)) return false;
-
-      if (_selectedFavoriteGroupId != 'ALL') {
-        final groupIndex = _favoriteGroups.indexWhere((g) => g.id == _selectedFavoriteGroupId);
-        if (groupIndex != -1) {
-          if (!_favoriteGroups[groupIndex].resourceIds.contains(item.id)) return false;
-        }
-      }
-
-      if (_savedSelectedCategory == 'OTHER') {
-        final matchesOther = item.categoryIds.contains('OTHER') || item.categoryIds.contains('AUTRES') || !item.categoryIds.any((c) => knownCatIds.contains(c));
-        if (!matchesOther) return false;
-      } else if (_savedSelectedCategory != 'ALL' && !item.categoryIds.contains(_savedSelectedCategory)) {
-        return false;
-      }
-
-      if (qSaved.isNotEmpty && !item.searchIndex.contains(qSaved)) {
-        return false;
-      }
-
-      return true;
-    }).toList();
-
-    list.sort((a, b) => a.sortKey(_isFr).compareTo(b.sortKey(_isFr)));
-    _cachedSavedResources = list;
+    _cachedSavedResources = filterSavedResources(
+      resources: _getSortedResources(_isFr),
+      savedIds: _savedIds,
+      favoriteGroups: _favoriteGroups,
+      selectedFavoriteGroupId: _selectedFavoriteGroupId,
+      savedSelectedCategory: _savedSelectedCategory,
+      savedSearchQuery: _savedSearchQuery,
+      isFr: _isFr,
+      alreadySorted: true,
+    );
   }
 
   void _recomputeDirectoryResources() {
-    final qDir = stripDiacritics(_searchQuery.trim());
-    const knownCatIds = {'CRISIS', 'HEALTH', 'FOOD', 'HOUSING', 'STUDENT', 'VIOLENCE', 'EMPLOYMENT', 'INDIGENOUS', 'YOUTH', 'ADDICTION', 'LGBTQ', 'SENIORS', 'LEGAL'};
-    final filterAllRegions = _wizardRegions.isEmpty || _wizardRegions.contains(kQuebecRegions.first);
-    final userRegionCodes = filterAllRegions
-        ? <String>{}
-        : _wizardRegions.map((r) => r.split(' ').first).where((c) => c.length == 2).toSet();
-
-    final list = _resources.where((item) {
-      if (_selectedCategory == 'OTHER') {
-        final matchesOther = item.categoryIds.contains('OTHER') || item.categoryIds.contains('AUTRES') || !item.categoryIds.any((c) => knownCatIds.contains(c));
-        if (!matchesOther) return false;
-      } else if (_selectedCategory != 'ALL' && !item.categoryIds.contains(_selectedCategory)) {
-        return false;
-      }
-
-      if (_wizardCatIds.isNotEmpty && !_wizardCatIds.any((cId) => item.categoryIds.contains(cId))) {
-        return false;
-      }
-
-      if (!filterAllRegions) {
-        if (item.region != kQuebecRegions.first) {
-          if (!_wizardRegions.contains(item.region)) {
-            final itemCode = item.region.split(' ').first;
-            if (!userRegionCodes.contains(itemCode)) return false;
-          }
-        }
-      }
-
-      if (qDir.isNotEmpty && !item.searchIndex.contains(qDir)) {
-        return false;
-      }
-
-      return true;
-    }).toList();
-
-    list.sort((a, b) => a.sortKey(_isFr).compareTo(b.sortKey(_isFr)));
-    _cachedDirectoryResources = list;
+    _cachedDirectoryResources = filterDirectoryResources(
+      resources: _getSortedResources(_isFr),
+      searchQuery: _searchQuery,
+      selectedCategory: _selectedCategory,
+      wizardCatIds: _wizardCatIds,
+      wizardRegions: _wizardRegions,
+      isFr: _isFr,
+      alreadySorted: true,
+    );
   }
 
   List<SocialResource> get _filteredResources {
     if (_activeTab == NavTab.saved) {
-      if (_savedFiltersDirty || (_cachedSavedResources.isEmpty && _savedIds.isNotEmpty)) {
+      if (_savedFiltersDirty) {
         _recomputeSavedResources();
         _savedFiltersDirty = false;
       }
       return _cachedSavedResources;
     } else {
-      if (_directoryFiltersDirty || (_cachedDirectoryResources.isEmpty && _resources.isNotEmpty)) {
+      if (_directoryFiltersDirty) {
         _recomputeDirectoryResources();
         _directoryFiltersDirty = false;
       }
@@ -3873,31 +5130,39 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
 
   Future<void> _startVoiceRecording() async {
     try {
-      if (await _audioRecorder.hasPermission()) {
-        String dirPath = '';
-        if (!kIsWeb) {
-          try {
-            final dir = await getApplicationDocumentsDirectory();
-            dirPath = dir.path;
-          } catch (_) {
-            dirPath = Directory.systemTemp.path;
-          }
+      if (!await _audioRecorder.hasPermission() || !mounted) return;
+      String dirPath = '';
+      if (!kIsWeb) {
+        try {
+          final dir = await getApplicationDocumentsDirectory();
+          dirPath = dir.path;
+        } catch (_) {
+          dirPath = Directory.systemTemp.path;
         }
-        final path = kIsWeb ? '' : '$dirPath/memo_${DateTime.now().millisecondsSinceEpoch}.m4a';
-
-        await _audioRecorder.start(const RecordConfig(encoder: AudioEncoder.aacLc), path: path);
-        setState(() {
-          _isRecordingAudio = true;
-          _recordSeconds = 0;
-        });
-
-        _recordTimer?.cancel();
-        _recordTimer = Timer.periodic(const Duration(seconds: 1), (_) {
-          setState(() => _recordSeconds++);
-        });
       }
+      if (!mounted) return;
+      final path = kIsWeb ? '' : '$dirPath/memo_${DateTime.now().millisecondsSinceEpoch}.m4a';
+
+      await _audioRecorder.start(const RecordConfig(encoder: AudioEncoder.aacLc), path: path);
+      if (!mounted) {
+        unawaited(_audioRecorder.stop().then<void>((_) {}, onError: (_) {}));
+        return;
+      }
+      setState(() {
+        _isRecordingAudio = true;
+        _recordSeconds = 0;
+      });
+
+      _recordTimer?.cancel();
+      _recordTimer = Timer.periodic(const Duration(seconds: 1), (_) {
+        if (!mounted) {
+          _recordTimer?.cancel();
+          return;
+        }
+        setState(() => _recordSeconds++);
+      });
     } catch (e) {
-      debugPrint('RECORD ERROR: $e');
+      _logDebug('RECORD ERROR: $e');
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -3918,8 +5183,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   Future<void> _stopVoiceRecording() async {
     try {
       final path = await _audioRecorder.stop();
-      _recordTimer?.cancel();
-      setState(() => _isRecordingAudio = false);
+      if (!mounted) return;
 
       if (path != null && path.isNotEmpty) {
         final now = DateTime.now();
@@ -3932,30 +5196,78 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
         );
 
         setState(() => _notes.insert(0, voiceNote));
-        _persistNotes();
+        unawaited(_persistNotes());
       }
     } catch (e) {
-      debugPrint('STOP ERROR: $e');
+      _logDebug('STOP ERROR: $e');
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            backgroundColor: CivicPalette.vermilion,
+            behavior: SnackBarBehavior.floating,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+            content: Text(
+              _isFr
+                  ? 'Erreur lors de l’arrêt de l’enregistrement audio.'
+                  : 'Error stopping audio recording.',
+              style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+            ),
+          ),
+        );
+      }
+    } finally {
+      _recordTimer?.cancel();
+      if (mounted) {
+        setState(() => _isRecordingAudio = false);
+      } else {
+        _isRecordingAudio = false;
+      }
     }
   }
 
   Future<void> _playVoiceNote(String path) async {
-    if (_playingAudioPath == path) {
-      await _audioPlayer.stop();
-      setState(() => _playingAudioPath = null);
-    } else {
-      await _audioPlayer.stop();
-      await _audioPlayer.play(DeviceFileSource(path));
-      setState(() => _playingAudioPath = path);
-      _audioPlayer.onPlayerComplete.listen((_) {
-        if (mounted) setState(() => _playingAudioPath = null);
-      });
+    try {
+      if (_playingAudioPath == path) {
+        await _audioPlayer.stop();
+        if (!mounted) return;
+        setState(() => _playingAudioPath = null);
+      } else {
+        await _audioPlayer.stop();
+        final Source audioSource = kIsWeb ? UrlSource(path) : DeviceFileSource(path);
+        await _audioPlayer.play(audioSource);
+        if (!mounted) return;
+        setState(() => _playingAudioPath = path);
+      }
+    } catch (e) {
+      _logDebug('PLAY AUDIO ERROR: $e');
+      if (mounted) {
+        setState(() => _playingAudioPath = null);
+        if (kIsWeb) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              backgroundColor: CivicPalette.vermilion,
+              behavior: SnackBarBehavior.floating,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              content: Text(
+                _isFr
+                    ? 'Ce mémo vocal Web a expiré après le rechargement de la page.'
+                    : 'This Web voice memo expired after the page reloaded.',
+                style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+              ),
+            ),
+          );
+        }
+      }
     }
   }
 
   Future<void> _launchUri(String rawUri) async {
-    if (_confirmEmergencyCalls && rawUri.startsWith('tel:')) {
-      final displayPhone = rawUri.replaceFirst('tel:', '');
+    final uri = sanitizeLaunchUri(rawUri);
+    if (uri == null) return;
+
+    if (_confirmEmergencyCalls && uri.scheme == 'tel') {
+      if (!mounted) return;
+      final displayPhone = uri.path;
       final confirmed = await showDialog<bool>(
         context: context,
         builder: (ctx) => AlertDialog(
@@ -4013,12 +5325,13 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
           ],
         ),
       );
-      if (confirmed != true) return;
+      if (confirmed != true || !mounted) return;
     }
 
-    final uri = Uri.tryParse(rawUri);
-    if (uri != null) {
+    try {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } catch (e) {
+      _logDebug('LAUNCH URI ERROR (${uri.scheme}): $e');
     }
   }
 
@@ -4271,7 +5584,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                         child: ElevatedButton.icon(
                           style: ElevatedButton.styleFrom(
                             backgroundColor: _accentText,
-                            foregroundColor: CivicPalette.darkBg,
+                            foregroundColor: _onAccent,
                             minimumSize: const Size(0, 44),
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
                           ),
@@ -4308,17 +5621,25 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
         ? _cachedPrivacyPolicyText
         : (prefs.getString('indexocial_cached_privacy_policy') ?? '');
 
-    try {
-      final response = await http.get(Uri.parse(_privacyPolicyRawUrl));
-      if (response.statusCode == 200) {
-        final fetched = utf8.decode(response.bodyBytes).trim();
-        if (fetched.isNotEmpty && !fetched.trimLeft().startsWith('<!DOCTYPE html>')) {
-          policyText = fetched;
-          _cachedPrivacyPolicyText = fetched;
-          await prefs.setString('indexocial_cached_privacy_policy', fetched);
+    if (!_lowDataMode || policyText.isEmpty) {
+      try {
+        final bytes = await _fetchBytesWithR2Fallback(
+          'Privacy_policy.md',
+          timeout: const Duration(milliseconds: _privacyFetchTimeoutMs),
+          branch: 'main',
+        );
+        if (bytes != null) {
+          final fetched = utf8.decode(bytes, allowMalformed: true).trim();
+          if (fetched.isNotEmpty && !fetched.trimLeft().startsWith('<!DOCTYPE html>')) {
+            policyText = fetched;
+            _cachedPrivacyPolicyText = fetched;
+            await prefs.setString('indexocial_cached_privacy_policy', fetched);
+          }
         }
+      } catch (e) {
+        _logDebug('PRIVACY POLICY FETCH NOTICE: $e');
       }
-    } catch (_) {}
+    }
 
     if (!mounted) return;
 
@@ -4594,115 +5915,37 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   }
 
   void _showReportIssueDialog(SocialResource item) {
-    final issueController = TextEditingController();
-
-    showDialog(
+    showDialog<String>(
       context: context,
-      builder: (context) => AlertDialog(
-        backgroundColor: _cardBg,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(24),
-          side: BorderSide(color: _cardBorder, width: _cardBorderWidth),
-        ),
-        title: Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                color: CivicPalette.vermilion.withValues(alpha: 0.15),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: const Icon(Icons.report_problem_rounded, color: CivicPalette.vermilion, size: 20),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Text(
-                _isFr ? 'SIGNALER UN PROBLÈME' : 'REPORT AN ISSUE',
-                style: TextStyle(fontSize: 15, fontWeight: FontWeight.w900, color: _textPrimary),
-              ),
-            ),
-          ],
-        ),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                color: _bg,
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: _cardBorder, width: _cardBorderWidth),
-              ),
-              child: Row(
-                children: [
-                  Icon(Icons.info_outline_rounded, size: 16, color: _accentText),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      '${item.name(_isFr)} (ID: ${item.id})',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: _textPrimary),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 12),
-            Text(
-              _isFr
-                  ? 'Décrivez l\'erreur (ex. numéro erroné, adresse changée, service fermé...) :'
-                  : 'Describe the issue (e.g. wrong number, address changed, closed service...):',
-              style: TextStyle(fontSize: 12, color: _textMuted),
-            ),
-            const SizedBox(height: 8),
-            TextField(
-              controller: issueController,
-              maxLines: 3,
-              style: TextStyle(fontSize: 13, color: _textPrimary, fontFamily: 'Roboto'),
-              decoration: InputDecoration(
-                hintText: _isFr ? 'Détails du problème rencontré...' : 'Details of the reported issue...',
-                hintStyle: TextStyle(fontSize: 12, color: _textMuted),
-              ),
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(_isFr ? 'ANNULER' : 'CANCEL', style: TextStyle(color: _textMuted, fontWeight: FontWeight.w700)),
-          ),
-          ElevatedButton.icon(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: _accentText,
-              foregroundColor: _onAccent,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-            ),
-            onPressed: () {
-              final comment = issueController.text.trim();
-              Navigator.pop(context);
-              final subject = Uri.encodeComponent('INDEXOCIAL - Signalement de problème: ${item.nameFr}');
-              final body = Uri.encodeComponent(
-                'SIGNALEMENT DE PROBLÈME // INDEXOCIAL\n'
-                    '-----------------------------------\n'
-                    'Ressource : ${item.nameFr}\n'
-                    'ID : ${item.id}\n'
-                    'Téléphone : ${item.phone}\n'
-                    'Adresse : ${item.address}\n'
-                    'Région : ${item.region}\n'
-                    'Site web : ${item.website}\n\n'
-                    'DESCRIPTION DU PROBLÈME :\n'
-                    '${comment.isEmpty ? "(Aucune description fournie)" : comment}\n',
-              );
-              _launchUri('mailto:IamMithra@proton.me?subject=$subject&body=$body');
-            },
-            icon: const Icon(Icons.send_rounded, size: 16),
-            label: Text(_isFr ? 'ENVOYER' : 'SEND', style: const TextStyle(fontWeight: FontWeight.w900)),
-          ),
-        ],
+      builder: (_) => _ReportIssueDialog(
+        item: item,
+        isFr: _isFr,
+        bg: _bg,
+        cardBg: _cardBg,
+        cardBorder: _cardBorder,
+        cardBorderWidth: _cardBorderWidth,
+        textPrimary: _textPrimary,
+        textMuted: _textMuted,
+        accentText: _accentText,
+        onAccent: _onAccent,
       ),
-    );
+    ).then((comment) {
+      if (comment == null) return;
+      final subject = Uri.encodeComponent('INDEXOCIAL - Signalement de problème: ${item.nameFr}');
+      final body = Uri.encodeComponent(
+        'SIGNALEMENT DE PROBLÈME // INDEXOCIAL\n'
+        '-----------------------------------\n'
+        'Ressource : ${item.nameFr}\n'
+        'ID : ${item.id}\n'
+        'Téléphone : ${item.phone}\n'
+        'Adresse : ${item.address}\n'
+        'Région : ${item.region}\n'
+        'Site web : ${item.website}\n\n'
+        'DESCRIPTION DU PROBLÈME :\n'
+        '${comment.isEmpty ? "(Aucune description fournie)" : comment}\n',
+      );
+      _launchUri('mailto:IamMithra@proton.me?subject=$subject&body=$body');
+    });
   }
 
   void _toggleSave(String id) {
@@ -4794,14 +6037,27 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   }
 
   void _deleteCustomResource(String id) {
+    bool groupsUpdated = false;
     setState(() {
       _resources.removeWhere((r) => r.id == id && r.isCustom);
       _savedIds.remove(id);
-      _directoryFiltersDirty = true;
-      _savedFiltersDirty = true;
+      for (int i = 0; i < _favoriteGroups.length; i++) {
+        final group = _favoriteGroups[i];
+        if (group.resourceIds.contains(id)) {
+          groupsUpdated = true;
+          _favoriteGroups[i] = FavoriteGroup(
+            id: group.id,
+            name: group.name,
+            iconName: group.iconName,
+            resourceIds: group.resourceIds.where((rId) => rId != id).toList(),
+          );
+        }
+      }
+      _markResourcesChanged();
     });
     _persistSavedIds();
     _persistCustomResources();
+    if (groupsUpdated) _saveFavoriteGroups();
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         backgroundColor: CivicPalette.vermilion,
@@ -4817,23 +6073,23 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   }
 
   bool _submitNewResource() {
-    if (!_formKey.currentState!.validate()) return false;
+    if (!(_formKey.currentState?.validate() ?? false)) return false;
     final nameInput = _nameController.text.trim().toUpperCase();
     final phoneInput = _phoneController.text.trim();
     final addressInput = _addressController.text.trim();
     final descInput = _descController.text.trim();
     final webInput = _webController.text.trim();
+    final safeWebsite = webInput.isEmpty ? 'https://www.211qc.ca' : sanitizeHttpUrl(webInput);
     final shouldSendOnline = _submitOnlineToTeam;
 
-    final nextNum = (_resources.length + 1).toString().padLeft(2, '0');
     final created = SocialResource(
-      id: 'LOC-$nextNum',
+      id: 'LOC-${DateTime.now().millisecondsSinceEpoch}',
       nameFr: nameInput,
       nameEn: nameInput,
       categoryIds: _newCatIds.isEmpty ? ['HEALTH'] : _newCatIds.toList(),
       region: kQuebecRegions.first,
       phone: phoneInput.isEmpty ? 'N/A' : phoneInput,
-      website: webInput.isEmpty ? 'https://www.211qc.ca' : webInput,
+      website: safeWebsite,
       address: addressInput.isEmpty ? 'Québec, QC' : addressInput,
       descFr: descInput.isEmpty ? 'Ressource locale ajoutée par l’utilisateur.' : descInput,
       descEn: descInput.isEmpty ? 'Local resource added by user.' : descInput,
@@ -4845,8 +6101,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
       _resources.insert(0, created);
       _savedIds.add(created.id);
       _activeTab = NavTab.directory;
-      _directoryFiltersDirty = true;
-      _savedFiltersDirty = true;
+      _markResourcesChanged();
       _nameController.clear();
       _phoneController.clear();
       _webController.clear();
@@ -4866,7 +6121,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
       }).join(', ');
 
       final jsonMap = {
-        'id': 'QC-$nextNum',
+        'id': 'QC-${created.id.replaceFirst('LOC-', '')}',
         'nameFr': created.nameFr,
         'nameEn': created.nameEn,
         'categoryIds': created.categoryIds,
@@ -5234,8 +6489,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                         if (idx != -1) {
                           setState(() {
                             _resources[idx] = updated;
-                            _directoryFiltersDirty = true;
-                            _savedFiltersDirty = true;
+                            _markResourcesChanged();
                             _nameController.clear();
                             _phoneController.clear();
                             _webController.clear();
@@ -5264,88 +6518,37 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   }
 
   void _openEditNoteDialog(PersonalNote note) {
-    final titleEditController = TextEditingController(text: note.title);
-    final bodyEditController = TextEditingController(text: note.content);
-
-    showDialog(
+    if (note.isEncrypted) return;
+    showDialog<({String title, String content})>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        backgroundColor: _cardBg,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(24),
-          side: BorderSide(color: _cardBorder, width: _cardBorderWidth),
-        ),
-        title: Text(
-          _isFr ? 'MODIFIER LA NOTE' : 'EDIT NOTE',
-          style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w900,
-            color: _textPrimary,
-            fontFamily: 'sans-serif-condensed',
-          ),
-        ),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextField(
-              controller: titleEditController,
-              style: TextStyle(color: _textPrimary, fontFamily: 'Roboto'),
-              decoration: InputDecoration(
-                labelText: _isFr ? 'Titre de la note' : 'Note Title',
-              ),
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: bodyEditController,
-              maxLines: 4,
-              style: TextStyle(color: _textPrimary, fontFamily: 'Roboto'),
-              decoration: InputDecoration(
-                labelText: _isFr ? 'Contenu de la note' : 'Note Content',
-              ),
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: Text(
-              _isFr ? 'ANNULER' : 'CANCEL',
-              style: TextStyle(color: _textMuted, fontWeight: FontWeight.w700),
-            ),
-          ),
-          ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: _accentText,
-              foregroundColor: _onAccent,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-            ),
-            onPressed: () {
-              final newTitle = titleEditController.text.trim();
-              final newContent = bodyEditController.text.trim();
-              if (newTitle.isEmpty && newContent.isEmpty) return;
-
-              final idx = _notes.indexWhere((n) => n.id == note.id);
-              if (idx != -1) {
-                final updated = PersonalNote(
-                  id: note.id,
-                  title: newTitle.isEmpty ? (_isFr ? 'NOTE SANS TITRE' : 'UNTITLED NOTE') : newTitle.toUpperCase(),
-                  content: newContent,
-                  dateStr: note.dateStr,
-                  audioPath: note.audioPath,
-                );
-                setState(() => _notes[idx] = updated);
-                _persistNotes();
-              }
-              Navigator.pop(ctx);
-            },
-            child: Text(
-              _isFr ? 'ENREGISTRER' : 'SAVE',
-              style: const TextStyle(fontWeight: FontWeight.w900),
-            ),
-          ),
-        ],
+      builder: (_) => _EditNoteDialog(
+        note: note,
+        isFr: _isFr,
+        cardBg: _cardBg,
+        cardBorder: _cardBorder,
+        cardBorderWidth: _cardBorderWidth,
+        textPrimary: _textPrimary,
+        textMuted: _textMuted,
+        accentText: _accentText,
+        onAccent: _onAccent,
       ),
-    );
+    ).then((result) {
+      if (result == null) return;
+      final idx = _notes.indexWhere((n) => n.id == note.id);
+      if (idx != -1 && mounted) {
+        final updated = PersonalNote(
+          id: note.id,
+          title: result.title.isEmpty
+              ? (_isFr ? 'NOTE SANS TITRE' : 'UNTITLED NOTE')
+              : result.title.toUpperCase(),
+          content: result.content,
+          dateStr: note.dateStr,
+          audioPath: note.audioPath,
+        );
+        setState(() => _notes[idx] = updated);
+        _persistNotes();
+      }
+    });
   }
 
   void _openAccessibilitySheet() {
@@ -5531,9 +6734,11 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final systemScale = MediaQuery.textScalerOf(context).scale(1.0);
+    final effectiveScale = (systemScale * _textScaleFactor).clamp(0.85, 2.2);
     return MediaQuery(
       data: MediaQuery.of(context).copyWith(
-        textScaler: TextScaler.linear(_textScaleFactor),
+        textScaler: TextScaler.linear(effectiveScale),
       ),
       child: _hasAcceptedDisclaimer ? _buildMainScaffold() : _buildDisclaimerView(),
     );
@@ -5544,23 +6749,27 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
 
     return Scaffold(
       backgroundColor: _bg,
-      floatingActionButton: _showScrollToTop
-          ? FloatingActionButton.small(
-              elevation: 4,
-              backgroundColor: _accentText,
-              foregroundColor: _onAccent,
-              shape: const CircleBorder(),
-              onPressed: () {
-                _mainScrollController.animateTo(
-                  0,
-                  duration: const Duration(milliseconds: 400),
-                  curve: Curves.easeOutCubic,
-                );
-              },
-              tooltip: _isFr ? 'Retourner en haut' : 'Scroll to top',
-              child: const Icon(Icons.arrow_upward_rounded, size: 20),
-            )
-          : null,
+      floatingActionButton: ValueListenableBuilder<bool>(
+        valueListenable: _showScrollToTopNotifier,
+        builder: (context, show, _) {
+          if (!show) return const SizedBox.shrink();
+          return FloatingActionButton.small(
+            elevation: 4,
+            backgroundColor: _accentText,
+            foregroundColor: _onAccent,
+            shape: const CircleBorder(),
+            onPressed: () {
+              _mainScrollController.animateTo(
+                0,
+                duration: const Duration(milliseconds: 400),
+                curve: Curves.easeOutCubic,
+              );
+            },
+            tooltip: _isFr ? 'Retourner en haut' : 'Scroll to top',
+            child: const Icon(Icons.arrow_upward_rounded, size: 20),
+          );
+        },
+      ),
       body: SafeArea(
         child: Column(
           children: [
@@ -5573,10 +6782,11 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                     color: _onAccent,
                     backgroundColor: _accentText,
                     onRefresh: () async {
-                      await _loadCachedAndRemoteData();
+                      await _loadCachedAndRemoteData(forceRemote: true);
                     },
                     child: CustomScrollView(
                       controller: _mainScrollController,
+                      scrollCacheExtent: const ScrollCacheExtent.pixels(600),
                       physics: const AlwaysScrollableScrollPhysics(),
                       slivers: [
                         SliverPadding(
@@ -5694,7 +6904,11 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
             children: [
               InkWell(
                 borderRadius: BorderRadius.circular(20),
-                onTap: () => setState(() => _isFr = !_isFr),
+                onTap: () => setState(() {
+                  _isFr = !_isFr;
+                  _directoryFiltersDirty = true;
+                  _savedFiltersDirty = true;
+                }),
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
                   decoration: BoxDecoration(
@@ -5846,10 +7060,12 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                           : 'The content available on Indexocial does not constitute medical, legal, psychological, or financial advice. This app is not a substitute for support from a qualified healthcare professional or social worker.',
                     ),
                     _buildDisclaimerSection(
-                      title: _isFr ? '5. Protection de la vie privée' : '5. Privacy Protection',
+                      title: _isFr
+                          ? '5. Protection de la vie privée et chiffrement local'
+                          : '5. Privacy Protection & Local Encryption',
                       body: _isFr
-                          ? 'Vos recherches sur Indexocial sont confidentielles. Toutefois, lorsque vous quittez l\'application pour visiter le site web externe d\'un organisme ou pour l\'appeler, les politiques de confidentialité de ces tiers s\'appliquent.'
-                          : 'Your searches within Indexocial are confidential. However, once you leave the app to visit an organization\'s external website or call them directly, the privacy policies of those third parties apply.',
+                          ? 'Vos recherches, favoris, notes et mémos vocaux restent stockés localement sur votre appareil. Vous pouvez chiffrer individuellement vos notes et mémos vocaux avec un NIP unique à 4 chiffres (100 % hors ligne, aucune récupération possible en cas d’oubli : seule la suppression des éléments chiffrés réinitialise le coffre). Lorsque vous quittez l\'application pour visiter un site externe ou appeler un organisme, les politiques de confidentialité de ces tiers s\'appliquent.'
+                          : 'Your searches, favorites, notes, and voice recordings stay stored locally on your device. You may individually encrypt notes and voice memos with a single 4-digit PIN (100% offline, no recovery if forgotten: only permanently deleting encrypted items resets the vault). Once you leave the app to visit an external website or call an organization, those third parties\' privacy policies apply.',
                     ),
                     Align(
                       alignment: Alignment.centerLeft,
@@ -5999,7 +7215,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     final cells = [
       ('911', _isFr ? 'URGENCE' : 'EMERGENCY', 'tel:911', CivicPalette.vermilion),
       ('811', 'INFO-SOCIAL', 'tel:811', _accentText),
-      ('988', 'SUICIDE', 'tel:18662773553', _accentText),
+      ('988', 'SUICIDE', 'tel:988', _accentText),
       ('211', _isFr ? 'REFUGES & AID' : 'COMMUNITY AID', 'tel:211', _textPrimary),
     ];
 
@@ -6206,28 +7422,101 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     );
 
     if (kIsWeb) {
-      return Row(
-        children: [
-          IconButton(
-            icon: Icon(Icons.arrow_back_ios_new_rounded, color: _accentText, size: 16),
-            padding: EdgeInsets.zero,
-            constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
-            onPressed: () => _scrollCategories(false),
-            tooltip: _isFr ? 'Défiler vers la gauche' : 'Scroll left',
-          ),
-          Expanded(child: listView),
-          IconButton(
-            icon: Icon(Icons.arrow_forward_ios_rounded, color: _accentText, size: 16),
-            padding: EdgeInsets.zero,
-            constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
-            onPressed: () => _scrollCategories(true),
-            tooltip: _isFr ? 'Défiler vers la droite' : 'Scroll right',
-          ),
-        ],
+      return ListenableBuilder(
+        listenable: _categoryScrollController,
+        builder: (context, child) {
+          final hasPosition = _categoryScrollController.hasClients &&
+              _categoryScrollController.position.hasContentDimensions;
+          final offset = hasPosition ? _categoryScrollController.offset : 0.0;
+          final maxScroll = hasPosition ? _categoryScrollController.position.maxScrollExtent : 1.0;
+          final canScrollLeft = hasPosition && offset > 2.0;
+          final canScrollRight = !hasPosition || (maxScroll > 2.0 && offset < maxScroll - 2.0);
+
+          return Row(
+            children: [
+              AnimatedSize(
+                duration: const Duration(milliseconds: 180),
+                curve: Curves.easeOutCubic,
+                child: canScrollLeft
+                    ? Padding(
+                        padding: const EdgeInsets.only(right: 6),
+                        child: _buildCategoryScrollArrow(
+                          isRight: false,
+                          onTap: () => _scrollCategories(false),
+                        ),
+                      )
+                    : const SizedBox.shrink(),
+              ),
+              Expanded(
+                child: ShaderMask(
+                  shaderCallback: (Rect bounds) {
+                    return LinearGradient(
+                      begin: Alignment.centerLeft,
+                      end: Alignment.centerRight,
+                      colors: [
+                        canScrollLeft ? Colors.transparent : Colors.black,
+                        Colors.black,
+                        Colors.black,
+                        canScrollRight ? Colors.transparent : Colors.black,
+                      ],
+                      stops: const [0.0, 0.05, 0.95, 1.0],
+                    ).createShader(bounds);
+                  },
+                  blendMode: BlendMode.dstIn,
+                  child: child!,
+                ),
+              ),
+              AnimatedSize(
+                duration: const Duration(milliseconds: 180),
+                curve: Curves.easeOutCubic,
+                child: canScrollRight
+                    ? Padding(
+                        padding: const EdgeInsets.only(left: 6),
+                        child: _buildCategoryScrollArrow(
+                          isRight: true,
+                          onTap: () => _scrollCategories(true),
+                        ),
+                      )
+                    : const SizedBox.shrink(),
+              ),
+            ],
+          );
+        },
+        child: listView,
       );
     }
 
     return listView;
+  }
+
+  Widget _buildCategoryScrollArrow({
+    required bool isRight,
+    required VoidCallback onTap,
+  }) {
+    return Material(
+      color: _cardBg,
+      shape: CircleBorder(
+        side: BorderSide(color: _cardBorder, width: _cardBorderWidth),
+      ),
+      child: InkWell(
+        customBorder: const CircleBorder(),
+        onTap: onTap,
+        child: Tooltip(
+          message: isRight
+              ? (_isFr ? 'Défiler vers la droite' : 'Scroll right')
+              : (_isFr ? 'Défiler vers la gauche' : 'Scroll left'),
+          child: SizedBox(
+            width: 32,
+            height: 32,
+            child: Icon(
+              isRight ? Icons.chevron_right_rounded : Icons.chevron_left_rounded,
+              color: _accentText,
+              size: 20,
+            ),
+          ),
+        ),
+      ),
+    );
   }
 
   // ==========================================================================
@@ -6271,12 +7560,12 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                 ),
                 child: Row(
                   children: [
-                    Icon(item.$2, size: 20, color: active ? CivicPalette.darkBg : _textMuted),
+                    Icon(item.$2, size: 20, color: active ? _onAccent : _textMuted),
                     if (active) ...[
                       const SizedBox(width: 6),
                       Text(
                         item.$3,
-                        style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w900, color: CivicPalette.darkBg, fontFamily: 'Roboto'),
+                        style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w900, color: _onAccent, fontFamily: 'Roboto'),
                       ),
                     ],
                   ],
@@ -6331,7 +7620,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                 child: ElevatedButton.icon(
                   style: ElevatedButton.styleFrom(
                     backgroundColor: _showFilterOptions ? _accentText : _bg,
-                    foregroundColor: _showFilterOptions ? CivicPalette.darkBg : _textPrimary,
+                    foregroundColor: _showFilterOptions ? _onAccent : _textPrimary,
                     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(18),
@@ -6345,7 +7634,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                   icon: Icon(
                     _showFilterOptions ? Icons.filter_alt_off_rounded : Icons.filter_alt_rounded,
                     size: 18,
-                    color: _showFilterOptions ? CivicPalette.darkBg : _accentText,
+                    color: _showFilterOptions ? _onAccent : _accentText,
                   ),
                   label: Text(
                     activeCount > 0
@@ -6366,7 +7655,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                       ? _accentText
                       : _bg,
                   foregroundColor: _wizardRegions.isNotEmpty && !_wizardRegions.contains(kQuebecRegions.first)
-                      ? CivicPalette.darkBg
+                      ? _onAccent
                       : _textPrimary,
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                   shape: RoundedRectangleBorder(
@@ -6390,7 +7679,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                         Icons.my_location_rounded,
                         size: 18,
                         color: _wizardRegions.isNotEmpty && !_wizardRegions.contains(kQuebecRegions.first)
-                            ? CivicPalette.darkBg
+                            ? _onAccent
                             : _accentText,
                       ),
                 label: Text(
@@ -6409,6 +7698,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                   onPressed: () => setState(() {
                     _wizardCatIds.clear();
                     _wizardRegions.clear();
+                    _directoryFiltersDirty = true;
                   }),
                   child: Text(
                     _isFr ? 'Effacer' : 'Clear',
@@ -6435,6 +7725,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                   } else {
                     _wizardCatIds.remove(id);
                   }
+                  _directoryFiltersDirty = true;
                 });
               },
             ),
@@ -6569,7 +7860,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                     ElevatedButton(
                       style: ElevatedButton.styleFrom(
                         backgroundColor: _accentText,
-                        foregroundColor: CivicPalette.darkBg,
+                        foregroundColor: _onAccent,
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
                       ),
                       onPressed: _resetFilters,
@@ -6585,6 +7876,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
         SliverPadding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           sliver: SliverList.builder(
+            addAutomaticKeepAlives: false,
             itemCount: items.length,
             itemBuilder: (context, idx) => RepaintBoundary(
               child: _buildResourceCard(items[idx]),
@@ -6596,11 +7888,8 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
 
   Widget _buildResourceCard(SocialResource item) {
     final isSaved = _savedIds.contains(item.id);
-    final hasValidPhone = item.phone.isNotEmpty &&
-        item.phone.toLowerCase() != 'n/a' &&
-        item.phone.toLowerCase() != 'null' &&
-        item.phone.trim() != '-';
-    final cleanPhone = hasValidPhone ? item.phone.replaceAll(_nonPhoneDigitRegExp, '') : '';
+    final hasValidPhone = item.hasValidPhone;
+    final cleanPhone = item.cleanPhone;
 
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
@@ -6609,9 +7898,6 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
         color: _cardBg,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: _cardBorder, width: _cardBorderWidth),
-        boxShadow: [
-          BoxShadow(color: Colors.black.withValues(alpha: 0.06), blurRadius: 6, offset: const Offset(0, 2)),
-        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -6662,15 +7948,15 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                   if (item.isCustom) ...[
                     IconButton(
                       padding: EdgeInsets.zero,
-                      constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
-                      icon: Icon(Icons.edit_rounded, color: _accentText, size: 18),
+                      constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+                      icon: Icon(Icons.edit_rounded, color: _accentText, size: 19),
                       onPressed: () => _openEditResourceSheet(item),
                       tooltip: _isFr ? 'Modifier ma ressource' : 'Edit my resource',
                     ),
                     IconButton(
                       padding: EdgeInsets.zero,
-                      constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
-                      icon: const Icon(Icons.delete_outline_rounded, color: CivicPalette.vermilion, size: 18),
+                      constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+                      icon: const Icon(Icons.delete_outline_rounded, color: CivicPalette.vermilion, size: 19),
                       onPressed: () => _confirmDeleteCustomResource(item),
                       tooltip: _isFr ? 'Supprimer ma ressource' : 'Delete my resource',
                     ),
@@ -6678,18 +7964,21 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                   if (isSaved)
                     IconButton(
                       padding: EdgeInsets.zero,
-                      constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
-                      icon: Icon(Icons.folder_open_rounded, color: _accentText, size: 18),
+                      constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+                      icon: Icon(Icons.folder_open_rounded, color: _accentText, size: 19),
                       onPressed: () => _openAssignGroupSheet(item),
                       tooltip: _isFr ? 'Classer dans un groupe' : 'Assign to group',
                     ),
                   IconButton(
                     padding: EdgeInsets.zero,
-                    constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
+                    constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+                    tooltip: isSaved
+                        ? (_isFr ? 'Retirer des favoris' : 'Remove from saved')
+                        : (_isFr ? 'Enregistrer en favori' : 'Save bookmark'),
                     icon: Icon(
                       isSaved ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
                       color: isSaved ? _accentText : _textMuted,
-                      size: 18,
+                      size: 19,
                     ),
                     onPressed: () => _toggleSave(item.id),
                   ),
@@ -6915,6 +8204,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                   } else {
                     _wizardRegions.remove(reg);
                   }
+                  _directoryFiltersDirty = true;
                 });
               },
             );
@@ -7108,20 +8398,60 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
               ),
           ],
         ),
+        if (_hasNoteVaultPin) ...[
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              OutlinedButton.icon(
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: _textPrimary,
+                  side: BorderSide(color: _cardBorder, width: _cardBorderWidth),
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                ),
+                onPressed: _changeNoteVaultPin,
+                icon: Icon(Icons.pin_rounded, size: 15, color: _accentText),
+                label: Text(
+                  _isFr ? 'Changer le NIP' : 'Change PIN',
+                  style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800, fontFamily: 'sans-serif-condensed'),
+                ),
+              ),
+              OutlinedButton.icon(
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: CivicPalette.vermilion,
+                  side: BorderSide(color: CivicPalette.vermilion.withValues(alpha: 0.55), width: _cardBorderWidth),
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                ),
+                onPressed: _removeAllNoteEncryption,
+                icon: const Icon(Icons.lock_open_rounded, size: 15, color: CivicPalette.vermilion),
+                label: Text(
+                  _isFr ? 'Retirer tout le chiffrement' : 'Remove all encryption',
+                  style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800, fontFamily: 'sans-serif-condensed'),
+                ),
+              ),
+            ],
+          ),
+        ],
         const SizedBox(height: 10),
         if (_notes.isEmpty)
           Text(_isFr ? 'Aucune note pour le moment.' : 'No notes yet.', style: TextStyle(color: _textMuted, fontFamily: 'Roboto'))
         else
           Column(
             children: _notes.map((note) {
-              final isPlaying = _playingAudioPath == note.audioPath;
+              final isPlaying = !note.isEncrypted && _playingAudioPath == note.audioPath;
               return Container(
                 margin: const EdgeInsets.only(bottom: 10),
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
                   color: _cardBg,
                   borderRadius: BorderRadius.circular(18),
-                  border: Border.all(color: _cardBorder, width: _cardBorderWidth),
+                  border: Border.all(
+                    color: note.isEncrypted ? _accentText.withValues(alpha: 0.55) : _cardBorder,
+                    width: _cardBorderWidth,
+                  ),
                 ),
                 child: Row(
                   children: [
@@ -7129,29 +8459,68 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(note.title, style: TextStyle(fontWeight: FontWeight.w800, fontSize: 14, color: _textPrimary, fontFamily: 'Roboto')),
+                          Row(
+                            children: [
+                              if (note.isEncrypted) ...[
+                                Icon(Icons.lock_rounded, size: 15, color: _accentText),
+                                const SizedBox(width: 6),
+                              ],
+                              Expanded(
+                                child: Text(
+                                  note.title,
+                                  style: TextStyle(fontWeight: FontWeight.w800, fontSize: 14, color: _textPrimary, fontFamily: 'Roboto'),
+                                ),
+                              ),
+                            ],
+                          ),
                           const SizedBox(height: 2),
                           Text(note.dateStr, style: TextStyle(fontSize: 11, color: _accentText, fontWeight: FontWeight.w800, fontFamily: 'Roboto')),
-                          if (note.content.isNotEmpty) ...[
-                            const SizedBox(height: 4),
-                            Text(note.content, style: TextStyle(fontSize: 13, color: _textMuted, fontFamily: 'Roboto')),
-                          ],
-                          if (note.audioPath != null) ...[
-                            const SizedBox(height: 8),
-                            ElevatedButton.icon(
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: isPlaying ? CivicPalette.vermilion : _accentText,
-                                foregroundColor: isPlaying ? Colors.white : _onAccent,
-                                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                              ),
-                              onPressed: () => _playVoiceNote(note.audioPath!),
-                              icon: Icon(isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded, size: 16),
-                              label: Text(
-                                isPlaying ? 'PAUSE' : (_isFr ? 'ÉCOUTER LE MÉMO' : 'PLAY VOICE MEMO'),
-                                style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 11, fontFamily: 'sans-serif-condensed'),
-                              ),
+                          if (note.isEncrypted) ...[
+                            const SizedBox(height: 6),
+                            Row(
+                              children: [
+                                Icon(
+                                  note.audioPath != null ? Icons.mic_off_rounded : Icons.enhanced_encryption_rounded,
+                                  size: 13,
+                                  color: _textMuted,
+                                ),
+                                const SizedBox(width: 5),
+                                Expanded(
+                                  child: Text(
+                                    note.audioPath != null
+                                        ? (_isFr
+                                            ? 'Mémo vocal et contenu chiffrés — touchez le cadenas pour déverrouiller'
+                                            : 'Voice memo & content encrypted — tap padlock to unlock')
+                                        : (_isFr
+                                            ? 'Contenu chiffré — touchez le cadenas pour déverrouiller'
+                                            : 'Encrypted content — tap padlock to unlock'),
+                                    style: TextStyle(fontSize: 12, fontStyle: FontStyle.italic, color: _textMuted, fontFamily: 'Roboto'),
+                                  ),
+                                ),
+                              ],
                             ),
+                          ] else ...[
+                            if (note.content.isNotEmpty) ...[
+                              const SizedBox(height: 4),
+                              Text(note.content, style: TextStyle(fontSize: 13, color: _textMuted, fontFamily: 'Roboto')),
+                            ],
+                            if (note.audioPath != null) ...[
+                              const SizedBox(height: 8),
+                              ElevatedButton.icon(
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: isPlaying ? CivicPalette.vermilion : _accentText,
+                                  foregroundColor: isPlaying ? Colors.white : _onAccent,
+                                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                                ),
+                                onPressed: () => _playVoiceNote(note.audioPath!),
+                                icon: Icon(isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded, size: 16),
+                                label: Text(
+                                  isPlaying ? 'PAUSE' : (_isFr ? 'ÉCOUTER LE MÉMO' : 'PLAY VOICE MEMO'),
+                                  style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 11, fontFamily: 'sans-serif-condensed'),
+                                ),
+                              ),
+                            ],
                           ],
                         ],
                       ),
@@ -7160,13 +8529,25 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         IconButton(
-                          icon: Icon(Icons.edit_rounded, color: _accentText, size: 20),
-                          onPressed: () => _openEditNoteDialog(note),
-                          tooltip: _isFr ? 'Modifier cette note' : 'Edit this note',
+                          icon: Icon(
+                            note.isEncrypted ? Icons.lock_rounded : Icons.lock_open_rounded,
+                            color: note.isEncrypted ? _accentText : _textMuted,
+                            size: 20,
+                          ),
+                          onPressed: () => _toggleNoteEncryption(note),
+                          tooltip: note.isEncrypted
+                              ? (_isFr ? 'Déchiffrer cette note' : 'Decrypt this note')
+                              : (_isFr ? 'Chiffrer cette note (NIP 4 chiffres)' : 'Encrypt this note (4-digit PIN)'),
                         ),
+                        if (!note.isEncrypted)
+                          IconButton(
+                            icon: Icon(Icons.edit_rounded, color: _accentText, size: 20),
+                            onPressed: () => _openEditNoteDialog(note),
+                            tooltip: _isFr ? 'Modifier cette note' : 'Edit this note',
+                          ),
                         IconButton(
                           icon: const Icon(Icons.delete_outline_rounded, color: CivicPalette.vermilion, size: 20),
-                          onPressed: () => _deletePersonalNote(note.id),
+                          onPressed: () => _confirmDeletePersonalNote(note),
                           tooltip: _isFr ? 'Supprimer cette note' : 'Delete this note',
                         ),
                       ],
@@ -7183,8 +8564,10 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   void _openGuideShareSheet(OfflineGuideItem guide, Uint8List? pdfBytes) {
     final title = guide.title(_isFr);
     final category = guide.category(_isFr);
-    final branch = _selectedJsonBranch;
-    final directPdfUrl = 'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/$branch/assets/Guides/${guide.fileName}';
+    final r2PdfUrl = _buildR2Url('assets/Guides/${guide.fileName}');
+    final directPdfUrl = r2PdfUrl.isNotEmpty
+        ? r2PdfUrl
+        : _buildGitHubRawUrl('assets/Guides/${guide.fileName}');
     final shareText = _isFr
         ? '📄 $title ($category)\n\nConsultez ce guide juridique et pratique au Québec :\n$directPdfUrl\n\nPartagé via INDEXOCIAL QC'
         : '📄 $title ($category)\n\nCheck out this Quebec guide & factsheet:\n$directPdfUrl\n\nShared via INDEXOCIAL QC';
@@ -7405,14 +8788,18 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   }
 
   bool _isPdfHeader(Uint8List bytes) {
-    return bytes.length >= 4 &&
+    return bytes.length >= 5 &&
+        bytes.length <= _maxPdfDownloadBytes &&
         bytes[0] == 0x25 &&
         bytes[1] == 0x50 &&
         bytes[2] == 0x44 &&
-        bytes[3] == 0x46;
+        bytes[3] == 0x46 &&
+        bytes[4] == 0x2D;
   }
 
   Future<void> _openOfflineGuidePdf(OfflineGuideItem guide, {bool shareDirectly = false}) async {
+    final safeFileName = _sanitizeCacheFileName(guide.fileName);
+    bool addedDownloading = false;
     try {
       Uint8List? pdfBytes;
 
@@ -7424,76 +8811,78 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
           } catch (_) {
             docDir = Directory.systemTemp;
           }
-          final localGuideFile = File('${docDir.path}/guides/${guide.fileName}');
+          final localGuideFile = File('${docDir.path}/guides/$safeFileName');
 
           if (await localGuideFile.exists()) {
             final b = await localGuideFile.readAsBytes();
             if (_isPdfHeader(b)) pdfBytes = b;
           }
-        } catch (_) {}
-      }
-
-      if (pdfBytes == null) {
-        try {
-          final assetData = await rootBundle.load('assets/Guides/${guide.fileName}');
-          final b = assetData.buffer.asUint8List(assetData.offsetInBytes, assetData.lengthInBytes);
-          if (_isPdfHeader(b)) pdfBytes = b;
-        } catch (_) {}
-      }
-
-      if (pdfBytes == null) {
-        try {
-          final assetData = await rootBundle.load('assets/guides/${guide.fileName}');
-          final b = assetData.buffer.asUint8List(assetData.offsetInBytes, assetData.lengthInBytes);
-          if (_isPdfHeader(b)) pdfBytes = b;
-        } catch (_) {}
+        } catch (e) {
+          _logDebug('LOCAL GUIDE CACHE READ NOTICE (${guide.fileName}): $e');
+        }
       }
 
       if (pdfBytes == null) {
         if (_downloadingGuideIds.contains(guide.id)) return;
-        setState(() => _downloadingGuideIds.add(guide.id));
-
-        final branches = [_selectedJsonBranch, 'release/2.3.0', 'feature/external-pdf-guides', 'main'];
-        for (final branch in branches) {
-          final fileUrlUpper =
-              'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/$branch/assets/Guides/${guide.fileName}';
-          final fileUrlLower =
-              'https://raw.githubusercontent.com/Iam-Mithra/INDEXOCIAL/refs/heads/$branch/assets/guides/${guide.fileName}';
-
-          try {
-            http.Response resp = await http.get(Uri.parse(fileUrlUpper)).timeout(const Duration(seconds: 15));
-            if (resp.statusCode != 200 || !_isPdfHeader(resp.bodyBytes)) {
-              resp = await http.get(Uri.parse(fileUrlLower)).timeout(const Duration(seconds: 15));
-            }
-
-            if (resp.statusCode == 200 && _isPdfHeader(resp.bodyBytes)) {
-              pdfBytes = resp.bodyBytes;
-              if (!kIsWeb) {
-                try {
-                  Directory docDir;
-                  try {
-                    docDir = await getApplicationDocumentsDirectory();
-                  } catch (_) {
-                    docDir = Directory.systemTemp;
-                  }
-                  final localGuideFile = File('${docDir.path}/guides/${guide.fileName}');
-                  await localGuideFile.parent.create(recursive: true);
-                  await localGuideFile.writeAsBytes(pdfBytes, flush: true);
-                } catch (_) {}
-              }
-              break;
-            }
-          } catch (e) {
-            debugPrint('PDF fetch notice ($branch): $e');
-          }
+        addedDownloading = true;
+        if (mounted) {
+          setState(() => _downloadingGuideIds.add(guide.id));
+        } else {
+          _downloadingGuideIds.add(guide.id);
         }
 
-        if (mounted) {
-          setState(() => _downloadingGuideIds.remove(guide.id));
+        // Primary: Cloudflare R2; fallback: GitHub Raw (preserving branch resilience)
+        final r2Bytes = await _fetchBytesWithR2Fallback(
+          'assets/Guides/${guide.fileName}',
+          timeout: const Duration(milliseconds: _guideFetchTimeoutMs),
+          validator: _isPdfHeader,
+        );
+        if (r2Bytes != null && _isPdfHeader(r2Bytes)) {
+          pdfBytes = r2Bytes;
+        } else {
+          final branches = {_selectedJsonBranch, 'release/2.3.0', 'feature/external-pdf-guides', 'main'}.toList();
+          for (final branch in branches) {
+            final fileUrlUpper = _buildGitHubRawUrl('assets/Guides/${guide.fileName}', branch: branch);
+            final fileUrlLower = _buildGitHubRawUrl('assets/guides/${guide.fileName}', branch: branch);
+
+            try {
+              http.Response resp = await _httpClient
+                  .get(Uri.parse(fileUrlUpper))
+                  .timeout(const Duration(milliseconds: _guideFetchTimeoutMs));
+              if (resp.statusCode != 200 || !_isPdfHeader(resp.bodyBytes)) {
+                resp = await _httpClient
+                    .get(Uri.parse(fileUrlLower))
+                    .timeout(const Duration(milliseconds: _guideFetchTimeoutMs));
+              }
+
+              if (resp.statusCode == 200 && _isPdfHeader(resp.bodyBytes)) {
+                pdfBytes = resp.bodyBytes;
+                break;
+              }
+            } catch (e) {
+              _logDebug('PDF fetch notice ($branch): $e');
+            }
+          }
         }
 
         if (pdfBytes == null || !_isPdfHeader(pdfBytes)) {
           throw Exception('HTTP 404 - Invalid or missing PDF file');
+        }
+
+        if (!kIsWeb) {
+          try {
+            Directory docDir;
+            try {
+              docDir = await getApplicationDocumentsDirectory();
+            } catch (_) {
+              docDir = Directory.systemTemp;
+            }
+            final localGuideFile = File('${docDir.path}/guides/$safeFileName');
+            await localGuideFile.parent.create(recursive: true);
+            await localGuideFile.writeAsBytes(pdfBytes, flush: true);
+          } catch (e) {
+            _logDebug('LOCAL GUIDE CACHE WRITE NOTICE (${guide.fileName}): $e');
+          }
         }
       }
 
@@ -7503,9 +8892,8 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
         _showInAppPdfViewer(guide, pdfBytes);
       }
     } catch (e) {
-      debugPrint('GUIDE PDF ERROR (${guide.fileName}): $e');
+      _logDebug('GUIDE PDF ERROR (${guide.fileName}): $e');
       if (mounted) {
-        setState(() => _downloadingGuideIds.remove(guide.id));
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             backgroundColor: CivicPalette.vermilion,
@@ -7520,16 +8908,24 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
           ),
         );
       }
+    } finally {
+      if (addedDownloading) {
+        if (mounted) {
+          setState(() => _downloadingGuideIds.remove(guide.id));
+        } else {
+          _downloadingGuideIds.remove(guide.id);
+        }
+      }
     }
   }
 
   List<OfflineGuideItem> get _filteredOfflineGuides {
     final q = stripDiacritics(_guideSearchQuery.trim());
+    final selectedCat = _selectedGuideCategory == 'ALL' ? '' : stripDiacritics(_selectedGuideCategory);
     return kOfflineGuides.where((guide) {
-      if (_selectedGuideCategory != 'ALL') {
-        final catFr = stripDiacritics(guide.categoryFr.toLowerCase());
-        final catEn = stripDiacritics(guide.categoryEn.toLowerCase());
-        final selectedCat = stripDiacritics(_selectedGuideCategory.toLowerCase());
+      if (selectedCat.isNotEmpty) {
+        final catFr = stripDiacritics(guide.categoryFr);
+        final catEn = stripDiacritics(guide.categoryEn);
         if (!catFr.contains(selectedCat) &&
             !selectedCat.contains(catFr) &&
             !catEn.contains(selectedCat) &&
@@ -7538,10 +8934,10 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
         }
       }
       if (q.isNotEmpty) {
-        final titleStr = stripDiacritics(guide.title(_isFr).toLowerCase());
-        final descStr = stripDiacritics(guide.desc(_isFr).toLowerCase());
-        final catFr = stripDiacritics(guide.categoryFr.toLowerCase());
-        final catEn = stripDiacritics(guide.categoryEn.toLowerCase());
+        final titleStr = stripDiacritics(guide.title(_isFr));
+        final descStr = stripDiacritics(guide.desc(_isFr));
+        final catFr = stripDiacritics(guide.categoryFr);
+        final catEn = stripDiacritics(guide.categoryEn);
         if (!titleStr.contains(q) && !descStr.contains(q) && !catFr.contains(q) && !catEn.contains(q)) {
           return false;
         }
@@ -8147,7 +9543,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
               ),
               onPressed: () async {
-                await _loadCachedAndRemoteData();
+                await _loadCachedAndRemoteData(forceRemote: true);
                 if (!mounted) return;
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
@@ -8282,7 +9678,10 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                 style: TextStyle(fontSize: 11.5, color: _textMuted, fontFamily: 'Roboto'),
               ),
               value: _enableShakeHide,
-              onChanged: (val) => setState(() => _enableShakeHide = val),
+              onChanged: (val) {
+                setState(() => _enableShakeHide = val);
+                _startShakeDetector();
+              },
             ),
             const SizedBox(height: 8),
             ElevatedButton.icon(
@@ -8622,9 +10021,7 @@ class _ExpandableWeatherAlertCardState extends State<_ExpandableWeatherAlertCard
                         style: TextStyle(
                           fontSize: 9.5,
                           fontWeight: FontWeight.w900,
-                          color: alert.riskColourFr == 'jaune' || alert.riskColourFr.isEmpty
-                              ? CivicPalette.darkBg
-                              : Colors.white,
+                          color: CivicPalette.onAccentColor(levelColor),
                           fontFamily: 'sans-serif-condensed',
                         ),
                       ),
@@ -8706,6 +10103,1450 @@ class _ExpandableWeatherAlertCardState extends State<_ExpandableWeatherAlertCard
           ],
         ],
       ),
+    );
+  }
+}
+
+// ============================================================================
+// PURE TESTABLE HELPERS (REGION RESOLUTION, DEDUP, FILTERING, RSS PARSING)
+// ============================================================================
+const Set<String> kKnownCategoryIds = {
+  'CRISIS',
+  'HEALTH',
+  'FOOD',
+  'HOUSING',
+  'STUDENT',
+  'VIOLENCE',
+  'EMPLOYMENT',
+  'INDIGENOUS',
+  'YOUTH',
+  'ADDICTION',
+  'LGBTQ',
+  'SENIORS',
+  'LEGAL',
+};
+
+String resolveQuebecRegionFromCoordinates(double lat, double lon) {
+  // Outside Quebec's rough geographic bounding box -> fall back to provincial
+  if (lat < 44.9 || lat > 62.6 || lon < -79.8 || lon > -57.0) {
+    return kQuebecRegions.first;
+  }
+
+  // Check Gaspésie–Îles-de-la-Madeleine before Côte-Nord because the Gaspé
+  // peninsula extends north of 48.5°N while east of -70.0°W.
+  if ((lat >= 47.0 && lat <= 48.0 && lon >= -62.5 && lon <= -61.0) ||
+      (lat >= 47.8 && lat <= 49.3 && lon >= -67.2 && lon <= -64.0)) {
+    return '11 - GASPÉSIE–ÎLES-DE-LA-MADELEINE';
+  }
+  if (lat >= 49.0 && lon <= -70.0) {
+    return '10 - NORD-DU-QUÉBEC';
+  }
+  if (lat >= 48.5 && lon > -70.0) {
+    return '09 - CÔTE-NORD';
+  }
+  if (lat >= 47.3 && lat < 48.9 && lon >= -70.0 && lon < -67.2) {
+    return '01 - BAS-SAINT-LAURENT';
+  }
+  if (lat >= 48.0 && lat < 50.5 && lon >= -73.5 && lon <= -70.0) {
+    return '02 - SAGUENAY–LAC-SAINT-JEAN';
+  }
+  if (lat >= 46.2 && lat < 49.0 && lon <= -76.5) {
+    return '08 - ABITIBI-TÉMISCAMINGUE';
+  }
+  if (lat >= 45.3 && lat < 47.8 && lon >= -77.5 && lon <= -74.7) {
+    return '07 - OUTAOUAIS';
+  }
+  if (lat > 45.51 && lat <= 45.71 && lon >= -73.89 && lon <= -73.51) {
+    return '13 - LAVAL';
+  }
+  if (lat >= 45.40 && lat <= 45.71 && lon >= -73.99 && lon <= -73.47) {
+    return '06 - MONTRÉAL';
+  }
+  if (lat >= 45.65 && lat < 47.5 && lon >= -75.8 && lon <= -73.85) {
+    return '15 - LAURENTIDES';
+  }
+  if (lat >= 45.68 && lat < 47.8 && lon > -74.2 && lon <= -73.15) {
+    return '14 - LANAUDIÈRE';
+  }
+  if (lat >= 46.2 && lat < 48.5 && lon > -73.5 && lon <= -72.0) {
+    return '04 - MAURICIE';
+  }
+  if (lat >= 46.65 && lat < 48.2 && lon > -72.4 && lon <= -69.7) {
+    return '03 - CAPITALE-NATIONALE';
+  }
+  if (lat >= 45.8 && lat < 47.35 && lon >= -71.6 && lon <= -69.6) {
+    return '12 - CHAUDIÈRE-APPALACHES';
+  }
+  if (lat >= 45.8 && lat < 46.65 && lon >= -72.9 && lon < -71.5) {
+    return '17 - CENTRE-DU-QUÉBEC';
+  }
+  if (lat >= 45.0 && lat < 45.85 && lon >= -72.45 && lon <= -70.7) {
+    return '05 - ESTRIE';
+  }
+  if (lat >= 45.0 && lat < 46.05 && lon >= -74.5 && lon < -72.45) {
+    return '16 - MONTÉRÉGIE (INCL. SUROÎT)';
+  }
+
+  return kQuebecRegions.first;
+}
+
+List<SocialResource> mergeDeduplicatedResources({
+  List<SocialResource> customResources = const [],
+  List<SocialResource> priorityResources = const [],
+  List<SocialResource> baseResources = const [],
+}) {
+  final seenIds = <String>{};
+  final merged = <SocialResource>[];
+
+  void addIfUnique(Iterable<SocialResource> items) {
+    for (final item in items) {
+      if (item.id.isEmpty || seenIds.add(item.id)) {
+        merged.add(item);
+      }
+    }
+  }
+
+  addIfUnique(customResources);
+  addIfUnique(priorityResources);
+  addIfUnique(baseResources);
+  return merged;
+}
+
+List<SocialResource> filterDirectoryResources({
+  required List<SocialResource> resources,
+  required String searchQuery,
+  required String selectedCategory,
+  required Set<String> wizardCatIds,
+  required Set<String> wizardRegions,
+  required bool isFr,
+  bool alreadySorted = false,
+}) {
+  final qDir = stripDiacritics(searchQuery.trim());
+  final filterAllRegions =
+      wizardRegions.isEmpty || wizardRegions.contains(kQuebecRegions.first);
+  final userRegionCodes = filterAllRegions
+      ? <String>{}
+      : wizardRegions
+          .map((r) => r.split(' ').first)
+          .where((c) => c.length == 2)
+          .toSet();
+
+  final list = resources.where((item) {
+    if (selectedCategory == 'OTHER') {
+      final matchesOther = item.categoryIds.contains('OTHER') ||
+          item.categoryIds.contains('AUTRES') ||
+          !item.categoryIds.any((c) => kKnownCategoryIds.contains(c));
+      if (!matchesOther) return false;
+    } else if (selectedCategory != 'ALL' &&
+        !item.categoryIds.contains(selectedCategory)) {
+      return false;
+    }
+
+    if (wizardCatIds.isNotEmpty &&
+        !wizardCatIds.any((cId) => item.categoryIds.contains(cId))) {
+      return false;
+    }
+
+    if (!filterAllRegions) {
+      if (item.region != kQuebecRegions.first) {
+        if (!wizardRegions.contains(item.region)) {
+          final itemCode = item.region.split(' ').first;
+          if (!userRegionCodes.contains(itemCode)) return false;
+        }
+      }
+    }
+
+    if (qDir.isNotEmpty && !item.searchIndex.contains(qDir)) {
+      return false;
+    }
+
+    return true;
+  }).toList();
+
+  if (!alreadySorted) {
+    list.sort((a, b) => a.sortKey(isFr).compareTo(b.sortKey(isFr)));
+  }
+  return list;
+}
+
+List<SocialResource> filterSavedResources({
+  required List<SocialResource> resources,
+  required Set<String> savedIds,
+  required List<FavoriteGroup> favoriteGroups,
+  required String selectedFavoriteGroupId,
+  required String savedSelectedCategory,
+  required String savedSearchQuery,
+  required bool isFr,
+  bool alreadySorted = false,
+}) {
+  final qSaved = stripDiacritics(savedSearchQuery.trim());
+  Set<String>? groupMemberIds;
+  if (selectedFavoriteGroupId != 'ALL') {
+    final groupIndex =
+        favoriteGroups.indexWhere((g) => g.id == selectedFavoriteGroupId);
+    if (groupIndex != -1) {
+      groupMemberIds = favoriteGroups[groupIndex].resourceIds.toSet();
+    }
+  }
+
+  final list = resources.where((item) {
+    if (!savedIds.contains(item.id)) return false;
+
+    if (groupMemberIds != null && !groupMemberIds.contains(item.id)) {
+      return false;
+    }
+
+    if (savedSelectedCategory == 'OTHER') {
+      final matchesOther = item.categoryIds.contains('OTHER') ||
+          item.categoryIds.contains('AUTRES') ||
+          !item.categoryIds.any((c) => kKnownCategoryIds.contains(c));
+      if (!matchesOther) return false;
+    } else if (savedSelectedCategory != 'ALL' &&
+        !item.categoryIds.contains(savedSelectedCategory)) {
+      return false;
+    }
+
+    if (qSaved.isNotEmpty && !item.searchIndex.contains(qSaved)) {
+      return false;
+    }
+
+    return true;
+  }).toList();
+
+  if (!alreadySorted) {
+    list.sort((a, b) => a.sortKey(isFr).compareTo(b.sortKey(isFr)));
+  }
+  return list;
+}
+
+const Map<String, String> _htmlEntityMap = <String, String>{
+  '&eacute;': 'é', '&Eacute;': 'É',
+  '&egrave;': 'è', '&Egrave;': 'È',
+  '&ecirc;': 'ê', '&Ecirc;': 'Ê',
+  '&euml;': 'ë', '&Euml;': 'Ë',
+  '&agrave;': 'à', '&Agrave;': 'À',
+  '&acirc;': 'â', '&Acirc;': 'Â',
+  '&auml;': 'ä', '&Auml;': 'Ä',
+  '&icirc;': 'î', '&Icirc;': 'Î',
+  '&iuml;': 'ï', '&Iuml;': 'Ï',
+  '&ocirc;': 'ô', '&Ocirc;': 'Ô',
+  '&ouml;': 'ö', '&Ouml;': 'Ö',
+  '&ugrave;': 'ù', '&Ugrave;': 'Ù',
+  '&ucirc;': 'û', '&Ucirc;': 'Û',
+  '&uuml;': 'ü', '&Uuml;': 'Ü',
+  '&yuml;': 'ÿ', '&Yuml;': 'Ÿ',
+  '&ccedil;': 'ç', '&Ccedil;': 'Ç',
+  '&aelig;': 'æ', '&AElig;': 'Æ',
+  '&oelig;': 'œ', '&OElig;': 'Œ',
+  '&amp;': '&',
+  '&quot;': '"',
+  '&apos;': "'",
+  '&nbsp;': ' ',
+  '&lt;': '<',
+  '&gt;': '>',
+  '&laquo;': '«',
+  '&raquo;': '»',
+  '&ndash;': '–',
+  '&mdash;': '—',
+  '&lsquo;': '‘',
+  '&rsquo;': '’',
+  '&ldquo;': '“',
+  '&rdquo;': '”',
+  '&#8217;': "'",
+  '&#8216;': "'",
+  '&#8211;': '–',
+  '&#8212;': '—',
+  '&#8220;': '“',
+  '&#8221;': '”',
+  '&#160;': ' ',
+  '&#39;': "'",
+};
+
+final RegExp _htmlEntityRegExp = RegExp(r'&(?:#(\d+)|#x([0-9a-fA-F]+)|[a-zA-Z]+);');
+final RegExp _htmlTagRegExp = RegExp(r'<[^>]*>');
+final RegExp _whitespaceRegExp = RegExp(r'\s+');
+
+bool _isSafeUnicodeScalar(int code) =>
+    code == 0x09 ||
+    code == 0x0A ||
+    code == 0x0D ||
+    (code >= 0x20 && code <= 0x10FFFF && (code < 0xD800 || code > 0xDFFF));
+
+String decodeHtmlEntities(String input) {
+  if (input.isEmpty || !input.contains('&')) return input;
+
+  return input.replaceAllMapped(_htmlEntityRegExp, (match) {
+    final full = match.group(0)!;
+    final mapped = _htmlEntityMap[full];
+    if (mapped != null) return mapped;
+
+    final dec = match.group(1);
+    if (dec != null) {
+      final code = int.tryParse(dec);
+      return (code != null && _isSafeUnicodeScalar(code)) ? String.fromCharCode(code) : full;
+    }
+
+    final hex = match.group(2);
+    if (hex != null) {
+      final code = int.tryParse(hex, radix: 16);
+      return (code != null && _isSafeUnicodeScalar(code)) ? String.fromCharCode(code) : full;
+    }
+
+    return full;
+  });
+}
+
+String _cleanRssDescription(String raw) {
+  var desc = raw.replaceAll(_htmlTagRegExp, '').replaceAll(_whitespaceRegExp, ' ').trim();
+  desc = decodeHtmlEntities(desc);
+  if (desc.length <= 200) return desc;
+  var cut = 200;
+  final lastUnit = desc.codeUnitAt(cut - 1);
+  if (lastUnit >= 0xD800 && lastUnit <= 0xDBFF) {
+    cut--;
+  }
+  return '${desc.substring(0, cut)}...';
+}
+
+DateTime? parsePubDate(String rawDate) {
+  if (rawDate.isEmpty) return null;
+
+  final parsedIso = DateTime.tryParse(rawDate);
+  if (parsedIso != null) return parsedIso;
+
+  try {
+    return HttpDate.parse(rawDate);
+  } catch (_) {}
+
+  return null;
+}
+
+List<RssArticle> parseRssXml(
+  String xmlStr,
+  String defaultSource, {
+  int maxItems = 3,
+}) {
+  final articles = <RssArticle>[];
+  try {
+    final document = XmlDocument.parse(xmlStr);
+    final items = document.findAllElements('item');
+
+    if (items.isNotEmpty) {
+      for (final node in items.take(maxItems)) {
+        var title = node.findElements('title').firstOrNull?.innerText.trim() ?? '';
+        title = decodeHtmlEntities(title);
+
+        final rawLink = node.findElements('link').firstOrNull?.innerText.trim() ?? '';
+        final link = sanitizeHttpUrl(rawLink);
+        final pubDate = node.findElements('pubDate').firstOrNull?.innerText.trim() ??
+            node.findElements('dc:date').firstOrNull?.innerText.trim() ??
+            '';
+
+        final rawDesc = node.findElements('description').firstOrNull?.innerText.trim() ??
+            node.findElements('content:encoded').firstOrNull?.innerText.trim() ??
+            '';
+        final desc = _cleanRssDescription(rawDesc);
+        final parsedDt = parsePubDate(pubDate);
+
+        if (title.isNotEmpty) {
+          articles.add(RssArticle(
+            title: title,
+            link: link,
+            pubDate: pubDate,
+            description: desc,
+            sourceName: defaultSource,
+            dateTime: parsedDt,
+          ));
+        }
+      }
+    } else {
+      final entries = document.findAllElements('entry');
+      for (final node in entries.take(maxItems)) {
+        var title = node.findElements('title').firstOrNull?.innerText.trim() ?? '';
+        title = decodeHtmlEntities(title);
+
+        var rawLink = '';
+        final linkNodes = node.findElements('link');
+        for (final l in linkNodes) {
+          final href = l.getAttribute('href');
+          if (href != null && href.isNotEmpty) {
+            rawLink = href;
+            break;
+          }
+        }
+        if (rawLink.isEmpty && linkNodes.isNotEmpty) {
+          rawLink = linkNodes.first.innerText.trim();
+        }
+        final link = sanitizeHttpUrl(rawLink);
+
+        final pubDate = node.findElements('updated').firstOrNull?.innerText.trim() ??
+            node.findElements('published').firstOrNull?.innerText.trim() ??
+            '';
+
+        final rawDesc = node.findElements('summary').firstOrNull?.innerText.trim() ??
+            node.findElements('content').firstOrNull?.innerText.trim() ??
+            '';
+        final desc = _cleanRssDescription(rawDesc);
+        final parsedDt = parsePubDate(pubDate);
+
+        if (title.isNotEmpty) {
+          articles.add(RssArticle(
+            title: title,
+            link: link,
+            pubDate: pubDate,
+            description: desc,
+            sourceName: defaultSource,
+            dateTime: parsedDt,
+          ));
+        }
+      }
+    }
+  } catch (e) {
+    _logDebug('XML RSS PARSE ERROR ($defaultSource): $e');
+  }
+  return articles;
+}
+
+// ============================================================================
+// STATEFUL DIALOGS WITH PROPER TEXTEDITINGCONTROLLER LIFECYCLE
+// ============================================================================
+class _CreateGroupDialog extends StatefulWidget {
+  final bool isFr;
+  final Color cardBg;
+  final Color textPrimary;
+  final Color textMuted;
+  final Color accentText;
+  final Color onAccent;
+
+  const _CreateGroupDialog({
+    required this.isFr,
+    required this.cardBg,
+    required this.textPrimary,
+    required this.textMuted,
+    required this.accentText,
+    required this.onAccent,
+  });
+
+  @override
+  State<_CreateGroupDialog> createState() => _CreateGroupDialogState();
+}
+
+class _CreateGroupDialogState extends State<_CreateGroupDialog> {
+  late final TextEditingController _nameController;
+
+  @override
+  void initState() {
+    super.initState();
+    _nameController = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      backgroundColor: widget.cardBg,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
+      title: Row(
+        children: [
+          Icon(Icons.create_new_folder_rounded, color: widget.accentText, size: 22),
+          const SizedBox(width: 8),
+          Text(
+            widget.isFr ? 'Créer un groupe' : 'Create group',
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: widget.textPrimary, fontFamily: 'sans-serif-condensed'),
+          ),
+        ],
+      ),
+      content: TextField(
+        controller: _nameController,
+        autofocus: true,
+        style: TextStyle(color: widget.textPrimary, fontWeight: FontWeight.w800),
+        decoration: InputDecoration(
+          hintText: widget.isFr ? 'Nom du groupe (ex: Urgence Logement)' : 'Group name (e.g. Housing Aid)',
+          hintStyle: TextStyle(color: widget.textMuted, fontSize: 13),
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(widget.isFr ? 'Annuler' : 'Cancel', style: TextStyle(color: widget.textMuted, fontWeight: FontWeight.w800)),
+        ),
+        ElevatedButton(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: widget.accentText,
+            foregroundColor: widget.onAccent,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          ),
+          onPressed: () {
+            final name = _nameController.text.trim();
+            if (name.isNotEmpty) {
+              Navigator.pop(context, name);
+            }
+          },
+          child: Text(widget.isFr ? 'Créer' : 'Create', style: const TextStyle(fontWeight: FontWeight.w900)),
+        ),
+      ],
+    );
+  }
+}
+
+class _ReportIssueDialog extends StatefulWidget {
+  final SocialResource item;
+  final bool isFr;
+  final Color bg;
+  final Color cardBg;
+  final Color cardBorder;
+  final double cardBorderWidth;
+  final Color textPrimary;
+  final Color textMuted;
+  final Color accentText;
+  final Color onAccent;
+
+  const _ReportIssueDialog({
+    required this.item,
+    required this.isFr,
+    required this.bg,
+    required this.cardBg,
+    required this.cardBorder,
+    required this.cardBorderWidth,
+    required this.textPrimary,
+    required this.textMuted,
+    required this.accentText,
+    required this.onAccent,
+  });
+
+  @override
+  State<_ReportIssueDialog> createState() => _ReportIssueDialogState();
+}
+
+class _ReportIssueDialogState extends State<_ReportIssueDialog> {
+  late final TextEditingController _issueController;
+
+  @override
+  void initState() {
+    super.initState();
+    _issueController = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    _issueController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      backgroundColor: widget.cardBg,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(24),
+        side: BorderSide(color: widget.cardBorder, width: widget.cardBorderWidth),
+      ),
+      title: Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: CivicPalette.vermilion.withValues(alpha: 0.15),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: const Icon(Icons.report_problem_rounded, color: CivicPalette.vermilion, size: 20),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              widget.isFr ? 'SIGNALER UN PROBLÈME' : 'REPORT AN ISSUE',
+              style: TextStyle(fontSize: 15, fontWeight: FontWeight.w900, color: widget.textPrimary),
+            ),
+          ),
+        ],
+      ),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              color: widget.bg,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: widget.cardBorder, width: widget.cardBorderWidth),
+            ),
+            child: Row(
+              children: [
+                Icon(Icons.info_outline_rounded, size: 16, color: widget.accentText),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    '${widget.item.name(widget.isFr)} (ID: ${widget.item.id})',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: widget.textPrimary),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            widget.isFr
+                ? 'Décrivez l\'erreur (ex. numéro erroné, adresse changée, service fermé...) :'
+                : 'Describe the issue (e.g. wrong number, address changed, closed service...):',
+            style: TextStyle(fontSize: 12, color: widget.textMuted),
+          ),
+          const SizedBox(height: 8),
+          TextField(
+            controller: _issueController,
+            maxLines: 3,
+            style: TextStyle(fontSize: 13, color: widget.textPrimary, fontFamily: 'Roboto'),
+            decoration: InputDecoration(
+              hintText: widget.isFr ? 'Détails du problème rencontré...' : 'Details of the reported issue...',
+              hintStyle: TextStyle(fontSize: 12, color: widget.textMuted),
+            ),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(widget.isFr ? 'ANNULER' : 'CANCEL', style: TextStyle(color: widget.textMuted, fontWeight: FontWeight.w700)),
+        ),
+        ElevatedButton.icon(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: widget.accentText,
+            foregroundColor: widget.onAccent,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+          ),
+          onPressed: () => Navigator.pop(context, _issueController.text.trim()),
+          icon: const Icon(Icons.send_rounded, size: 16),
+          label: Text(widget.isFr ? 'ENVOYER' : 'SEND', style: const TextStyle(fontWeight: FontWeight.w900)),
+        ),
+      ],
+    );
+  }
+}
+
+class _EditNoteDialog extends StatefulWidget {
+  final PersonalNote note;
+  final bool isFr;
+  final Color cardBg;
+  final Color cardBorder;
+  final double cardBorderWidth;
+  final Color textPrimary;
+  final Color textMuted;
+  final Color accentText;
+  final Color onAccent;
+
+  const _EditNoteDialog({
+    required this.note,
+    required this.isFr,
+    required this.cardBg,
+    required this.cardBorder,
+    required this.cardBorderWidth,
+    required this.textPrimary,
+    required this.textMuted,
+    required this.accentText,
+    required this.onAccent,
+  });
+
+  @override
+  State<_EditNoteDialog> createState() => _EditNoteDialogState();
+}
+
+class _EditNoteDialogState extends State<_EditNoteDialog> {
+  late final TextEditingController _titleController;
+  late final TextEditingController _bodyController;
+
+  @override
+  void initState() {
+    super.initState();
+    _titleController = TextEditingController(text: widget.note.title);
+    _bodyController = TextEditingController(text: widget.note.content);
+  }
+
+  @override
+  void dispose() {
+    _titleController.dispose();
+    _bodyController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      backgroundColor: widget.cardBg,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(24),
+        side: BorderSide(color: widget.cardBorder, width: widget.cardBorderWidth),
+      ),
+      title: Text(
+        widget.isFr ? 'MODIFIER LA NOTE' : 'EDIT NOTE',
+        style: TextStyle(
+          fontSize: 16,
+          fontWeight: FontWeight.w900,
+          color: widget.textPrimary,
+          fontFamily: 'sans-serif-condensed',
+        ),
+      ),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          TextField(
+            controller: _titleController,
+            style: TextStyle(color: widget.textPrimary, fontFamily: 'Roboto'),
+            decoration: InputDecoration(
+              labelText: widget.isFr ? 'Titre de la note' : 'Note Title',
+            ),
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            controller: _bodyController,
+            maxLines: 4,
+            style: TextStyle(color: widget.textPrimary, fontFamily: 'Roboto'),
+            decoration: InputDecoration(
+              labelText: widget.isFr ? 'Contenu de la note' : 'Note Content',
+            ),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(
+            widget.isFr ? 'ANNULER' : 'CANCEL',
+            style: TextStyle(color: widget.textMuted, fontWeight: FontWeight.w700),
+          ),
+        ),
+        ElevatedButton(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: widget.accentText,
+            foregroundColor: widget.onAccent,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+          ),
+          onPressed: () {
+            final newTitle = _titleController.text.trim();
+            final newContent = _bodyController.text.trim();
+            if (newTitle.isEmpty && newContent.isEmpty) return;
+            Navigator.pop(context, (title: newTitle, content: newContent));
+          },
+          child: Text(
+            widget.isFr ? 'ENREGISTRER' : 'SAVE',
+            style: const TextStyle(fontWeight: FontWeight.w900),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+// ============================================================================
+// PRE-ENCRYPTION 5-SECOND VERTICAL FILL HOLD DIALOG & 4-DIGIT PIN KEYPAD
+// ============================================================================
+@visibleForTesting
+class PreEncryptHoldDialog extends StatefulWidget {
+  final bool isFr;
+  final bool isFirstTimeSetup;
+  final Color bg;
+  final Color cardBg;
+  final Color cardBorder;
+  final double cardBorderWidth;
+  final Color textPrimary;
+  final Color textMuted;
+  final Color accentText;
+  final Color onAccent;
+
+  const PreEncryptHoldDialog({
+    super.key,
+    required this.isFr,
+    required this.isFirstTimeSetup,
+    required this.bg,
+    required this.cardBg,
+    required this.cardBorder,
+    required this.cardBorderWidth,
+    required this.textPrimary,
+    required this.textMuted,
+    required this.accentText,
+    required this.onAccent,
+  });
+
+  @override
+  State<PreEncryptHoldDialog> createState() => _PreEncryptHoldDialogState();
+}
+
+class _PreEncryptHoldDialogState extends State<PreEncryptHoldDialog>
+    with SingleTickerProviderStateMixin {
+  static const int _holdDurationMs = 5000;
+  late final AnimationController _holdController;
+  bool _isHolding = false;
+  bool _completed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _holdController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: _holdDurationMs),
+    )..addStatusListener((status) {
+        if (status == AnimationStatus.completed && !_completed && mounted) {
+          _completed = true;
+          HapticFeedback.mediumImpact();
+          Navigator.pop(context, true);
+        }
+      });
+  }
+
+  @override
+  void dispose() {
+    _holdController.dispose();
+    super.dispose();
+  }
+
+  void _startHold() {
+    if (_completed) return;
+    setState(() => _isHolding = true);
+    _holdController.forward();
+  }
+
+  void _cancelHold() {
+    if (_completed) return;
+    setState(() => _isHolding = false);
+    _holdController.reverse(from: _holdController.value);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      backgroundColor: widget.cardBg,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(24),
+        side: BorderSide(color: widget.cardBorder, width: widget.cardBorderWidth),
+      ),
+      title: Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: CivicPalette.vermilion.withValues(alpha: 0.16),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: const Icon(Icons.lock_rounded, color: CivicPalette.vermilion, size: 22),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              widget.isFr ? 'AVERTISSEMENT DE CHIFFREMENT' : 'ENCRYPTION WARNING',
+              style: TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w900,
+                color: widget.textPrimary,
+                fontFamily: 'sans-serif-condensed',
+              ),
+            ),
+          ),
+        ],
+      ),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            widget.isFr
+                ? 'Le contenu et le mémo vocal de cette note seront chiffrés localement (AES-256) avec votre NIP à 4 chiffres. Le titre restera visible avec un cadenas.'
+                : 'This note’s content and voice recording will be encrypted locally (AES-256) with your 4-digit PIN. The title will remain visible with a padlock icon.',
+            style: TextStyle(fontSize: 13, color: widget.textPrimary, fontFamily: 'Roboto', height: 1.4),
+          ),
+          const SizedBox(height: 12),
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: CivicPalette.vermilion.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: CivicPalette.vermilion.withValues(alpha: 0.55)),
+            ),
+            child: Text(
+              widget.isFr
+                  ? '⚠️ 100 % hors ligne, aucun compte : si vous oubliez votre NIP à 4 chiffres, AUCUNE récupération n’est possible. La seule option sera de supprimer définitivement toutes vos notes chiffrées.'
+                  : '⚠️ 100% offline, no account: if you forget your 4-digit PIN, NO recovery is possible. The only option will be permanently deleting all encrypted notes and recordings.',
+              style: TextStyle(
+                fontSize: 12.5,
+                fontWeight: FontWeight.w700,
+                color: widget.textPrimary,
+                fontFamily: 'Roboto',
+                height: 1.35,
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+          Semantics(
+            button: true,
+            liveRegion: true,
+            label: widget.isFr
+                ? 'Maintenir 5 secondes pour confirmer le chiffrement local'
+                : 'Press and hold for 5 seconds to confirm local encryption',
+            child: Listener(
+              behavior: HitTestBehavior.opaque,
+              onPointerDown: (_) => _startHold(),
+              onPointerUp: (_) => _cancelHold(),
+              onPointerCancel: (_) => _cancelHold(),
+              child: AnimatedBuilder(
+              animation: _holdController,
+              builder: (context, _) {
+                final progress = _holdController.value;
+                final remainingSec = ((1.0 - progress) * (_holdDurationMs / 1000)).clamp(0.0, 5.0);
+                final labelColor = progress > 0.52 ? widget.onAccent : widget.textPrimary;
+
+                return Container(
+                  height: 76,
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    color: widget.bg,
+                    borderRadius: BorderRadius.circular(18),
+                    border: Border.all(
+                      color: _isHolding ? widget.accentText : widget.cardBorder,
+                      width: _isHolding ? 2.0 : widget.cardBorderWidth,
+                    ),
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(16),
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        Positioned.fill(
+                          child: Align(
+                            alignment: Alignment.centerLeft,
+                            child: FractionallySizedBox(
+                              widthFactor: progress,
+                              heightFactor: 1.0,
+                              child: Container(color: widget.accentText),
+                            ),
+                          ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 14),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                _isHolding ? Icons.touch_app_rounded : Icons.lock_clock_rounded,
+                                size: 22,
+                                color: labelColor,
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                _isHolding
+                                    ? (widget.isFr
+                                        ? 'MAINTENEZ... ${remainingSec.toStringAsFixed(1)}s'
+                                        : 'KEEP HOLDING... ${remainingSec.toStringAsFixed(1)}s')
+                                    : (widget.isFr
+                                        ? 'MAINTENIR 5s POUR CONTINUER'
+                                        : 'HOLD 5s TO CONTINUE'),
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w900,
+                                  color: labelColor,
+                                  fontFamily: 'sans-serif-condensed',
+                                  letterSpacing: 0.4,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
+            ),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context, false),
+          child: Text(
+            widget.isFr ? 'ANNULER' : 'CANCEL',
+            style: TextStyle(color: widget.textMuted, fontWeight: FontWeight.w800),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+@visibleForTesting
+enum PinDialogMode { create, verify, change }
+
+@visibleForTesting
+class PinDialogResult {
+  final String? pin;
+  final String? oldPin;
+  final Uint8List? dek;
+  final bool forgotPin;
+
+  const PinDialogResult({
+    this.pin,
+    this.oldPin,
+    this.dek,
+  }) : forgotPin = false;
+
+  const PinDialogResult.forgot()
+      : pin = null,
+        oldPin = null,
+        dek = null,
+        forgotPin = true;
+}
+
+@visibleForTesting
+class FourDigitPinDialog extends StatefulWidget {
+  final PinDialogMode mode;
+  final String title;
+  final String? subtitle;
+  final bool isFr;
+  final Color bg;
+  final Color cardBg;
+  final Color cardBorder;
+  final double cardBorderWidth;
+  final Color textPrimary;
+  final Color textMuted;
+  final Color accentText;
+  final Color onAccent;
+  final int initialLockUntilEpochMs;
+  final Future<Uint8List?> Function(String pin) onVerifyPin;
+  final int Function() getLockUntilEpochMs;
+  final int Function() getFailedAttempts;
+
+  const FourDigitPinDialog({
+    super.key,
+    required this.mode,
+    required this.title,
+    required this.subtitle,
+    required this.isFr,
+    required this.bg,
+    required this.cardBg,
+    required this.cardBorder,
+    required this.cardBorderWidth,
+    required this.textPrimary,
+    required this.textMuted,
+    required this.accentText,
+    required this.onAccent,
+    required this.initialLockUntilEpochMs,
+    required this.onVerifyPin,
+    required this.getLockUntilEpochMs,
+    required this.getFailedAttempts,
+  });
+
+  @override
+  State<FourDigitPinDialog> createState() => _FourDigitPinDialogState();
+}
+
+class _FourDigitPinDialogState extends State<FourDigitPinDialog> {
+  String _digits = '';
+  String? _firstNewPin;
+  String? _verifiedOldPin;
+  int _step = 0; // create: 0=enter,1=confirm | verify: 0=verify | change: 0=old,1=new,2=confirm
+  String? _errorMsg;
+  bool _isWorking = false;
+  Timer? _lockTimer;
+  int _remainingLockSeconds = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _syncLockoutTimer();
+  }
+
+  @override
+  void dispose() {
+    _lockTimer?.cancel();
+    super.dispose();
+  }
+
+  void _syncLockoutTimer() {
+    _lockTimer?.cancel();
+    final lockUntil = widget.getLockUntilEpochMs();
+    final nowMs = DateTime.now().millisecondsSinceEpoch;
+    if (lockUntil > nowMs &&
+        (widget.mode == PinDialogMode.verify || (widget.mode == PinDialogMode.change && _step == 0))) {
+      _remainingLockSeconds = ((lockUntil - nowMs) / 1000).ceil();
+      _lockTimer = Timer.periodic(const Duration(seconds: 1), (_) {
+        if (!mounted) {
+          _lockTimer?.cancel();
+          return;
+        }
+        final left = ((widget.getLockUntilEpochMs() - DateTime.now().millisecondsSinceEpoch) / 1000).ceil();
+        if (left <= 0) {
+          _lockTimer?.cancel();
+          setState(() {
+            _remainingLockSeconds = 0;
+            _errorMsg = null;
+          });
+        } else {
+          setState(() => _remainingLockSeconds = left);
+        }
+      });
+    } else {
+      _remainingLockSeconds = 0;
+    }
+  }
+
+  String get _stepPrompt {
+    if (widget.mode == PinDialogMode.create) {
+      if (_step == 0) {
+        return widget.isFr ? 'Entrez un NIP à 4 chiffres' : 'Enter a 4-digit PIN';
+      }
+      return widget.isFr ? 'Confirmez le NIP à 4 chiffres' : 'Confirm your 4-digit PIN';
+    }
+    if (widget.mode == PinDialogMode.change) {
+      if (_step == 0) {
+        return widget.isFr ? 'Étape 1/3 : NIP actuel' : 'Step 1/3: Current PIN';
+      }
+      if (_step == 1) {
+        return widget.isFr ? 'Étape 2/3 : Nouveau NIP (4 chiffres)' : 'Step 2/3: New 4-digit PIN';
+      }
+      return widget.isFr ? 'Étape 3/3 : Confirmez le nouveau NIP' : 'Step 3/3: Confirm new PIN';
+    }
+    return widget.isFr ? 'Entrez votre NIP à 4 chiffres' : 'Enter your 4-digit PIN';
+  }
+
+  Future<void> _onDigitPressed(String d) async {
+    if (_isWorking || _remainingLockSeconds > 0 || _digits.length >= 4) return;
+    setState(() {
+      _errorMsg = null;
+      _digits += d;
+    });
+    if (_digits.length == 4) {
+      await _handleFourDigitsEntered(_digits);
+    }
+  }
+
+  void _onBackspace() {
+    if (_isWorking || _digits.isEmpty) return;
+    setState(() {
+      _errorMsg = null;
+      _digits = _digits.substring(0, _digits.length - 1);
+    });
+  }
+
+  void _onClear() {
+    if (_isWorking) return;
+    setState(() {
+      _errorMsg = null;
+      _digits = '';
+    });
+  }
+
+  Future<void> _handleFourDigitsEntered(String pin) async {
+    if (widget.mode == PinDialogMode.create) {
+      if (_step == 0) {
+        setState(() {
+          _firstNewPin = pin;
+          _digits = '';
+          _step = 1;
+        });
+      } else {
+        if (pin == _firstNewPin) {
+          Navigator.pop(context, PinDialogResult(pin: pin));
+        } else {
+          unawaited(HapticFeedback.heavyImpact());
+          setState(() {
+            _firstNewPin = null;
+            _digits = '';
+            _step = 0;
+            _errorMsg = widget.isFr
+                ? 'Les deux NIP ne correspondent pas. Réessayez.'
+                : 'PINs do not match. Please try again.';
+          });
+        }
+      }
+      return;
+    }
+
+    if (widget.mode == PinDialogMode.verify) {
+      setState(() => _isWorking = true);
+      final dek = await widget.onVerifyPin(pin);
+      if (!mounted) {
+        NoteVaultCrypto.zeroize(dek);
+        return;
+      }
+      if (dek != null) {
+        Navigator.pop(context, PinDialogResult(pin: pin, dek: dek));
+      } else {
+        unawaited(HapticFeedback.heavyImpact());
+        _syncLockoutTimer();
+        setState(() {
+          _isWorking = false;
+          _digits = '';
+          _errorMsg = _remainingLockSeconds > 0
+              ? (widget.isFr
+                  ? 'Trop de tentatives. Patientez ${_remainingLockSeconds}s.'
+                  : 'Too many attempts. Wait ${_remainingLockSeconds}s.')
+              : (widget.isFr
+                  ? 'NIP incorrect (${widget.getFailedAttempts()} essai(s)).'
+                  : 'Incorrect PIN (${widget.getFailedAttempts()} attempt(s)).');
+        });
+      }
+      return;
+    }
+
+    // PinDialogMode.change
+    if (_step == 0) {
+      setState(() => _isWorking = true);
+      final dek = await widget.onVerifyPin(pin);
+      NoteVaultCrypto.zeroize(dek);
+      if (!mounted) return;
+      if (dek != null) {
+        setState(() {
+          _isWorking = false;
+          _verifiedOldPin = pin;
+          _digits = '';
+          _step = 1;
+        });
+      } else {
+        unawaited(HapticFeedback.heavyImpact());
+        _syncLockoutTimer();
+        setState(() {
+          _isWorking = false;
+          _digits = '';
+          _errorMsg = _remainingLockSeconds > 0
+              ? (widget.isFr
+                  ? 'Trop de tentatives. Patientez ${_remainingLockSeconds}s.'
+                  : 'Too many attempts. Wait ${_remainingLockSeconds}s.')
+              : (widget.isFr ? 'NIP actuel incorrect.' : 'Current PIN is incorrect.');
+        });
+      }
+    } else if (_step == 1) {
+      setState(() {
+        _firstNewPin = pin;
+        _digits = '';
+        _step = 2;
+      });
+    } else {
+      if (pin == _firstNewPin) {
+        Navigator.pop(context, PinDialogResult(oldPin: _verifiedOldPin, pin: pin));
+      } else {
+        unawaited(HapticFeedback.heavyImpact());
+        setState(() {
+          _firstNewPin = null;
+          _digits = '';
+          _step = 1;
+          _errorMsg = widget.isFr
+              ? 'Les nouveaux NIP ne correspondent pas.'
+              : 'New PINs do not match.';
+        });
+      }
+    }
+  }
+
+  Widget _buildKey(String label, {VoidCallback? onTap, IconData? icon, String? semanticLabel}) {
+    final disabled = _isWorking || _remainingLockSeconds > 0;
+    return Expanded(
+      child: Padding(
+        padding: const EdgeInsets.all(4),
+        child: Semantics(
+          button: true,
+          enabled: !disabled,
+          label: semanticLabel ?? label,
+          child: Material(
+            color: widget.bg,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(14),
+              side: BorderSide(color: widget.cardBorder, width: widget.cardBorderWidth),
+            ),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(14),
+              onTap: disabled ? null : onTap,
+              child: SizedBox(
+                height: 48,
+                child: Center(
+                  child: icon != null
+                      ? Icon(icon, size: 20, color: disabled ? widget.textMuted : widget.textPrimary)
+                      : Text(
+                          label,
+                          style: TextStyle(
+                            fontSize: 19,
+                            fontWeight: FontWeight.w900,
+                            color: disabled ? widget.textMuted : widget.textPrimary,
+                            fontFamily: 'Roboto',
+                          ),
+                        ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final showForgot = widget.mode == PinDialogMode.verify ||
+        (widget.mode == PinDialogMode.change && _step == 0);
+
+    return AlertDialog(
+      backgroundColor: widget.cardBg,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(24),
+        side: BorderSide(color: widget.cardBorder, width: widget.cardBorderWidth),
+      ),
+      title: Text(
+        widget.title,
+        textAlign: TextAlign.center,
+        style: TextStyle(
+          fontSize: 15,
+          fontWeight: FontWeight.w900,
+          color: widget.textPrimary,
+          fontFamily: 'sans-serif-condensed',
+        ),
+      ),
+      content: SizedBox(
+        width: 280,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (widget.subtitle != null) ...[
+              Text(
+                widget.subtitle!,
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 12, color: widget.textMuted, fontFamily: 'Roboto'),
+              ),
+              const SizedBox(height: 10),
+            ],
+            Text(
+              _stepPrompt,
+              style: TextStyle(
+                fontSize: 12.5,
+                fontWeight: FontWeight.w800,
+                color: widget.accentText,
+                fontFamily: 'Roboto',
+              ),
+            ),
+            const SizedBox(height: 12),
+            if (_isWorking)
+              SizedBox(
+                height: 24,
+                width: 24,
+                child: CircularProgressIndicator(strokeWidth: 2.5, color: widget.accentText),
+              )
+            else
+              Semantics(
+                liveRegion: true,
+                label: widget.isFr
+                    ? '${_digits.length} chiffres saisis sur 4'
+                    : '${_digits.length} of 4 digits entered',
+                child: ExcludeSemantics(
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: List.generate(4, (i) {
+                      final filled = i < _digits.length;
+                      return AnimatedContainer(
+                        duration: const Duration(milliseconds: 120),
+                        margin: const EdgeInsets.symmetric(horizontal: 8),
+                        width: 16,
+                        height: 16,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: filled ? widget.accentText : Colors.transparent,
+                          border: Border.all(
+                            color: filled ? widget.accentText : widget.textMuted,
+                            width: 2,
+                          ),
+                        ),
+                      );
+                    }),
+                  ),
+                ),
+              ),
+            if (_remainingLockSeconds > 0) ...[
+              const SizedBox(height: 10),
+              Text(
+                widget.isFr
+                    ? 'Verrouillé temporairement : ${_remainingLockSeconds}s'
+                    : 'Temporarily locked: ${_remainingLockSeconds}s',
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w800,
+                  color: CivicPalette.vermilion,
+                ),
+              ),
+            ] else if (_errorMsg != null) ...[
+              const SizedBox(height: 10),
+              Text(
+                _errorMsg!,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w800,
+                  color: CivicPalette.vermilion,
+                ),
+              ),
+            ],
+            const SizedBox(height: 14),
+            Row(children: [
+              _buildKey('1', onTap: () => _onDigitPressed('1')),
+              _buildKey('2', onTap: () => _onDigitPressed('2')),
+              _buildKey('3', onTap: () => _onDigitPressed('3')),
+            ]),
+            Row(children: [
+              _buildKey('4', onTap: () => _onDigitPressed('4')),
+              _buildKey('5', onTap: () => _onDigitPressed('5')),
+              _buildKey('6', onTap: () => _onDigitPressed('6')),
+            ]),
+            Row(children: [
+              _buildKey('7', onTap: () => _onDigitPressed('7')),
+              _buildKey('8', onTap: () => _onDigitPressed('8')),
+              _buildKey('9', onTap: () => _onDigitPressed('9')),
+            ]),
+            Row(children: [
+              _buildKey(
+                'C',
+                onTap: _onClear,
+                icon: Icons.clear_rounded,
+                semanticLabel: widget.isFr ? 'Effacer tout' : 'Clear PIN',
+              ),
+              _buildKey('0', onTap: () => _onDigitPressed('0')),
+              _buildKey(
+                '<',
+                onTap: _onBackspace,
+                icon: Icons.backspace_outlined,
+                semanticLabel: widget.isFr ? 'Supprimer un chiffre' : 'Backspace',
+              ),
+            ]),
+            if (showForgot) ...[
+              const SizedBox(height: 8),
+              TextButton(
+                onPressed: _isWorking ? null : () => Navigator.pop(context, const PinDialogResult.forgot()),
+                child: Text(
+                  widget.isFr ? 'NIP oublié ? Réinitialiser le coffre' : 'Forgot PIN? Reset encrypted vault',
+                  style: const TextStyle(
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w800,
+                    color: CivicPalette.vermilion,
+                    decoration: TextDecoration.underline,
+                  ),
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: _isWorking ? null : () => Navigator.pop(context),
+          child: Text(
+            widget.isFr ? 'ANNULER' : 'CANCEL',
+            style: TextStyle(color: widget.textMuted, fontWeight: FontWeight.w800),
+          ),
+        ),
+      ],
     );
   }
 }
