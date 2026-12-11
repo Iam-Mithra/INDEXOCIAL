@@ -102,9 +102,104 @@
       font-weight: 900;
       font-size: 12px;
     }
+
+    /* Smart Native App Promotion Banner for Android Web Visitors */
+    #native-app-banner {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 999999;
+      background: #1a1e28;
+      color: #ffffff;
+      border-bottom: 1.5px solid #FFE600;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.7);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 10px 16px;
+    }
+    .native-app-banner-content {
+      max-width: 650px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .native-app-banner-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+    .native-app-banner-text {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      font-size: 11px;
+      line-height: 1.35;
+    }
+    .native-app-banner-text strong {
+      font-size: 12.5px;
+      color: #FFE600;
+      font-weight: 700;
+    }
+    .native-app-banner-btn {
+      background: #FFE600;
+      color: #121419;
+      font-weight: 900;
+      font-size: 11px;
+      padding: 7px 14px;
+      border-radius: 20px;
+      text-decoration: none;
+      white-space: nowrap;
+      letter-spacing: 0.5px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+    #native-app-banner-close {
+      background: transparent;
+      border: none;
+      color: #8a92a6;
+      font-size: 16px;
+      cursor: pointer;
+      padding: 2px 6px;
+      margin-left: 2px;
+    }
   </style>
 </head>
 <body>
+  <!-- Smart Native Android App Promotion Banner -->
+  <div id="native-app-banner" role="banner">
+    <div class="native-app-banner-content">
+      <img src="icons/Icon-192.png" alt="INDEXOCIAL QC Logo" class="native-app-banner-icon">
+      <div class="native-app-banner-text">
+        <strong>Application Native Android</strong>
+        <span>Accès 100% hors-ligne & rapidité maximale.</span>
+      </div>
+      <a href="https://play.google.com/store/apps/details?id=com.iammithra.indexocial" target="_blank" rel="noopener" class="native-app-banner-btn">OBTENIR</a>
+      <button id="native-app-banner-close" aria-label="Fermer Le Banner">✕</button>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      if (/Android/i.test(navigator.userAgent)) {
+        var dismissed = localStorage.getItem('native_app_banner_dismissed');
+        if (!dismissed || (Date.now() - parseInt(dismissed, 10)) > 7 * 24 * 60 * 60 * 1000) {
+          var banner = document.getElementById('native-app-banner');
+          if (banner) banner.style.display = 'block';
+        }
+      }
+      var closeBtn = document.getElementById('native-app-banner-close');
+      if (closeBtn) {
+        closeBtn.addEventListener('click', function() {
+          localStorage.setItem('native_app_banner_dismissed', Date.now().toString());
+          var banner = document.getElementById('native-app-banner');
+          if (banner) banner.style.display = 'none';
+        });
+      }
+    })();
+  </script>
   <noscript>
     <div style="padding: 20px; font-family: sans-serif; color: #ffffff;">
       <h1>INDEXOCIAL QC — Répertoire bilingue d'aide sociale et de ressources d'urgence au Québec</h1>
