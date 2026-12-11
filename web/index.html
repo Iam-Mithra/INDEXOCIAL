@@ -188,12 +188,19 @@
     (function() {
       function checkAndShowNativeBanner() {
         var forceShow = window.location.search.indexOf('show_banner=1') !== -1;
-        var isMobileDevice = /Android|iPhone|iPad|iPod|Mobile|Tablet/i.test(navigator.userAgent) || window.innerWidth <= 900;
-        if (forceShow || isMobileDevice) {
+        var screenMobile = (window.innerWidth <= 900) || window.matchMedia('(max-width: 900px)').matches;
+        var uaMobile = /Android|iPhone|iPad|iPod|Mobile|Tablet/i.test(navigator.userAgent);
+        var isMobileDevice = forceShow || uaMobile || screenMobile;
+
+        if (isMobileDevice) {
           var dismissed = localStorage.getItem('native_app_banner_dismissed');
           if (forceShow || !dismissed || (Date.now() - parseInt(dismissed, 10)) > 7 * 24 * 60 * 60 * 1000) {
             var banner = document.getElementById('native-app-banner');
             if (banner) {
+              // Ensure banner is at the bottom of <body> so it stacks over <flutter-view>
+              if (document.body && banner.parentElement !== document.body || document.body.lastElementChild !== banner) {
+                document.body.appendChild(banner);
+              }
               banner.style.setProperty('display', 'block', 'important');
             }
           }
@@ -206,11 +213,13 @@
         checkAndShowNativeBanner();
       }
       window.addEventListener('load', checkAndShowNativeBanner);
-      setTimeout(checkAndShowNativeBanner, 500);
-      setTimeout(checkAndShowNativeBanner, 2000);
+      window.addEventListener('resize', checkAndShowNativeBanner);
+
+      setInterval(checkAndShowNativeBanner, 1000);
 
       document.addEventListener('click', function(e) {
-        if (e.target && (e.target.id === 'native-app-banner-close' || e.target.closest('#native-app-banner-close'))) {
+        var target = e.target;
+        if (target && (target.id === 'native-app-banner-close' || (target.closest && target.closest('#native-app-banner-close')))) {
           localStorage.setItem('native_app_banner_dismissed', Date.now().toString());
           var banner = document.getElementById('native-app-banner');
           if (banner) {
