@@ -5,7 +5,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   Permissions-Policy: camera=(), payment=(), usb=(), geolocation=(self), microphone=(self)
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob: https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com https://www.gstatic.com; media-src 'self' blob: data:; connect-src 'self' blob: data: https://pub-967712ea2d0341e7bace1849e8bc4e40.r2.dev https://*.r2.dev https://raw.githubusercontent.com https://api.weather.gc.ca https://www.gstatic.com https://fonts.gstatic.com; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob: https://www.gstatic.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com https://www.gstatic.com; media-src 'self' blob: data:; connect-src 'self' blob: data: https://pub-967712ea2d0341e7bace1849e8bc4e40.r2.dev https://*.r2.dev https://raw.githubusercontent.com https://api.weather.gc.ca https://www.gstatic.com https://fonts.gstatic.com https://cloudflareinsights.com https://static.cloudflareinsights.com; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
 
 /flutter_service_worker.js
   Cache-Control: max-age=0, must-revalidate, no-cache, no-store

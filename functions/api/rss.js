@@ -56,7 +56,7 @@ const ALLOWED_RSS_HOSTS = new Set([
 ]);
 
 const MAX_RESPONSE_BYTES = 5 * 1024 * 1024; // 5 MB cap (liguedesdroits.ca feed is ~3.4 MB)
-const UPSTREAM_TIMEOUT_MS = 8000;
+const UPSTREAM_TIMEOUT_MS = 12000;
 
 export async function onRequestGet(context) {
   const requestUrl = new URL(context.request.url);
