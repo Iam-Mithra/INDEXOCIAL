@@ -183,11 +183,11 @@
 
   <script>
     (function() {
-      // Show on all mobile/tablet user agents OR screens under 900px width
+      var forceShow = window.location.search.indexOf('show_banner=1') !== -1;
       var isMobileDevice = /Android|iPhone|iPad|iPod|Mobile|Tablet/i.test(navigator.userAgent) || window.innerWidth <= 900;
-      if (isMobileDevice) {
+      if (forceShow || isMobileDevice) {
         var dismissed = localStorage.getItem('native_app_banner_dismissed');
-        if (!dismissed || (Date.now() - parseInt(dismissed, 10)) > 7 * 24 * 60 * 60 * 1000) {
+        if (forceShow || !dismissed || (Date.now() - parseInt(dismissed, 10)) > 7 * 24 * 60 * 60 * 1000) {
           var banner = document.getElementById('native-app-banner');
           if (banner) banner.style.display = 'block';
         }
