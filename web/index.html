@@ -183,7 +183,9 @@
 
   <script>
     (function() {
-      if (/Android/i.test(navigator.userAgent)) {
+      // Show on all mobile/tablet user agents OR screens under 900px width
+      var isMobileDevice = /Android|iPhone|iPad|iPod|Mobile|Tablet/i.test(navigator.userAgent) || window.innerWidth <= 900;
+      if (isMobileDevice) {
         var dismissed = localStorage.getItem('native_app_banner_dismissed');
         if (!dismissed || (Date.now() - parseInt(dismissed, 10)) > 7 * 24 * 60 * 60 * 1000) {
           var banner = document.getElementById('native-app-banner');
