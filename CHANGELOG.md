@@ -10,9 +10,10 @@ All notable changes to the Indexocial QC Flutter/Android & Web PWA application a
 * **Per-Note Local Encryption**: Added optional per-note encryption for written notes and voice memos (`.m4a` ↔ `.m4a.enc`) using **AES-256-GCM** + **Argon2id** (mobile) / **PBKDF2-HMAC-SHA256** (Web), keeping note titles visible with a padlock icon.
 * **Safety & Recovery Controls**: Added a 5-second left-to-right hold pre-encryption warning, confirmation dialog before deleting notes, **Change PIN**, **Remove All Encryption**, and **Destructive Vault Reset** (with atomic crash-safe persistence).
 
-### ☁️ Cloudflare R2 Hybrid Sync & First-Party PWA RSS Function
+### ☁️ Cloudflare R2 Hybrid Sync & Offline PDF Preloading
 * **Hybrid Cloudflare R2 Sync**: Added smart SHA-256 delta sync (`data_manifest.json`) from Cloudflare R2 with automatic GitHub Raw fallback while keeping regional JSONs bundled in Android builds for zero-signal emergency launch.
-* **On-Demand Cached PDF Guides**: Moved the 20 PDF guides to download-and-cache locally on first tap (reducing APK/AAB and Web bundle size) with `%PDF-` header & size validation.
+* **Offline PDF Batch Downloader & Wi-Fi Options**: Added interactive prompt and background download queue for all 20 PDF guides (with Wi-Fi only / Any network choices, progress banner in Guides tab, and atomic `.tmp` file saving to prevent corrupted partial downloads).
+* **Android Auto Backup Exclusion Rules**: Added `@xml/backup_rules` and `@xml/data_extraction_rules` excluding `guides/` from Auto Backup to keep user notes backed up within Android's 25 MB quota limit.
 * **First-Party Web RSS Endpoint**: Replaced third-party Web CORS proxies with a first-party allowlisted Cloudflare Pages Function (`/api/rss`).
 * **News Feed Refresh**: Replaced 6 discontinued feeds (INSPQ, Mouvement Santé mentale QC, Union des consommateurs, L'Appui, Option consommateurs, AIDQ) with working sources (Agence de la santé publique du Canada, ACSM Montréal, Bureau de la concurrence, Proche aidance Québec, ACFC, AQPSUD), updated moved FMHF, RCAAQ and FADOQ feed URLs, and raised the RSS proxy size cap to 5 MB.
 

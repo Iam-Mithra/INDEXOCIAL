@@ -5,6 +5,7 @@ import 'dart:isolate';
 import 'dart:math';
 
 import 'package:audioplayers/audioplayers.dart';
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:cryptography/cryptography.dart' as crypto;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
@@ -82,6 +83,7 @@ class CivicPalette {
 
   // Status
   static const Color vermilion = Color(0xFFFF3B30);
+  static const Color forestGreen = Color(0xFF34C759);
 
   static Color onAccentColor(Color accent) {
     return ThemeData.estimateBrightnessForColor(accent) == Brightness.dark
@@ -1785,11 +1787,448 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   final ScrollController _categoryScrollController = ScrollController();
   final ValueNotifier<bool> _showScrollToTopNotifier = ValueNotifier<bool>(false);
 
-  // --- ÉTAT GUIDES HORS LIGNE ---
+  // --- ÉTAT GUIDES HORS LIGNE & TÉLÉCHARGEMENT BATCH ---
   String _selectedGuideCategory = 'ALL';
   String _guideSearchQuery = '';
   final Set<String> _downloadingGuideIds = {};
   final _guideSearchController = TextEditingController();
+  String _pdfDownloadChoice = 'ask'; // 'ask', 'wifi_only', 'any', 'later'
+  bool _pdfPromptOffered = false;
+  Set<String> _offlineGuideLocalFileIds = {};
+  bool _isBatchDownloadingPdfs = false;
+  int _batchDownloadCurrentIndex = 0;
+  int _batchDownloadTotalCount = 0;
+  String? _batchDownloadCurrentGuideTitle;
+
+  Future<void> _checkOfflineGuideLocalFiles() async {
+    if (kIsWeb) return;
+    try {
+      Directory docDir;
+      try {
+        docDir = await getApplicationDocumentsDirectory();
+      } catch (_) {
+        docDir = Directory.systemTemp;
+      }
+
+      final Set<String> localIds = {};
+      for (final guide in kOfflineGuides) {
+        final safeFileName = _sanitizeCacheFileName(guide.fileName);
+        final file = File('${docDir.path}/guides/$safeFileName');
+        if (await file.exists()) {
+          try {
+            final len = await file.length();
+            if (len > 0 && len <= _maxPdfDownloadBytes) {
+              final raf = await file.open(mode: FileMode.read);
+              final headerBytes = await raf.read(5);
+              await raf.close();
+              if (headerBytes.length >= 5 &&
+                  headerBytes[0] == 0x25 &&
+                  headerBytes[1] == 0x50 &&
+                  headerBytes[2] == 0x44 &&
+                  headerBytes[3] == 0x46 &&
+                  headerBytes[4] == 0x2D) {
+                localIds.add(guide.id);
+              }
+            }
+          } catch (e) {
+            _logDebug('Error checking file ${guide.fileName}: $e');
+          }
+        }
+      }
+
+      if (mounted) {
+        setState(() {
+          _offlineGuideLocalFileIds = localIds;
+        });
+      } else {
+        _offlineGuideLocalFileIds = localIds;
+      }
+    } catch (e) {
+      _logDebug('Error checking local guide files: $e');
+    }
+  }
+
+  Future<bool> _isWifiConnected() async {
+    if (kIsWeb) return false;
+    try {
+      final results = await Connectivity().checkConnectivity();
+      return results.contains(ConnectivityResult.wifi);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  Future<bool> _isNetworkConnected() async {
+    if (kIsWeb) return true;
+    try {
+      final results = await Connectivity().checkConnectivity();
+      return results.any((r) => r != ConnectivityResult.none);
+    } catch (_) {
+      return true;
+    }
+  }
+
+  Future<void> _initOfflinePdfDownloadCheck() async {
+    if (kIsWeb) return;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      _pdfDownloadChoice = prefs.getString('indexocial_pdf_download_choice') ?? 'ask';
+      _pdfPromptOffered = prefs.getBool('indexocial_pdf_prompt_offered') ?? false;
+
+      await _checkOfflineGuideLocalFiles();
+      if (!mounted) return;
+
+      final missingCount = kOfflineGuides.length - _offlineGuideLocalFileIds.length;
+      if (missingCount <= 0) return;
+
+      if (_pdfDownloadChoice == 'ask' && !_pdfPromptOffered) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) _showPdfDownloadPromptDialog();
+        });
+      } else if (_pdfDownloadChoice == 'wifi_only') {
+        if (await _isWifiConnected()) {
+          unawaited(_startBatchPdfDownload(wifiOnly: true));
+        }
+      } else if (_pdfDownloadChoice == 'any') {
+        if (await _isNetworkConnected()) {
+          unawaited(_startBatchPdfDownload(wifiOnly: false));
+        }
+      }
+    } catch (e) {
+      _logDebug('PDF download check error: $e');
+    }
+  }
+
+  Future<void> _setPdfDownloadChoice(String choice) async {
+    setState(() => _pdfDownloadChoice = choice);
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('indexocial_pdf_download_choice', choice);
+    await prefs.setBool('indexocial_pdf_prompt_offered', true);
+  }
+
+  Future<void> _showPdfDownloadPromptDialog() async {
+    if (!mounted || kIsWeb) return;
+
+    _pdfPromptOffered = true;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('indexocial_pdf_prompt_offered', true);
+    if (!mounted) return;
+
+    showDialog(
+      context: context,
+      barrierDismissible: true,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: _cardBg,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(24),
+          side: BorderSide(color: _cardBorder, width: _cardBorderWidth),
+        ),
+        title: Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: _accentText.withValues(alpha: 0.15),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Icon(Icons.download_for_offline_rounded, color: _accentText, size: 22),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                _isFr
+                    ? 'Guides hors ligne (57 MB)'
+                    : 'Offline guides (57 MB)',
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: _textPrimary, fontFamily: _fontCondensed),
+              ),
+            ),
+          ],
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              _isFr
+                  ? 'Télécharger les 20 guides juridiques, santé et logement (57 MB) pour les consulter sans connexion Internet ?'
+                  : 'Download all 20 legal, health, and housing guides (57 MB) for offline access without internet connection?',
+              style: TextStyle(fontSize: 13, height: 1.4, color: _textPrimary, fontFamily: _fontRoboto),
+            ),
+            const SizedBox(height: 12),
+            Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: _bg,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: _cardBorder, width: 1.0),
+              ),
+              child: Row(
+                children: [
+                  Icon(Icons.sd_storage_rounded, size: 16, color: _accentText),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      _isFr
+                          ? 'Stockage local sécurisé. Exclu de la sauvegarde cloud.'
+                          : 'Secure local storage. Excluded from cloud backup.',
+                      style: TextStyle(fontSize: 11, color: _textMuted, fontFamily: _fontRoboto),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.pop(ctx);
+              _setPdfDownloadChoice('later');
+            },
+            child: Text(
+              _isFr ? 'PLUS TARD' : 'LATER',
+              style: TextStyle(color: _textMuted, fontWeight: FontWeight.w800, fontSize: 12),
+            ),
+          ),
+          ElevatedButton.icon(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: _accentText,
+              foregroundColor: _onAccent,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+            ),
+            onPressed: () {
+              Navigator.pop(ctx);
+              _setPdfDownloadChoice('wifi_only');
+              _startBatchPdfDownload(wifiOnly: true, userTriggered: true);
+            },
+            icon: const Icon(Icons.wifi_rounded, size: 16),
+            label: Text(
+              _isFr ? 'WI-FI UNIQUEMENT' : 'WI-FI ONLY',
+              style: TextStyle(fontWeight: FontWeight.w900, fontSize: 11.5, fontFamily: _fontCondensed),
+            ),
+          ),
+          ElevatedButton.icon(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: _cardBg,
+              foregroundColor: _textPrimary,
+              side: BorderSide(color: _cardBorder, width: _cardBorderWidth),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+            ),
+            onPressed: () {
+              Navigator.pop(ctx);
+              _setPdfDownloadChoice('any');
+              _startBatchPdfDownload(wifiOnly: false, userTriggered: true);
+            },
+            icon: const Icon(Icons.cell_tower_rounded, size: 16),
+            label: Text(
+              _isFr ? 'TOUS RÉSEAUX' : 'ANY NETWORK',
+              style: TextStyle(fontWeight: FontWeight.w900, fontSize: 11.5, fontFamily: _fontCondensed),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<bool> _downloadSingleGuideSafely(OfflineGuideItem guide) async {
+    if (kIsWeb) return false;
+    final safeFileName = _sanitizeCacheFileName(guide.fileName);
+    try {
+      Directory docDir;
+      try {
+        docDir = await getApplicationDocumentsDirectory();
+      } catch (_) {
+        docDir = Directory.systemTemp;
+      }
+
+      final guidesDir = Directory('${docDir.path}/guides');
+      if (!await guidesDir.exists()) {
+        await guidesDir.create(recursive: true);
+      }
+
+      final targetFile = File('${guidesDir.path}/$safeFileName');
+      final tempFile = File('${guidesDir.path}/$safeFileName.tmp');
+
+      if (await targetFile.exists()) {
+        final len = await targetFile.length();
+        if (len > 0 && len <= _maxPdfDownloadBytes) {
+          final raf = await targetFile.open(mode: FileMode.read);
+          final headerBytes = await raf.read(5);
+          await raf.close();
+          if (headerBytes.length >= 5 &&
+              headerBytes[0] == 0x25 &&
+              headerBytes[1] == 0x50 &&
+              headerBytes[2] == 0x44 &&
+              headerBytes[3] == 0x46 &&
+              headerBytes[4] == 0x2D) {
+            return true;
+          }
+        }
+      }
+
+      Uint8List? pdfBytes = await _fetchBytesWithR2Fallback(
+        'assets/Guides/${guide.fileName}',
+        timeout: const Duration(milliseconds: _guideFetchTimeoutMs),
+        validator: _isPdfHeader,
+      );
+
+      if (pdfBytes == null || !_isPdfHeader(pdfBytes)) {
+        final branches = {_selectedJsonBranch, 'release/2.3.0', 'feature/external-pdf-guides', 'main'}.toList();
+        for (final branch in branches) {
+          final fileUrlUpper = _buildGitHubRawUrl('assets/Guides/${guide.fileName}', branch: branch);
+          final fileUrlLower = _buildGitHubRawUrl('assets/guides/${guide.fileName}', branch: branch);
+
+          try {
+            http.Response resp = await _httpClient
+                .get(Uri.parse(fileUrlUpper))
+                .timeout(const Duration(milliseconds: _guideFetchTimeoutMs));
+            if (resp.statusCode != 200 || !_isPdfHeader(resp.bodyBytes)) {
+              resp = await _httpClient
+                  .get(Uri.parse(fileUrlLower))
+                  .timeout(const Duration(milliseconds: _guideFetchTimeoutMs));
+            }
+
+            if (resp.statusCode == 200 && _isPdfHeader(resp.bodyBytes)) {
+              pdfBytes = resp.bodyBytes;
+              break;
+            }
+          } catch (e) {
+            _logDebug('Batch fetch notice ($branch): $e');
+          }
+        }
+      }
+
+      if (pdfBytes == null || !_isPdfHeader(pdfBytes)) {
+        throw Exception('Failed to fetch valid PDF header for ${guide.fileName}');
+      }
+
+      if (await tempFile.exists()) await tempFile.delete();
+      await tempFile.writeAsBytes(pdfBytes, flush: true);
+
+      final tempLen = await tempFile.length();
+      if (tempLen <= 0 || tempLen > _maxPdfDownloadBytes) {
+        if (await tempFile.exists()) await tempFile.delete();
+        throw Exception('Invalid temp file size for ${guide.fileName}');
+      }
+
+      if (await targetFile.exists()) await targetFile.delete();
+      await tempFile.rename(targetFile.path);
+
+      return true;
+    } catch (e) {
+      _logDebug('SINGLE GUIDE DOWNLOAD ERROR (${guide.fileName}): $e');
+      return false;
+    }
+  }
+
+  Future<void> _startBatchPdfDownload({required bool wifiOnly, bool userTriggered = false}) async {
+    if (kIsWeb || _isBatchDownloadingPdfs) return;
+
+    if (wifiOnly) {
+      final isWifi = await _isWifiConnected();
+      if (!isWifi) {
+        if (userTriggered && mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              backgroundColor: CivicPalette.vermilion,
+              behavior: SnackBarBehavior.floating,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              content: Text(
+                _isFr
+                    ? 'Téléchargement annulé : Wi-Fi non connecté.'
+                    : 'Download canceled: Wi-Fi not connected.',
+                style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+              ),
+            ),
+          );
+        }
+        return;
+      }
+    } else {
+      final isConnected = await _isNetworkConnected();
+      if (!isConnected) {
+        if (userTriggered && mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              backgroundColor: CivicPalette.vermilion,
+              behavior: SnackBarBehavior.floating,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              content: Text(
+                _isFr
+                    ? 'Téléchargement annulé : aucune connexion Internet.'
+                    : 'Download canceled: no Internet connection.',
+                style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+              ),
+            ),
+          );
+        }
+        return;
+      }
+    }
+
+    await _checkOfflineGuideLocalFiles();
+    final missing = kOfflineGuides.where((g) => !_offlineGuideLocalFileIds.contains(g.id)).toList();
+    if (missing.isEmpty) {
+      if (userTriggered && mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            backgroundColor: CivicPalette.forestGreen,
+            behavior: SnackBarBehavior.floating,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+            content: Text(
+              _isFr
+                  ? 'Tous les 20 guides sont déjà téléchargés hors ligne !'
+                  : 'All 20 guides are already downloaded offline!',
+              style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+            ),
+          ),
+        );
+      }
+      return;
+    }
+
+    setState(() {
+      _isBatchDownloadingPdfs = true;
+      _batchDownloadCurrentIndex = 0;
+      _batchDownloadTotalCount = missing.length;
+    });
+
+    for (int i = 0; i < missing.length; i++) {
+      if (!mounted) break;
+      final guide = missing[i];
+      setState(() {
+        _batchDownloadCurrentIndex = i + 1;
+        _batchDownloadCurrentGuideTitle = guide.title(_isFr);
+      });
+
+      await _downloadSingleGuideSafely(guide);
+      await _checkOfflineGuideLocalFiles();
+    }
+
+    if (mounted) {
+      setState(() {
+        _isBatchDownloadingPdfs = false;
+        _batchDownloadCurrentGuideTitle = null;
+      });
+
+      final totalSaved = _offlineGuideLocalFileIds.length;
+      if (userTriggered || totalSaved == kOfflineGuides.length) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            backgroundColor: totalSaved == kOfflineGuides.length ? CivicPalette.forestGreen : CivicPalette.vermilion,
+            behavior: SnackBarBehavior.floating,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+            content: Text(
+              totalSaved == kOfflineGuides.length
+                  ? (_isFr ? 'Tous les 20 guides sont disponibles hors ligne !' : 'All 20 guides are available offline!')
+                  : (_isFr ? 'Téléchargement terminé ($totalSaved / 20 guides hors ligne).' : 'Download complete ($totalSaved / 20 offline guides).'),
+              style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+            ),
+          ),
+        );
+      }
+    }
+  }
 
   // --- ÉTAT RSS FEEDS ---
   bool _isLoadingRss = false;
@@ -1879,6 +2318,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     _startShakeDetector();
     unawaited(_loadCachedAndRemoteData());
     unawaited(_fetchEcccWeatherAlerts());
+    unawaited(_initOfflinePdfDownloadCheck());
   }
 
   // ==========================================================================
@@ -5811,7 +6251,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                 border: Border.all(color: _cardBorder, width: _cardBorderWidth),
               ),
               child: SelectableText(
-                'IamMithra@proton.me',
+                'support@indexocial.com',
                 textAlign: TextAlign.center,
                 style: TextStyle(fontWeight: FontWeight.w900, fontSize: 13, color: _accentText),
               ),
@@ -5831,7 +6271,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
             ),
             onPressed: () {
               Navigator.pop(context);
-              _launchUri('mailto:IamMithra@proton.me?subject=INDEXOCIAL%20-%20Support');
+              _launchUri('mailto:support@indexocial.com?subject=INDEXOCIAL%20-%20Support');
             },
             child: Text(_isFr ? 'ÉCRIRE UN COURRIEL' : 'SEND EMAIL', style: const TextStyle(fontWeight: FontWeight.w900)),
           ),
@@ -5944,7 +6384,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
         'DESCRIPTION DU PROBLÈME :\n'
         '${comment.isEmpty ? "(Aucune description fournie)" : comment}\n',
       );
-      _launchUri('mailto:IamMithra@proton.me?subject=$subject&body=$body');
+      _launchUri('mailto:support@indexocial.com?subject=$subject&body=$body');
     });
   }
 
@@ -6154,7 +6594,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
             '$jsonBlock\n',
       );
 
-      _launchUri('mailto:IamMithra@proton.me?subject=$subject&body=$body');
+      _launchUri('mailto:contact@indexocial.com?subject=$subject&body=$body');
     }
 
     return true;
@@ -6309,8 +6749,8 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                             padding: const EdgeInsets.only(left: 44, right: 8, bottom: 4),
                             child: Text(
                               _isFr
-                                  ? 'Lorsque cette case est cochée, une copie de cette ressource est envoyée par courriel à l’équipe Indexocial (IamMithra@proton.me) pour révision et ajout au répertoire officiel en ligne.'
-                                  : 'When checked, a copy of this resource is sent by email to the Indexocial team (IamMithra@proton.me) for review and addition to the official online directory.',
+                                  ? 'Lorsque cette case est cochée, une copie de cette ressource est envoyée par courriel à l’équipe Indexocial (contact@indexocial.com) pour révision et ajout au répertoire officiel en ligne.'
+                                  : 'When checked, a copy of this resource is sent by email to the Indexocial team (contact@indexocial.com) for review and addition to the official online directory.',
                               style: TextStyle(fontSize: 11.5, color: _textMuted, height: 1.35, fontFamily: 'Roboto'),
                             ),
                           ),
@@ -8877,9 +9317,25 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
             } catch (_) {
               docDir = Directory.systemTemp;
             }
-            final localGuideFile = File('${docDir.path}/guides/$safeFileName');
-            await localGuideFile.parent.create(recursive: true);
-            await localGuideFile.writeAsBytes(pdfBytes, flush: true);
+            final guidesDir = Directory('${docDir.path}/guides');
+            if (!await guidesDir.exists()) {
+              await guidesDir.create(recursive: true);
+            }
+            final localGuideFile = File('${guidesDir.path}/$safeFileName');
+            final tmpFile = File('${guidesDir.path}/$safeFileName.tmp');
+
+            if (await tmpFile.exists()) await tmpFile.delete();
+            await tmpFile.writeAsBytes(pdfBytes, flush: true);
+
+            final tempLen = await tmpFile.length();
+            if (tempLen > 0 && tempLen <= _maxPdfDownloadBytes) {
+              if (await localGuideFile.exists()) await localGuideFile.delete();
+              await tmpFile.rename(localGuideFile.path);
+              _offlineGuideLocalFileIds.add(guide.id);
+              if (mounted) setState(() {});
+            } else if (await tmpFile.exists()) {
+              await tmpFile.delete();
+            }
           } catch (e) {
             _logDebug('LOCAL GUIDE CACHE WRITE NOTICE (${guide.fileName}): $e');
           }
@@ -8948,6 +9404,9 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
 
   Widget _buildOfflineGuidesView() {
     final guides = _filteredOfflineGuides;
+    final savedOfflineCount = _offlineGuideLocalFileIds.length;
+    final totalGuides = kOfflineGuides.length;
+    final isAllDownloaded = savedOfflineCount == totalGuides;
 
     final categories = [
       {'id': 'ALL', 'label': _isFr ? 'Tous les guides' : 'All guides'},
@@ -8982,6 +9441,98 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
             ),
           ],
         ),
+        if (!kIsWeb) ...[
+          const SizedBox(height: 12),
+          Container(
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: isAllDownloaded
+                  ? CivicPalette.forestGreen.withValues(alpha: widget.isDark ? 0.2 : 0.1)
+                  : _cardBg,
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(
+                color: isAllDownloaded ? CivicPalette.forestGreen : _cardBorder,
+                width: _cardBorderWidth,
+              ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Icon(
+                      isAllDownloaded
+                          ? Icons.check_circle_rounded
+                          : (_isBatchDownloadingPdfs ? Icons.downloading_rounded : Icons.offline_pin_rounded),
+                      color: isAllDownloaded ? CivicPalette.forestGreen : _accentText,
+                      size: 20,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        _isBatchDownloadingPdfs
+                            ? (_isFr
+                                ? 'Téléchargement en cours ($_batchDownloadCurrentIndex/$_batchDownloadTotalCount)...'
+                                : 'Downloading ($_batchDownloadCurrentIndex/$_batchDownloadTotalCount)...')
+                            : (_isFr
+                                ? 'Guides hors ligne : $savedOfflineCount/$totalGuides'
+                                : 'Offline guides: $savedOfflineCount/$totalGuides'),
+                        style: TextStyle(
+                          fontSize: 13.5,
+                          fontWeight: FontWeight.w900,
+                          color: isAllDownloaded ? CivicPalette.forestGreen : _textPrimary,
+                          fontFamily: _fontCondensed,
+                        ),
+                      ),
+                    ),
+                    if (!isAllDownloaded && !_isBatchDownloadingPdfs)
+                      ElevatedButton.icon(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: _accentText,
+                          foregroundColor: _onAccent,
+                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                          minimumSize: const Size(0, 34),
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                        ),
+                        onPressed: () => _startBatchPdfDownload(
+                          wifiOnly: _pdfDownloadChoice == 'wifi_only',
+                          userTriggered: true,
+                        ),
+                        icon: const Icon(Icons.download_rounded, size: 14),
+                        label: Text(
+                          savedOfflineCount > 0
+                              ? (_isFr ? 'RÉESSAYER' : 'RETRY')
+                              : (_isFr ? 'TÉLÉCHARGER TOUT' : 'DOWNLOAD ALL'),
+                          style: TextStyle(fontWeight: FontWeight.w900, fontSize: 10.5, fontFamily: _fontCondensed),
+                        ),
+                      ),
+                  ],
+                ),
+                if (_isBatchDownloadingPdfs) ...[
+                  const SizedBox(height: 8),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(4),
+                    child: LinearProgressIndicator(
+                      value: _batchDownloadTotalCount > 0 ? (_batchDownloadCurrentIndex / _batchDownloadTotalCount) : null,
+                      backgroundColor: _cardBorder,
+                      color: _accentText,
+                      minHeight: 6,
+                    ),
+                  ),
+                  if (_batchDownloadCurrentGuideTitle != null) ...[
+                    const SizedBox(height: 6),
+                    Text(
+                      _batchDownloadCurrentGuideTitle!,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(fontSize: 11, color: _textMuted, fontFamily: _fontRoboto),
+                    ),
+                  ],
+                ],
+              ],
+            ),
+          ),
+        ],
         const SizedBox(height: 12),
 
         // BARRE DE RECHERCHE DANS LES GUIDES
@@ -9087,6 +9638,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
           Column(
             children: guides.map((guide) {
               final isDownloading = _downloadingGuideIds.contains(guide.id);
+              final isGuideLocal = _offlineGuideLocalFileIds.contains(guide.id);
               return Container(
                 margin: const EdgeInsets.only(bottom: 12),
                 padding: const EdgeInsets.all(16),
@@ -9136,13 +9688,34 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                           decoration: BoxDecoration(
-                            color: _bg,
+                            color: isGuideLocal
+                                ? CivicPalette.forestGreen.withValues(alpha: 0.15)
+                                : _bg,
                             borderRadius: BorderRadius.circular(10),
-                            border: Border.all(color: _cardBorder, width: 1.0),
+                            border: Border.all(
+                              color: isGuideLocal ? CivicPalette.forestGreen : _cardBorder,
+                              width: 1.0,
+                            ),
                           ),
-                          child: Text(
-                            guide.lang,
-                            style: TextStyle(fontSize: 10, fontWeight: FontWeight.w900, color: _textMuted, fontFamily: 'Roboto'),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                isGuideLocal ? Icons.check_circle_rounded : Icons.cloud_download_rounded,
+                                size: 12,
+                                color: isGuideLocal ? CivicPalette.forestGreen : _textMuted,
+                              ),
+                              const SizedBox(width: 4),
+                              Text(
+                                isGuideLocal ? (_isFr ? 'HORS LIGNE' : 'OFFLINE') : guide.lang,
+                                style: TextStyle(
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w900,
+                                  color: isGuideLocal ? CivicPalette.forestGreen : _textMuted,
+                                  fontFamily: 'Roboto',
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ],

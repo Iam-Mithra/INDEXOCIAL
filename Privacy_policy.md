@@ -36,7 +36,7 @@ L'Application demande des autorisations système et effectue des requêtes rése
 ### 4. Vos droits (Loi 25 — Québec & LPRPDE / PIPEDA — Canada)
 Conformément aux lois applicables sur la protection des renseignements personnels :
 * Vous conservez le contrôle absolu sur les autorisations système de votre appareil (géolocalisation, microphone) et pouvez les révoquer à tout moment via les paramètres de votre téléphone.
-* Si vous communiquez volontairement avec nous par courriel (`IamMithra@proton.me`), les renseignements transmis (adresse courriel, message) sont utilisés exclusivement pour répondre à votre demande. Vous disposez du droit d'accès, de rectification ou de suppression de ces échanges sur simple demande.
+* Si vous communiquez volontairement avec nous par courriel (`contact@indexocial.com`), les renseignements transmis (adresse courriel, message) sont utilisés exclusivement pour répondre à votre demande. Vous disposez du droit d'accès, de rectification ou de suppression de ces échanges sur simple demande.
 
 ### 5. Confidentialité des mineurs
 L'Application est un répertoire d'utilité publique destiné au grand public. Elle ne sollicite ni ne collecte sciemment aucune donnée personnelle auprès des mineurs de moins de 14 ans (conformément aux exigences de la Loi 25 du Québec).
@@ -52,7 +52,7 @@ Nous pouvons réviser la présente Politique de confidentialité pour refléter 
 ### 8. Responsable de la protection des renseignements personnels
 Pour exercer vos droits ou pour toute question relative à la protection de la vie privée :
 * **Responsable des données :** Éditeur d'Indexocial
-* **Courriel :** IamMithra@proton.me
+* **Courriel :** contact@indexocial.com
 * **Dépôt officiel :** `https://github.com/Iam-Mithra/INDEXOCIAL`
 * **Application Web PWA :** `https://indexocial.pages.dev`
 
@@ -90,7 +90,7 @@ The App requests system permissions and makes network requests only when strictl
 ### 4. Your Privacy Rights (Quebec Law 25 & PIPEDA)
 Under applicable privacy laws:
 * You maintain absolute control over device permissions (location, microphone) and can revoke them at any time in your phone settings.
-* If you voluntarily contact us via email (`IamMithra@proton.me`), your message and email address are used solely to process your request. You have the right to access, rectify, or request deletion of your correspondence at any time.
+* If you voluntarily contact us via email (`contact@indexocial.com`), your message and email address are used solely to process your request. You have the right to access, rectify, or request deletion of your correspondence at any time.
 
 ### 5. Children's Privacy
 The App is a public utility directory intended for a general audience. It does not knowingly solicit or collect personal information from individuals under 14 years of age (in compliance with Quebec Law 25 requirements).
@@ -106,6 +106,6 @@ We may update this Privacy Policy to reflect app enhancements or legal requireme
 ### 8. Privacy Officer & Contact Information
 For questions regarding your privacy or to exercise your rights:
 * **Data Protection Officer:** Publisher of Indexocial
-* **Email:** IamMithra@proton.me
+* **Email:** contact@indexocial.com
 * **GitHub Repository:** `https://github.com/Iam-Mithra/INDEXOCIAL`
 * **Web PWA Application:** `https://indexocial.pages.dev`

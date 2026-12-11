@@ -26,6 +26,7 @@ dependencies:
   http: ^1.2.2
   url_launcher: ^6.3.0
   xml: ^7.1.0
+  connectivity_plus: ^6.1.0
 
   # Sauvegarde locale sur le téléphone (notes, favoris, réglages)
   shared_preferences: ^2.2.3

@@ -52,7 +52,7 @@ INDEXOCIAL QC est une application mobile et PWA multiplateforme bilingue (Franç
 | **Hébergement Web** | Cloudflare Pages (`indexocial.pages.dev`) | Déploiement PWA avec en-têtes sécurité (`web/_headers`) et routage SPA (`web/_redirects`) |
 | **Persistance Locale** | `shared_preferences`, `path_provider` | Stockage hors-ligne des favoris, notes, réglages et cache JSON/XML |
 | **Chiffrement Local** | `cryptography` (AES-256-GCM, PBKDF2) | Chiffrement optionnel 100 % hors-ligne des notes et mémos vocaux par NIP à 4 chiffres |
-| **Réseau & XML** | `http`, `xml` | Synchro GitHub parallèle, alertes ECCC et analyse RSS/Atom XML |
+| **Réseau & XML** | `http`, `xml`, `connectivity_plus` | Synchro Cloudflare R2 / GitHub, détection Wi-Fi, alertes ECCC et analyse RSS/Atom XML |
 | **Audio & Dictaphone** | `record` (v7.2.0), `audioplayers` | Enregistrement et lecture de mémos vocaux confidentiels |
 | **Capteurs & GPS** | `geolocator`, `sensors_plus` (v7.1.1) | Géolocalisation pour le triage/météo et détection de secousse (Quick Hide) |
 | **Exportation & Partage** | `pdf`, `printing`, `qr_flutter`, `share_plus` (v13.3.1) | Export PDF A4 avec zoom, codes QR vCard et Share Sheet |
@@ -128,6 +128,7 @@ Les ressources de l'application sont réparties sur 18 fichiers JSON sous `asset
 
 ## ✉️ Support & Contacts
 
-- **Courriel de l'équipe** : `IamMithra@proton.me`
+- **Support technique** : `support@indexocial.com`
+- **Contact général & juridique** : `contact@indexocial.com`
 - **Dépôt GitHub** : `https://github.com/Iam-Mithra/INDEXOCIAL`
 - **Site Web PWA** : `https://indexocial.pages.dev`

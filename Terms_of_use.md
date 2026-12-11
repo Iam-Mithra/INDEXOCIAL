@@ -62,7 +62,7 @@ Les présentes conditions sont régies et interprétées conformément aux lois 
 
 ### 13. Contact
 Pour toute question concernant les présentes Conditions d'utilisation :
-* **Courriel :** IamMithra@proton.me
+* **Courriel :** contact@indexocial.com
 * **Dépôt officiel :** `https://github.com/Iam-Mithra/INDEXOCIAL`
 
 ---
@@ -125,6 +125,6 @@ These Terms of Use shall be governed by and construed in accordance with the law
 
 ### 13. Contact Information
 For questions regarding these Terms of Use:
-* **Email:** IamMithra@proton.me
+* **Email:** contact@indexocial.com
 * **GitHub Repository:** `https://github.com/Iam-Mithra/INDEXOCIAL`
 * **Web PWA Application:** `https://indexocial.pages.dev`
