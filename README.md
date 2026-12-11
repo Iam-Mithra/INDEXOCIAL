@@ -1,8 +1,24 @@
 # ⚜️ INDEXOCIAL QC — Répertoire d'Aide Sociale & d'Urgence du Québec (v2.3.0+9)
 
-INDEXOCIAL QC est une application mobile et PWA multiplateforme bilingue (Français / Anglais) d'orientation sociale et d'assistance d'urgence au Québec. Conçue avec une approche **100 % hors-ligne (Offline-First)** et axée sur la confidentialité, l'application permet de trouver instantanément plus de **6 000+ ressources communautaires**, refuges, lignes d'urgence, soutien psychosocial et fiches juridiques/médicales réparties sur les 17 régions administratives du Québec.
+> ⚠️ **AVIS IMPORTANT (NON GOUVERNEMENTAL) :** Indexocial est une application indépendante et n’est affiliée, associée, approuvée ou représentée par aucun gouvernement ni organisme gouvernemental (y compris le gouvernement du Québec ou le gouvernement du Canada). Cette application ne fournit ni ne traite aucun service gouvernemental officiel et ne remplace pas les services d’urgence ni les professionnels de la santé ou du droit.
 
-🌐 **Application Web & PWA en direct** : [https://indexocial.com](https://indexocial.com)
+**INDEXOCIAL // QC** est un répertoire communautaire et citoyen bilingue (français / anglais) conçu pour aider à repérer rapidement des organismes communautaires, lignes d’écoute, refuges, ressources d’aide alimentaire, soutien en santé mentale, aide juridique et services publics à travers le Québec.
+
+🌐 **Application Web & PWA en direct** : [https://indexocial.com](https://indexocial.com)  
+📱 **Description courte Play Store** : *Appli indépendante (non officielle) : ressources sociales et urgences au QC.*
+
+---
+
+## 🏛️ Sources Officielles
+
+Les informations publiques et alertes mentionnées dans l’application proviennent de sources officielles :
+- **Gouvernement du Québec / Info-Social 811** : [https://www.quebec.ca](https://www.quebec.ca) et [Info-Social 811](https://www.quebec.ca/sante/trouver-une-ressource/info-social-811)
+- **Tribunal administratif du logement (TAL)** : [https://www.tal.gouv.qc.ca](https://www.tal.gouv.qc.ca)
+- **Ligne d’aide en cas de crise de suicide (988 — Gouvernement du Canada)** : [https://988.ca](https://988.ca) et [https://www.canada.ca](https://www.canada.ca)
+- **Environnement et Changement climatique Canada (ECCC — Alertes météo)** : [https://meteo.gc.ca](https://meteo.gc.ca)
+- **Répertoire communautaire 211 Québec** *(organisme communautaire, non gouvernemental)* : [https://www.211qc.ca](https://www.211qc.ca)
+
+> 🚨 *En cas d’urgence vitale ou de danger immédiat, composez immédiatement le 911. Les horaires, critères d’admissibilité et services des organismes évoluent rapidement : vérifiez toujours les informations directement auprès de l’organisme ou du service officiel concerné.*
 
 ---
 
