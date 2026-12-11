@@ -127,4 +127,4 @@ These Terms of Use shall be governed by and construed in accordance with the law
 For questions regarding these Terms of Use:
 * **Email:** contact@indexocial.com
 * **GitHub Repository:** `https://github.com/Iam-Mithra/INDEXOCIAL`
-* **Web PWA Application:** `https://indexocial.pages.dev`
+* **Web PWA Application:** `https://indexocial.com`

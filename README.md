@@ -2,7 +2,7 @@
 
 INDEXOCIAL QC est une application mobile et PWA multiplateforme bilingue (Français / Anglais) d'orientation sociale et d'assistance d'urgence au Québec. Conçue avec une approche **100 % hors-ligne (Offline-First)** et axée sur la confidentialité, l'application permet de trouver instantanément plus de **6 000+ ressources communautaires**, refuges, lignes d'urgence, soutien psychosocial et fiches juridiques/médicales réparties sur les 17 régions administratives du Québec.
 
-🌐 **Application Web & PWA en direct** : [https://indexocial.pages.dev](https://indexocial.pages.dev)
+🌐 **Application Web & PWA en direct** : [https://indexocial.com](https://indexocial.com)
 
 ---
 
@@ -49,7 +49,7 @@ INDEXOCIAL QC est une application mobile et PWA multiplateforme bilingue (Franç
 | :--- | :--- | :--- |
 | **Framework** | Flutter 3.x / Dart 3.14+ | Développement UI multiplateforme réactif (Android & Web PWA) |
 | **Design System** | Material 3 (`material_ui`) | Palette civique (Jaune Signal `#FFE600`, Vermillon `#FF3B30`, Sombre/Clair, 6 Thèmes) |
-| **Hébergement Web** | Cloudflare Pages (`indexocial.pages.dev`) | Déploiement PWA avec en-têtes sécurité (`web/_headers`) et routage SPA (`web/_redirects`) |
+| **Hébergement Web** | Cloudflare Pages (`indexocial.com` / `indexocial.pages.dev`) | Déploiement PWA avec en-têtes sécurité (`web/_headers`) et routage SPA (`web/_redirects`) |
 | **Persistance Locale** | `shared_preferences`, `path_provider` | Stockage hors-ligne des favoris, notes, réglages et cache JSON/XML |
 | **Chiffrement Local** | `cryptography` (AES-256-GCM, PBKDF2) | Chiffrement optionnel 100 % hors-ligne des notes et mémos vocaux par NIP à 4 chiffres |
 | **Réseau & XML** | `http`, `xml`, `connectivity_plus` | Synchro Cloudflare R2 / GitHub, détection Wi-Fi, alertes ECCC et analyse RSS/Atom XML |
@@ -131,4 +131,4 @@ Les ressources de l'application sont réparties sur 18 fichiers JSON sous `asset
 - **Support technique** : `support@indexocial.com`
 - **Contact général & juridique** : `contact@indexocial.com`
 - **Dépôt GitHub** : `https://github.com/Iam-Mithra/INDEXOCIAL`
-- **Site Web PWA** : `https://indexocial.pages.dev`
+- **Site Web PWA** : `https://indexocial.com`

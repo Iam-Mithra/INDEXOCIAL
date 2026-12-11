@@ -86,7 +86,7 @@ export async function onRequestGet(context) {
       redirect: 'follow',
       signal: controller.signal,
       headers: {
-        'User-Agent': 'INDEXOCIAL-QC-RSS/2.3 (+https://indexocial.pages.dev)',
+        'User-Agent': 'INDEXOCIAL-QC-RSS/2.3 (+https://indexocial.com)',
         Accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.1',
       },
     });

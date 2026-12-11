@@ -54,7 +54,7 @@ Pour exercer vos droits ou pour toute question relative à la protection de la v
 * **Responsable des données :** Éditeur d'Indexocial
 * **Courriel :** contact@indexocial.com
 * **Dépôt officiel :** `https://github.com/Iam-Mithra/INDEXOCIAL`
-* **Application Web PWA :** `https://indexocial.pages.dev`
+* **Application Web PWA :** `https://indexocial.com`
 
 ---
 
@@ -108,4 +108,4 @@ For questions regarding your privacy or to exercise your rights:
 * **Data Protection Officer:** Publisher of Indexocial
 * **Email:** contact@indexocial.com
 * **GitHub Repository:** `https://github.com/Iam-Mithra/INDEXOCIAL`
-* **Web PWA Application:** `https://indexocial.pages.dev`
+* **Web PWA Application:** `https://indexocial.com`
