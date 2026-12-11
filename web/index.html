@@ -106,64 +106,67 @@
     /* Smart Native App Promotion Banner for Android Web Visitors */
     #native-app-banner {
       display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 999999;
-      background: #1a1e28;
-      color: #ffffff;
-      border-bottom: 1.5px solid #FFE600;
-      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.7);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      padding: 10px 16px;
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      width: 100% !important;
+      z-index: 2147483647 !important;
+      background: #1a1e28 !important;
+      color: #ffffff !important;
+      border-bottom: 2px solid #FFE600 !important;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.8) !important;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+      padding: 10px 16px !important;
+      box-sizing: border-box !important;
+      pointer-events: auto !important;
     }
     .native-app-banner-content {
       max-width: 650px;
       margin: 0 auto;
-      display: flex;
-      align-items: center;
-      gap: 12px;
+      display: flex !important;
+      align-items: center !important;
+      gap: 12px !important;
     }
     .native-app-banner-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      flex-shrink: 0;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+      width: 38px !important;
+      height: 38px !important;
+      border-radius: 10px !important;
+      flex-shrink: 0 !important;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4) !important;
     }
     .native-app-banner-text {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      font-size: 11px;
-      line-height: 1.35;
+      flex: 1 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      font-size: 11px !important;
+      line-height: 1.35 !important;
     }
     .native-app-banner-text strong {
-      font-size: 12.5px;
-      color: #FFE600;
-      font-weight: 700;
+      font-size: 12.5px !important;
+      color: #FFE600 !important;
+      font-weight: 700 !important;
     }
     .native-app-banner-btn {
-      background: #FFE600;
-      color: #121419;
-      font-weight: 900;
-      font-size: 11px;
-      padding: 7px 14px;
-      border-radius: 20px;
-      text-decoration: none;
-      white-space: nowrap;
-      letter-spacing: 0.5px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+      background: #FFE600 !important;
+      color: #121419 !important;
+      font-weight: 900 !important;
+      font-size: 11px !important;
+      padding: 7px 14px !important;
+      border-radius: 20px !important;
+      text-decoration: none !important;
+      white-space: nowrap !important;
+      letter-spacing: 0.5px !important;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4) !important;
     }
     #native-app-banner-close {
-      background: transparent;
-      border: none;
-      color: #8a92a6;
-      font-size: 16px;
-      cursor: pointer;
-      padding: 2px 6px;
-      margin-left: 2px;
+      background: transparent !important;
+      border: none !important;
+      color: #8a92a6 !important;
+      font-size: 18px !important;
+      cursor: pointer !important;
+      padding: 4px 8px !important;
+      margin-left: 4px !important;
     }
   </style>
 </head>
@@ -183,23 +186,38 @@
 
   <script>
     (function() {
-      var forceShow = window.location.search.indexOf('show_banner=1') !== -1;
-      var isMobileDevice = /Android|iPhone|iPad|iPod|Mobile|Tablet/i.test(navigator.userAgent) || window.innerWidth <= 900;
-      if (forceShow || isMobileDevice) {
-        var dismissed = localStorage.getItem('native_app_banner_dismissed');
-        if (forceShow || !dismissed || (Date.now() - parseInt(dismissed, 10)) > 7 * 24 * 60 * 60 * 1000) {
-          var banner = document.getElementById('native-app-banner');
-          if (banner) banner.style.display = 'block';
+      function checkAndShowNativeBanner() {
+        var forceShow = window.location.search.indexOf('show_banner=1') !== -1;
+        var isMobileDevice = /Android|iPhone|iPad|iPod|Mobile|Tablet/i.test(navigator.userAgent) || window.innerWidth <= 900;
+        if (forceShow || isMobileDevice) {
+          var dismissed = localStorage.getItem('native_app_banner_dismissed');
+          if (forceShow || !dismissed || (Date.now() - parseInt(dismissed, 10)) > 7 * 24 * 60 * 60 * 1000) {
+            var banner = document.getElementById('native-app-banner');
+            if (banner) {
+              banner.style.setProperty('display', 'block', 'important');
+            }
+          }
         }
       }
-      var closeBtn = document.getElementById('native-app-banner-close');
-      if (closeBtn) {
-        closeBtn.addEventListener('click', function() {
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', checkAndShowNativeBanner);
+      } else {
+        checkAndShowNativeBanner();
+      }
+      window.addEventListener('load', checkAndShowNativeBanner);
+      setTimeout(checkAndShowNativeBanner, 500);
+      setTimeout(checkAndShowNativeBanner, 2000);
+
+      document.addEventListener('click', function(e) {
+        if (e.target && (e.target.id === 'native-app-banner-close' || e.target.closest('#native-app-banner-close'))) {
           localStorage.setItem('native_app_banner_dismissed', Date.now().toString());
           var banner = document.getElementById('native-app-banner');
-          if (banner) banner.style.display = 'none';
-        });
-      }
+          if (banner) {
+            banner.style.setProperty('display', 'none', 'important');
+          }
+        }
+      });
     })();
   </script>
   <noscript>
