@@ -103,21 +103,21 @@
       font-size: 12px;
     }
 
-    /* Target-Style Smart App Banner for Android PWA */
+    /* Smart App Banner for Android PWA (Top Floating Card) */
     #smart-app-banner {
       display: none;
       position: fixed !important;
-      bottom: 20px !important;
+      top: 12px !important;
       left: 50% !important;
       transform: translateX(-50%) !important;
-      width: calc(100% - 32px) !important;
-      max-width: 440px !important;
+      width: calc(100% - 24px) !important;
+      max-width: 480px !important;
       z-index: 2147483647 !important;
-      background: #1c202b !important;
+      background: #1a1e28 !important;
       color: #ffffff !important;
-      border: 1px solid rgba(255, 230, 0, 0.35) !important;
+      border: 1.5px solid #FFE600 !important;
       border-radius: 16px !important;
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.75) !important;
+      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.85) !important;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
       padding: 10px 14px !important;
       box-sizing: border-box !important;
@@ -131,8 +131,8 @@
     #smart-app-banner-close {
       background: transparent !important;
       border: none !important;
-      color: #7b8396 !important;
-      font-size: 16px !important;
+      color: #8a92a6 !important;
+      font-size: 18px !important;
       font-weight: 700 !important;
       cursor: pointer !important;
       padding: 4px 6px !important;
@@ -142,11 +142,11 @@
       color: #ffffff !important;
     }
     .smart-app-banner-icon {
-      width: 42px !important;
-      height: 42px !important;
+      width: 40px !important;
+      height: 40px !important;
       border-radius: 10px !important;
       flex-shrink: 0 !important;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4) !important;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5) !important;
     }
     .smart-app-banner-info {
       flex: 1 !important;
@@ -178,29 +178,25 @@
       background: #FFE600 !important;
       color: #121419 !important;
       font-weight: 900 !important;
-      font-size: 12px !important;
-      padding: 8px 16px !important;
+      font-size: 11.5px !important;
+      padding: 8px 15px !important;
       border-radius: 20px !important;
       text-decoration: none !important;
       white-space: nowrap !important;
       letter-spacing: 0.3px !important;
-      box-shadow: 0 4px 12px rgba(255, 230, 0, 0.25) !important;
-      transition: transform 0.15s ease !important;
-    }
-    .smart-app-banner-btn:active {
-      transform: scale(0.96) !important;
+      box-shadow: 0 4px 12px rgba(255, 230, 0, 0.3) !important;
     }
   </style>
 </head>
 <body>
-  <!-- Target-Style Smart App Banner for Android PWA -->
+  <!-- Target/Jet-Style Smart App Banner for Android PWA -->
   <div id="smart-app-banner" role="banner">
     <div class="smart-app-banner-card">
       <button id="smart-app-banner-close" aria-label="Fermer">✕</button>
       <img src="icons/Icon-192.png" alt="INDEXOCIAL QC Logo" class="smart-app-banner-icon">
       <div class="smart-app-banner-info">
         <div class="smart-app-banner-title">INDEXOCIAL // QC</div>
-        <div class="smart-app-banner-sub"><span>Application Android</span> • Gratuit</div>
+        <div class="smart-app-banner-sub"><span>App Native Android</span> • Gratuit</div>
       </div>
       <a href="https://play.google.com/store/apps/details?id=com.iammithra.indexocial" target="_blank" rel="noopener" class="smart-app-banner-btn">Télécharger</a>
     </div>
@@ -211,22 +207,20 @@
       function initSmartAppBanner() {
         try {
           var forceShow = window.location.search.indexOf('show_banner=1') !== -1;
-          if (forceShow) {
-            localStorage.removeItem('smart_app_banner_dismissed');
-          }
-
           var isMobile = (window.innerWidth <= 900) || /Android|iPhone|iPad|iPod|Mobile|Tablet/i.test(navigator.userAgent);
           var shouldShow = forceShow || isMobile;
 
           if (shouldShow) {
-            var dismissed = localStorage.getItem('smart_app_banner_dismissed');
-            if (forceShow || !dismissed || (Date.now() - parseInt(dismissed, 10)) > 7 * 24 * 60 * 60 * 1000) {
+            var dismissed = sessionStorage.getItem('smart_app_banner_dismissed');
+            if (forceShow || !dismissed) {
               var banner = document.getElementById('smart-app-banner');
               if (banner) {
                 if (banner.parentElement !== document.body) {
                   document.body.appendChild(banner);
                 }
-                banner.style.display = 'block';
+                banner.style.setProperty('display', 'block', 'important');
+                banner.style.setProperty('visibility', 'visible', 'important');
+                banner.style.setProperty('opacity', '1', 'important');
               }
             }
           }
@@ -245,11 +239,11 @@
         var target = e.target;
         if (target && (target.id === 'smart-app-banner-close' || (target.closest && target.closest('#smart-app-banner-close')))) {
           try {
-            localStorage.setItem('smart_app_banner_dismissed', Date.now().toString());
+            sessionStorage.setItem('smart_app_banner_dismissed', 'true');
           } catch(e) {}
           var banner = document.getElementById('smart-app-banner');
           if (banner) {
-            banner.style.display = 'none';
+            banner.style.setProperty('display', 'none', 'important');
           }
         }
       });
