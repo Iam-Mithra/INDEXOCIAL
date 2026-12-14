@@ -102,9 +102,155 @@
       font-weight: 900;
       font-size: 12px;
     }
+
+    /* Target-Style Smart App Banner for Android PWA */
+    #smart-app-banner {
+      display: none;
+      position: fixed !important;
+      bottom: 20px !important;
+      left: 50% !important;
+      transform: translateX(-50%) !important;
+      width: calc(100% - 32px) !important;
+      max-width: 440px !important;
+      z-index: 2147483647 !important;
+      background: #1c202b !important;
+      color: #ffffff !important;
+      border: 1px solid rgba(255, 230, 0, 0.35) !important;
+      border-radius: 16px !important;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.75) !important;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+      padding: 10px 14px !important;
+      box-sizing: border-box !important;
+      pointer-events: auto !important;
+    }
+    .smart-app-banner-card {
+      display: flex !important;
+      align-items: center !important;
+      gap: 10px !important;
+    }
+    #smart-app-banner-close {
+      background: transparent !important;
+      border: none !important;
+      color: #7b8396 !important;
+      font-size: 16px !important;
+      font-weight: 700 !important;
+      cursor: pointer !important;
+      padding: 4px 6px !important;
+      line-height: 1 !important;
+    }
+    #smart-app-banner-close:hover {
+      color: #ffffff !important;
+    }
+    .smart-app-banner-icon {
+      width: 42px !important;
+      height: 42px !important;
+      border-radius: 10px !important;
+      flex-shrink: 0 !important;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4) !important;
+    }
+    .smart-app-banner-info {
+      flex: 1 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      overflow: hidden !important;
+    }
+    .smart-app-banner-title {
+      font-size: 13px !important;
+      font-weight: 800 !important;
+      color: #ffffff !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+    }
+    .smart-app-banner-sub {
+      font-size: 11px !important;
+      color: #a0a8b9 !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      margin-top: 1px !important;
+    }
+    .smart-app-banner-sub span {
+      color: #FFE600 !important;
+      font-weight: 600 !important;
+    }
+    .smart-app-banner-btn {
+      background: #FFE600 !important;
+      color: #121419 !important;
+      font-weight: 900 !important;
+      font-size: 12px !important;
+      padding: 8px 16px !important;
+      border-radius: 20px !important;
+      text-decoration: none !important;
+      white-space: nowrap !important;
+      letter-spacing: 0.3px !important;
+      box-shadow: 0 4px 12px rgba(255, 230, 0, 0.25) !important;
+      transition: transform 0.15s ease !important;
+    }
+    .smart-app-banner-btn:active {
+      transform: scale(0.96) !important;
+    }
   </style>
 </head>
 <body>
+  <!-- Target-Style Smart App Banner for Android PWA -->
+  <div id="smart-app-banner" role="banner">
+    <div class="smart-app-banner-card">
+      <button id="smart-app-banner-close" aria-label="Fermer">✕</button>
+      <img src="icons/Icon-192.png" alt="INDEXOCIAL QC Logo" class="smart-app-banner-icon">
+      <div class="smart-app-banner-info">
+        <div class="smart-app-banner-title">INDEXOCIAL // QC</div>
+        <div class="smart-app-banner-sub"><span>Application Android</span> • Gratuit</div>
+      </div>
+      <a href="https://play.google.com/store/apps/details?id=com.iammithra.indexocial" target="_blank" rel="noopener" class="smart-app-banner-btn">Télécharger</a>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      function initSmartAppBanner() {
+        var forceShow = window.location.search.indexOf('show_banner=1') !== -1;
+        var screenMobile = (window.innerWidth <= 900) || (window.matchMedia && window.matchMedia('(max-width: 900px)').matches);
+        var uaAndroid = /Android/i.test(navigator.userAgent);
+        var uaMobile = /Android|iPhone|iPad|iPod|Mobile|Tablet/i.test(navigator.userAgent);
+
+        var shouldShow = forceShow || uaAndroid || screenMobile || uaMobile;
+
+        if (shouldShow) {
+          var dismissed = localStorage.getItem('smart_app_banner_dismissed');
+          if (forceShow || !dismissed || (Date.now() - parseInt(dismissed, 10)) > 7 * 24 * 60 * 60 * 1000) {
+            var banner = document.getElementById('smart-app-banner');
+            if (banner) {
+              if (document.body && banner.parentElement !== document.body || document.body.lastElementChild !== banner) {
+                document.body.appendChild(banner);
+              }
+              banner.style.setProperty('display', 'block', 'important');
+            }
+          }
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initSmartAppBanner);
+      } else {
+        initSmartAppBanner();
+      }
+      window.addEventListener('load', initSmartAppBanner);
+      window.addEventListener('resize', initSmartAppBanner);
+      setInterval(initSmartAppBanner, 1000);
+
+      document.addEventListener('click', function(e) {
+        var target = e.target;
+        if (target && (target.id === 'smart-app-banner-close' || (target.closest && target.closest('#smart-app-banner-close')))) {
+          localStorage.setItem('smart_app_banner_dismissed', Date.now().toString());
+          var banner = document.getElementById('smart-app-banner');
+          if (banner) {
+            banner.style.setProperty('display', 'none', 'important');
+          }
+        }
+      });
+    })();
+  </script>
   <noscript>
     <div style="padding: 20px; font-family: sans-serif; color: #ffffff;">
       <h1>INDEXOCIAL QC — Répertoire bilingue d'aide sociale et de ressources d'urgence au Québec</h1>
