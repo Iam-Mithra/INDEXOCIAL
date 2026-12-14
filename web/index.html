@@ -209,32 +209,28 @@
   <script>
     (function() {
       function initSmartAppBanner() {
-        var urlParams = new URLSearchParams(window.location.search);
-        var forceShow = urlParams.has('show_banner') || window.location.search.indexOf('show_banner=1') !== -1;
-        if (forceShow) {
-          localStorage.removeItem('smart_app_banner_dismissed');
-        }
+        try {
+          var forceShow = window.location.search.indexOf('show_banner=1') !== -1;
+          if (forceShow) {
+            localStorage.removeItem('smart_app_banner_dismissed');
+          }
 
-        var screenMobile = (window.innerWidth <= 900) || (window.matchMedia && window.matchMedia('(max-width: 900px)').matches);
-        var uaAndroid = /Android/i.test(navigator.userAgent);
-        var uaMobile = /Android|iPhone|iPad|iPod|Mobile|Tablet/i.test(navigator.userAgent);
+          var isMobile = (window.innerWidth <= 900) || /Android|iPhone|iPad|iPod|Mobile|Tablet/i.test(navigator.userAgent);
+          var shouldShow = forceShow || isMobile;
 
-        var shouldShow = forceShow || uaAndroid || screenMobile || uaMobile;
-
-        if (shouldShow) {
-          var dismissed = localStorage.getItem('smart_app_banner_dismissed');
-          if (forceShow || !dismissed || (Date.now() - parseInt(dismissed, 10)) > 7 * 24 * 60 * 60 * 1000) {
-            var banner = document.getElementById('smart-app-banner');
-            if (banner) {
-              if (document.body && (banner.parentElement !== document.body || document.body.lastElementChild !== banner)) {
-                document.body.appendChild(banner);
+          if (shouldShow) {
+            var dismissed = localStorage.getItem('smart_app_banner_dismissed');
+            if (forceShow || !dismissed || (Date.now() - parseInt(dismissed, 10)) > 7 * 24 * 60 * 60 * 1000) {
+              var banner = document.getElementById('smart-app-banner');
+              if (banner) {
+                if (banner.parentElement !== document.body) {
+                  document.body.appendChild(banner);
+                }
+                banner.style.display = 'block';
               }
-              banner.style.setProperty('display', 'block', 'important');
-              banner.style.setProperty('visibility', 'visible', 'important');
-              banner.style.setProperty('opacity', '1', 'important');
             }
           }
-        }
+        } catch(e) {}
       }
 
       if (document.readyState === 'loading') {
@@ -244,15 +240,16 @@
       }
       window.addEventListener('load', initSmartAppBanner);
       window.addEventListener('resize', initSmartAppBanner);
-      setInterval(initSmartAppBanner, 800);
 
       document.addEventListener('click', function(e) {
         var target = e.target;
         if (target && (target.id === 'smart-app-banner-close' || (target.closest && target.closest('#smart-app-banner-close')))) {
-          localStorage.setItem('smart_app_banner_dismissed', Date.now().toString());
+          try {
+            localStorage.setItem('smart_app_banner_dismissed', Date.now().toString());
+          } catch(e) {}
           var banner = document.getElementById('smart-app-banner');
           if (banner) {
-            banner.style.setProperty('display', 'none', 'important');
+            banner.style.display = 'none';
           }
         }
       });
