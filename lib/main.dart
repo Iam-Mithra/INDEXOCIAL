@@ -2312,10 +2312,22 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     _initializeApp();
   }
 
+  bool _hasDismissedPwaBanner = false;
+
+  Future<void> _loadPwaBannerPreference() async {
+    if (!kIsWeb) return;
+    final prefs = await SharedPreferences.getInstance();
+    final dismissed = prefs.getBool('indexocial_pwa_banner_dismissed') ?? false;
+    if (mounted) {
+      setState(() => _hasDismissedPwaBanner = dismissed);
+    }
+  }
+
   Future<void> _initializeApp() async {
     await _loadAccessibilityPrefs();
     if (!mounted) return;
     _startShakeDetector();
+    unawaited(_loadPwaBannerPreference());
     unawaited(_loadCachedAndRemoteData());
     unawaited(_fetchEcccWeatherAlerts());
     unawaited(_initOfflinePdfDownloadCheck());
@@ -7184,6 +7196,104 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     );
   }
 
+  Widget _buildPwaSmartAppBanner() {
+    if (!kIsWeb || _hasDismissedPwaBanner) return const SizedBox.shrink();
+
+    return Container(
+      width: double.infinity,
+      color: widget.isDark ? const Color(0xFF1C202B) : const Color(0xFFE9ECF2),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      decoration: BoxDecoration(
+        border: Border(
+          bottom: BorderSide(
+            color: CivicPalette.signalYellow.withOpacity(0.5),
+            width: 1.2,
+          ),
+        ),
+      ),
+      child: Row(
+        children: [
+          InkWell(
+            onTap: () async {
+              setState(() => _hasDismissedPwaBanner = true);
+              final prefs = await SharedPreferences.getInstance();
+              await prefs.setBool('indexocial_pwa_banner_dismissed', true);
+            },
+            borderRadius: BorderRadius.circular(16),
+            child: Padding(
+              padding: const EdgeInsets.all(4.0),
+              child: Icon(Icons.close_rounded, size: 18, color: _textMuted),
+            ),
+          ),
+          const SizedBox(width: 6),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(8),
+            child: Image.asset(
+              'assets/logo.png',
+              width: 32,
+              height: 32,
+              fit: BoxFit.cover,
+              errorBuilder: (ctx, err, stack) => GlobeWireframeIcon(size: 32, color: _accentText),
+            ),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  _isFr ? 'Application Native Android' : 'Native Android App',
+                  style: TextStyle(
+                    color: _textPrimary,
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                Text(
+                  _isFr ? 'Sur Google Play • Gratuit' : 'On Google Play • Free',
+                  style: TextStyle(
+                    color: _textMuted,
+                    fontSize: 11,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: CivicPalette.signalYellow,
+              foregroundColor: CivicPalette.darkBg,
+              elevation: 2,
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+              minimumSize: Size.zero,
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+              ),
+            ),
+            onPressed: () async {
+              final url = Uri.parse('https://play.google.com/store/apps/details?id=com.iammithra.indexocial');
+              if (await canLaunchUrl(url)) {
+                await launchUrl(url, mode: LaunchMode.externalApplication);
+              }
+            },
+            child: Text(
+              _isFr ? 'Télécharger' : 'Download',
+              style: const TextStyle(
+                fontWeight: FontWeight.w900,
+                fontSize: 11,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildMainScaffold() {
     final isDesktop = MediaQuery.of(context).size.width >= 960;
 
@@ -7213,6 +7323,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
       body: SafeArea(
         child: Column(
           children: [
+            if (kIsWeb && !_hasDismissedPwaBanner) _buildPwaSmartAppBanner(),
             _buildTopNavBar(showSubtitle: true),
             Expanded(
               child: Center(
