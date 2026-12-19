@@ -1685,6 +1685,9 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   bool get _hasNoteVaultPin => _noteVaultMeta != null;
   int get _encryptedNotesCount => _notes.where((n) => n.isEncrypted).length;
 
+  // --- ÉTAT PERFORMANCE DÉFILEMENT (PAGINATION / CHUNKING LAZY) ---
+  int _maxDisplayedItems = 40;
+
   // --- ÉTAT ALERTES MÉTÉO ECCC (PAGE PRINCIPALE UNIQUEMENT) ---
   bool _isLoadingWeather = false;
   String? _weatherError;
@@ -2304,6 +2307,18 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
       final show = _mainScrollController.offset >= 300;
       if (show != _showScrollToTopNotifier.value) {
         _showScrollToTopNotifier.value = show;
+      }
+
+      if (_mainScrollController.hasClients) {
+        final maxScroll = _mainScrollController.position.maxScrollExtent;
+        final currentScroll = _mainScrollController.offset;
+        final totalCount = _filteredResources.length;
+
+        if (maxScroll - currentScroll <= 500 && _maxDisplayedItems < totalCount) {
+          setState(() {
+            _maxDisplayedItems = min(_maxDisplayedItems + 40, totalCount);
+          });
+        }
       }
     });
     _audioCompleteSubscription = _audioPlayer.onPlayerComplete.listen((_) {
@@ -5540,6 +5555,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   }
 
   void _recomputeSavedResources() {
+    _maxDisplayedItems = 40;
     _cachedSavedResources = filterSavedResources(
       resources: _getSortedResources(_isFr),
       savedIds: _savedIds,
@@ -5553,6 +5569,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   }
 
   void _recomputeDirectoryResources() {
+    _maxDisplayedItems = 40;
     _cachedDirectoryResources = filterDirectoryResources(
       resources: _getSortedResources(_isFr),
       searchQuery: _searchQuery,
@@ -6415,6 +6432,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
 
   void _resetFilters() {
     setState(() {
+      _maxDisplayedItems = 40;
       if (_activeTab == NavTab.saved) {
         _savedSearchQuery = '';
         _savedSearchController.clear();
@@ -8431,7 +8449,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
           sliver: SliverList.builder(
             addAutomaticKeepAlives: false,
             addRepaintBoundaries: false,
-            itemCount: items.length,
+            itemCount: items.length > _maxDisplayedItems ? _maxDisplayedItems : items.length,
             itemBuilder: (context, idx) => _buildResourceCard(items[idx]),
           ),
         ),
