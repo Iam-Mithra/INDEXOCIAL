@@ -1685,6 +1685,9 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   bool get _hasNoteVaultPin => _noteVaultMeta != null;
   int get _encryptedNotesCount => _notes.where((n) => n.isEncrypted).length;
 
+  // --- ÉTAT PERFORMANCE DÉFILEMENT (PAGINATION PROGRESSIVE) ---
+  int _visibleResourceLimit = 60;
+
   // --- ÉTAT ALERTES MÉTÉO ECCC (PAGE PRINCIPALE UNIQUEMENT) ---
   bool _isLoadingWeather = false;
   String? _weatherError;
@@ -2304,6 +2307,18 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
       final show = _mainScrollController.offset >= 300;
       if (show != _showScrollToTopNotifier.value) {
         _showScrollToTopNotifier.value = show;
+      }
+
+      if (_mainScrollController.hasClients) {
+        final maxScroll = _mainScrollController.position.maxScrollExtent;
+        final currentScroll = _mainScrollController.offset;
+        final totalFiltered = _filteredResources.length;
+
+        if (maxScroll - currentScroll <= 600 && _visibleResourceLimit < totalFiltered) {
+          setState(() {
+            _visibleResourceLimit = (_visibleResourceLimit + 40).clamp(0, totalFiltered);
+          });
+        }
       }
     });
     _audioCompleteSubscription = _audioPlayer.onPlayerComplete.listen((_) {
@@ -8428,10 +8443,15 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
           padding: const EdgeInsets.symmetric(horizontal: 16),
           sliver: SliverList.builder(
             addAutomaticKeepAlives: false,
-            itemCount: items.length,
-            itemBuilder: (context, idx) => RepaintBoundary(
-              child: _buildResourceCard(items[idx]),
-            ),
+            addRepaintBoundaries: false,
+            itemCount: items.length > _visibleResourceLimit ? _visibleResourceLimit : items.length,
+            itemBuilder: (context, idx) {
+              final item = items[idx];
+              return KeyedSubtree(
+                key: ValueKey(item.id),
+                child: _buildResourceCard(item),
+              );
+            },
           ),
         ),
     ];
