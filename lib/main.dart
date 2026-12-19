@@ -4292,8 +4292,8 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   }
 
   final String _selectedJsonBranch = 'main';
-  static const String _fontRoboto = 'Roboto';
-  static const String _fontCondensed = 'sans-serif-condensed';
+  static final String? _fontRoboto = kIsWeb ? null : 'Roboto';
+  static final String? _fontCondensed = kIsWeb ? null : 'sans-serif-condensed';
 
   static String _sanitizeCacheFileName(String key) => key
       .replaceAll(RegExp(r'[^a-zA-Z0-9._-]'), '_')
@@ -7343,24 +7343,26 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                         SliverPadding(
                           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                           sliver: SliverToBoxAdapter(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                _buildHeroWelcomeBanner(),
-                                const SizedBox(height: 16),
-                                _buildQuickEmergencyGrid(),
-                                if (_activeTab == NavTab.directory) ...[
-                                  const SizedBox(height: 14),
-                                  _buildWeatherAlertsSection(),
-                                ],
-                                const SizedBox(height: 18),
-                                if (_activeTab == NavTab.directory || _activeTab == NavTab.saved) ...[
-                                  _buildSearchBar(),
-                                  const SizedBox(height: 14),
-                                  _buildHorizontalCategorySelector(),
+                            child: RepaintBoundary(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  _buildHeroWelcomeBanner(),
                                   const SizedBox(height: 16),
+                                  _buildQuickEmergencyGrid(),
+                                  if (_activeTab == NavTab.directory) ...[
+                                    const SizedBox(height: 14),
+                                    _buildWeatherAlertsSection(),
+                                  ],
+                                  const SizedBox(height: 18),
+                                  if (_activeTab == NavTab.directory || _activeTab == NavTab.saved) ...[
+                                    _buildSearchBar(),
+                                    const SizedBox(height: 14),
+                                    _buildHorizontalCategorySelector(),
+                                    const SizedBox(height: 16),
+                                  ],
                                 ],
-                              ],
+                              ),
                             ),
                           ),
                         ),
