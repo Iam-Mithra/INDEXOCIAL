@@ -1685,9 +1685,6 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   bool get _hasNoteVaultPin => _noteVaultMeta != null;
   int get _encryptedNotesCount => _notes.where((n) => n.isEncrypted).length;
 
-  // --- ÉTAT PERFORMANCE DÉFILEMENT (PAGINATION PROGRESSIVE) ---
-  int _visibleResourceLimit = 60;
-
   // --- ÉTAT ALERTES MÉTÉO ECCC (PAGE PRINCIPALE UNIQUEMENT) ---
   bool _isLoadingWeather = false;
   String? _weatherError;
@@ -2307,18 +2304,6 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
       final show = _mainScrollController.offset >= 300;
       if (show != _showScrollToTopNotifier.value) {
         _showScrollToTopNotifier.value = show;
-      }
-
-      if (_mainScrollController.hasClients) {
-        final maxScroll = _mainScrollController.position.maxScrollExtent;
-        final currentScroll = _mainScrollController.offset;
-        final totalFiltered = _filteredResources.length;
-
-        if (maxScroll - currentScroll <= 600 && _visibleResourceLimit < totalFiltered) {
-          setState(() {
-            _visibleResourceLimit = (_visibleResourceLimit + 40).clamp(0, totalFiltered);
-          });
-        }
       }
     });
     _audioCompleteSubscription = _audioPlayer.onPlayerComplete.listen((_) {
@@ -7352,7 +7337,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                     },
                     child: CustomScrollView(
                       controller: _mainScrollController,
-                      scrollCacheExtent: const ScrollCacheExtent.pixels(600),
+                      scrollCacheExtent: const ScrollCacheExtent.pixels(250),
                       physics: const AlwaysScrollableScrollPhysics(),
                       slivers: [
                         SliverPadding(
@@ -8444,14 +8429,8 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
           sliver: SliverList.builder(
             addAutomaticKeepAlives: false,
             addRepaintBoundaries: false,
-            itemCount: items.length > _visibleResourceLimit ? _visibleResourceLimit : items.length,
-            itemBuilder: (context, idx) {
-              final item = items[idx];
-              return KeyedSubtree(
-                key: ValueKey(item.id),
-                child: _buildResourceCard(item),
-              );
-            },
+            itemCount: items.length,
+            itemBuilder: (context, idx) => _buildResourceCard(items[idx]),
           ),
         ),
     ];
