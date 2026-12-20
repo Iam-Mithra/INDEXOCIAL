@@ -8446,11 +8446,14 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
       else
         SliverPadding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
-          sliver: SliverList.builder(
-            addAutomaticKeepAlives: false,
-            addRepaintBoundaries: false,
-            itemCount: items.length > _maxDisplayedItems ? _maxDisplayedItems : items.length,
-            itemBuilder: (context, idx) => _buildResourceCard(items[idx]),
+          sliver: SliverFixedExtentList(
+            itemExtent: 152.0,
+            delegate: SliverChildBuilderDelegate(
+              (context, idx) => _buildResourceCard(items[idx]),
+              childCount: items.length,
+              addAutomaticKeepAlives: false,
+              addRepaintBoundaries: false,
+            ),
           ),
         ),
     ];
@@ -8462,8 +8465,9 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
     final cleanPhone = item.cleanPhone;
 
     return Container(
+      height: 142,
       margin: const EdgeInsets.only(bottom: 10),
-      padding: const EdgeInsets.all(14),
+      padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: _cardBg,
         borderRadius: BorderRadius.circular(20),
