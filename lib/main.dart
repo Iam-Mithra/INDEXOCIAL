@@ -1685,8 +1685,8 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   bool get _hasNoteVaultPin => _noteVaultMeta != null;
   int get _encryptedNotesCount => _notes.where((n) => n.isEncrypted).length;
 
-  // --- ÉTAT PERFORMANCE DÉFILEMENT (PAGINATION / CHUNKING LAZY) ---
-  int _maxDisplayedItems = 40;
+  // --- ÉTAT PERFORMANCE DÉFILEMENT (PAGINATION VIRTUALISÉE) ---
+  int _maxDisplayedItems = 60;
 
   // --- ÉTAT ALERTES MÉTÉO ECCC (PAGE PRINCIPALE UNIQUEMENT) ---
   bool _isLoadingWeather = false;
@@ -5555,7 +5555,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   }
 
   void _recomputeSavedResources() {
-    _maxDisplayedItems = 40;
+    _maxDisplayedItems = 60;
     _cachedSavedResources = filterSavedResources(
       resources: _getSortedResources(_isFr),
       savedIds: _savedIds,
@@ -5569,7 +5569,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   }
 
   void _recomputeDirectoryResources() {
-    _maxDisplayedItems = 40;
+    _maxDisplayedItems = 60;
     _cachedDirectoryResources = filterDirectoryResources(
       resources: _getSortedResources(_isFr),
       searchQuery: _searchQuery,
@@ -6432,7 +6432,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
 
   void _resetFilters() {
     setState(() {
-      _maxDisplayedItems = 40;
+      _maxDisplayedItems = 60;
       if (_activeTab == NavTab.saved) {
         _savedSearchQuery = '';
         _savedSearchController.clear();
@@ -7347,17 +7347,31 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
               child: Center(
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 800),
-                  child: RefreshIndicator(
-                    color: _onAccent,
-                    backgroundColor: _accentText,
-                    onRefresh: () async {
-                      await _loadCachedAndRemoteData(forceRemote: true);
+                  child: NotificationListener<ScrollNotification>(
+                    onNotification: (notification) {
+                      if (notification is ScrollUpdateNotification) {
+                        final metrics = notification.metrics;
+                        final total = _filteredResources.length;
+                        if (metrics.maxScrollExtent - metrics.pixels <= 600 && _maxDisplayedItems < total) {
+                          _maxDisplayedItems = min(_maxDisplayedItems + 40, total);
+                          WidgetsBinding.instance.addPostFrameCallback((_) {
+                            if (mounted) setState(() {});
+                          });
+                        }
+                      }
+                      return false;
                     },
-                    child: CustomScrollView(
-                      controller: _mainScrollController,
-                      scrollCacheExtent: const ScrollCacheExtent.pixels(250),
-                      physics: const AlwaysScrollableScrollPhysics(),
-                      slivers: [
+                    child: RefreshIndicator(
+                      color: _onAccent,
+                      backgroundColor: _accentText,
+                      onRefresh: () async {
+                        await _loadCachedAndRemoteData(forceRemote: true);
+                      },
+                      child: CustomScrollView(
+                        controller: _mainScrollController,
+                        scrollCacheExtent: const ScrollCacheExtent.pixels(250),
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        slivers: [
                         SliverPadding(
                           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                           sliver: SliverToBoxAdapter(
@@ -7402,8 +7416,9 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
                 ),
               ),
             ),
-          ],
-        ),
+          ),
+        ],
+      ),
       ),
       bottomNavigationBar: _buildFloatingBottomNav(),
     );
@@ -8449,7 +8464,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
           sliver: SliverList.builder(
             addAutomaticKeepAlives: false,
             addRepaintBoundaries: false,
-            itemCount: items.length,
+            itemCount: items.length > _maxDisplayedItems ? _maxDisplayedItems : items.length,
             itemBuilder: (context, idx) {
               final item = items[idx];
               return KeyedSubtree(
