@@ -60,35 +60,46 @@ Map<String, String> parseDataManifestHashes(String rawJson) {
 }
 
 // ============================================================================
-// DESIGN TOKENS
+// RESTRAINED CIVIC DESIGN TOKENS (DISCIPLINED SYSTEM)
 // ============================================================================
 class CivicPalette {
+  // Primary Accent: Signal Yellow (Restrained for primary actions & key active states)
   static const Color signalYellow = Color(0xFFFFE600);
-  static const Color yellowLight = Color(0xFFFFF176);
-  static const Color yellowSubtle = Color(0xFF282508);
+  static const Color yellowLight = Color(0xFFFFF375);
+  static const Color yellowSubtle = Color(0xFF262305);
 
-  // Dark Theme
-  static const Color darkBg = Color(0xFF121418);
-  static const Color darkCard = Color(0xFF1A1D24);
-  static const Color darkCardBorder = Color(0xFF282C36);
+  // Stepped Neutral Surfaces (Dark Theme)
+  static const Color darkCanvas = Color(0xFF0E1017);    // Layer 0: Main background
+  static const Color darkSurface = Color(0xFF161922);   // Layer 1: Cards & containers
+  static const Color darkElevated = Color(0xFF1F2432);  // Layer 2: Floating sheets & overlays
+  static const Color darkHairline = Color(0xFF232838);  // 1px Hairline divider & borders
   static const Color darkTextPrimary = Color(0xFFFFFFFF);
-  static const Color darkTextMuted = Color(0xFF9EA3B0);
+  static const Color darkTextMuted = Color(0xFFA0A6B8);
 
-  // Light Theme
-  static const Color lightBg = Color(0xFFF0F2F6);
-  static const Color lightCard = Color(0xFFFFFFFF);
-  static const Color lightCardBorder = Color(0xFFD1D5DB);
-  static const Color lightTextPrimary = Color(0xFF0A0C10);
-  static const Color lightTextMuted = Color(0xFF374151);
+  // Stepped Neutral Surfaces (Light Theme)
+  static const Color lightCanvas = Color(0xFFF3F5FA);   // Layer 0: Main background
+  static const Color lightSurface = Color(0xFFFFFFFF);  // Layer 1: Cards & containers
+  static const Color lightElevated = Color(0xFFE8EDF5); // Layer 2: Floating sheets & overlays
+  static const Color lightHairline = Color(0xFFE2E8F0); // 1px Hairline divider & borders
+  static const Color lightTextPrimary = Color(0xFF0F172A);
+  static const Color lightTextMuted = Color(0xFF475569);
 
-  // Status
-  static const Color vermilion = Color(0xFFFF3B30);
-  static const Color forestGreen = Color(0xFF34C759);
+  // Backward compatibility aliases
+  static const Color darkBg = darkCanvas;
+  static const Color darkCard = darkSurface;
+  static const Color darkCardBorder = darkHairline;
+  static const Color lightBg = lightCanvas;
+  static const Color lightCard = lightSurface;
+  static const Color lightCardBorder = lightHairline;
+
+  // Status & Semantics (Used Sparingly)
+  static const Color vermilion = Color(0xFFFF4D4D);    // 911 / Critical emergency
+  static const Color forestGreen = Color(0xFF2E7D32);  // Safety alerts & verification
 
   static Color onAccentColor(Color accent) {
     return ThemeData.estimateBrightnessForColor(accent) == Brightness.dark
         ? Colors.white
-        : darkBg;
+        : darkCanvas;
   }
 }
 
@@ -7753,44 +7764,35 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
   // ==========================================================================
   Widget _buildHeroWelcomeBanner() {
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
         color: _cardBg,
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(color: _cardBorder, width: _cardBorderWidth),
-        boxShadow: [
-          BoxShadow(color: Colors.black.withValues(alpha: 0.12), blurRadius: 12, offset: const Offset(0, 4)),
-        ],
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Row(
         children: [
-          Row(
-            children: [
-              Container(width: 8, height: 8, decoration: BoxDecoration(color: _accentText, shape: BoxShape.circle)),
-              const SizedBox(width: 8),
-              Text(
-                _isFr ? 'ACCÈS DIRECT • INDÉPENDANT' : 'DIRECT ACCESS • INDEPENDENT',
-                style: TextStyle(fontSize: 11, fontWeight: FontWeight.w900, color: _accentText, letterSpacing: 1.0, fontFamily: 'Roboto'),
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          RichText(
-            text: TextSpan(
-              style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: _textPrimary, height: 1.15, fontFamily: 'sans-serif-condensed'),
-              children: [
-                TextSpan(text: _isFr ? 'L’AIDE SOCIALE À VOTRE ' : 'SOCIAL SUPPORT AT YOUR '),
-                TextSpan(text: _isFr ? 'PORTÉE.' : 'FINGERTIPS.', style: TextStyle(color: _accentText)),
-              ],
+          Container(
+            width: 8,
+            height: 8,
+            decoration: const BoxDecoration(
+              color: CivicPalette.forestGreen,
+              shape: BoxShape.circle,
             ),
           ),
-          const SizedBox(height: 6),
-          Text(
-            _isFr
-                ? 'Lignes d’urgence, refuges, soutien psychosocial et défense des droits au Québec.'
-                : 'Emergency lines, shelters, mental health, and advocacy in Quebec.',
-            style: TextStyle(fontSize: 13, color: _textMuted, height: 1.35, fontFamily: 'Roboto'),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              _isFr
+                  ? 'Répertoire citoyen du Québec • 6 637 ressources certifiées'
+                  : 'Quebec Civic Directory • 6,637 verified community resources',
+              style: TextStyle(
+                fontSize: 11.5,
+                fontWeight: FontWeight.w700,
+                color: _textMuted,
+                fontFamily: 'Roboto',
+              ),
+            ),
           ),
         ],
       ),
@@ -7802,7 +7804,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
       ('911', _isFr ? 'URGENCE' : 'EMERGENCY', 'tel:911', CivicPalette.vermilion),
       ('811', 'INFO-SOCIAL', 'tel:811', _accentText),
       ('988', 'SUICIDE', 'tel:988', _accentText),
-      ('211', _isFr ? 'REFUGES & AID' : 'COMMUNITY AID', 'tel:211', _textPrimary),
+      ('211', _isFr ? 'REFUGES' : 'COMMUNITY AID', 'tel:211', _textPrimary),
     ];
 
     return Row(
@@ -7812,26 +7814,28 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
           child: Container(
             margin: EdgeInsets.only(right: idx < cells.length - 1 ? 8 : 0),
             child: InkWell(
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: BorderRadius.circular(12),
               onTap: () => _launchUri(item.$3),
               child: Container(
-                padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 8),
+                padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 6),
                 decoration: BoxDecoration(
                   color: _cardBg,
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: _cardBorder, width: _cardBorderWidth),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: item.$1 == '911' ? CivicPalette.vermilion.withValues(alpha: 0.5) : _cardBorder,
+                    width: _cardBorderWidth,
+                  ),
                 ),
                 child: Column(
                   children: [
-                    Container(
-                      padding: const EdgeInsets.all(6),
-                      decoration: BoxDecoration(color: item.$4.withValues(alpha: 0.15), shape: BoxShape.circle),
-                      child: Icon(Icons.phone_in_talk_rounded, color: item.$4, size: 16),
-                    ),
-                    const SizedBox(height: 8),
                     Text(
                       item.$1,
-                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: _textPrimary, fontFamily: 'sans-serif-condensed'),
+                      style: TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w900,
+                        color: item.$4,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
                     ),
                     const SizedBox(height: 2),
                     Text(
@@ -7892,8 +7896,8 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
               style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: _textPrimary, fontFamily: 'Roboto'),
               decoration: InputDecoration(
                 hintText: isSavedTab
-                    ? (_isFr ? 'Rechercher dans mes favoris...' : 'Search in my saved contacts...')
-                    : (_isFr ? 'Rechercher refuge, 811, organisme...' : 'Search shelter, 811, service...'),
+                    ? (_isFr ? 'Chercher dans mes favoris...' : 'Search in my saved contacts...')
+                    : (_isFr ? 'Chercher par nom, ville, service, téléphone...' : 'Search by name, city, service, phone...'),
                 hintStyle: TextStyle(color: _textMuted, fontSize: 13, fontFamily: 'Roboto'),
                 fillColor: Colors.transparent,
                 border: InputBorder.none,
@@ -8121,28 +8125,25 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
       bottom: true,
       child: Container(
         margin: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
         decoration: BoxDecoration(
-          color: widget.isDark ? const Color(0xFF16181E) : Colors.white,
-          borderRadius: BorderRadius.circular(32),
+          color: widget.isDark ? CivicPalette.darkSurface : CivicPalette.lightSurface,
+          borderRadius: BorderRadius.circular(24),
           border: Border.all(color: _cardBorder, width: _cardBorderWidth),
-          boxShadow: [
-            BoxShadow(color: Colors.black.withValues(alpha: 0.25), blurRadius: 16, offset: const Offset(0, 6)),
-          ],
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: navItems.map((item) {
             final active = _activeTab == item.$1;
             return InkWell(
-              borderRadius: BorderRadius.circular(24),
+              borderRadius: BorderRadius.circular(16),
               onTap: () => setState(() => _activeTab = item.$1),
               child: AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
+                duration: const Duration(milliseconds: 150),
                 padding: EdgeInsets.symmetric(horizontal: active ? 14 : 10, vertical: 8),
                 decoration: BoxDecoration(
                   color: active ? _accentText : Colors.transparent,
-                  borderRadius: BorderRadius.circular(24),
+                  borderRadius: BorderRadius.circular(16),
                 ),
                 child: Row(
                   children: [
