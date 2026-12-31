@@ -7235,7 +7235,7 @@ class _CivicLedgerScreenState extends State<CivicLedgerScreen> {
       decoration: BoxDecoration(
         border: Border(
           bottom: BorderSide(
-            color: CivicPalette.signalYellow.withOpacity(0.5),
+            color: CivicPalette.signalYellow.withValues(alpha: 0.5),
             width: 1.2,
           ),
         ),
